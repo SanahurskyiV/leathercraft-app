@@ -42,6 +42,8 @@ test.describe("desktop", () => {
   test("AC-06: sold out — the action asks about a similar item", async ({ page }) => {
     await page.goto("/uk/products/demo-sold-out-key-case/");
     const handoff = page.getByTestId("direct-handoff");
+    // Review F8: the heading no longer invites buying a sold-out item.
+    await expect(handoff.getByRole("heading")).toHaveText("Запитати про схожий виріб у Direct");
     await expect(handoff.getByRole("link", { name: "Запитати про схожий виріб" })).toBeVisible();
     await expect(handoff.getByTestId("ready-message")).toContainText("Демо: ключниця");
     await expect(handoff.getByTestId("ready-message")).toContainText("схоже");

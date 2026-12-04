@@ -55,7 +55,7 @@ export function DirectHandoff({ message, handle, soldOut }: DirectHandoffProps) 
       className="flex flex-col gap-3 rounded-lg border border-border p-4"
     >
       <h2 id="direct-handoff-heading" className="text-sm font-medium">
-        {t("heading")}
+        {soldOut ? t("headingSoldOut") : t("heading")}
       </h2>
       <p data-testid="profile" className="text-sm text-muted-foreground">
         {t("profile")}{" "}
