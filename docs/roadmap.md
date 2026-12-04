@@ -102,4 +102,4 @@ marked `(new)` are created by their step; the rest are real paths. Re-cut if the
 | Step | Shipped | Link |
 |---|---|---|
 | Scaffold the skeleton | 2026-12-04 | commit `62a8d7e` (`scaffold: materialize skeleton`) |
-| Product page on demo data | 2026-12-04 | [changelog](features/product-page/changelog.md) · PR: pending |
+| Product page on demo data | 2026-12-04 | [changelog](features/product-page/changelog.md) · [PR #1](https://github.com/SanahurskyiV/leathercraft-app/pull/1) |
