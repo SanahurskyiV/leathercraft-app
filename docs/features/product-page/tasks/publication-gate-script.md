@@ -9,8 +9,8 @@ files_hint: ["scripts/validate-content.ts", "scripts/validate-content.test.ts", 
 owner: "developer"
 estimate: "S"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T4 — Run the publication gate before every build and write reasons to the CI job summary

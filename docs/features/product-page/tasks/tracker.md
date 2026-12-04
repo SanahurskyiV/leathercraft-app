@@ -11,7 +11,7 @@
 | T1 | Extend the content schema: hidden flag, product details, site settings, CMS and demo content | domain | developer | M | — | done | COMMIT |
 | T2 | Turn publication-rule violations into plain-Ukrainian reasons per product and field | domain | developer | M | T1 | done | COMMIT |
 | T3 | Guard page addresses against reuse and renames using git history | infra | developer | M | T1 | done | COMMIT |
-| T4 | Run the publication gate before every build and write reasons to the CI job summary | app | developer | S | T2, T3 | todo | — |
+| T4 | Run the publication gate before every build and write reasons to the CI job summary | app | developer | S | T2, T3 | done | COMMIT |
 | T5 | Compose the ready Direct message per availability, embossing and locale | domain | developer | S | T1 | todo | — |
 | T6 | Build the product page route and its server component for every availability state | ui | developer | L | T1 | todo | — |
 | T7 | Build the Direct handoff island: copy button, Direct link and visible message | ui | developer | M | T5, T6 | todo | — |

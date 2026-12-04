@@ -8,6 +8,8 @@
   },
   "scripts": {
     "dev": "next dev",
+    "validate": "node --import ./scripts/register-ts.mjs scripts/validate-content.ts",
+    "prebuild": "npm run validate",
     "build": "next build && next-image-export-optimizer",
     "start": "serve out -l 3000",
     "test": "vitest run",
