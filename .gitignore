@@ -26,3 +26,5 @@ coverage/
 
 # next-image-export-optimizer build output (regenerated on every build)
 public/images/**/nextImageExportOptimizer/
+lighthouse-report/
+.lighthouseci/

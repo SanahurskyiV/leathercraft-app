@@ -9,8 +9,8 @@ files_hint: [".github/workflows/ci.yml", "lighthouserc.json", "package.json"]
 owner: "developer"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T10 — Extend CI with full-history checkout, the publication gate and Lighthouse budgets

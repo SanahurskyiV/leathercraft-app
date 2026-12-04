@@ -221,7 +221,7 @@
         "package.json"
       ],
       "file": "docs/features/product-page/tasks/ci-gate-and-lighthouse.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T11",
