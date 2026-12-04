@@ -1,2 +1,25 @@
 .claude/*.local.md
 .worktrees/
+
+# dependencies
+node_modules/
+
+# Next.js build output (static export → out/)
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# next-image-export-optimizer cache
+public/images/next-image-export-optimizer-hashes.json
+
+# test reports
+playwright-report/
+test-results/
+blob-report/
+coverage/
+
+# env / OS
+.env*
+!.env.example
+.DS_Store

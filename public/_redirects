@@ -1,0 +1,2 @@
+# Cloudflare Pages: no middleware in a static export, so the bare root goes to the primary locale.
+/ /uk/ 302

@@ -1,0 +1,101 @@
+# Sveltia CMS config. Collections MIRROR src/lib/content/schema.ts —
+# src/lib/content/schema.test.ts fails if field names drift.
+backend:
+  name: github
+  # Set when the GitHub repo exists (roadmap: Live preview / Owner editing steps).
+  repo: OWNER/pundyk-leathercraft-site
+  branch: main
+  # base_url: https://<oauth-relay-worker>.workers.dev  # GitHub OAuth relay (Cloudflare Worker)
+
+media_folder: public/images/products
+public_folder: /images/products
+
+collections:
+  - name: categories
+    label: Категорії
+    label_singular: Категорія
+    folder: content/categories
+    extension: json
+    format: json
+    create: true
+    identifier_field: slug
+    slug: "{{fields.slug}}"
+    fields:
+      - {
+          name: slug,
+          label: "Slug (латиницею, через дефіс)",
+          widget: string,
+          pattern: ["^[a-z0-9]+(?:-[a-z0-9]+)*$", "Тільки a-z, 0-9 і дефіс"],
+        }
+      - name: title
+        label: Назва
+        widget: object
+        fields:
+          - { name: uk, label: Українська, widget: string }
+          - { name: en, label: English, widget: string, required: false }
+      - name: description
+        label: Опис
+        widget: object
+        required: false
+        fields:
+          - { name: uk, label: Українська, widget: text }
+          - { name: en, label: English, widget: text, required: false }
+      - { name: order, label: Порядок, widget: number, value_type: int, default: 0 }
+
+  - name: products
+    label: Товари
+    label_singular: Товар
+    folder: content/products
+    extension: json
+    format: json
+    create: true
+    identifier_field: slug
+    slug: "{{fields.slug}}"
+    fields:
+      - {
+          name: slug,
+          label: "Slug (латиницею, через дефіс)",
+          widget: string,
+          pattern: ["^[a-z0-9]+(?:-[a-z0-9]+)*$", "Тільки a-z, 0-9 і дефіс"],
+        }
+      - name: title
+        label: Назва
+        widget: object
+        fields:
+          - { name: uk, label: Українська, widget: string }
+          - { name: en, label: English, widget: string, required: false }
+      - name: description
+        label: Опис
+        widget: object
+        fields:
+          - { name: uk, label: Українська, widget: text }
+          - { name: en, label: English, widget: text, required: false }
+      - {
+          name: category,
+          label: Категорія,
+          widget: relation,
+          collection: categories,
+          value_field: slug,
+          search_fields: [title.uk],
+          display_fields: [title.uk],
+        }
+      - { name: price, label: "Ціна, грн", widget: number, value_type: int, min: 1 }
+      - name: availability
+        label: Наявність
+        widget: select
+        options:
+          - { label: "В наявності", value: in_stock }
+          - { label: "Під замовлення", value: made_to_order }
+          - { label: "Продано", value: sold_out }
+      - name: images
+        label: Фото
+        widget: list
+        required: false
+        fields:
+          - { name: src, label: Фото, widget: image }
+          - name: alt
+            label: Опис фото
+            widget: object
+            fields:
+              - { name: uk, label: Українська, widget: string }
+              - { name: en, label: English, widget: string, required: false }

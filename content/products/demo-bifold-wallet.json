@@ -1,0 +1,12 @@
+{
+  "slug": "demo-bifold-wallet",
+  "title": { "uk": "Демо: гаманець бі-фолд", "en": "Demo: bifold wallet" },
+  "description": {
+    "uk": "Демонстраційний товар для прототипу. Гаманець ручної роботи з рослинно-дубленої шкіри.",
+    "en": "Demo product for the prototype. A handmade wallet in vegetable-tanned leather."
+  },
+  "category": "wallets",
+  "price": 1800,
+  "availability": "in_stock",
+  "images": []
+}

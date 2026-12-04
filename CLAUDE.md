@@ -1,0 +1,68 @@
+# pundyk-leathercraft-site
+
+An SEO-first, bilingual (Ukrainian primary, English translation) catalog of handmade leather
+goods. Every product has its own indexable page with a "buy via Instagram" call to action. There
+is no checkout, and the business owner edits the catalog through `/admin` without the developer.
+
+Source of truth for decisions: [`docs/architecture-map.md`](docs/architecture-map.md) (foundation,
+conventions), [`docs/adr/`](docs/adr/) (ADR-0001…0004), [`docs/idea-brief.md`](docs/idea-brief.md)
+(product intent), [`docs/roadmap.md`](docs/roadmap.md) (steps and order). If this file and the map
+disagree, the map wins: update this file.
+
+## Commands
+
+| What                                                 | Command                                                 |
+| ---------------------------------------------------- | ------------------------------------------------------- |
+| Dev server                                           | `npm run dev`                                           |
+| Build (static export to `out/` + image optimization) | `npm run build`                                         |
+| Serve the build                                      | `npm start`                                             |
+| Unit + content-schema tests (Vitest)                 | `npm test`                                              |
+| e2e (Playwright against `out/`; build first)         | `npm run test:e2e`                                      |
+| Lint / typecheck / format                            | `npm run lint` · `npm run typecheck` · `npm run format` |
+
+CI (`.github/workflows/ci.yml`) runs lint → typecheck → test → build → e2e on every push and PR.
+Node 26 (`.nvmrc`), npm.
+
+## Stack (do not re-decide here; change via an ADR)
+
+- Next.js 16 App Router, `output: 'export'`, `trailingSlash: true`: the whole site is static HTML (ADR-0001). TypeScript strict.
+- next-intl 4, locales `uk` (default) and `en`, always locale-prefixed URLs (ADR-0004).
+- Content is JSON in git, validated by zod; the owner edits it with Sveltia CMS at `/admin` (ADR-0002).
+- Tailwind CSS 4 with tokens in `src/app/globals.css`; shadcn/ui primitives go in `src/components/ui/`.
+- Images: `next-image-export-optimizer` (WebP variants at build time). `next/image` optimization does not work in a static export.
+- Hosting: Cloudflare Pages free plan, rebuilds on push (ADR-0003). `public/_redirects` sends `/` to `/uk/`.
+
+## Layout
+
+| Module       | Path                                                                                | Responsibility                                                                |
+| ------------ | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| routes       | `src/app/[locale]/`                                                                 | Pages per locale; real root layout with `<html lang>`                         |
+| seo          | `src/app/sitemap.ts`, `src/app/robots.ts`, `src/features/seo/`                      | Metadata builders, hreflang, canonical, JSON-LD                               |
+| catalog      | `src/features/catalog/`                                                             | Listings, product card, product detail, Instagram CTA                         |
+| content      | `src/lib/content/`                                                                  | Reads `content/**`, validates with zod, returns typed locale-resolved objects |
+| i18n         | `src/i18n/` (`routing.ts`, `navigation.ts`, `request.ts`) + `messages/{uk,en}.json` | Locales, UI strings, locale-aware `Link`                                      |
+| ui           | `src/components/ui/`, `src/components/`                                             | Primitives and shared layout (header, footer, language switcher)              |
+| cms          | `public/admin/` (`index.html`, `config.yml`)                                        | Sveltia CMS collections mirroring the zod schemas                             |
+| content data | `content/products/`, `content/categories/`, `public/images/products/`               | Demo data now, the owner's catalog later                                      |
+
+## Rules
+
+- **Pages:** every page is a static route segment under `src/app/[locale]/`. Each dynamic segment exports `generateStaticParams` (locale × slug) and `dynamicParams = false`, and calls `setRequestLocale(locale)`. No API routes, middleware, server actions or ISR: there is no server runtime.
+- **Features** export server components from `src/features/<feature>/index.ts`. Features never import each other's internals. Imports go one way: routes → features → `lib/content`.
+- **Content access:** only `src/lib/content/` reads `content/**`. Everything else calls its functions (`getProducts(locale)`, `getProductBySlug(slug, locale)`, `getCategories(locale)`), never `fs`.
+- **Localized fields** are `{ uk, en }` objects. `uk` is required, and the `en` → `uk` fallback lives only in `resolveLocalized`.
+- **IDs:** the public identity is the `slug`: lowercase latin kebab-case, the same in every locale, equal to the file name (`content/products/<slug>.json`). No numeric IDs.
+- **Errors are build-time:** invalid content throws in `zod.parse` and fails the build. An unknown slug calls `notFound()`.
+- **Schema changes** (there are no DB migrations) ship in ONE commit with `public/admin/config.yml` and the demo content. `src/lib/content/schema.test.ts` fails on drift.
+- **i18n:** every user-facing string comes from `messages/{uk,en}.json` or from localized content fields. No hard-coded copy in components. Use `Link` from `@/i18n/navigation`, not `next/link` (the bilingual global 404 is the only exception).
+- **SEO:** every page sets `generateMetadata` with title, description, canonical, `alternates.languages` (incl. `x-default`) and Open Graph. Product pages add JSON-LD `Product` with `offers.availability`. Absolute URLs come from `SITE_URL` in `src/lib/site.ts` (`NEXT_PUBLIC_SITE_URL`).
+- **No international shipping:** EN pages must state the delivery terms honestly.
+- **Styling:** Tailwind utilities and shadcn/ui only. No CSS-in-JS, no CSS modules. Tokens are CSS variables in the `@theme` block of `src/app/globals.css`.
+- **Client components** only for small interactivity (language switcher, gallery). Everything else is a server component rendered at build time.
+- **Tests:** Vitest `*.test.ts` next to the code. Playwright specs in `e2e/` run against the built `out/`: smoke and SEO checks.
+
+## Where new things go
+
+- A new page type → `src/app/[locale]/<route>/page.tsx` with `generateStaticParams` + `generateMetadata`, modelled on `src/app/[locale]/page.tsx`.
+- A new content type → a zod schema in `src/lib/content/schema.ts`, files under `content/<type>/`, a collection in `public/admin/config.yml`, access functions in `src/lib/content/index.ts`.
+- A new UI component → composed from `src/components/ui/`, placed in `src/features/<feature>/components/`.

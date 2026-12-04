@@ -1,0 +1,8 @@
+{
+  "slug": "Broken Product",
+  "title": { "en": "No Ukrainian title" },
+  "description": { "uk": "" },
+  "category": "wallets",
+  "price": -5,
+  "availability": "maybe"
+}

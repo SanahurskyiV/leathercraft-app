@@ -1,0 +1,9 @@
+{
+  "slug": "wallets",
+  "title": { "uk": "Гаманці", "en": "Wallets" },
+  "description": {
+    "uk": "Демо-категорія: гаманці та картхолдери зі шкіри.",
+    "en": "Demo category: leather wallets and card holders."
+  },
+  "order": 0
+}
