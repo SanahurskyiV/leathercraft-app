@@ -1,10 +1,11 @@
-import type { ReactNode } from "react";
 import ExportedImage from "next-image-export-optimizer";
 import { getTranslations } from "next-intl/server";
 import { Badge, type BadgeVariant } from "@/components/ui/badge";
 import type { Locale } from "@/i18n/routing";
 import type { LocalizedProduct } from "@/lib/content";
 import type { Availability } from "@/lib/content/schema";
+import { DirectHandoff } from "./components/direct-handoff";
+import { buildReadyMessage } from "./ready-message";
 
 // SCR-01 Product page (server component). Everything the owner typed renders as text (sad §8
 // Output encoding). Empty details are left out entirely (AC-13). A sold-out page keeps photos,
@@ -21,12 +22,23 @@ export type ProductPageProps = {
   locale: Locale;
   categoryTitle?: string;
   giftWrapping: string;
-  /** The Direct handoff (client island), mounted under the product facts. */
-  handoff?: ReactNode;
+  /** The brand's Instagram handle (site settings), for the Direct handoff. */
+  instagramHandle: string;
 };
 
-export async function ProductPage({ product, locale, categoryTitle, giftWrapping, handoff }: ProductPageProps) {
+export async function ProductPage({ product, locale, categoryTitle, giftWrapping, instagramHandle }: ProductPageProps) {
   const t = await getTranslations({ locale, namespace: "ProductPage" });
+  const tm = await getTranslations({ locale, namespace: "ProductPage.message" });
+  const message = buildReadyMessage(
+    {
+      title: product.title,
+      slug: product.slug,
+      locale,
+      availability: product.availability,
+      embossing: product.embossing,
+    },
+    (key, values) => tm(key, values),
+  );
   const soldOut = product.availability === "sold_out";
   const [main, ...rest] = product.images;
 
@@ -111,7 +123,7 @@ export async function ProductPage({ product, locale, categoryTitle, giftWrapping
           </ul>
         )}
 
-        {handoff}
+        <DirectHandoff message={message} handle={instagramHandle} soldOut={soldOut} />
 
         <p data-testid="delivery" className="text-sm text-muted-foreground">
           {t("delivery")}

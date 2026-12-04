@@ -35,6 +35,7 @@ export default async function ProductRoute({ params }: Params) {
       locale={locale}
       categoryTitle={category?.title}
       giftWrapping={settings.giftWrapping}
+      instagramHandle={settings.instagramHandle}
     />
   );
 }

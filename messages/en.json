@@ -33,6 +33,15 @@
       "order": "Hello! I would like to order “{title}”.",
       "similar": "Hello! “{title}” is sold out. Could you make something similar?",
       "initials": "Initials for embossing: "
+    },
+    "handoff": {
+      "heading": "Buy via Instagram Direct",
+      "profile": "Our Instagram profile:",
+      "write": "Write in Direct",
+      "askSimilar": "Ask about a similar item",
+      "copy": "Copy message",
+      "copied": "Message copied",
+      "refused": "Could not copy — select the message text and copy it by hand."
     }
   }
 }
