@@ -21,7 +21,7 @@ Instagram to buy, and the business owner keeps that catalog current without the 
 
 | # | Step | Source | Size | Status |
 |---|---|---|:---:|---|
-| 1 | Scaffold the skeleton — static-export Next.js project with i18n routing, test harness, CI ([`_scaffold`](features/_scaffold/)) | `architecture-map.md` §Module inventory | S | spec'd |
+| 1 | Scaffold the skeleton — static-export Next.js project with i18n routing, test harness, CI ([`_scaffold`](features/_scaffold/)) | `architecture-map.md` §Module inventory | S | shipped |
 | 2 | Product page on demo data — a visitor opens a product and sees photos, price, availability and a "buy via Instagram" button; fixes the content schema | `idea-brief.md` §7. Recommendation | M | idea |
 | 3 | Catalog & categories browsing — home, full catalog, category pages, product cards; a link to share instead of the Instagram feed | `idea-brief.md` §2. Problem | S | idea |
 | 4 | Delivery & purchase terms page — how buying via Instagram works and where the business delivers | `idea-brief.md` §6. Risks | S | idea |
@@ -87,18 +87,18 @@ flowchart LR
 
 ## Execution path
 
-All zones are `(new)` — the repo is greenfield and `scaffold` has not materialized the skeleton
-yet; paths come from `architecture-map.md` §Module inventory. Re-cut after scaffold if the layout drifts.
+Zones follow `architecture-map.md` §Module inventory. The skeleton now exists, so zone folders
+marked `(new)` are created by their step; the rest are real paths. Re-cut if the layout drifts.
 
 | Wave | Steps | Zone per step (why parallel-safe) | Unlocks |
 |:---:|---|---|---|
-| 1 | 1 | whole repo skeleton (new) | 2, 4, 8, 9 |
-| 2 | 2 ∥ 8 ∥ 9 | 2: `src/lib/content/`, `src/features/catalog/`, `content/` (new) · 8: Cloudflare Pages config, `public/_redirects` (new) · 9: `src/app/globals.css`, `src/components/ui/` (new) — disjoint | 3, 7 |
+| 1 | 1 | whole repo skeleton — done | 2, 4, 8, 9 |
+| 2 | 2 ∥ 8 ∥ 9 | 2: `src/lib/content/`, `src/features/catalog/`, `content/` · 8: Cloudflare Pages project settings (new), `public/_redirects` · 9: `src/app/globals.css`, `src/components/ui/` — disjoint | 3, 7 |
 | 3 | 3 ∥ 4 ∥ 7 | 3: `src/features/catalog/`, `src/app/[locale]/catalog/` (new) · 4: `src/app/[locale]/delivery/` (new) · 7: `public/admin/`, OAuth relay worker (new) — disjoint; 3 and 4 both append keys to `messages/uk.json` and a header nav link (append-only, merge-trivial) | 5, 6 |
-| 4 | 5 ∥ 6 | 5: `messages/en.json`, `en` content fields, `src/components/` language switcher (new) · 6: `src/features/seo/`, `src/app/sitemap.ts`, `src/app/robots.ts` (new) — disjoint | 10 (after recon) |
+| 4 | 5 ∥ 6 | 5: `messages/en.json`, `en` content fields, `src/components/` language switcher · 6: `src/features/seo/`, `src/app/sitemap.ts` (new), `src/app/robots.ts` (new) — disjoint | 10 (after recon) |
 
 ## Shipped
 
 | Step | Shipped | Link |
 |---|---|---|
-| _nothing shipped yet_ | — | — |
+| Scaffold the skeleton | 2026-12-04 | commit `62a8d7e` (`scaffold: materialize skeleton`) |
