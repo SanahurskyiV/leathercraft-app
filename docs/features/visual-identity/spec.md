@@ -122,9 +122,9 @@ look is designed for phones and desktops equally (design canon).
 
 ### AC-04 (US-03) — error
 
-**Given** the brand's fonts or the logo image fail to load or load slowly
+**Given** the brand's fonts fail to load or load slowly, or the logo is not available (it is inline in the page, design ADR-0002)
 **When** a visitor opens a product page
-**Then** the text is readable at once in a fallback typeface sized to match the brand typefaces, which always replace it once they arrive; the brand name shows as text in a logo area of fixed size until the logo image arrives, and stays if it never does; the header keeps its height and nothing overlaps, and any movement stays within the layout-shift budget in §6
+**Then** the text is readable at once in a fallback typeface sized to match the brand typefaces, which always replace it once they arrive; the brand name shows as text in a logo area of fixed size until the logo is shown, and stays if it is not available; the header keeps its height and nothing overlaps, and any movement stays within the layout-shift budget in §6
 
 ### AC-05 (US-05) — authorization
 
@@ -156,8 +156,8 @@ look is designed for phones and desktops equally (design canon).
 |---|---|---|
 | Largest Contentful Paint, mobile | ≤ 2.5 s (unchanged) | Lighthouse mobile in CI on the product page and the site-wide "page not found" view |
 | First-view page weight including fonts and logo | ≤ 500 KB (unchanged) | Lighthouse transfer-size audit in CI on the same two pages |
-| Fonts plus the logo file in the first view (product photos excluded) | ≤ 150 KB | CI check summing the font files and the logo file the built product page loads |
-| Layout shift when fonts arrive | CLS ≤ 0.1 | Lighthouse in CI; e2e with font requests delayed and the logo request blocked |
+| Fonts plus the logo in the first view (product photos excluded) | ≤ 150 KB | CI check summing the font files the built product page loads and the bytes of the inline logo (design ADR-0002: no separate logo file) |
+| Layout shift when fonts arrive | CLS ≤ 0.1 | Lighthouse in CI; e2e with font requests delayed, and with a build without the logo (design ADR-0002: the logo is inline, there is no logo request) |
 | Accessibility | Lighthouse score ≥ 95 | Lighthouse in CI |
 | Contrast of the colour pairs in use | ≥ 4.5:1 for text: terracotta on white and on cream, cream and white on terracotta, near-black brown on white and on cream, muted text on white and on cream; ≥ 3:1 for button and label outlines on white and on cream | unit test over exactly this list of pairs |
 | Phone layout | no sideways scroll; header on one line | e2e at 375 by 667 and 1280 by 800 |
@@ -182,5 +182,5 @@ look is designed for phones and desktops equally (design canon).
 
 ## 8. Open questions
 
-- [ ] Will the business owner export the logo (wordmark "PUNDYK" + "leathercraft") as a transparent image in cream and terracotta? Default now: none — AC-01, AC-02 and AC-03 cannot pass without the files, so this blocks `sdd:implement`; the brand name in the heading typeface is only the AC-04 fallback. — owner: developer (asks the business owner), due: before `sdd:implement visual-identity`
+- [ ] Will the business owner export the logo (wordmark "PUNDYK" + "leathercraft") as a transparent image in cream and terracotta? Design (2026-12-04, [ADR-0002](./adr/0002-inline-the-wordmark-as-svg-markup.md)) needs it as an SVG with the lettering converted to outlines; one colour is enough, because the site colours it through a token. If only a PNG is available, it is traced into vectors and the owner confirms the result. Default now: none — AC-01, AC-02 and AC-03 cannot pass without the files, so this blocks `sdd:implement`; the brand name in the heading typeface is only the AC-04 fallback. — owner: developer (asks the business owner), due: before `sdd:implement visual-identity`
 - [ ] Should the gift certificate's Instagram spelling be corrected in the next print run? Default now: the site uses `pundyk_leathercraft` only. — owner: developer (tells the business owner), due: before the real launch (roadmap step 10)
