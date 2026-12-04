@@ -142,3 +142,17 @@ test("the hidden draft is not linked or mentioned from any built page", () => {
     expect(text.includes("demo-draft-passport-cover"), file).toBe(false);
   }
 });
+
+test("AC-05 / §6.1: the hidden draft's photo and its optimized variants are not published", async ({ request }) => {
+  const images = path.join(out, "images", "products");
+  const leaked = fs
+    .readdirSync(images, { recursive: true })
+    .map(String)
+    .filter((f) => f.includes("demo-draft-passport-cover"));
+  expect(leaked).toEqual([]);
+  expect(fs.existsSync(path.join(out, "images", "next-image-export-optimizer-hashes.json"))).toBe(false);
+  const response = await request.get("/images/products/demo-draft-passport-cover-1.jpg");
+  expect(response.status()).toBe(404);
+  // Photos of visible products are still there.
+  expect(fs.existsSync(path.join(images, "demo-bifold-wallet-1.jpg"))).toBe(true);
+});

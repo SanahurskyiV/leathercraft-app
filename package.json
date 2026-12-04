@@ -10,7 +10,7 @@
     "dev": "next dev",
     "validate": "node --import ./scripts/register-ts.mjs scripts/validate-content.ts",
     "prebuild": "npm run validate",
-    "build": "next build && next-image-export-optimizer",
+    "build": "next build && next-image-export-optimizer && node --import ./scripts/register-ts.mjs scripts/prune-images.ts",
     "start": "serve out -l 3000",
     "test": "vitest run",
     "test:e2e": "playwright test",

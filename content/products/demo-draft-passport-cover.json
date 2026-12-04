@@ -1,9 +1,17 @@
 {
   "slug": "demo-draft-passport-cover",
   "hidden": true,
-  "title": { "uk": "Демо-чернетка: обкладинка на паспорт" },
-  "description": { "uk": "" },
+  "title": {
+    "uk": "Демо-чернетка: обкладинка на паспорт"
+  },
+  "description": {
+    "uk": ""
+  },
   "category": "wallets",
   "availability": "made_to_order",
-  "images": []
+  "images": [
+    {
+      "src": "/images/products/demo-draft-passport-cover-1.jpg"
+    }
+  ]
 }
