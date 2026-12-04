@@ -1,22 +1,41 @@
-import Link from "next/link";
+import en from "../../messages/en.json";
+import uk from "../../messages/uk.json";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import { getSiteSettings } from "@/lib/content";
+import { fontVariables } from "./fonts";
 import "./globals.css";
 
-// Global 404 (exported as out/404.html) for URLs outside any locale.
-// It cannot use next-intl, so it carries both languages inline.
+// Global 404 (exported as out/404.html): hidden products and unknown addresses land here.
+// It cannot use next-intl or know the visitor's language, so it renders the shared frame
+// (ADR-0004) with both message files imported directly — the documented bilingual exception to
+// the per-language rule — and plain links (no locale-aware Link). Nothing here names a product.
 export default function GlobalNotFound() {
+  const { instagramHandle } = getSiteSettings("uk");
   return (
-    <html lang="uk">
-      <body className="flex min-h-screen flex-col items-center justify-center gap-4 p-8 text-center">
-        <h1 className="font-serif text-3xl">Сторінку не знайдено · Page not found</h1>
-        <p>
-          <Link className="underline" href="/uk/">
-            На головну
-          </Link>{" "}
-          ·{" "}
-          <Link className="underline" href="/en/">
-            Home
-          </Link>
-        </p>
+    <html lang="uk" className={fontVariables}>
+      <body className="flex min-h-screen flex-col antialiased">
+        <SiteHeader
+          brandName={uk.Site.brandName}
+          homeHref="/uk/"
+          instagramHandle={instagramHandle}
+          instagramLabel={uk.Site.instagram}
+          profileLabel={uk.Site.profile}
+        />
+        <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-4 px-4 py-24 text-center">
+          <h1 className="font-serif text-3xl font-semibold text-primary">
+            {uk.NotFound.heading} · <span lang="en">{en.NotFound.heading}</span>
+          </h1>
+        </main>
+        <SiteFooter
+          brandName={uk.Site.brandName}
+          instagramHandle={instagramHandle}
+          profileLabel={uk.Site.profile}
+          blocks={[
+            { lang: "uk", delivery: uk.Site.delivery, home: { href: "/uk/", label: uk.NotFound.back } },
+            { lang: "en", delivery: en.Site.delivery, home: { href: "/en/", label: en.NotFound.back } },
+          ]}
+        />
       </body>
     </html>
   );

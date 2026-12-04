@@ -9,8 +9,8 @@ files_hint: ["src/app/not-found.tsx"]
 owner: "developer"
 estimate: "S"
 context_budget: "S"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T7 — Render the site frame, fonts and both languages' strings in the site-wide 404
