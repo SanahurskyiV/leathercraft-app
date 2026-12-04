@@ -124,9 +124,11 @@ function walk(dir: string): string[] {
 }
 
 export function findRawValues(file: string, text: string): string[] {
-  return text.split("\n").flatMap((line, i) =>
-    RULES.filter(([, re]) => re.test(line)).map(([what]) => `${file}:${i + 1} ${what}: ${line.trim()}`),
-  );
+  return text
+    .split("\n")
+    .flatMap((line, i) =>
+      RULES.filter(([, re]) => re.test(line)).map(([what]) => `${file}:${i + 1} ${what}: ${line.trim()}`),
+    );
 }
 
 describe("raw colour and typeface guard", () => {
