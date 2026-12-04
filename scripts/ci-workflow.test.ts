@@ -35,12 +35,21 @@ describe("CI workflow", () => {
 });
 
 describe("freshness check (AC-10)", () => {
-  it("is the last step and runs only on pushes to main once the live site exists", () => {
-    const last = steps[steps.length - 1];
-    expect(last.run).toBe("npm run check:freshness");
-    expect(last.if).toContain("github.event_name == 'push'");
-    expect(last.if).toContain("github.ref == 'refs/heads/main'");
-    expect(last.if).toContain("vars.FRESHNESS_CHECK == 'on'");
+  // Review F5: its own job, so polling starts right after the push, not after the CI run.
+  const job = (ci.jobs as Record<string, { if?: string; needs?: unknown; steps: Step[] }>).freshness;
+
+  it("is a separate job that does not wait for the CI job", () => {
+    expect(job).toBeDefined();
+    expect(job.needs).toBeUndefined();
+    expect(job.steps.some((s) => s.run === "npm run check:freshness")).toBe(true);
+    expect(steps.filter((s) => s.run === "npm run check:freshness")).toHaveLength(1);
+  });
+
+  it("runs only on pushes to main once the live site exists, with full history", () => {
+    expect(job.if).toContain("github.event_name == 'push'");
+    expect(job.if).toContain("github.ref == 'refs/heads/main'");
+    expect(job.if).toContain("vars.FRESHNESS_CHECK == 'on'");
+    expect(job.steps.find((s) => s.uses?.startsWith("actions/checkout"))?.with?.["fetch-depth"]).toBe(0);
   });
 });
 

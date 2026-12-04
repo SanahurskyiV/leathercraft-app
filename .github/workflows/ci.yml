@@ -29,8 +29,19 @@ jobs:
       # Page speed, weight, accessibility and SEO budgets on a built product page (spec §6).
       - name: Lighthouse budgets
         run: npx --yes @lhci/cli@0.16.1 autorun
-      # Freshness (AC-10): poll the live product page until it carries this commit. Only on
-      # main, and only once the live preview exists (repository variable FRESHNESS_CHECK=on).
-      - name: Freshness check
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.FRESHNESS_CHECK == 'on'
-        run: npm run check:freshness
+
+  # Freshness (AC-10): poll the live product page until it carries this commit. Its own job, so
+  # polling starts right after the push rather than after the CI run (review F5). Only on main,
+  # and only once the live preview exists (repository variable FRESHNESS_CHECK=on).
+  freshness:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.FRESHNESS_CHECK == 'on'
+    runs-on: ubuntu-latest
+    steps:
+      # Full history: commit time and ancestry (a newer deploy may already include this commit).
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm run check:freshness

@@ -9,13 +9,13 @@ const MIN = 60_000;
 const page = (commit: string) => `<html><head><meta name="commit" content="${commit}"/></head></html>`;
 
 /** A fake clock + fetch: the page shows `old` until `liveAfterMs`, then `sha`. */
-function harness(liveAfterMs: number | null, sha = "abc1234") {
+function harness(liveAfterMs: number | null, sha = "abc1234", liveSha = sha) {
   let now = 0;
   const requests: { url: string; headers: Record<string, string> }[] = [];
   const fetchImpl = async (url: string, init?: { headers?: Record<string, string> }) => {
     requests.push({ url, headers: init?.headers ?? {} });
     const live = liveAfterMs !== null && now >= liveAfterMs;
-    return { ok: true, status: 200, text: async () => page(live ? sha : "old0000") };
+    return { ok: true, status: 200, text: async () => page(live ? liveSha : "old0000") };
   };
   return {
     requests,
@@ -30,6 +30,7 @@ function harness(liveAfterMs: number | null, sha = "abc1234") {
         },
         fetchImpl,
         intervalMs: 30_000,
+        includes: async (live, expected) => live === "newer99" && expected === sha,
       }),
   };
 }
@@ -61,6 +62,19 @@ describe("freshness check", () => {
     expect(result.status).toBe("over-target");
     expect(result.latencyMs).toBe(12 * MIN);
     expect(result.exitCode).toBe(0);
+  });
+
+  it("passes when a newer commit that includes this one is already live (review F6)", async () => {
+    const result = await harness(3 * MIN, "abc1234", "newer99").run();
+    expect(result.status).toBe("live");
+    expect(result.latencyMs).toBe(3 * MIN);
+    expect(result.exitCode).toBe(0);
+    expect(result.summary).toContain("newer99");
+  });
+
+  it("does not pass on an unrelated live commit", async () => {
+    const result = await harness(3 * MIN, "abc1234", "other00").run();
+    expect(result.status).toBe("timeout");
   });
 
   it("fails with the measured delay when nothing matches in 15 minutes", async () => {

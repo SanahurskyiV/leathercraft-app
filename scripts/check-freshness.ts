@@ -5,7 +5,9 @@ import { productUrl } from "../src/lib/site";
 
 // Freshness check (AC-10, sad §6 flow 6): after a push to main, poll the live product page with
 // caches bypassed until it carries the pushed commit id (the <meta name="commit"> tag, T9).
-// The latency is measured from the commit time. ≤ 10 min → live; 10–15 min → recorded over
+// It runs as its own CI job, so polling starts right after the push (review F5); a newer commit
+// that already contains this one also counts as live (review F6). The latency is measured from
+// the commit time. ≤ 10 min → live; 10–15 min → recorded over
 // target but not failed; no match within 15 min → the CI check fails with the measured delay.
 
 const MIN = 60_000;
@@ -26,7 +28,20 @@ export type FreshnessOptions = {
   now?: () => number;
   sleep?: (ms: number) => Promise<void>;
   fetchImpl?: FetchLike;
+  /** Does the live commit already contain the expected one (a newer save deployed first)? */
+  includes?: (live: string, expected: string) => Promise<boolean>;
 };
+
+/** Git ancestry on the deployed branch: fetch, then `merge-base --is-ancestor expected live`. */
+async function gitIncludes(live: string, expected: string): Promise<boolean> {
+  try {
+    execFileSync("git", ["fetch", "--quiet", "origin"], { stdio: "ignore" });
+    execFileSync("git", ["merge-base", "--is-ancestor", expected, live], { stdio: "ignore" });
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 export type FreshnessResult = {
   status: "live" | "over-target" | "timeout";
@@ -51,6 +66,7 @@ export async function checkFreshness({
   now = Date.now,
   sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
   fetchImpl = fetch as unknown as FetchLike,
+  includes = gitIncludes,
 }: FreshnessOptions): Promise<FreshnessResult> {
   const deadline = now() + timeoutMs;
   let attempt = 0;
@@ -61,16 +77,19 @@ export async function checkFreshness({
       const res = await fetchImpl(`${url}${sep}freshness=${expected}-${attempt}`, {
         headers: { "Cache-Control": "no-cache", Pragma: "no-cache" },
       });
-      if (res.ok && readCommit(await res.text()) === expected) {
+      const live = res.ok ? readCommit(await res.text()) : undefined;
+      const superseded = live !== undefined && live !== expected && (await includes(live, expected));
+      if (live === expected || superseded) {
         const latencyMs = now() - startedAt;
         const over = latencyMs > targetMs;
+        const via = superseded ? ` (у складі новішого коміту ${live})` : "";
         return {
           status: over ? "over-target" : "live",
           latencyMs,
           exitCode: 0,
           summary: over
-            ? `Свіжість: коміт ${expected} на сайті через ${minutes(latencyMs)} хв — понад ціль ${minutes(targetMs)} хв.`
-            : `Свіжість: коміт ${expected} на сайті через ${minutes(latencyMs)} хв.`,
+            ? `Свіжість: коміт ${expected}${via} на сайті через ${minutes(latencyMs)} хв — понад ціль ${minutes(targetMs)} хв.`
+            : `Свіжість: коміт ${expected}${via} на сайті через ${minutes(latencyMs)} хв.`,
         };
       }
     } catch {
