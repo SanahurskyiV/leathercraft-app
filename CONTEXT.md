@@ -20,18 +20,18 @@ updated_at: "2026-12-04"
 - Name embossing — personalisation by pressing initials or a name into the leather, offered per product. NOT a colour choice.
 - Product — one item design the brand sells, with photos, a price in hryvnias, availability and details (materials, dimensions, colours). NOT a variant: colours are listed for information, not selected.
 - Product page — the public page for one product. NOT a category or catalog listing page.
-- Publication — making the current catalog content live on the public site; changes become visible only after it completes. NOT saving in the catalog editor.
+- Page address — the permanent public address of a product page, set by the business owner when creating the product and frozen at its first publication. NOT the product name, which may change.
+- Publication — making the current catalog content live on the public site; it starts automatically after every saved change, and if any visible product breaks a publication rule the whole publication stops and the site stays on its last complete version. NOT saving in the catalog editor.
 - Search visitor — someone who reaches the site from a search engine and does not yet know the brand. NOT a social follower.
 - Social follower — someone who already follows the brand on Instagram, Threads or TikTok and opens the site through a shared link. NOT a search visitor.
 - Visitor — anyone browsing the public site: a search visitor or a social follower.
 
 ## Invariants
 
-- A product shown to visitors always has a Ukrainian name and description, a price, an availability and at least one photo.
+- A product shown to visitors always has a Ukrainian name and description, a price, an availability, at least one photo and an existing category. A hidden product is exempt until it stops being hidden.
 - A made-to-order product always states its lead time.
-- A product always belongs to a category that exists.
 - A hidden product never appears on the public site and is never offered to search engines.
-- A product's public address never changes when its name, price or details change.
+- A product's page address never changes after its first publication and is never reused by another product.
 
 ## Out of scope
 
