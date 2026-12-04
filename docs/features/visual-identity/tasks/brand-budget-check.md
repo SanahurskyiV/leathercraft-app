@@ -9,8 +9,8 @@ files_hint: ["scripts/check-brand-budget.ts", "scripts/check-brand-budget.test.t
 owner: "developer"
 estimate: "S"
 context_budget: "S"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T3 — Write the fonts-plus-logo budget check over the built product page
