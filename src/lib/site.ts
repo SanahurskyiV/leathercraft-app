@@ -4,3 +4,8 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://pundyk-lea
   /\/$/,
   "",
 );
+
+/** Absolute address of a product page, with the trailing slash the static export uses. */
+export function productUrl(locale: string, slug: string): string {
+  return `${SITE_URL}/${locale}/products/${slug}/`;
+}

@@ -10,5 +10,13 @@
   "NotFound": {
     "heading": "Page not found",
     "back": "Back to home"
+  },
+  "ProductPage": {
+    "message": {
+      "buy": "Hello! I would like to buy “{title}”.",
+      "order": "Hello! I would like to order “{title}”.",
+      "similar": "Hello! “{title}” is sold out. Could you make something similar?",
+      "initials": "Initials for embossing: "
+    }
   }
 }
