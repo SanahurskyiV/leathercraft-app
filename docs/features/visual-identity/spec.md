@@ -38,6 +38,15 @@ look is designed for phones and desktops equally (design canon).
 - Decision: the heading typeface is Cormorant Garamond, chosen by the developer from a side-by-side
   comparison with two alternatives on 2026-12-04; numbers use full-height figures so amounts stay
   unambiguous. Body text uses Montserrat, the sans from the brand's gift certificate.
+- Decision (clarify, 2026-12-04): colour roles. The header and footer are terracotta with the cream
+  logo, as on Instagram. The page background is white. Headings, prices and the main buttons are
+  terracotta. Cream marks highlighted blocks, such as the Direct handoff, and is the text colour on
+  terracotta. The near-black brown is for long text, and the darker terracotta only for hover.
+- Decision (clarify, 2026-12-04): weights. Body text is Montserrat regular (400), with medium (500)
+  for emphasis and light (300) only for large capital-letter captions. Headings are Cormorant
+  Garamond semibold (600). Both ship Latin and Cyrillic only.
+- Decision (clarify, 2026-12-04): on a slow connection the brand typefaces win over zero movement.
+  Text shows at once in a fallback sized to match, and the brand typefaces always replace it.
 
 ## 2. Goals
 
@@ -50,7 +59,7 @@ look is designed for phones and desktops equally (design canon).
 
 - A new brand identity, logo redesign or new palette — the owner's existing identity is applied as it is.
 - Catalog, category and delivery pages — they are roadmap steps 3 and 4; this step only gives them the header, footer and tokens they will use.
-- The language switcher — it belongs to the English version (roadmap step 5); the header keeps a place for it.
+- The language switcher — it belongs to the English version (roadmap step 5); nothing is reserved for it in the header now, and step 5 fits it in.
 - A dark theme — the brand has one light look; a second theme doubles the review work for no visitor need.
 
 ## 4. User stories
@@ -97,13 +106,13 @@ look is designed for phones and desktops equally (design canon).
 
 **Given** a social follower opens a shared link to a published product on a phone
 **When** the page appears
-**Then** the follower sees the brand's logo at the top, the terracotta, cream and white palette, headings in the heading typeface, and the product as before
+**Then** the follower sees a terracotta header with the cream logo, a white page, terracotta headings in the heading typeface and prices, and the product as before
 
 ### AC-02 (US-02) — happy path
 
-**Given** a search visitor opens a published in-stock product on a phone or a computer
+**Given** a search visitor opens a published in-stock product on a phone screen 375 by 667 points or a computer screen 1280 by 800
 **When** the first screen appears, before any scrolling
-**Then** the visitor sees the logo, the main photo, the product name and its price, and the header fits on one line with no sideways scrolling
+**Then** the visitor sees the logo, the whole main photo, the product name and its price, and the header fits on one line with no sideways scrolling
 
 ### AC-03 (US-04) — happy path
 
@@ -115,13 +124,13 @@ look is designed for phones and desktops equally (design canon).
 
 **Given** the brand's fonts or the logo image fail to load or load slowly
 **When** a visitor opens a product page
-**Then** the text is readable at once in a fallback typeface, the brand name appears as text where the logo would be, and nothing on the page jumps or overlaps when the brand fonts arrive later
+**Then** the text is readable at once in a fallback typeface sized to match the brand typefaces, which always replace it once they arrive; the brand name shows as text in a logo area of fixed size until the logo image arrives, and stays if it never does; the header keeps its height and nothing overlaps, and any movement stays within the layout-shift budget in §6
 
 ### AC-05 (US-05) — authorization
 
 **Given** the business owner has hidden a product, or a visitor types an address that does not exist
 **When** any visitor opens that address
-**Then** the visitor sees the "page not found" view in the brand look — the logo, the palette, the typefaces and a way back to the home page in both languages, with the brand's Instagram profile and the delivery note in both languages at the foot — and nothing names or hints at the hidden product
+**Then** the visitor sees the "page not found" view with the same header and footer as every other page — the logo leading to the Ukrainian home page, a way back to the home page in both languages, the brand's Instagram profile and the delivery note in both languages — and nothing names or hints at the hidden product. Both the site-wide view and the per-language view look this way
 
 ### AC-06 (US-03) — domain invariant
 
@@ -139,24 +148,25 @@ look is designed for phones and desktops equally (design canon).
 
 **Given** the developer adds a new page to the site
 **When** the new page is published
-**Then** it shows the same header, footer, palette and typefaces as the product page without any styling written for that page alone
+**Then** it shows the same header, footer, palette and typefaces as the product page, and its own markup writes no colour value or typeface of its own: every colour and typeface comes from the shared brand tokens and building blocks
 
 ## 6. Non-functional requirements
 
 | Aspect | Target | Measurement |
 |---|---|---|
-| Largest Contentful Paint, mobile | ≤ 2.5 s (unchanged) | Lighthouse mobile in CI on the product page and the "page not found" view |
+| Largest Contentful Paint, mobile | ≤ 2.5 s (unchanged) | Lighthouse mobile in CI on the product page and the site-wide "page not found" view |
 | First-view page weight including fonts and logo | ≤ 500 KB (unchanged) | Lighthouse transfer-size audit in CI on the same two pages |
-| Fonts and logo share of the first view | ≤ 150 KB | Lighthouse transfer-size audit, font and image rows |
-| Layout shift when fonts arrive | CLS ≤ 0.1 | Lighthouse in CI |
-| Accessibility | Lighthouse score ≥ 95; text contrast ≥ 4.5:1, large text and non-text outlines ≥ 3:1 | Lighthouse + a contrast check of every token pair in unit tests |
-| Phone layout | no sideways scroll at 375 px; header on one line | e2e at the 375 px viewport |
+| Fonts plus the logo file in the first view (product photos excluded) | ≤ 150 KB | CI check summing the font files and the logo file the built product page loads |
+| Layout shift when fonts arrive | CLS ≤ 0.1 | Lighthouse in CI; e2e with font requests delayed and the logo request blocked |
+| Accessibility | Lighthouse score ≥ 95 | Lighthouse in CI |
+| Contrast of the colour pairs in use | ≥ 4.5:1 for text: terracotta on white and on cream, cream and white on terracotta, near-black brown on white and on cream, muted text on white and on cream; ≥ 3:1 for button and label outlines on white and on cream | unit test over exactly this list of pairs |
+| Phone layout | no sideways scroll; header on one line | e2e at 375 by 667 and 1280 by 800 |
 
 ## 6.1 Security / privacy
 
 - **Data classification:** public — brand colours, typefaces and the logo are meant to be seen.
 - **Personal data touched:** none.
-- **Copy on the "page not found" view:** the view a hidden or unknown address reaches is the site-wide one, which cannot know the visitor's language; it stays under the existing bilingual exception to the message-file rule and repeats the delivery note word for word in both languages, including «no international shipping».
+- **Copy on the "page not found" view:** the view a hidden or unknown address reaches is the site-wide one, which cannot know the visitor's language; it stays under the existing bilingual exception to the per-language translation rule and shows each language's existing delivery note, taken from both message files rather than retyped: «Доставка лише по Україні.» and the English note with «no international shipping».
 - **AuthZ/AuthN impact:** none added. The "page not found" view keeps the existing rule that a hidden product leaves no trace (product-page AC-05).
 - **Abuse cases:**
   - Impersonation through a wrong profile: the brand's gift certificate spells the Instagram profile without the underscore, while the real account is `pundyk_leathercraft` (confirmed by the developer on 2026-12-04). The site shows exactly one profile, from the site settings, so a misspelt copy can never send buyers to a stranger's account.
@@ -168,7 +178,7 @@ look is designed for phones and desktops equally (design canon).
 
 - **Owner acceptance of the look** — baseline: not shown, target: the business owner accepts the restyled product page and "page not found" view as her brand at the first review, or her changes are applied within one more review.
 - **Accessibility score** — baseline: product page ≥ 95, target: ≥ 95 on every budgeted page after the restyle.
-- **Restyling needed by later steps** — baseline: n/a, target: zero page-specific colour or font overrides in roadmap steps 3, 4 and 5.
+- **Restyling needed by later steps** — baseline: n/a, target: zero colour values or typefaces written outside the shared tokens and building blocks in roadmap steps 3, 4 and 5 (checked by a search of their pages).
 
 ## 8. Open questions
 
