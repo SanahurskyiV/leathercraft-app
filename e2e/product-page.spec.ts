@@ -88,3 +88,57 @@ test("AC-05: a hidden product's address is the site's not-found page with no tra
     await expect(page.locator("body")).not.toContainText("demo-draft");
   }
 });
+
+const visible = ["demo-bifold-wallet", "demo-card-holder", "demo-sold-out-key-case"];
+
+for (const locale of ["uk", "en"] as const) {
+  test(`every gallery photo has a non-empty alt and every page has the handoff (${locale})`, async ({ page }) => {
+    for (const slug of visible) {
+      await page.goto(`/${locale}/products/${slug}/`);
+      const imgs = page.locator("main img");
+      const count = await imgs.count();
+      expect(count, slug).toBeGreaterThan(0);
+      for (let i = 0; i < count; i++) {
+        expect((await imgs.nth(i).getAttribute("alt"))?.trim(), `${slug} img ${i}`).toBeTruthy();
+      }
+      await expect(page.getByTestId("direct-handoff"), slug).toBeVisible();
+      await expect(page.locator("html")).toHaveAttribute("lang", locale);
+    }
+  });
+}
+
+test("AC-07 (en): English interface on a made-to-order page", async ({ page }) => {
+  await page.goto("/en/products/demo-card-holder/");
+  const main = page.locator("main");
+  await expect(main.getByTestId("availability")).toHaveText("Made to order");
+  await expect(main.getByTestId("embossing")).toContainText(/embossing/i);
+  await expect(main.getByTestId("ready-message")).toContainText("order “Demo: card holder”");
+  await expect(main.getByTestId("ready-message")).toContainText("Initials for embossing");
+  await expect(main.getByRole("button", { name: "Copy message" })).toBeVisible();
+});
+
+test("AC-06 (en): sold-out action asks about a similar item", async ({ page }) => {
+  await page.goto("/en/products/demo-sold-out-key-case/");
+  const main = page.locator("main");
+  await expect(main.getByTestId("availability")).toHaveText("Sold out");
+  await expect(main.getByRole("link", { name: "Ask about a similar item" })).toBeVisible();
+  await expect(main.getByTestId("price")).toHaveCount(0);
+});
+
+test("AC-05: the hidden address shows the not-found view", async ({ page }) => {
+  await page.goto("/uk/products/demo-draft-passport-cover/");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Сторінку не знайдено");
+  await expect(page.locator("body")).not.toContainText("обкладинка");
+});
+
+test("the hidden draft is not linked or mentioned from any built page", () => {
+  const walk = (dir: string): string[] =>
+    fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
+      const full = path.join(dir, d.name);
+      return d.isDirectory() ? walk(full) : d.name.endsWith(".html") || d.name.endsWith(".txt") ? [full] : [];
+    });
+  for (const file of walk(out)) {
+    const text = fs.readFileSync(file, "utf8");
+    expect(text.includes("demo-draft-passport-cover"), file).toBe(false);
+  }
+});

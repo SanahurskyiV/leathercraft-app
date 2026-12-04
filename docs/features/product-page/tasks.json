@@ -264,7 +264,7 @@
         "e2e/product-page.spec.ts"
       ],
       "file": "docs/features/product-page/tasks/product-page-e2e.md",
-      "status": "todo"
+      "status": "done"
     }
   ]
 }

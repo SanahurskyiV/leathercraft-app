@@ -19,6 +19,6 @@
 | T9 | Revalidate HTML on every request and stamp each page with the build's commit id | wiring | developer | S | — | done | COMMIT |
 | T10 | Extend CI with full-history checkout, the publication gate and Lighthouse budgets | wiring | developer | M | T4, T6 | done | COMMIT |
 | T11 | Poll the live product page after deploy and record commit-to-live latency | wiring | developer | S | T9 | done | COMMIT |
-| T12 | Cover the product page states, hidden-product 404 and handoff in Playwright e2e | tests | developer | M | T7, T8, T9 | todo | — |
+| T12 | Cover the product page states, hidden-product 404 and handoff in Playwright e2e | tests | developer | M | T7, T8, T9 | done | COMMIT |
 
 **Total:** 12 tasks, ~9.5 person-days (S = ½ day, M/L = 1 day).
