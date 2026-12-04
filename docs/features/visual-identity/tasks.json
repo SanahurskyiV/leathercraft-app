@@ -72,7 +72,7 @@
         "src/components/brand-logo.test.ts"
       ],
       "file": "docs/features/visual-identity/tasks/brand-logo.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T5",

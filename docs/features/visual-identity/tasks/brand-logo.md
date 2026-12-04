@@ -9,8 +9,8 @@ files_hint: ["src/components/brand-logo.tsx", "src/components/brand-logo.test.ts
 owner: "developer"
 estimate: "S"
 context_budget: "S"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T4 — Build BrandLogo: a fixed-size logo area with an inline-SVG slot and the brand-name text fallback
