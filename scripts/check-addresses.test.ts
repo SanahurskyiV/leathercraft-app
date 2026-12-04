@@ -142,6 +142,43 @@ describe("address guard", () => {
     expect(checkAddresses({ cwd: r.cwd })).toEqual([]);
   });
 
+  it("passes a deleted product restored at its own address with the same content (review F2)", () => {
+    const r = repo();
+    r.write("wallet");
+    r.commit("publish wallet");
+    r.remove("wallet");
+    r.commit("delete wallet");
+    r.write("wallet");
+    r.commit("restore wallet");
+    expect(checkAddresses({ cwd: r.cwd })).toEqual([]);
+  });
+
+  it("passes a git revert of a published product's deletion (review F2)", () => {
+    const r = repo();
+    r.write("wallet");
+    r.commit("publish wallet");
+    r.remove("wallet");
+    r.commit("delete wallet");
+    r.git("revert", "--no-edit", "HEAD");
+    expect(checkAddresses({ cwd: r.cwd })).toEqual([]);
+  });
+
+  it("does not freeze an address on a visible version that broke the publication rules (review F3)", () => {
+    const r = repo();
+    r.write("walet", { hidden: true });
+    r.commit("draft with a typo");
+    r.write("walet", { images: [] });
+    r.commit("made visible too early: no photos, the gate stopped it");
+    r.write("walet", { hidden: true, images: [] });
+    r.commit("hidden again");
+    r.git("mv", "content/products/walet.json", "content/products/wallet.json");
+    r.write("wallet", { hidden: true, images: [] });
+    r.commit("fix the address");
+    r.write("wallet");
+    r.commit("publish");
+    expect(checkAddresses({ cwd: r.cwd })).toEqual([]);
+  });
+
   it("fails closed when there is no git history", () => {
     const cwd = tmp();
     fs.mkdirSync(path.join(cwd, "content", "products"), { recursive: true });

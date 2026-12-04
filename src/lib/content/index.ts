@@ -52,12 +52,19 @@ function readCollection<T extends { slug: string }>(dir: string, parse: (data: u
 }
 
 /**
- * Parses the text of one product file with the base schema (throws on a bad shape). For tools
- * that read product files from elsewhere — e.g. the address guard reading git history — so they
- * never carry their own copy of the schema.
+ * Would this version of a product file reach the live site? For tools that read product files
+ * from elsewhere (the address guard reads git history), so they never carry their own schema.
+ * True only for a visible product that meets the publication rules — a visible but incomplete
+ * version stops the gate and is never deployed. Category existence is a cross-file check and is
+ * not part of this answer.
  */
-export function parseProductFile(text: string): ProductBase {
-  return productBaseSchema.parse(JSON.parse(text));
+export function isPublishableProductFile(text: string): boolean {
+  try {
+    const data: unknown = JSON.parse(text);
+    return isVisible(productBaseSchema.parse(data)) && productSchema.safeParse(data).success;
+  } catch {
+    return false;
+  }
 }
 
 export function isVisible(p: { hidden?: boolean }): boolean {

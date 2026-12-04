@@ -1,15 +1,16 @@
 import { execFileSync } from "node:child_process";
-import { isVisible, parseProductFile } from "../src/lib/content/index";
+import { isPublishableProductFile } from "../src/lib/content/index";
 import type { Reason } from "../src/lib/content/validate";
 
 // Address guard (feature ADR-0003, AC-11): a product's page address is its file name, fixed at
-// creation. Once a product has been published (some commit holds its file with `hidden` not
-// true), its first published address belongs to it for good:
+// creation. Once a product has been published (some commit holds a version that is visible and
+// meets the publication rules), its first published address belongs to it for good:
 //   - renaming the published product's file stops the publication (shared links would break);
 //   - giving a published address to a different product stops the publication.
 // A product's identity across commits is its git lineage: added → modified / renamed → deleted,
 // followed along the deployed branch (first parent). Hiding, showing, editing the title or the
-// price never touch the address. A draft that was never visible may be renamed or recreated.
+// price never touch the address. A draft that was never published may be renamed or recreated,
+// and a deleted product restored with its last content (re-add or git revert) is the same product.
 // If the history cannot be read in full, the guard fails closed.
 
 const PRODUCTS_DIR = "content/products";
@@ -75,45 +76,61 @@ export function checkAddresses({ cwd = process.cwd() }: AddressCheckOptions = {}
   const firstPublished = new Map<number, string>(); // lineage id → its first published address
   let nextLineage = 0;
 
+  const deleted = new Map<string, { lineage: number; blob: string }>(); // address → last deleted version
+  const path = (address: string) => `${PRODUCTS_DIR}/${address}.json`;
+  const blobAt = (rev: string, address: string) => git("rev-parse", `${rev}:${path(address)}`).trim();
+
+  // "Published" means the version would have reached the live site: visible AND meeting the
+  // publication rules (review F3). A visible but incomplete version stopped the gate. Git errors
+  // are not caught here: they propagate and the guard fails closed (ADR-0003).
   const markIfPublished = (commit: string, address: string, lineage: number) => {
     if (firstPublished.has(lineage)) return;
-    try {
-      const text = git("show", `${commit}:${PRODUCTS_DIR}/${address}.json`);
-      if (isVisible(parseProductFile(text))) firstPublished.set(lineage, address);
-    } catch {
-      // A version that does not parse never reached the live site: the build would have failed.
-    }
+    if (isPublishableProductFile(git("show", `${commit}:${path(address)}`))) firstPublished.set(lineage, address);
   };
 
-  for (const chunk of log.split("\0").filter((c) => c.trim())) {
-    const [commit, ...lines] = chunk.trim().split(/\r?\n/);
-    for (const line of lines) {
-      const [status, ...paths] = line.split("\t");
-      if (!status) continue;
-      const kind = status[0];
-      if (kind === "R") {
-        const from = addressOf(paths[0]);
-        const to = addressOf(paths[1]);
-        const lineage = (from !== undefined ? lineageAt.get(from) : undefined) ?? nextLineage++;
-        if (from !== undefined) lineageAt.delete(from);
-        if (to !== undefined) {
-          lineageAt.set(to, lineage);
-          markIfPublished(commit, to, lineage);
+  /** A re-added file with the content of the last deleted one at that address is a restore (review F2). */
+  const lineageForAdded = (commit: string, address: string): number => {
+    const previous = deleted.get(address);
+    deleted.delete(address);
+    if (previous && previous.blob === blobAt(commit, address)) return previous.lineage;
+    return nextLineage++;
+  };
+
+  try {
+    for (const chunk of log.split("\0").filter((c) => c.trim())) {
+      const [commit, ...lines] = chunk.trim().split(/\r?\n/);
+      for (const line of lines) {
+        const [status, ...paths] = line.split("\t");
+        if (!status) continue;
+        const kind = status[0];
+        if (kind === "R") {
+          const from = addressOf(paths[0]);
+          const to = addressOf(paths[1]);
+          const lineage = (from !== undefined ? lineageAt.get(from) : undefined) ?? nextLineage++;
+          if (from !== undefined) lineageAt.delete(from);
+          if (to !== undefined) {
+            lineageAt.set(to, lineage);
+            markIfPublished(commit, to, lineage);
+          }
+          continue;
         }
-        continue;
-      }
-      const address = addressOf(paths[0]);
-      if (address === undefined) continue;
-      if (kind === "D") {
-        lineageAt.delete(address);
-      } else if (kind === "A" || kind === "C" || !lineageAt.has(address)) {
-        const lineage = nextLineage++;
-        lineageAt.set(address, lineage);
-        markIfPublished(commit, address, lineage);
-      } else {
-        markIfPublished(commit, address, lineageAt.get(address)!);
+        const address = addressOf(paths[0]);
+        if (address === undefined) continue;
+        if (kind === "D") {
+          const lineage = lineageAt.get(address);
+          if (lineage !== undefined) deleted.set(address, { lineage, blob: blobAt(`${commit}^`, address) });
+          lineageAt.delete(address);
+        } else if (kind === "A" || kind === "C" || !lineageAt.has(address)) {
+          const lineage = lineageForAdded(commit, address);
+          lineageAt.set(address, lineage);
+          markIfPublished(commit, address, lineage);
+        } else {
+          markIfPublished(commit, address, lineageAt.get(address)!);
+        }
       }
     }
+  } catch {
+    return failClosed("не вдалося прочитати версію товару з історії змін");
   }
 
   const reasons: Reason[] = [];
