@@ -22,7 +22,7 @@ Instagram to buy, and the business owner keeps that catalog current without the 
 | # | Step | Source | Size | Status |
 |---|---|---|:---:|---|
 | 1 | Scaffold the skeleton — static-export Next.js project with i18n routing, test harness, CI ([`_scaffold`](features/_scaffold/)) | `architecture-map.md` §Module inventory | S | shipped |
-| 2 | Product page on demo data — a visitor opens a product and sees photos, price, availability and a "buy via Instagram" button; fixes the content schema ([`product-page`](features/product-page/)) | `idea-brief.md` §7. Recommendation | M | building |
+| 2 | Product page on demo data — a visitor opens a product and sees photos, price, availability and a "buy via Instagram" button; fixes the content schema ([`product-page`](features/product-page/)) | `idea-brief.md` §7. Recommendation | M | shipped |
 | 3 | Catalog & categories browsing — home, full catalog, category pages, product cards; a link to share instead of the Instagram feed | `idea-brief.md` §2. Problem | S | idea |
 | 4 | Delivery & purchase terms page — how buying via Instagram works and where the business delivers | `idea-brief.md` §6. Risks | S | idea |
 | 5 | English version — EN translation of every page type, language switcher, honest "no international shipping" wording | `idea-brief.md` §5. Out of scope | S | idea |
@@ -102,3 +102,4 @@ marked `(new)` are created by their step; the rest are real paths. Re-cut if the
 | Step | Shipped | Link |
 |---|---|---|
 | Scaffold the skeleton | 2026-12-04 | commit `62a8d7e` (`scaffold: materialize skeleton`) |
+| Product page on demo data | 2026-12-04 | [changelog](features/product-page/changelog.md) · PR: pending |
