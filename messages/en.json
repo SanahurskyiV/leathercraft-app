@@ -42,6 +42,11 @@
       "copy": "Copy message",
       "copied": "Message copied",
       "refused": "Could not copy — select the message text and copy it by hand."
+    },
+    "meta": {
+      "title": "{title} — Pundyk Leathercraft",
+      "description": "{title} — handmade leather goods by Pundyk Leathercraft. {description}",
+      "shareTitle": "{title} — {state}"
     }
   }
 }

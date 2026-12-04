@@ -42,6 +42,11 @@
       "copy": "Скопіювати повідомлення",
       "copied": "Повідомлення скопійовано",
       "refused": "Не вдалося скопіювати — виділіть текст повідомлення і скопіюйте вручну."
+    },
+    "meta": {
+      "title": "{title} — Pundyk Leathercraft",
+      "description": "{title} — шкіряний виріб ручної роботи від Pundyk Leathercraft. {description}",
+      "shareTitle": "{title} — {state}"
     }
   }
 }

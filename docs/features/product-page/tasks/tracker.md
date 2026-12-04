@@ -15,7 +15,7 @@
 | T5 | Compose the ready Direct message per availability, embossing and locale | domain | developer | S | T1 | done | COMMIT |
 | T6 | Build the product page route and its server component for every availability state | ui | developer | L | T1 | done | COMMIT |
 | T7 | Build the Direct handoff island: copy button, Direct link and visible message | ui | developer | M | T5, T6 | done | COMMIT |
-| T8 | Set product page title, description, canonical and share preview card | ui | developer | S | T6 | todo | — |
+| T8 | Set product page title, description, canonical and share preview card | ui | developer | S | T6 | done | COMMIT |
 | T9 | Revalidate HTML on every request and stamp each page with the build's commit id | wiring | developer | S | — | done | COMMIT |
 | T10 | Extend CI with full-history checkout, the publication gate and Lighthouse budgets | wiring | developer | M | T4, T6 | todo | — |
 | T11 | Poll the live product page after deploy and record commit-to-live latency | wiring | developer | S | T9 | todo | — |
