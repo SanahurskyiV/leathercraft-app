@@ -147,7 +147,7 @@ scripts/validate-content.ts                 the publication gate: runs validate.
                                             build (Cloudflare and CI); fails it; writes the CI job summary
 scripts/check-addresses.ts                  address guard: fetches full history if shallow, fails closed without it
 scripts/check-freshness.ts                  CI: polls the live page until its commit id matches, records latency
-.github/workflows/ci.yml                    extended: full-history checkout, gate, Lighthouse, freshness steps
+.github/workflows/ci.yml                    extended: full-history checkout, gate, Lighthouse; a separate freshness job on pushes to main
 messages/{uk,en}.json                       labels, availability words, message templates
 public/_headers                             cache rules (§7)
 ```
@@ -391,7 +391,7 @@ sequenceDiagram
 
     Note over U,S: Precondition: the owner changed a product from in stock to sold out and the gate passed (flows 2, 5)
     S->>O: deploy the new version with its commit id
-    Note over S,O: persists the new deployment, HTML revalidates on every request, hashed assets stay immutable
+    Note over S,O: persists the new deployment, HTML revalidates on every request, hashed assets stay immutable, product photos are cached for 10 minutes
     par freshness check in CI
         K->>K: key the check by the pushed commit id
         loop until the commit id matches or 15 min pass
@@ -465,13 +465,13 @@ No acceptance criterion is non-runtime: every one is shown by a flow or a branch
 
 Cloudflare Pages builds every push to the default branch and serves `out/` from its edge network. There are no replicas or servers to operate. GitHub Actions runs the CI check (lint, typecheck, tests, publication gate with the address guard, build, e2e, Lighthouse, freshness) on the same push, with a full-history checkout. The Cloudflare build runs the same gate and fetches full history itself if its clone is shallow. A failed Cloudflare build leaves the previous deployment live, which is the publication gate's fallback (ADR-0001).
 
-**Caching (freshness, quality goal 2):** `public/_headers` sets HTML pages to revalidate on every request (`Cache-Control: public, max-age=0, must-revalidate`). Hashed build assets and optimized images get a one-year immutable lifetime. Every page carries the build's commit id in a meta tag (set in `src/app/[locale]/layout.tsx`), so a check can confirm the live version.
+**Caching (freshness, quality goal 2):** `public/_headers` sets HTML pages to revalidate on every request (`Cache-Control: public, max-age=0, must-revalidate`). Hashed build assets (`/_next/static/*`) get a one-year immutable lifetime. Product photos and their optimized variants (`/images/products/*`) keep stable names, so a replaced photo must not stay cached for a year: they get `public, max-age=600, stale-while-revalidate=86400`, which keeps a changed photo within the 10-minute target (review F7). Every page carries the build's commit id in a meta tag (set in `src/app/[locale]/layout.tsx`), so a check can confirm the live version.
 
 **Monitoring:**
 - Build status: the Cloudflare Pages deployment list. CI result and job summary on GitHub (the owner gets the failure email).
 - Lighthouse in CI on one built product page: LCP, transfer size, accessibility and SEO scores against spec §6.
 - A free external uptime monitor polls one product page (availability ≥ 99.9% monthly).
-- Freshness: the last CI step (`scripts/check-freshness.ts`) polls the live product page with caching bypassed until it serves the pushed commit id, up to 15 minutes, and records the time from commit to match (publication latency).
+- Freshness: a separate CI job (`freshness`, `scripts/check-freshness.ts`) starts on every push to the default branch, in parallel with the main job, once `FRESHNESS_CHECK` is switched on. It polls the live product page with caching bypassed until it serves the pushed commit id or a newer commit that contains it (a later save deployed first), up to 15 minutes, and records the time from the commit to the match (publication latency) (reviews F5, F6).
 
 **Scaling thresholds:**
 - Cloudflare free plan: 500 builds per month, about 16 owner saves per day. A batch of edits is still one build per save. Above about 12 saves on most days, revisit (batch saves, or debounce publication).
@@ -490,7 +490,7 @@ Cloudflare Pages builds every push to the default branch and serves `out/` from 
 | Accessibility | Every photo has alt text in the page's language; an empty photo description falls back to the product name | spec §5 Product rules, §6 |
 | Output encoding | Everything the owner types (names, descriptions, alt texts) is rendered as text by React; no raw HTML insertion anywhere in the page | spec §6.1 abuse cases |
 | Client code | Server components by default. The Direct handoff is the only client island in this feature | architecture map §Frontend |
-| Caching | HTML revalidates on every request; hashed assets immutable | §7 |
+| Caching | HTML revalidates on every request; hashed assets immutable; product photos cached for 10 minutes | §7 |
 | Authentication | N/A in this feature. The editor's GitHub sign-in is roadmap step 7 | repo ADR-0002 |
 | Logging / tracing | N/A: no runtime server. Build and CI logs are the record | — |
 | Events | N/A | — |
