@@ -200,7 +200,7 @@
         "next.config.ts"
       ],
       "file": "docs/features/product-page/tasks/cache-headers-commit-id.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T10",

@@ -9,8 +9,8 @@ files_hint: ["public/_headers", "src/app/[locale]/layout.tsx", "next.config.ts"]
 owner: "developer"
 estimate: "S"
 context_budget: "S"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T9 — Revalidate HTML on every request and stamp each page with the build's commit id

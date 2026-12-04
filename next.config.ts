@@ -1,7 +1,23 @@
+import { execSync } from "node:child_process";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
+
+/** The commit this build is made from, stamped into every page (freshness check, AC-10). */
+function commitId(): string {
+  const fromEnv = process.env.CF_PAGES_COMMIT_SHA || process.env.GITHUB_SHA;
+  if (fromEnv) return fromEnv;
+  try {
+    return (
+      execSync("git rev-parse HEAD", { stdio: ["ignore", "pipe", "ignore"] })
+        .toString()
+        .trim() || "unknown"
+    );
+  } catch {
+    return "unknown";
+  }
+}
 
 // Static export (ADR-0001): no server runtime, everything is prebuilt into out/.
 const nextConfig: NextConfig = {
@@ -16,6 +32,7 @@ const nextConfig: NextConfig = {
   },
   transpilePackages: ["next-image-export-optimizer"],
   env: {
+    NEXT_PUBLIC_COMMIT_ID: commitId(),
     nextImageExportOptimizer_imageFolderPath: "public/images",
     nextImageExportOptimizer_exportFolderPath: "out",
     nextImageExportOptimizer_exportFolderName: "nextImageExportOptimizer",
