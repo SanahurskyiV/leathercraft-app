@@ -8,6 +8,7 @@ updated_at: "2026-12-04"
 ## Glossary
 
 - Availability — the sales state of a product: in stock (a finished item ready to send), made to order (sewn after the buyer asks), or sold out. NOT stock quantity: the site never counts units.
+- Brand palette — the brand's own colours: terracotta #8C1F02, cream #FFF4C5 and white #FFFFFF, supplied by the business owner. NOT the helper shades the site derives from them for hover states or long text.
 - Business owner — the person who runs the leather workshop, makes and sells the items, and maintains the catalog themselves. NOT the developer, who builds the site but does not run the catalog.
 - Catalog — the set of published products and categories visitors can browse. NOT the Instagram feed, which stays the brand's social channel.
 - Catalog editor — the place where the business owner adds and changes products and categories. NOT the public site; visitors never reach it.
@@ -17,6 +18,7 @@ updated_at: "2026-12-04"
 - Gift wrapping — free gift packaging the brand offers with every purchase. NOT a product option the visitor selects.
 - Hidden product — a product the business owner keeps in the catalog editor but withholds from the public site. NOT a sold-out product, which stays visible.
 - Lead time — how long a made-to-order product takes to make, stated in days. NOT delivery time, which belongs to the delivery terms.
+- Logo — the brand's wordmark «PUNDYK» with «leathercraft» beneath, as the business owner designed it, shown on the site as her exported image. NOT the heading typeface, which only resembles it.
 - Name embossing — personalisation by pressing initials or a name into the leather, offered per product. NOT a colour choice.
 - Product — one item design the brand sells, with photos, a price in hryvnias, availability and details (materials, dimensions, colours). NOT a variant: colours are listed for information, not selected.
 - Product page — the public page for one product. NOT a category or catalog listing page.
@@ -24,6 +26,7 @@ updated_at: "2026-12-04"
 - Publication — making the current catalog content live on the public site; it starts automatically after every saved change, and if any visible product breaks a publication rule the whole publication stops and the site stays on its last complete version. NOT saving in the catalog editor.
 - Search visitor — someone who reaches the site from a search engine and does not yet know the brand. NOT a social follower.
 - Social follower — someone who already follows the brand on Instagram, Threads or TikTok and opens the site through a shared link. NOT a search visitor.
+- Site settings — the catalog-wide values the business owner keeps apart from products: the brand's single Instagram profile and the gift-wrapping note. NOT per-product details.
 - Visitor — anyone browsing the public site: a search visitor or a social follower.
 
 ## Invariants
