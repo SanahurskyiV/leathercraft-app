@@ -1,0 +1,9 @@
+{
+  "slug": "made-to-order-no-lead-time",
+  "title": { "uk": "Сумка під замовлення" },
+  "description": { "uk": "Опис." },
+  "category": "wallets",
+  "price": 4200,
+  "availability": "made_to_order",
+  "images": [{ "src": "/images/products/demo-card-holder-1.jpg" }]
+}

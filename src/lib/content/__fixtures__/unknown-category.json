@@ -1,0 +1,9 @@
+{
+  "slug": "unknown-category",
+  "title": { "uk": "Ремінь" },
+  "description": { "uk": "Опис." },
+  "category": "belts",
+  "price": 1100,
+  "availability": "in_stock",
+  "images": [{ "src": "/images/products/demo-bifold-wallet-1.jpg" }]
+}

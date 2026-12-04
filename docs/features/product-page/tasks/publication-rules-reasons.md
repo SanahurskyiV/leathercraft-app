@@ -9,8 +9,8 @@ files_hint: ["src/lib/content/validate.ts", "src/lib/content/validate.test.ts", 
 owner: "developer"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T2 — Turn publication-rule violations into plain-Ukrainian reasons per product and field
