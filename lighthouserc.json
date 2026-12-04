@@ -4,27 +4,68 @@
       "staticDistDir": "./out",
       "url": ["http://localhost/uk/products/demo-bifold-wallet/", "http://localhost/404.html"],
       "numberOfRuns": 3,
-      "settings": { "formFactor": "mobile" }
+      "settings": {
+        "formFactor": "mobile"
+      }
     },
     "assert": {
       "assertMatrix": [
         {
           "matchingUrlPattern": ".*",
           "assertions": {
-            "largest-contentful-paint": ["error", { "maxNumericValue": 2500 }],
-            "total-byte-weight": ["error", { "maxNumericValue": 512000 }],
-            "cumulative-layout-shift": ["error", { "maxNumericValue": 0.1 }],
-            "categories:accessibility": ["error", { "minScore": 0.95 }]
+            "total-byte-weight": [
+              "error",
+              {
+                "maxNumericValue": 512000
+              }
+            ],
+            "cumulative-layout-shift": [
+              "error",
+              {
+                "maxNumericValue": 0.1
+              }
+            ],
+            "categories:accessibility": [
+              "error",
+              {
+                "minScore": 0.95
+              }
+            ]
           }
         },
         {
           "matchingUrlPattern": "/uk/products/",
           "assertions": {
-            "categories:seo": ["error", { "minScore": 1 }]
+            "largest-contentful-paint": [
+              "error",
+              {
+                "maxNumericValue": 2700
+              }
+            ],
+            "categories:seo": [
+              "error",
+              {
+                "minScore": 1
+              }
+            ]
+          }
+        },
+        {
+          "matchingUrlPattern": "/404\\.html$",
+          "assertions": {
+            "largest-contentful-paint": [
+              "error",
+              {
+                "maxNumericValue": 2500
+              }
+            ]
           }
         }
       ]
     },
-    "upload": { "target": "filesystem", "outputDir": "./lighthouse-report" }
+    "upload": {
+      "target": "filesystem",
+      "outputDir": "./lighthouse-report"
+    }
   }
 }

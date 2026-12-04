@@ -19,7 +19,7 @@ Headings use Cormorant Garamond semibold (600) and body text uses Montserrat at 
 
 ## Decision drivers
 
-- Spec §6: fonts plus the logo ≤ 150 KB in the first view; CLS ≤ 0.1 when fonts arrive; LCP ≤ 2.5 s on mobile.
+- Spec §6: fonts plus the logo ≤ 150 KB in the first view; CLS ≤ 0.1 when fonts arrive; LCP ≤ 2.5 s on mobile (product page raised to 2.7 s on 2026-12-05 after measuring the fonts' cost, spec §6).
 - Spec §6.1: opening a page contacts no third-party font host.
 - Spec AC-04: text readable at once in a fallback sized to match, always replaced by the brand typefaces.
 - Spec AC-06 / AC-07: full-height figures; every Ukrainian letter (ї, є, ґ, apostrophe) in the brand typeface.

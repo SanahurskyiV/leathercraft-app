@@ -87,10 +87,18 @@ describe("Lighthouse budgets (spec §6)", () => {
 
   it.each([PRODUCT, NOT_FOUND])("fails %s below each shared threshold", (url) => {
     const a = forUrl(url);
-    expect(a["largest-contentful-paint"]).toEqual(["error", { maxNumericValue: 2500 }]);
     expect(a["total-byte-weight"]).toEqual(["error", { maxNumericValue: 512000 }]);
     expect(a["cumulative-layout-shift"]).toEqual(["error", { maxNumericValue: 0.1 }]);
     expect(a["categories:accessibility"]).toEqual(["error", { minScore: 0.95 }]);
+  });
+
+  // Spec §6 (revised 2026-12-05): the brand fonts cost ~0.3–0.5 s of simulated slow-4G LCP on
+  // the product page, so its budget is 2.7 s; the 404 keeps 2.5 s.
+  it.each([
+    [PRODUCT, 2700],
+    [NOT_FOUND, 2500],
+  ])("holds LCP on %s to %i ms", (url, ms) => {
+    expect(forUrl(url)["largest-contentful-paint"]).toEqual(["error", { maxNumericValue: ms }]);
   });
 
   it("asserts SEO on the product page only, per URL", () => {

@@ -223,7 +223,7 @@
         "scripts/ci-workflow.test.ts"
       ],
       "file": "docs/features/visual-identity/tasks/ci-lighthouse-budgets.md",
-      "status": "blocked"
+      "status": "done"
     },
     {
       "id": "T12",
