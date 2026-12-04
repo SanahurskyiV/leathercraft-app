@@ -1,0 +1,270 @@
+{
+  "slug": "product-page",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Extend the content schema: hidden flag, product details, site settings, CMS and demo content",
+      "layer": "domain",
+      "deps": [],
+      "acs": [
+        "AC-04",
+        "AC-05",
+        "AC-13",
+        "AC-14"
+      ],
+      "dod": "`npm test` passes, including the extended CMS drift test and the new fixtures; `npm run build` passes on the backfilled demo content; the hidden demo draft produces no page; a unit test proves no hidden product is returned by any public content function",
+      "files_hint": [
+        "src/lib/content/schema.ts",
+        "src/lib/content/index.ts",
+        "src/lib/content/settings.ts",
+        "src/lib/content/schema.test.ts",
+        "src/lib/content/__fixtures__/",
+        "public/admin/config.yml",
+        "content/",
+        "public/images/products/"
+      ],
+      "file": "docs/features/product-page/tasks/content-schema-v2.md",
+      "status": "todo"
+    },
+    {
+      "id": "T2",
+      "title": "Turn publication-rule violations into plain-Ukrainian reasons per product and field",
+      "layer": "domain",
+      "deps": [
+        "T1"
+      ],
+      "acs": [
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-14"
+      ],
+      "dod": "unit tests over the fixtures assert the exact product + field of every reason for AC-03, AC-04, AC-08, AC-09; a test proves a hidden incomplete product yields no reason (AC-14)",
+      "files_hint": [
+        "src/lib/content/validate.ts",
+        "src/lib/content/validate.test.ts",
+        "src/lib/content/__fixtures__/"
+      ],
+      "file": "docs/features/product-page/tasks/publication-rules-reasons.md",
+      "status": "todo"
+    },
+    {
+      "id": "T3",
+      "title": "Guard page addresses against reuse and renames using git history",
+      "layer": "infra",
+      "deps": [
+        "T1"
+      ],
+      "acs": [
+        "AC-11"
+      ],
+      "dod": "scratch-repo tests pass for: reuse → fail, rename → fail, hide/show → pass, draft recreate → pass, no history → fail closed; the script uses the content layer's parser, not its own schema",
+      "files_hint": [
+        "scripts/check-addresses.ts",
+        "scripts/check-addresses.test.ts",
+        "src/lib/content/index.ts"
+      ],
+      "file": "docs/features/product-page/tasks/address-guard.md",
+      "status": "todo"
+    },
+    {
+      "id": "T4",
+      "title": "Run the publication gate before every build and write reasons to the CI job summary",
+      "layer": "app",
+      "deps": [
+        "T2",
+        "T3"
+      ],
+      "acs": [
+        "AC-03",
+        "AC-04",
+        "AC-08",
+        "AC-09",
+        "AC-11",
+        "AC-14"
+      ],
+      "dod": "test asserts non-zero exit + expected summary lines on the broken fixture set, and exit 0 on the demo content; `npm run build` runs the gate first and fails when a demo product is broken by hand",
+      "files_hint": [
+        "scripts/validate-content.ts",
+        "scripts/validate-content.test.ts",
+        "package.json"
+      ],
+      "file": "docs/features/product-page/tasks/publication-gate-script.md",
+      "status": "todo"
+    },
+    {
+      "id": "T5",
+      "title": "Compose the ready Direct message per availability, embossing and locale",
+      "layer": "domain",
+      "deps": [
+        "T1"
+      ],
+      "acs": [
+        "AC-02",
+        "AC-06",
+        "AC-07"
+      ],
+      "dod": "unit tests cover all 12 combinations and assert the product name and the page link are always present",
+      "files_hint": [
+        "src/features/catalog/ready-message.ts",
+        "src/features/catalog/ready-message.test.ts",
+        "messages/uk.json",
+        "messages/en.json"
+      ],
+      "file": "docs/features/product-page/tasks/ready-direct-message.md",
+      "status": "todo"
+    },
+    {
+      "id": "T6",
+      "title": "Build the product page route and its server component for every availability state",
+      "layer": "ui",
+      "deps": [
+        "T1"
+      ],
+      "acs": [
+        "AC-01",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-13"
+      ],
+      "dod": "`npm run build` emits `out/{uk,en}/products/<slug>/index.html` for each visible demo product and none for the hidden draft; component tests (or e2e in T12) assert the AC-01, AC-06, AC-07, AC-13 content per state; lint + typecheck clean",
+      "files_hint": [
+        "src/app/[locale]/products/[slug]/page.tsx",
+        "src/features/catalog/index.ts",
+        "src/features/catalog/product-page.tsx",
+        "src/components/ui/",
+        "messages/uk.json",
+        "messages/en.json"
+      ],
+      "file": "docs/features/product-page/tasks/product-page-route.md",
+      "status": "todo"
+    },
+    {
+      "id": "T7",
+      "title": "Build the Direct handoff island: copy button, Direct link and visible message",
+      "layer": "ui",
+      "deps": [
+        "T5",
+        "T6"
+      ],
+      "acs": [
+        "AC-02",
+        "AC-06",
+        "AC-07",
+        "AC-12"
+      ],
+      "dod": "e2e (T12) or component test: clicking «Copy message» puts the exact ready message on the clipboard; the link points at `ig.me/m/<handle>`; the island is the only `\"use client\"` file added by this feature",
+      "files_hint": [
+        "src/features/catalog/components/direct-handoff.tsx",
+        "src/features/catalog/product-page.tsx",
+        "messages/uk.json",
+        "messages/en.json"
+      ],
+      "file": "docs/features/product-page/tasks/direct-handoff-island.md",
+      "status": "todo"
+    },
+    {
+      "id": "T8",
+      "title": "Set product page title, description, canonical and share preview card",
+      "layer": "ui",
+      "deps": [
+        "T6"
+      ],
+      "acs": [
+        "AC-11"
+      ],
+      "dod": "unit test asserts title, description, canonical and OG image per locale; the canonical depends only on locale + slug",
+      "files_hint": [
+        "src/features/seo/",
+        "src/app/[locale]/products/[slug]/page.tsx",
+        "messages/uk.json",
+        "messages/en.json"
+      ],
+      "file": "docs/features/product-page/tasks/product-page-metadata.md",
+      "status": "todo"
+    },
+    {
+      "id": "T9",
+      "title": "Revalidate HTML on every request and stamp each page with the build's commit id",
+      "layer": "wiring",
+      "deps": [],
+      "acs": [
+        "AC-10"
+      ],
+      "dod": "`out/_headers` contains the rules; a test or e2e asserts the HTML rule and the commit meta tag on a built page",
+      "files_hint": [
+        "public/_headers",
+        "src/app/[locale]/layout.tsx",
+        "next.config.ts"
+      ],
+      "file": "docs/features/product-page/tasks/cache-headers-commit-id.md",
+      "status": "todo"
+    },
+    {
+      "id": "T10",
+      "title": "Extend CI with full-history checkout, the publication gate and Lighthouse budgets",
+      "layer": "wiring",
+      "deps": [
+        "T4",
+        "T6"
+      ],
+      "acs": [
+        "AC-03",
+        "AC-11"
+      ],
+      "dod": "a CI run on the branch is green; a deliberately broken demo product makes the gate step fail with its reason in the summary",
+      "files_hint": [
+        ".github/workflows/ci.yml",
+        "lighthouserc.json",
+        "package.json"
+      ],
+      "file": "docs/features/product-page/tasks/ci-gate-and-lighthouse.md",
+      "status": "todo"
+    },
+    {
+      "id": "T11",
+      "title": "Poll the live product page after deploy and record commit-to-live latency",
+      "layer": "wiring",
+      "deps": [
+        "T9"
+      ],
+      "acs": [
+        "AC-10"
+      ],
+      "dod": "unit test covers match, over-target match and timeout; the CI step runs on main only",
+      "files_hint": [
+        "scripts/check-freshness.ts",
+        "scripts/check-freshness.test.ts",
+        ".github/workflows/ci.yml"
+      ],
+      "file": "docs/features/product-page/tasks/freshness-check.md",
+      "status": "todo"
+    },
+    {
+      "id": "T12",
+      "title": "Cover the product page states, hidden-product 404 and handoff in Playwright e2e",
+      "layer": "tests",
+      "deps": [
+        "T7",
+        "T8",
+        "T9"
+      ],
+      "acs": [
+        "AC-01",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-12",
+        "AC-13"
+      ],
+      "dod": "`npm run build && npm run test:e2e` passes locally and in CI",
+      "files_hint": [
+        "e2e/product-page.spec.ts"
+      ],
+      "file": "docs/features/product-page/tasks/product-page-e2e.md",
+      "status": "todo"
+    }
+  ]
+}
