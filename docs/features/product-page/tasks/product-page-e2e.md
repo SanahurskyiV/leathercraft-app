@@ -9,8 +9,8 @@ files_hint: ["e2e/product-page.spec.ts"]
 owner: "developer"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T12 — Cover the product page states, hidden-product 404 and handoff in Playwright e2e

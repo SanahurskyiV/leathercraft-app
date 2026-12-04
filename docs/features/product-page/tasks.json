@@ -24,7 +24,7 @@
         "public/images/products/"
       ],
       "file": "docs/features/product-page/tasks/content-schema-v2.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T2",
@@ -47,7 +47,7 @@
         "src/lib/content/__fixtures__/"
       ],
       "file": "docs/features/product-page/tasks/publication-rules-reasons.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T3",
@@ -66,7 +66,7 @@
         "src/lib/content/index.ts"
       ],
       "file": "docs/features/product-page/tasks/address-guard.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T4",
@@ -91,7 +91,7 @@
         "package.json"
       ],
       "file": "docs/features/product-page/tasks/publication-gate-script.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T5",
@@ -113,7 +113,7 @@
         "messages/en.json"
       ],
       "file": "docs/features/product-page/tasks/ready-direct-message.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T6",
@@ -139,7 +139,7 @@
         "messages/en.json"
       ],
       "file": "docs/features/product-page/tasks/product-page-route.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T7",
@@ -163,7 +163,7 @@
         "messages/en.json"
       ],
       "file": "docs/features/product-page/tasks/direct-handoff-island.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T8",
@@ -183,7 +183,7 @@
         "messages/en.json"
       ],
       "file": "docs/features/product-page/tasks/product-page-metadata.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T9",
@@ -200,7 +200,7 @@
         "next.config.ts"
       ],
       "file": "docs/features/product-page/tasks/cache-headers-commit-id.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T10",
@@ -221,7 +221,7 @@
         "package.json"
       ],
       "file": "docs/features/product-page/tasks/ci-gate-and-lighthouse.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T11",
@@ -240,7 +240,7 @@
         ".github/workflows/ci.yml"
       ],
       "file": "docs/features/product-page/tasks/freshness-check.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T12",
@@ -264,7 +264,7 @@
         "e2e/product-page.spec.ts"
       ],
       "file": "docs/features/product-page/tasks/product-page-e2e.md",
-      "status": "todo"
+      "status": "done"
     }
   ]
 }

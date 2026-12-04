@@ -36,6 +36,10 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale}>
+      <head>
+        {/* The build's commit id: the freshness check compares it with the deployed commit. */}
+        <meta name="commit" content={process.env.NEXT_PUBLIC_COMMIT_ID ?? "unknown"} />
+      </head>
       <body className="min-h-screen antialiased">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>

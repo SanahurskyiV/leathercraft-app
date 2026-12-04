@@ -10,5 +10,44 @@
   "NotFound": {
     "heading": "Сторінку не знайдено",
     "back": "На головну"
+  },
+  "ProductPage": {
+    "photos": "Фото товару",
+    "category": "Категорія",
+    "availability": {
+      "in_stock": "В наявності",
+      "made_to_order": "Під замовлення",
+      "sold_out": "Продано"
+    },
+    "price": "{price, number} грн",
+    "leadTime": "Буде готово приблизно за {days, plural, one {# день} few {# дні} many {# днів} other {# дня}}",
+    "embossing": "Можливе тиснення імені чи ініціалів — напишіть, які саме.",
+    "details": {
+      "materials": "Матеріали",
+      "dimensions": "Розміри",
+      "colors": "Кольори"
+    },
+    "delivery": "Доставка лише по Україні.",
+    "message": {
+      "buy": "Вітаю! Хочу купити «{title}».",
+      "order": "Вітаю! Хочу замовити «{title}».",
+      "similar": "Вітаю! «{title}» уже продано. Чи можна замовити щось схоже?",
+      "initials": "Ініціали для тиснення: "
+    },
+    "handoff": {
+      "heading": "Купити через Instagram Direct",
+      "headingSoldOut": "Запитати про схожий виріб у Direct",
+      "profile": "Наш профіль в Instagram:",
+      "write": "Написати в Direct",
+      "askSimilar": "Запитати про схожий виріб",
+      "copy": "Скопіювати повідомлення",
+      "copied": "Повідомлення скопійовано",
+      "refused": "Не вдалося скопіювати — виділіть текст повідомлення і скопіюйте вручну."
+    },
+    "meta": {
+      "title": "{title} — Pundyk Leathercraft",
+      "description": "{title} — шкіряний виріб ручної роботи від Pundyk Leathercraft. {description}",
+      "shareTitle": "{title} — {state}"
+    }
   }
 }

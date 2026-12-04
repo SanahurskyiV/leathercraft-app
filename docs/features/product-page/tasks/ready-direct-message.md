@@ -9,8 +9,8 @@ files_hint: ["src/features/catalog/ready-message.ts", "src/features/catalog/read
 owner: "developer"
 estimate: "S"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T5 — Compose the ready Direct message per availability, embossing and locale

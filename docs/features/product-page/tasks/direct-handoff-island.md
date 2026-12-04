@@ -9,8 +9,8 @@ files_hint: ["src/features/catalog/components/direct-handoff.tsx", "src/features
 owner: "developer"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T7 — Build the Direct handoff island: copy button, Direct link and visible message

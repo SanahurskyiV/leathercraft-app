@@ -9,8 +9,8 @@ files_hint: ["src/lib/content/schema.ts", "src/lib/content/index.ts", "src/lib/c
 owner: "developer"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T1 — Extend the content schema: hidden flag, product details, site settings, CMS and demo content

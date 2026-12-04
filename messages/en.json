@@ -10,5 +10,44 @@
   "NotFound": {
     "heading": "Page not found",
     "back": "Back to home"
+  },
+  "ProductPage": {
+    "photos": "Product photos",
+    "category": "Category",
+    "availability": {
+      "in_stock": "In stock",
+      "made_to_order": "Made to order",
+      "sold_out": "Sold out"
+    },
+    "price": "UAH {price, number}",
+    "leadTime": "Ready in about {days, plural, one {# day} other {# days}}",
+    "embossing": "Name or initials embossing is available — tell us which.",
+    "details": {
+      "materials": "Materials",
+      "dimensions": "Dimensions",
+      "colors": "Colours"
+    },
+    "delivery": "We deliver within Ukraine only; no international shipping.",
+    "message": {
+      "buy": "Hello! I would like to buy “{title}”.",
+      "order": "Hello! I would like to order “{title}”.",
+      "similar": "Hello! “{title}” is sold out. Could you make something similar?",
+      "initials": "Initials for embossing: "
+    },
+    "handoff": {
+      "heading": "Buy via Instagram Direct",
+      "headingSoldOut": "Ask about a similar item in Direct",
+      "profile": "Our Instagram profile:",
+      "write": "Write in Direct",
+      "askSimilar": "Ask about a similar item",
+      "copy": "Copy message",
+      "copied": "Message copied",
+      "refused": "Could not copy — select the message text and copy it by hand."
+    },
+    "meta": {
+      "title": "{title} — Pundyk Leathercraft",
+      "description": "{title} — handmade leather goods by Pundyk Leathercraft. {description}",
+      "shareTitle": "{title} — {state}"
+    }
   }
 }

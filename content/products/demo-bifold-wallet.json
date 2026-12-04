@@ -8,5 +8,27 @@
   "category": "wallets",
   "price": 1800,
   "availability": "in_stock",
-  "images": []
+  "images": [
+    {
+      "src": "/images/products/demo-bifold-wallet-1.jpg",
+      "alt": { "uk": "Гаманець бі-фолд, вигляд спереду", "en": "Bifold wallet, front view" }
+    },
+    {
+      "src": "/images/products/demo-bifold-wallet-2.jpg",
+      "alt": { "uk": "Гаманець бі-фолд відкритий", "en": "Bifold wallet, open" }
+    },
+    {
+      "src": "/images/products/demo-bifold-wallet-3.jpg",
+      "alt": { "uk": "Шов гаманця крупним планом", "en": "Close-up of the wallet stitching" }
+    }
+  ],
+  "materials": {
+    "uk": "Рослинно-дублена шкіра, вощена нитка",
+    "en": "Vegetable-tanned leather, waxed thread"
+  },
+  "dimensions": { "uk": "11 × 9 × 1,5 см", "en": "11 × 9 × 1.5 cm" },
+  "colors": [
+    { "uk": "Коньячний", "en": "Cognac" },
+    { "uk": "Чорний", "en": "Black" }
+  ]
 }

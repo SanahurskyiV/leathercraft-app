@@ -9,8 +9,8 @@ files_hint: ["src/features/seo/", "src/app/[locale]/products/[slug]/page.tsx", "
 owner: "developer"
 estimate: "S"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T8 — Set product page title, description, canonical and share preview card

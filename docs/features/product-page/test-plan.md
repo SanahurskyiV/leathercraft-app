@@ -21,7 +21,7 @@ There is no database or server runtime. The real dependencies are the **content 
 | Unit | Pure logic: content schemas and normalisation, the visible/hidden split, publication-rule → reason mapping, ready-message composition, metadata builder, freshness polling decision. | In-memory over JSON fixtures; no file system writes, no network. |
 | Integration | The publication gate and the address guard against real dependencies they own: a throwaway content folder, a throwaway git repository, and the built site's files. | Ephemeral real dependency: a temp directory with fixture files / a scratch git repo created per test, deleted after. No mocked `fs` or `git`. |
 | Contract | <!-- N/A: no API or event boundary — the site is static HTML, and the CMS ↔ schema boundary is covered by the existing schema-drift unit test --> | — |
-| E2E | The post-deploy freshness flow (sad §6 flow 6) against the live site, once it exists (roadmap step 8). | CI step polls the live product page with caching bypassed. |
+| E2E | The post-deploy freshness flow (sad §6 flow 6) against the live site, once it exists (roadmap step 8). | A separate CI job on pushes to main polls the live product page with caching bypassed; a newer commit that contains the pushed one also counts. |
 | Load | <!-- N/A: no throughput or concurrency NFR — see «NFR validation» below --> | — |
 | Component | Product page server component per availability state and the Direct handoff island. | Render in a component harness with fixture products and stubbed translations; assert rendered text, absent rows and handoff behaviour (clipboard allowed / refused). |
 | Visual-regression | <!-- N/A: the visual identity is not set yet (design-system comes later); a baseline now would churn with every style change. Revisit after design-system. --> | — |
@@ -51,7 +51,7 @@ There is no database or server runtime. The real dependencies are the **content 
 | AC-08 | `gate stops the build for a missing lead time` | integration | failure exit; reason in the summary |
 | AC-09 missing category (cross-context) | `product pointing to a missing category is rejected` | unit | reason names the product and the missing category |
 | AC-09 | `gate stops the build after a category file is removed` | integration | in the temp content folder, deleting the category a visible product names makes the gate fail with that reason |
-| AC-10 fresh state on a shared link | `built pages revalidate on every request and carry the commit id` | integration | the built headers rule sets HTML to revalidate on each request with hashed assets immutable; every built page carries the build's commit id |
+| AC-10 fresh state on a shared link | `built pages revalidate on every request and carry the commit id` | integration | the built headers rule sets HTML to revalidate on each request, hashed assets immutable and product photos to `max-age=600` with `stale-while-revalidate`; every built page carries the build's commit id |
 | AC-10 | `live page serves the pushed commit within the bound` | e2e | after a deploy, the live product page serves the pushed commit id; the delay is recorded; over 15 minutes fails the check (active from roadmap step 8) |
 | AC-11 stable address | `canonical depends only on locale and address` | unit | changing name or price leaves the canonical unchanged; title and description name the product and the brand in the page's language |
 | AC-11 | `address guard rejects reuse and renames of published addresses` | integration | on a scratch git repo: a renamed published file fails, a published address reused by another product fails, hide → show passes, an edited name/price passes |
@@ -78,7 +78,7 @@ Dedicated rows above for each error / authorization AC: AC-03, AC-05, AC-12. Fur
 - Shallow clone where the full history cannot be fetched → expected: the gate fails closed with «the address check could not run».
 - `content/site.json` missing or the Instagram handle invalid → expected: the build fails, naming the file and field.
 - Clipboard refused inside an in-app browser → expected: the message stays visible and selectable (manual device check, sad §11; automated part covered by the AC-12 component row).
-- Freshness check before the live site exists → expected: the step is switched off and CI stays green.
+- Freshness check before the live site exists → expected: the job is switched off and CI stays green.
 - A share card for a sold-out product → expected: main photo and name, no price.
 
 ## Test data

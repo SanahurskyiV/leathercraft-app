@@ -9,8 +9,8 @@ files_hint: ["scripts/check-addresses.ts", "scripts/check-addresses.test.ts", "s
 owner: "developer"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T3 — Guard page addresses against reuse and renames using git history
