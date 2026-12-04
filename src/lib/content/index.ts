@@ -51,6 +51,15 @@ function readCollection<T extends { slug: string }>(dir: string, parse: (data: u
   });
 }
 
+/**
+ * Parses the text of one product file with the base schema (throws on a bad shape). For tools
+ * that read product files from elsewhere — e.g. the address guard reading git history — so they
+ * never carry their own copy of the schema.
+ */
+export function parseProductFile(text: string): ProductBase {
+  return productBaseSchema.parse(JSON.parse(text));
+}
+
 export function isVisible(p: { hidden?: boolean }): boolean {
   return p.hidden !== true;
 }
