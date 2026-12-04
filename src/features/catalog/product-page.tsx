@@ -1,0 +1,122 @@
+import type { ReactNode } from "react";
+import ExportedImage from "next-image-export-optimizer";
+import { getTranslations } from "next-intl/server";
+import { Badge, type BadgeVariant } from "@/components/ui/badge";
+import type { Locale } from "@/i18n/routing";
+import type { LocalizedProduct } from "@/lib/content";
+import type { Availability } from "@/lib/content/schema";
+
+// SCR-01 Product page (server component). Everything the owner typed renders as text (sad §8
+// Output encoding). Empty details are left out entirely (AC-13). A sold-out page keeps photos,
+// description and details but drops price, lead time, embossing and gift wrapping (AC-06).
+
+const BADGE: Record<Availability, BadgeVariant> = {
+  in_stock: "default",
+  made_to_order: "secondary",
+  sold_out: "muted",
+};
+
+export type ProductPageProps = {
+  product: LocalizedProduct;
+  locale: Locale;
+  categoryTitle?: string;
+  giftWrapping: string;
+  /** The Direct handoff (client island), mounted under the product facts. */
+  handoff?: ReactNode;
+};
+
+export async function ProductPage({ product, locale, categoryTitle, giftWrapping, handoff }: ProductPageProps) {
+  const t = await getTranslations({ locale, namespace: "ProductPage" });
+  const soldOut = product.availability === "sold_out";
+  const [main, ...rest] = product.images;
+
+  const details = [
+    product.materials && { id: "materials", label: t("details.materials"), value: product.materials },
+    product.dimensions && { id: "dimensions", label: t("details.dimensions"), value: product.dimensions },
+    product.colors.length > 0 && { id: "colors", label: t("details.colors"), value: product.colors.join(", ") },
+  ].filter((d): d is { id: string; label: string; value: string } => Boolean(d));
+
+  return (
+    <main className="mx-auto grid max-w-6xl gap-8 px-4 py-8 md:grid-cols-2 md:gap-12 md:py-12">
+      <section aria-label={t("photos")} className="flex flex-col gap-3">
+        {main && (
+          <ExportedImage
+            src={main.src}
+            alt={main.alt}
+            width={1200}
+            height={800}
+            priority
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="h-auto w-full rounded-lg bg-muted"
+          />
+        )}
+        {rest.length > 0 && (
+          <div className="grid grid-cols-2 gap-3">
+            {rest.map((img) => (
+              <ExportedImage
+                key={img.src}
+                src={img.src}
+                alt={img.alt}
+                width={1200}
+                height={800}
+                sizes="(min-width: 768px) 25vw, 50vw"
+                className="h-auto w-full rounded-lg bg-muted"
+              />
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className="flex flex-col gap-5">
+        {categoryTitle && (
+          <p data-testid="category" className="text-sm text-muted-foreground">
+            <span className="sr-only">{t("category")}: </span>
+            {categoryTitle}
+          </p>
+        )}
+        <h1 className="font-serif text-3xl md:text-4xl">{product.title}</h1>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <Badge data-testid="availability" variant={BADGE[product.availability]}>
+            {t(`availability.${product.availability}`)}
+          </Badge>
+          {!soldOut && (
+            <p data-testid="price" className="text-2xl font-medium">
+              {t("price", { price: product.price })}
+            </p>
+          )}
+        </div>
+
+        {product.availability === "made_to_order" && product.leadTimeDays !== undefined && (
+          <p data-testid="lead-time">{t("leadTime", { days: product.leadTimeDays })}</p>
+        )}
+
+        <p className="leading-relaxed whitespace-pre-line">{product.description}</p>
+
+        {details.length > 0 && (
+          <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 border-t border-border pt-4 text-sm">
+            {details.map((d) => (
+              <div key={d.id} data-testid={`detail-${d.id}`} className="contents">
+                <dt className="text-muted-foreground">{d.label}</dt>
+                <dd>{d.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
+        {!soldOut && (product.embossing || giftWrapping) && (
+          <ul className="flex flex-col gap-1 text-sm">
+            {product.embossing && <li data-testid="embossing">{t("embossing")}</li>}
+            <li data-testid="gift-wrapping">{giftWrapping}</li>
+          </ul>
+        )}
+
+        {handoff}
+
+        <p data-testid="delivery" className="text-sm text-muted-foreground">
+          {t("delivery")}
+        </p>
+      </section>
+    </main>
+  );
+}

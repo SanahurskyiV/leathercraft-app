@@ -12,6 +12,22 @@
     "back": "На головну"
   },
   "ProductPage": {
+    "photos": "Фото товару",
+    "category": "Категорія",
+    "availability": {
+      "in_stock": "В наявності",
+      "made_to_order": "Під замовлення",
+      "sold_out": "Продано"
+    },
+    "price": "{price, number} грн",
+    "leadTime": "Буде готово приблизно за {days, plural, one {# день} few {# дні} many {# днів} other {# дня}}",
+    "embossing": "Можливе тиснення імені чи ініціалів — напишіть, які саме.",
+    "details": {
+      "materials": "Матеріали",
+      "dimensions": "Розміри",
+      "colors": "Кольори"
+    },
+    "delivery": "Доставка лише по Україні.",
     "message": {
       "buy": "Вітаю! Хочу купити «{title}».",
       "order": "Вітаю! Хочу замовити «{title}».",

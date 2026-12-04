@@ -9,8 +9,8 @@ files_hint: ["src/app/[locale]/products/[slug]/page.tsx", "src/features/catalog/
 owner: "developer"
 estimate: "L"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T6 — Build the product page route and its server component for every availability state
