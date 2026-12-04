@@ -1,0 +1,12 @@
+{
+  "slug": "in-stock-no-details",
+  "title": { "uk": "Ремінь", "en": "Belt" },
+  "description": { "uk": "Шкіряний ремінь.", "en": "A leather belt." },
+  "category": "wallets",
+  "price": 1200,
+  "availability": "in_stock",
+  "images": [{ "src": "/images/products/demo-bifold-wallet-1.jpg", "alt": { "uk": "Ремінь" } }],
+  "materials": "",
+  "dimensions": { "uk": "  ", "en": "" },
+  "colors": [{ "uk": "" }, { "uk": " " }]
+}

@@ -23,3 +23,6 @@ coverage/
 .env*
 !.env.example
 .DS_Store
+
+# next-image-export-optimizer build output (regenerated on every build)
+public/images/**/nextImageExportOptimizer/

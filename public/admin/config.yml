@@ -51,6 +51,8 @@ collections:
     create: true
     identifier_field: slug
     slug: "{{fields.slug}}"
+    # Mirrors the BASE layer of productBaseSchema: a hidden draft may be incomplete. The strict
+    # publication rules for visible products are checked by the publication gate (ADR-0002).
     fields:
       - {
           name: slug,
@@ -58,17 +60,26 @@ collections:
           widget: string,
           pattern: ["^[a-z0-9]+(?:-[a-z0-9]+)*$", "Тільки a-z, 0-9 і дефіс"],
         }
+      - {
+          name: hidden,
+          label: "Приховано (чернетка, не видно на сайті)",
+          widget: boolean,
+          default: true,
+          required: false,
+        }
       - name: title
         label: Назва
         widget: object
+        required: false
         fields:
-          - { name: uk, label: Українська, widget: string }
+          - { name: uk, label: Українська, widget: string, required: false }
           - { name: en, label: English, widget: string, required: false }
       - name: description
         label: Опис
         widget: object
+        required: false
         fields:
-          - { name: uk, label: Українська, widget: text }
+          - { name: uk, label: Українська, widget: text, required: false }
           - { name: en, label: English, widget: text, required: false }
       - {
           name: category,
@@ -78,23 +89,78 @@ collections:
           value_field: slug,
           search_fields: [title.uk],
           display_fields: [title.uk],
+          required: false,
         }
-      - { name: price, label: "Ціна, грн", widget: number, value_type: int, min: 1 }
+      - { name: price, label: "Ціна, грн", widget: number, value_type: int, min: 1, required: false }
       - name: availability
         label: Наявність
         widget: select
+        required: false
         options:
           - { label: "В наявності", value: in_stock }
           - { label: "Під замовлення", value: made_to_order }
           - { label: "Продано", value: sold_out }
       - name: images
-        label: Фото
+        label: "Фото (перше — головне)"
         widget: list
         required: false
         fields:
           - { name: src, label: Фото, widget: image }
           - name: alt
-            label: Опис фото
+            label: "Опис фото (порожньо — назва товару)"
+            widget: object
+            required: false
+            fields:
+              - { name: uk, label: Українська, widget: string, required: false }
+              - { name: en, label: English, widget: string, required: false }
+      - name: materials
+        label: Матеріали
+        widget: object
+        required: false
+        fields:
+          - { name: uk, label: Українська, widget: string, required: false }
+          - { name: en, label: English, widget: string, required: false }
+      - name: dimensions
+        label: "Розміри (напр. 20 × 10 × 2 см)"
+        widget: object
+        required: false
+        fields:
+          - { name: uk, label: Українська, widget: string, required: false }
+          - { name: en, label: English, widget: string, required: false }
+      - name: colors
+        label: "Кольори (для інформації)"
+        widget: list
+        required: false
+        fields:
+          - { name: uk, label: Українська, widget: string, required: false }
+          - { name: en, label: English, widget: string, required: false }
+      - {
+          name: leadTimeDays,
+          label: "Строк виготовлення, днів (для «під замовлення»)",
+          widget: number,
+          value_type: int,
+          min: 1,
+          required: false,
+        }
+      - { name: embossing, label: "Тиснення імені", widget: boolean, default: false, required: false }
+
+  - name: settings
+    label: Налаштування
+    editor: { preview: false }
+    files:
+      - name: site
+        label: Сайт
+        file: content/site.json
+        format: json
+        fields:
+          - {
+              name: instagramHandle,
+              label: "Instagram (ім'я профілю без @)",
+              widget: string,
+              pattern: ["^[A-Za-z0-9._]{1,30}$", "Тільки латиниця, цифри, крапка і підкреслення"],
+            }
+          - name: giftWrapping
+            label: "Подарункове пакування"
             widget: object
             fields:
               - { name: uk, label: Українська, widget: string }

@@ -8,5 +8,12 @@
   "category": "wallets",
   "price": 900,
   "availability": "made_to_order",
-  "images": []
+  "images": [
+    {
+      "src": "/images/products/demo-card-holder-1.jpg",
+      "alt": { "uk": "Картхолдер на чотири картки", "en": "Card holder for four cards" }
+    }
+  ],
+  "leadTimeDays": 14,
+  "embossing": true
 }
