@@ -78,7 +78,7 @@ Components use **role tokens only**; the palette names exist so the roles can po
 | Button | `src/components/ui/button.tsx:21` | default / outline · hover · focus-visible · disabled | `<button>`; min height 44 px |
 | ButtonLink | `src/components/ui/button.tsx:31` | default / outline · hover · focus-visible | the same look on an `<a>` (external links such as Direct) |
 | Badge | `src/components/ui/badge.tsx:14` | default / secondary / muted | availability label: in stock / made to order / sold out |
-| ProductPhoto | `src/features/catalog/product-page.tsx:58` | main (priority, capped at `max-h-64` on phones, `object-contain`) / further photos | `ExportedImage` from `next-image-export-optimizer`; alt text required |
+| ProductPhoto | `src/features/catalog/product-page.tsx:58` | main (priority, capped at `max-h-56` on phones and `md:max-h-144` on desktop, `object-contain`) / further photos | `ExportedImage` from `next-image-export-optimizer`; alt text required |
 | DirectHandoff | `src/features/catalog/components/direct-handoff.tsx:43` | buy / order / sold-out · copied · copy refused | the only client island; message, Direct link, copy button, status line |
 | ProductPage | `src/features/catalog/product-page.tsx:29` | in stock / made to order / sold out | two columns from `md` up; on phones main photo → name and price → further photos |
 | BrandLogo | `src/components/brand-logo.tsx:36` | wordmark (inline SVG, `currentColor`) / text fallback (brand name in `font-serif`) | props `{ name }`; fixed `h-10 w-44` box in both states; rendered by `SiteHeader` |

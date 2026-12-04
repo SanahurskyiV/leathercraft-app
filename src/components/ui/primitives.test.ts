@@ -47,10 +47,10 @@ describe("Direct handoff and product page", () => {
     );
   });
 
-  it("sets the title and price in terracotta serif and caps the main photo on phones", () => {
+  it("sets the title and price in terracotta serif and caps the main photo on phones and desktops", () => {
     const page = read("product-page.tsx");
     expect(page).toMatch(/<h1 className="[^"]*\bfont-serif\b[^"]*\btext-primary\b[^"]*\bbreak-words\b/);
     expect(page).toMatch(/data-testid="price" className="[^"]*\bfont-serif\b[^"]*\btext-primary\b/);
-    expect(page).toMatch(/className="[^"]*\bmax-h-\d+\b[^"]*\bobject-contain\b[^"]*\bmd:max-h-none\b/);
+    expect(page).toMatch(/className="[^"]*\bmax-h-\d+\b[^"]*\bobject-contain\b[^"]*\bmd:max-h-\d+\b/);
   });
 });

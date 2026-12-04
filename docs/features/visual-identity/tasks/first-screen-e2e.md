@@ -9,8 +9,8 @@ files_hint: ["e2e/first-screen.spec.ts", "content/products/", "public/images/pro
 owner: "developer"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T10 — Add e2e checks for the first screen at both sizes, delayed fonts, and long names

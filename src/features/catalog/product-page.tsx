@@ -62,7 +62,7 @@ export async function ProductPage({ product, locale, categoryTitle, giftWrapping
             height={800}
             priority
             sizes="(min-width: 768px) 50vw, 100vw"
-            className="h-auto max-h-64 w-full rounded-lg bg-muted object-contain md:max-h-none"
+            className="h-auto max-h-56 w-full rounded-lg bg-muted object-contain md:max-h-144"
           />
         )}
       </section>

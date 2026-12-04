@@ -1,0 +1,155 @@
+import { expect, test, type Page } from "@playwright/test";
+
+// The first screen of a product page (visual-identity spec AC-01, AC-02, AC-04, AC-07; §6 phone
+// layout + CLS rows; sad §10 QG-2), against the built out/, at a phone and a desktop size.
+// demo-long-clutch has a portrait main photo and a long name with ї, є, ґ and an apostrophe;
+// demo-bifold-wallet has landscape photos.
+
+const SIZES = [
+  { width: 375, height: 667 },
+  { width: 1280, height: 800 },
+];
+const PRODUCTS = [
+  "/uk/products/demo-long-clutch/",
+  "/uk/products/demo-bifold-wallet/",
+  "/en/products/demo-long-clutch/",
+];
+const HEADER_HEIGHT = 64;
+const FONTS = "**/_next/static/media/*.woff2";
+
+/** Sum of layout-shift entries without recent input (the CLS of a short visit). */
+async function trackLayoutShift(page: Page) {
+  await page.addInitScript(() => {
+    (window as unknown as { __cls: number }).__cls = 0;
+    new PerformanceObserver((list) => {
+      for (const e of list.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) {
+        if (!e.hadRecentInput) (window as unknown as { __cls: number }).__cls += e.value;
+      }
+    }).observe({ type: "layout-shift", buffered: true });
+  });
+}
+const cls = (page: Page) => page.evaluate(() => (window as unknown as { __cls: number }).__cls);
+
+async function mainPhotoLoaded(page: Page) {
+  const img = page.locator("main img").first();
+  await expect(img).toBeVisible();
+  await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
+  return img;
+}
+
+async function expectInsideViewport(page: Page, selector: string, height: number) {
+  const box = await page.locator(selector).first().boundingBox();
+  expect(box, selector).not.toBeNull();
+  expect(box!.y, `${selector} top`).toBeGreaterThanOrEqual(0);
+  expect(box!.y + box!.height, `${selector} bottom`).toBeLessThanOrEqual(height);
+}
+
+async function expectOneLineHeaderAndNoSideScroll(page: Page) {
+  const header = (await page.locator("header").boundingBox())!;
+  expect(header.height).toBe(HEADER_HEIGHT);
+  for (const part of ["[data-brand-logo]", "header a >> nth=1"]) {
+    const box = (await page.locator(part).first().boundingBox())!;
+    expect(box.y, part).toBeGreaterThanOrEqual(header.y);
+    expect(box.y + box.height, part).toBeLessThanOrEqual(header.y + header.height);
+  }
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+}
+
+for (const size of SIZES) {
+  test.describe(`${size.width}×${size.height}`, () => {
+    test.use({ viewport: size });
+
+    for (const url of PRODUCTS) {
+      test(`AC-02: logo, whole main photo, name and price above the fold on ${url}`, async ({ page }) => {
+        await page.goto(url);
+        await mainPhotoLoaded(page);
+        await expectInsideViewport(page, "header [data-brand-logo]", size.height);
+        await expectInsideViewport(page, "main img", size.height);
+        await expectInsideViewport(page, "main h1", size.height);
+        await expectInsideViewport(page, '[data-testid="price"]', size.height);
+        await expectOneLineHeaderAndNoSideScroll(page);
+      });
+    }
+
+    test("AC-01: terracotta header, white page, terracotta headings and price in the brand typefaces", async ({
+      page,
+    }) => {
+      await page.goto("/uk/products/demo-bifold-wallet/");
+      await page.evaluate(() => document.fonts.ready);
+      const style = (sel: string, prop: string) =>
+        page
+          .locator(sel)
+          .first()
+          .evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), prop);
+      expect(await style("header", "background-color")).toBe("rgb(140, 31, 2)");
+      expect(await style("header", "color")).toBe("rgb(255, 244, 197)");
+      expect(await style("body", "background-color")).toBe("rgb(255, 255, 255)");
+      expect(await style("main h1", "color")).toBe("rgb(140, 31, 2)");
+      expect(await style('[data-testid="price"]', "color")).toBe("rgb(140, 31, 2)");
+      expect(await style("main h1", "font-family")).toMatch(/^["']?cormorant/i);
+      expect(await style("main p", "font-family")).toMatch(/^["']?montserrat/i);
+      expect(await style("body", "font-variant-numeric")).toBe("lining-nums");
+      const loaded = await page.evaluate(() =>
+        [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family.toLowerCase()),
+      );
+      expect(loaded.join(" ")).toMatch(/cormorant/);
+      expect(loaded.join(" ")).toMatch(/montserrat/);
+    });
+
+    test("AC-04: with the fonts delayed text shows at once, the header keeps its height, CLS ≤ 0.1", async ({
+      page,
+    }) => {
+      await trackLayoutShift(page);
+      let release!: () => void;
+      const held = new Promise<void>((r) => (release = r));
+      await page.route(FONTS, async (route) => {
+        await held;
+        await route.continue();
+      });
+      await page.goto("/uk/products/demo-long-clutch/", { waitUntil: "domcontentloaded" });
+      await expect(page.locator("main h1")).toBeVisible();
+      await expect(page.locator("header [data-brand-logo]")).toContainText("Pundyk Leathercraft");
+      expect((await page.locator("header").boundingBox())!.height).toBe(HEADER_HEIGHT);
+      await page.waitForTimeout(2000);
+      release();
+      await page.evaluate(() => document.fonts.ready);
+      await mainPhotoLoaded(page);
+      await page.waitForTimeout(300);
+      await expectOneLineHeaderAndNoSideScroll(page);
+      expect(await cls(page)).toBeLessThanOrEqual(0.1);
+    });
+
+    test("AC-04: with the fonts blocked the fallback stays readable and CLS ≤ 0.1", async ({ page }) => {
+      await trackLayoutShift(page);
+      await page.route(FONTS, (route) => route.abort());
+      await page.goto("/uk/products/demo-long-clutch/");
+      await mainPhotoLoaded(page);
+      await expect(page.locator("main h1")).toBeVisible();
+      await expect(page.locator('[data-testid="price"]')).toBeVisible();
+      await expectOneLineHeaderAndNoSideScroll(page);
+      expect(await cls(page)).toBeLessThanOrEqual(0.1);
+    });
+
+    test("AC-07: a long name with ї, є, ґ and an apostrophe wraps inside the column", async ({ page }) => {
+      await page.goto("/uk/products/demo-long-clutch/");
+      await page.evaluate(() => document.fonts.ready);
+      const h1 = page.locator("main h1");
+      await expect(h1).toContainText(/ї.*є|є.*ї/);
+      await expect(h1).toContainText("ґ");
+      await expect(h1).toContainText("’");
+      const fit = await h1.evaluate((el) => {
+        const line = parseFloat(getComputedStyle(el).lineHeight) || parseFloat(getComputedStyle(el).fontSize) * 1.2;
+        return { lines: el.getBoundingClientRect().height / line, overflow: el.scrollWidth - el.clientWidth };
+      });
+      expect(fit.lines).toBeGreaterThan(1.5);
+      expect(fit.overflow).toBeLessThanOrEqual(0);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(0);
+    });
+  });
+}
