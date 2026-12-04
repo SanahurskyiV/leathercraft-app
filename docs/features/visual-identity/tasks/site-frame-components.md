@@ -9,8 +9,8 @@ files_hint: ["messages/uk.json", "messages/en.json", "src/components/site-header
 owner: "developer"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T5 — Add the shared Site message namespace and build the presentational SiteHeader and SiteFooter

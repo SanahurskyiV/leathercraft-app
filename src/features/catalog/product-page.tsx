@@ -29,6 +29,7 @@ export type ProductPageProps = {
 export async function ProductPage({ product, locale, categoryTitle, giftWrapping, instagramHandle }: ProductPageProps) {
   const t = await getTranslations({ locale, namespace: "ProductPage" });
   const tm = await getTranslations({ locale, namespace: "ProductPage.message" });
+  const ts = await getTranslations({ locale, namespace: "Site" });
   const message = buildReadyMessage(
     {
       title: product.title,
@@ -126,7 +127,7 @@ export async function ProductPage({ product, locale, categoryTitle, giftWrapping
         <DirectHandoff message={message} handle={instagramHandle} soldOut={soldOut} />
 
         <p data-testid="delivery" className="text-sm text-muted-foreground">
-          {t("delivery")}
+          {ts("delivery")}
         </p>
       </section>
     </main>

@@ -3,6 +3,13 @@
     "title": "Pundyk Leathercraft — вироби зі шкіри ручної роботи",
     "description": "Каталог шкіряних виробів ручної роботи. Покупка через Instagram."
   },
+  "Site": {
+    "brandName": "Pundyk Leathercraft",
+    "instagram": "Instagram",
+    "profile": "Наш профіль в Instagram:",
+    "home": "На головну",
+    "delivery": "Доставка лише по Україні."
+  },
   "Home": {
     "heading": "Pundyk Leathercraft",
     "tagline": "Вироби зі шкіри ручної роботи. Каталог скоро з'явиться."
@@ -27,7 +34,6 @@
       "dimensions": "Розміри",
       "colors": "Кольори"
     },
-    "delivery": "Доставка лише по Україні.",
     "message": {
       "buy": "Вітаю! Хочу купити «{title}».",
       "order": "Вітаю! Хочу замовити «{title}».",
