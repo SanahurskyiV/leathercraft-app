@@ -6,8 +6,9 @@ import localFont from "next/font/local";
 // always replace it (font-display: swap; spec AC-04, CLS ≤ 0.1).
 //
 // Weight split, measured with `npm run check:brand-budget` (budget 150 KB with the logo):
-// Cormorant Garamond 600 static 27.5 KB + Montserrat variable 300–500 30.9 KB = 58.4 KB.
-// Three static Montserrat weights would weigh 55.1 KB, so the variable file wins.
+// Cormorant Garamond 600 static 20.9 KB + Montserrat variable 300–500 23.0 KB = 43.9 KB
+// (lean Latin: Basic Latin plus the signs in use, «» × nbsp; Cyrillic U+0400–045F, Ґґ).
+// Three static Montserrat weights would weigh more than the variable file, so it wins.
 // next/font names each family after its constant, so the constants carry the typeface names.
 
 export const cormorantGaramond = localFont({

@@ -18,8 +18,8 @@
 | T8 | Product page and primitives restyle | ui | developer | M | T1 | done | COMMIT |
 | T9 | e2e: frame everywhere, single handle, both 404s | tests | developer | S | T6, T7 | done | COMMIT |
 | T10 | e2e: first screen, delayed fonts, long names | tests | developer | M | T6, T8 | done | COMMIT |
-| T11 | Lighthouse per-URL budgets + brand budget in CI | wiring | developer | S | T3, T7 | todo | — |
-| T12 | The owner's outlined wordmark (waits for spec §8 OQ 1) | ui | developer (asks the business owner) | S | T4 | todo | — |
+| T11 | Lighthouse per-URL budgets + brand budget in CI | wiring | developer | S | T3, T7 | blocked | GATE — Lighthouse LCP 2.60 s > 2.5 s on the product page (brand fonts cost ~0.4–0.5 s on simulated slow 4G; needs a decision) |
+| T12 | The owner's outlined wordmark (waits for spec §8 OQ 1) | ui | developer (asks the business owner) | S | T4 | blocked | external — waits for the owner's outlined SVG wordmark (spec §8 OQ 1) |
 | T13 | Design canon update | docs | developer | S | T1, T5 | done | COMMIT |
 
 **Total:** 13 tasks, ~6 person-days (S ≈ ½ day, M ≈ 1 day).

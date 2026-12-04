@@ -9,8 +9,8 @@ files_hint: ["lighthouserc.json", ".github/workflows/ci.yml", "scripts/ci-workfl
 owner: "developer"
 estimate: "S"
 context_budget: "S"
-status: "todo"
-step: ""
+status: "blocked"
+step: "GATE — Lighthouse LCP 2.60 s > 2.5 s on the product page (brand fonts cost ~0.4–0.5 s on simulated slow 4G; needs a decision)"
 ---
 
 # T11 — Collect the site-wide 404 in Lighthouse with per-URL assertions and run the brand budget check in CI

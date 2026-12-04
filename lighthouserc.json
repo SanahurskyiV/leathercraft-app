@@ -2,17 +2,28 @@
   "ci": {
     "collect": {
       "staticDistDir": "./out",
-      "url": ["http://localhost/uk/products/demo-bifold-wallet/"],
+      "url": ["http://localhost/uk/products/demo-bifold-wallet/", "http://localhost/404.html"],
       "numberOfRuns": 3,
       "settings": { "formFactor": "mobile" }
     },
     "assert": {
-      "assertions": {
-        "largest-contentful-paint": ["error", { "maxNumericValue": 2500 }],
-        "total-byte-weight": ["error", { "maxNumericValue": 512000 }],
-        "categories:accessibility": ["error", { "minScore": 0.95 }],
-        "categories:seo": ["error", { "minScore": 1 }]
-      }
+      "assertMatrix": [
+        {
+          "matchingUrlPattern": ".*",
+          "assertions": {
+            "largest-contentful-paint": ["error", { "maxNumericValue": 2500 }],
+            "total-byte-weight": ["error", { "maxNumericValue": 512000 }],
+            "cumulative-layout-shift": ["error", { "maxNumericValue": 0.1 }],
+            "categories:accessibility": ["error", { "minScore": 0.95 }]
+          }
+        },
+        {
+          "matchingUrlPattern": "/uk/products/",
+          "assertions": {
+            "categories:seo": ["error", { "minScore": 1 }]
+          }
+        }
+      ]
     },
     "upload": { "target": "filesystem", "outputDir": "./lighthouse-report" }
   }

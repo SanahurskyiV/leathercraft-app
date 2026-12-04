@@ -223,7 +223,7 @@
         "scripts/ci-workflow.test.ts"
       ],
       "file": "docs/features/visual-identity/tasks/ci-lighthouse-budgets.md",
-      "status": "todo"
+      "status": "blocked"
     },
     {
       "id": "T12",
@@ -243,7 +243,7 @@
         "src/components/brand-logo.test.ts"
       ],
       "file": "docs/features/visual-identity/tasks/owner-wordmark.md",
-      "status": "todo"
+      "status": "blocked"
     },
     {
       "id": "T13",

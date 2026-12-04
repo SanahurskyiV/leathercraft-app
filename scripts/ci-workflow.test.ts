@@ -4,7 +4,7 @@ import { load as loadYaml } from "js-yaml";
 import { describe, expect, it } from "vitest";
 
 // The CI check (sad §7): full history for the address guard, the publication gate before the
-// build (reasons in the job summary), Lighthouse budgets on a built product page (spec §6).
+// build (reasons in the job summary), the brand budget, Lighthouse budgets per URL (spec §6).
 
 type Step = { name?: string; uses?: string; run?: string; with?: Record<string, unknown>; if?: string };
 const root = process.cwd();
@@ -25,6 +25,13 @@ describe("CI workflow", () => {
     const build = indexOf((s) => s.run?.includes("npm run build") ?? false);
     expect(gate).toBeGreaterThanOrEqual(0);
     expect(gate).toBeLessThan(build);
+  });
+
+  it("runs the brand budget check (fonts + inline logo ≤ 150 KB) after the build", () => {
+    const build = indexOf((s) => s.run?.includes("npm run build") ?? false);
+    const budget = indexOf((s) => s.run === "npm run check:brand-budget");
+    expect(budget).toBeGreaterThan(build);
+    expect(steps[budget].name).toBe("Brand budget");
   });
 
   it("runs Lighthouse after the build", () => {
@@ -54,24 +61,41 @@ describe("freshness check (AC-10)", () => {
 });
 
 describe("Lighthouse budgets (spec §6)", () => {
+  type Assertions = Record<string, [string, Record<string, number>]>;
   const rc = JSON.parse(fs.readFileSync(path.join(root, "lighthouserc.json"), "utf8")) as {
     ci: {
       collect: { staticDistDir?: string; url: string[]; settings?: Record<string, unknown> };
-      assert: { assertions: Record<string, [string, Record<string, number>]> };
+      assert: { assertions?: Assertions; assertMatrix?: { matchingUrlPattern: string; assertions: Assertions }[] };
     };
   };
-  const a = rc.ci.assert.assertions;
+  const PRODUCT = "http://localhost/uk/products/demo-bifold-wallet/";
+  const NOT_FOUND = "http://localhost/404.html";
+  /** The assertions that apply to a URL: every matrix entry whose pattern matches it. */
+  const forUrl = (url: string): Assertions =>
+    Object.assign(
+      {},
+      ...(rc.ci.assert.assertMatrix ?? [])
+        .filter((m) => new RegExp(m.matchingUrlPattern).test(url))
+        .map((m) => m.assertions),
+    );
 
-  it("measures the three-photo product page from out/ on mobile", () => {
+  it("measures the three-photo product page and the site-wide 404 from out/ on mobile", () => {
     expect(rc.ci.collect.staticDistDir).toBe("./out");
-    expect(rc.ci.collect.url.some((u) => u.endsWith("/uk/products/demo-bifold-wallet/"))).toBe(true);
+    expect(rc.ci.collect.url).toEqual([PRODUCT, NOT_FOUND]);
     expect(rc.ci.collect.settings?.formFactor ?? "mobile").toBe("mobile");
   });
 
-  it("fails below each threshold", () => {
+  it.each([PRODUCT, NOT_FOUND])("fails %s below each shared threshold", (url) => {
+    const a = forUrl(url);
     expect(a["largest-contentful-paint"]).toEqual(["error", { maxNumericValue: 2500 }]);
     expect(a["total-byte-weight"]).toEqual(["error", { maxNumericValue: 512000 }]);
+    expect(a["cumulative-layout-shift"]).toEqual(["error", { maxNumericValue: 0.1 }]);
     expect(a["categories:accessibility"]).toEqual(["error", { minScore: 0.95 }]);
-    expect(a["categories:seo"]).toEqual(["error", { minScore: 1 }]);
+  });
+
+  it("asserts SEO on the product page only, per URL", () => {
+    expect(rc.ci.assert.assertions).toBeUndefined();
+    expect(forUrl(PRODUCT)["categories:seo"]).toEqual(["error", { minScore: 1 }]);
+    expect(forUrl(NOT_FOUND)["categories:seo"]).toBeUndefined();
   });
 });

@@ -14,6 +14,12 @@ import "../globals.css";
 
 export const dynamicParams = false;
 
+/** The logo's home link: locale-aware, without prefetching the home page's payload, which would
+ *  compete with the product photo (the LCP element) for bandwidth on a slow connection. */
+function HomeLink(props: { href: string; className?: string; children?: ReactNode }) {
+  return <Link {...props} prefetch={false} />;
+}
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
@@ -54,7 +60,7 @@ export default async function LocaleLayout({
           <SiteHeader
             brandName={t("brandName")}
             homeHref="/"
-            HomeLink={Link}
+            HomeLink={HomeLink}
             instagramHandle={instagramHandle}
             instagramLabel={t("instagram")}
             profileLabel={t("profile")}

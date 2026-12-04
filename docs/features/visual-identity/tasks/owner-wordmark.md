@@ -9,8 +9,8 @@ files_hint: ["src/components/brand-logo.tsx", "src/components/brand-logo.test.ts
 owner: "developer (asks the business owner)"
 estimate: "S"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "blocked"
+step: "external — waits for the owner's outlined SVG wordmark (spec §8 OQ 1)"
 ---
 
 # T12 — Insert the owner's outlined wordmark into BrandLogo and get her sign-off

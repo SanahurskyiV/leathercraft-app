@@ -24,9 +24,13 @@ jobs:
       - name: Publication gate
         run: npm run validate
       - run: npm run build
+      # Fonts + inline logo on the built product page within 150 KB (visual-identity spec §6).
+      - name: Brand budget
+        run: npm run check:brand-budget
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
-      # Page speed, weight, accessibility and SEO budgets on a built product page (spec §6).
+      # Page speed, weight, layout shift and accessibility budgets on the product page and the
+      # site-wide 404; SEO on the product page only (lighthouserc.json assertMatrix, spec §6).
       - name: Lighthouse budgets
         run: npx --yes @lhci/cli@0.16.1 autorun
 
