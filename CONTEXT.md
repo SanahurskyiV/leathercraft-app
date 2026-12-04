@@ -1,0 +1,39 @@
+---
+status: Living
+updated_at: "2026-12-04"
+---
+
+# Domain Context — pundyk-leathercraft-site
+
+## Glossary
+
+- Availability — the sales state of a product: in stock (a finished item ready to send), made to order (sewn after the buyer asks), or sold out. NOT stock quantity: the site never counts units.
+- Business owner — the person who runs the leather workshop, makes and sells the items, and maintains the catalog themselves. NOT the developer, who builds the site but does not run the catalog.
+- Catalog — the set of published products and categories visitors can browse. NOT the Instagram feed, which stays the brand's social channel.
+- Catalog editor — the place where the business owner adds and changes products and categories. NOT the public site; visitors never reach it.
+- Category — a named group of products (wallets, card holders, shoppers, mini bags, glasses cases). NOT a tag: every product belongs to exactly one category.
+- Developer — the person who builds and maintains the site's code. NOT a catalog author in normal operation.
+- Direct handoff — the buy action on a product page: it opens an Instagram Direct conversation with the brand together with a ready message that names the product. NOT checkout: no order, payment or reservation is recorded on the site.
+- Gift wrapping — free gift packaging the brand offers with every purchase. NOT a product option the visitor selects.
+- Hidden product — a product the business owner keeps in the catalog editor but withholds from the public site. NOT a sold-out product, which stays visible.
+- Lead time — how long a made-to-order product takes to make, stated in days. NOT delivery time, which belongs to the delivery terms.
+- Name embossing — personalisation by pressing initials or a name into the leather, offered per product. NOT a colour choice.
+- Product — one item design the brand sells, with photos, a price in hryvnias, availability and details (materials, dimensions, colours). NOT a variant: colours are listed for information, not selected.
+- Product page — the public page for one product. NOT a category or catalog listing page.
+- Publication — making the current catalog content live on the public site; changes become visible only after it completes. NOT saving in the catalog editor.
+- Search visitor — someone who reaches the site from a search engine and does not yet know the brand. NOT a social follower.
+- Social follower — someone who already follows the brand on Instagram, Threads or TikTok and opens the site through a shared link. NOT a search visitor.
+- Visitor — anyone browsing the public site: a search visitor or a social follower.
+
+## Invariants
+
+- A product shown to visitors always has a Ukrainian name and description, a price, an availability and at least one photo.
+- A made-to-order product always states its lead time.
+- A product always belongs to a category that exists.
+- A hidden product never appears on the public site and is never offered to search engines.
+- A product's public address never changes when its name, price or details change.
+
+## Out of scope
+
+- Cart, payment or order records on the site — the purchase happens in Instagram (idea brief §5).
+- International delivery — the business does not ship abroad (idea brief §6).
