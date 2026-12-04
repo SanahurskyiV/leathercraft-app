@@ -180,7 +180,7 @@
         "e2e/site-frame.spec.ts"
       ],
       "file": "docs/features/visual-identity/tasks/site-frame-e2e.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T10",

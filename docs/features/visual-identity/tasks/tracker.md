@@ -16,7 +16,7 @@
 | T6 | Frame and fonts in the locale layout | wiring | developer | S | T2, T5 | done | COMMIT |
 | T7 | Frame in the site-wide 404 | wiring | developer | S | T2, T5 | done | COMMIT |
 | T8 | Product page and primitives restyle | ui | developer | M | T1 | done | COMMIT |
-| T9 | e2e: frame everywhere, single handle, both 404s | tests | developer | S | T6, T7 | todo | — |
+| T9 | e2e: frame everywhere, single handle, both 404s | tests | developer | S | T6, T7 | done | COMMIT |
 | T10 | e2e: first screen, delayed fonts, long names | tests | developer | M | T6, T8 | todo | — |
 | T11 | Lighthouse per-URL budgets + brand budget in CI | wiring | developer | S | T3, T7 | todo | — |
 | T12 | The owner's outlined wordmark (waits for spec §8 OQ 1) | ui | developer (asks the business owner) | S | T4 | todo | — |

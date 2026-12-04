@@ -9,8 +9,8 @@ files_hint: ["e2e/site-frame.spec.ts"]
 owner: "developer"
 estimate: "S"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T9 — Add e2e checks for the frame on every built page, the single handle and both 404 views
