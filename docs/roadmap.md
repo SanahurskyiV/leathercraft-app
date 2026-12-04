@@ -1,0 +1,104 @@
+---
+status: living
+updated_at: "2026-12-04"
+---
+
+# Roadmap — pundyk-leathercraft-site
+
+> **A decomposition, not a promise.** The overall idea broken into incremental steps: what each
+> step is, where it comes from, how big it is — or that nobody has looked at it yet — and in which
+> order, and parallel lanes, we walk them. **No dates** (except shipped history), **no scores** —
+> order is the prioritization. The *solution* for any step lives in its `docs/features/<slug>/`
+> spec, not here.
+
+## Destination
+
+Shoppers searching for leather goods and existing social-media followers both land on an
+SEO-indexed, bilingual (UA/EN) catalog where every product has its own page that sends them to
+Instagram to buy, and the business owner keeps that catalog current without the developer.
+
+## Steps
+
+| # | Step | Source | Size | Status |
+|---|---|---|:---:|---|
+| 1 | Scaffold the skeleton — static-export Next.js project with i18n routing, test harness, CI ([`_scaffold`](features/_scaffold/)) | `architecture-map.md` §Module inventory | S | spec'd |
+| 2 | Product page on demo data — a visitor opens a product and sees photos, price, availability and a "buy via Instagram" button; fixes the content schema | `idea-brief.md` §7. Recommendation | M | idea |
+| 3 | Catalog & categories browsing — home, full catalog, category pages, product cards; a link to share instead of the Instagram feed | `idea-brief.md` §2. Problem | S | idea |
+| 4 | Delivery & purchase terms page — how buying via Instagram works and where the business delivers | `idea-brief.md` §6. Risks | S | idea |
+| 5 | English version — EN translation of every page type, language switcher, honest "no international shipping" wording | `idea-brief.md` §5. Out of scope | S | idea |
+| 6 | SEO layer — titles/descriptions, canonical, hreflang, sitemap, robots, JSON-LD `Product` / `Organization` / `BreadcrumbList` | `idea-brief.md` §5. Out of scope | S | idea |
+| 7 | Owner edits the catalog at `/admin` — Sveltia CMS collections mirroring the schema (UA/EN fields) + GitHub OAuth relay | `idea-brief.md` §3. Users | M | idea |
+| 8 | Live preview on Cloudflare Pages — a public URL to show the owner, rebuilt on every push | `idea-brief.md` §4. Why now | S | idea |
+| 9 | Visual identity — design tokens and look-and-feel so the prototype convinces the owner | `architecture-map.md` §Frontend / UI foundation | S | idea |
+| 10 | Real launch with the owner's catalog → see [Not yet specified](#not-yet-specified) | `idea-brief.md` §8. Open questions | fog | idea |
+
+## Not yet specified
+
+| Area | What we'd have to learn | Blocks | How it gets sharpened |
+|---|---|:---:|---|
+| Real launch | Whether the business owner accepts the site and will maintain the UA+EN catalog; their real assortment and photos; domain and budget; how the owner gets onboarded (GitHub account, editing skill) | 10 | Show the live prototype (steps 2–9) to the business owner and have the conversation |
+
+## Out of scope
+
+- Checkout on the site (cart, payment, orders) — purchase happens in Instagram (`idea-brief.md` §5).
+- Languages beyond Ukrainian and English — not planned now (`idea-brief.md` §5).
+- International shipping — the business doesn't ship abroad; the site only states it honestly (`idea-brief.md` §6).
+- Any server runtime (API routes, forms, ISR) — the static export has none; would need a new ADR (`architecture-map.md` §Constraints).
+
+## Open decisions
+
+| # | Question | Type | Owner | Blocks |
+|---|---|:---:|:---:|:---:|
+| D1 | Is the assortment one-of-a-kind, serial, or made-to-order — i.e. which availability states does a product need? | grilling | human | 2 |
+| D2 | What are the actual delivery terms (regions, carriers, payment, lead time) the terms page states? | grilling | human | 4 |
+| D3 | What does the EN version say to foreign visitors given there is no international shipping? | grilling | human | 5 |
+| D4 | How technical is the business owner, and do they have (or will create) a GitHub account for `/admin`? | grilling | human | 7 |
+| D5 | Domain and hosting budget for the real launch | grilling | human | 10 |
+
+## Decisions so far
+
+- Direction: SEO-first bilingual catalog with an Instagram buy CTA; prototype on demo data first, shown to the owner → [`idea-brief.md` §7](idea-brief.md)
+- Next.js static export with TypeScript → [`ADR-0001`](adr/0001-use-nextjs-static-export-with-typescript.md)
+- Catalog as git content, edited via Sveltia CMS → [`ADR-0002`](adr/0002-store-catalog-as-git-content-edited-via-sveltia-cms.md)
+- Hosting on Cloudflare Pages free plan → [`ADR-0003`](adr/0003-host-on-cloudflare-pages-free-plan.md)
+- Locale-prefixed URLs with next-intl (`uk` default, `en`) → [`ADR-0004`](adr/0004-use-locale-prefixed-urls-with-next-intl.md)
+- Skeleton plan (5 tasks) → [`features/_scaffold/tasks.json`](features/_scaffold/tasks.json)
+
+## Dependency graph
+
+```mermaid
+flowchart LR
+  s1["1 · Scaffold"] -->|project skeleton to build into| s2["2 · Product page"]
+  s1 -->|route layout + i18n exist| s4["4 · Delivery terms page"]
+  s1 -->|buildable project to deploy| s8["8 · Live preview"]
+  s1 -->|globals.css + ui primitives exist| s9["9 · Visual identity"]
+  s2 -->|content schema + product card| s3["3 · Catalog browsing"]
+  s2 -->|CMS collections mirror the content schema| s7["7 · Owner editing /admin"]
+  s8 -->|OAuth relay needs a live site origin| s7
+  s3 -->|every catalog page type exists to translate| s5["5 · English version"]
+  s4 -->|terms page exists to translate| s5
+  s3 -->|sitemap + metadata cover every page type| s6["6 · SEO layer"]
+  s4 -->|sitemap + metadata cover the terms page| s6
+  s5 -->|the owner must see the bilingual site| s10["10 · Real launch (fog)"]
+  s6 -->|launch is pointless without indexability| s10
+  s7 -->|the owner must be able to edit before launch| s10
+  s9 -->|the prototype shown must look finished| s10
+```
+
+## Execution path
+
+All zones are `(new)` — the repo is greenfield and `scaffold` has not materialized the skeleton
+yet; paths come from `architecture-map.md` §Module inventory. Re-cut after scaffold if the layout drifts.
+
+| Wave | Steps | Zone per step (why parallel-safe) | Unlocks |
+|:---:|---|---|---|
+| 1 | 1 | whole repo skeleton (new) | 2, 4, 8, 9 |
+| 2 | 2 ∥ 8 ∥ 9 | 2: `src/lib/content/`, `src/features/catalog/`, `content/` (new) · 8: Cloudflare Pages config, `public/_redirects` (new) · 9: `src/app/globals.css`, `src/components/ui/` (new) — disjoint | 3, 7 |
+| 3 | 3 ∥ 4 ∥ 7 | 3: `src/features/catalog/`, `src/app/[locale]/catalog/` (new) · 4: `src/app/[locale]/delivery/` (new) · 7: `public/admin/`, OAuth relay worker (new) — disjoint; 3 and 4 both append keys to `messages/uk.json` and a header nav link (append-only, merge-trivial) | 5, 6 |
+| 4 | 5 ∥ 6 | 5: `messages/en.json`, `en` content fields, `src/components/` language switcher (new) · 6: `src/features/seo/`, `src/app/sitemap.ts`, `src/app/robots.ts` (new) — disjoint | 10 (after recon) |
+
+## Shipped
+
+| Step | Shipped | Link |
+|---|---|---|
+| _nothing shipped yet_ | — | — |
