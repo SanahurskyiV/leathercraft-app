@@ -28,6 +28,16 @@ function repo() {
   git("config", "commit.gpgsign", "false");
   const dir = path.join(cwd, "content", "products");
   fs.mkdirSync(dir, { recursive: true });
+  // A deployable catalog needs its category and the site settings (review R2).
+  fs.mkdirSync(path.join(cwd, "content", "categories"), { recursive: true });
+  fs.writeFileSync(
+    path.join(cwd, "content", "categories", "wallets.json"),
+    JSON.stringify({ slug: "wallets", title: { uk: "Гаманці" } }),
+  );
+  fs.writeFileSync(
+    path.join(cwd, "content", "site.json"),
+    JSON.stringify({ instagramHandle: "example_brand", giftWrapping: { uk: "Пакування." } }),
+  );
   const product = (slug: string, extra: Record<string, unknown> = {}) => ({
     slug,
     title: { uk: `Товар ${slug}` },
@@ -177,6 +187,76 @@ describe("address guard", () => {
     r.write("wallet");
     r.commit("publish");
     expect(checkAddresses({ cwd: r.cwd })).toEqual([]);
+  });
+
+  it("passes the original restored after a blocked reuse attempt was removed (review R1)", () => {
+    const r = repo();
+    r.write("wallet");
+    r.commit("publish wallet");
+    const original = fs.readFileSync(path.join(r.cwd, "content/products/wallet.json"), "utf8");
+    r.remove("wallet");
+    r.commit("delete wallet");
+    r.write("wallet", { title: { uk: "Інший товар" }, price: 50 });
+    r.commit("reuse attempt (blocked)");
+    r.remove("wallet");
+    r.commit("remove the reuse attempt");
+    fs.writeFileSync(path.join(r.cwd, "content/products/wallet.json"), original);
+    r.commit("restore the original from history");
+    expect(checkAddresses({ cwd: r.cwd })).toEqual([]);
+  });
+
+  it("still blocks a reuse attempt that is not removed", () => {
+    const r = repo();
+    r.write("wallet");
+    r.commit("publish wallet");
+    r.remove("wallet");
+    r.commit("delete wallet");
+    r.write("wallet", { title: { uk: "Інший товар" }, price: 50 });
+    r.commit("reuse attempt");
+    expect(products(checkAddresses({ cwd: r.cwd }))).toEqual(["wallet"]);
+  });
+
+  it("does not freeze an address from a commit the gate stopped for another file (review R2)", () => {
+    const r = repo();
+    r.write("walet");
+    r.write("broken", { images: [] });
+    r.commit("valid walet, but broken is visible without photos: the gate stops this commit");
+    r.git("mv", "content/products/walet.json", "content/products/wallet.json");
+    r.write("wallet");
+    r.remove("broken");
+    r.commit("fix the address and drop the broken product");
+    expect(checkAddresses({ cwd: r.cwd })).toEqual([]);
+  });
+
+  it("does not freeze an address while content/site.json is broken (review R2)", () => {
+    const r = repo();
+    fs.writeFileSync(path.join(r.cwd, "content/site.json"), "{}");
+    r.write("walet");
+    r.commit("site settings broken: the gate stops this commit");
+    r.git("mv", "content/products/walet.json", "content/products/wallet.json");
+    r.write("wallet");
+    fs.writeFileSync(
+      path.join(r.cwd, "content/site.json"),
+      JSON.stringify({ instagramHandle: "example_brand", giftWrapping: { uk: "Пакування." } }),
+    );
+    r.commit("fix the address and the settings");
+    expect(checkAddresses({ cwd: r.cwd })).toEqual([]);
+  });
+
+  it("freezes the address once a fixed catalog deploys, even if only the settings changed", () => {
+    const r = repo();
+    fs.writeFileSync(path.join(r.cwd, "content/site.json"), "{}");
+    r.write("walet");
+    r.commit("blocked by the settings");
+    fs.writeFileSync(
+      path.join(r.cwd, "content/site.json"),
+      JSON.stringify({ instagramHandle: "example_brand", giftWrapping: { uk: "Пакування." } }),
+    );
+    r.commit("settings fixed: walet goes live");
+    r.git("mv", "content/products/walet.json", "content/products/wallet.json");
+    r.write("wallet");
+    r.commit("rename after publication");
+    expect(products(checkAddresses({ cwd: r.cwd }))).toEqual(["wallet"]);
   });
 
   it("fails closed when there is no git history", () => {

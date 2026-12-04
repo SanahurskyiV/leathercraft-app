@@ -145,17 +145,31 @@ export function checkCatalog({ products, categories, categoryFiles = [], site }:
   return reasons.sort((a, b) => a.product.localeCompare(b.product) || a.field.localeCompare(b.field));
 }
 
-/** Checks the catalog on disk (content/**): products, category files and site settings. */
-export function validateCatalog(): Reason[] {
-  const categoryFiles = readRawCollection("categories");
+/**
+ * Checks one snapshot of the catalog's files — on disk or from a commit (the address guard,
+ * review R2). The existing categories are the valid category files.
+ */
+export function checkCatalogFiles({
+  products,
+  categoryFiles,
+  site,
+}: {
+  products: RawFile[];
+  categoryFiles: RawFile[];
+  site: RawFile | null;
+}): Reason[] {
   const categories = categoryFiles.flatMap(({ file, data }) => {
     const parsed = categorySchema.safeParse(data);
     return parsed.success && `${parsed.data.slug}.json` === file ? [parsed.data.slug] : [];
   });
-  return checkCatalog({
+  return checkCatalog({ products, categories, categoryFiles, site });
+}
+
+/** Checks the catalog on disk (content/**): products, category files and site settings. */
+export function validateCatalog(): Reason[] {
+  return checkCatalogFiles({
     products: readRawCollection("products"),
-    categories,
-    categoryFiles,
+    categoryFiles: readRawCollection("categories"),
     site: readRawSiteSettings(),
   });
 }
