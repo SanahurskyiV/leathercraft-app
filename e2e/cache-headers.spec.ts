@@ -27,10 +27,12 @@ test("the build ships cache rules: HTML revalidates, hashed assets are immutable
   expect(fs.existsSync(headersFile), "out/_headers is missing").toBe(true);
   const rules = parseHeaders(fs.readFileSync(headersFile, "utf8"));
   expect(rules["/*"]).toContain("Cache-Control: public, max-age=0, must-revalidate");
-  for (const asset of ["/_next/static/*", "/images/products/nextImageExportOptimizer/*"]) {
-    expect(rules[asset], `${asset} rule`).toContain("! Cache-Control");
-    expect(rules[asset], `${asset} rule`).toContain("Cache-Control: public, max-age=31536000, immutable");
-  }
+  expect(rules["/_next/static/*"]).toContain("! Cache-Control");
+  expect(rules["/_next/static/*"]).toContain("Cache-Control: public, max-age=31536000, immutable");
+  // Review F7: optimized photo names are not content-hashed, so photos are never immutable.
+  expect(rules["/images/products/*"]).toContain("! Cache-Control");
+  expect(rules["/images/products/*"]).toContain("Cache-Control: public, max-age=600, stale-while-revalidate=86400");
+  expect(rules["/images/products/nextImageExportOptimizer/*"]).toBeUndefined();
 });
 
 for (const locale of ["uk", "en"] as const) {
