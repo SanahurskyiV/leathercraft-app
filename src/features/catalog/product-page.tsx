@@ -50,8 +50,10 @@ export async function ProductPage({ product, locale, categoryTitle, giftWrapping
   ].filter((d): d is { id: string; label: string; value: string } => Boolean(d));
 
   return (
-    <main className="mx-auto grid max-w-6xl gap-8 px-4 py-8 md:grid-cols-2 md:gap-12 md:py-12">
-      <section aria-label={t("photos")} className="flex flex-col gap-3">
+    <main className="mx-auto grid max-w-6xl gap-5 px-4 py-8 md:grid-cols-2 md:gap-x-12 md:gap-y-3 md:py-12">
+      {/* Phones: main photo, then name and price (first screen, AC-02), then the other photos.
+          Desktop: photos in the left column, details in the right. */}
+      <section aria-label={t("photos")} className="md:col-start-1 md:row-start-1">
         {main && (
           <ExportedImage
             src={main.src}
@@ -60,41 +62,41 @@ export async function ProductPage({ product, locale, categoryTitle, giftWrapping
             height={800}
             priority
             sizes="(min-width: 768px) 50vw, 100vw"
-            className="h-auto w-full rounded-lg bg-muted"
+            className="h-auto max-h-64 w-full rounded-lg bg-muted object-contain md:max-h-none"
           />
         )}
-        {rest.length > 0 && (
-          <div className="grid grid-cols-2 gap-3">
-            {rest.map((img) => (
-              <ExportedImage
-                key={img.src}
-                src={img.src}
-                alt={img.alt}
-                width={1200}
-                height={800}
-                sizes="(min-width: 768px) 25vw, 50vw"
-                className="h-auto w-full rounded-lg bg-muted"
-              />
-            ))}
-          </div>
-        )}
       </section>
+      {rest.length > 0 && (
+        <div className="grid grid-cols-2 gap-3 self-start md:col-start-1 md:row-start-2">
+          {rest.map((img) => (
+            <ExportedImage
+              key={img.src}
+              src={img.src}
+              alt={img.alt}
+              width={1200}
+              height={800}
+              sizes="(min-width: 768px) 25vw, 50vw"
+              className="h-auto w-full rounded-lg bg-muted"
+            />
+          ))}
+        </div>
+      )}
 
-      <section className="flex flex-col gap-5">
+      <section className="row-start-2 flex min-w-0 flex-col gap-5 md:col-start-2 md:row-span-2 md:row-start-1">
         {categoryTitle && (
           <p data-testid="category" className="text-sm text-muted-foreground">
             <span className="sr-only">{t("category")}: </span>
             {categoryTitle}
           </p>
         )}
-        <h1 className="font-serif text-3xl md:text-4xl">{product.title}</h1>
+        <h1 className="font-serif text-3xl font-semibold text-primary break-words md:text-4xl">{product.title}</h1>
 
         <div className="flex flex-wrap items-center gap-3">
           <Badge data-testid="availability" variant={BADGE[product.availability]}>
             {t(`availability.${product.availability}`)}
           </Badge>
           {!soldOut && (
-            <p data-testid="price" className="text-2xl font-medium">
+            <p data-testid="price" className="font-serif text-3xl font-semibold text-primary">
               {t("price", { price: product.price })}
             </p>
           )}

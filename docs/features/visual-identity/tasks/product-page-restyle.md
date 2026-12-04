@@ -9,8 +9,8 @@ files_hint: ["src/features/catalog/product-page.tsx", "src/features/catalog/comp
 owner: "developer"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T8 — Restyle the product page, Button, Badge and the Direct handoff with role tokens and cap the main photo on phones

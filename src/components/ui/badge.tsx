@@ -8,7 +8,7 @@ export type BadgeVariant = "default" | "secondary" | "muted";
 const variants: Record<BadgeVariant, string> = {
   default: "bg-primary text-primary-foreground",
   secondary: "border border-primary text-primary",
-  muted: "bg-muted text-muted-foreground",
+  muted: "border border-border bg-highlight text-muted-foreground",
 };
 
 export function Badge({

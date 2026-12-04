@@ -10,8 +10,8 @@ const base =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50";
 
 const variants: Record<ButtonVariant, string> = {
-  default: "bg-primary text-primary-foreground hover:bg-primary/90",
-  outline: "border border-border bg-background text-foreground hover:bg-muted",
+  default: "bg-primary text-primary-foreground hover:bg-primary-hover",
+  outline: "border border-border bg-background text-primary hover:bg-highlight",
 };
 
 export function buttonClasses(variant: ButtonVariant = "default", className?: string): string {
