@@ -248,6 +248,219 @@ sequenceDiagram
     end
 ```
 
+### Flow 3: build renders pages from visible products only
+
+Build time, synchronous. Covers US-01, US-02, US-05, US-06, US-07 (AC-01, AC-05, AC-06, AC-07, AC-11, AC-13, AC-14). Nothing here runs in the visitor's browser: every state-dependent choice is baked into the HTML (§4 A).
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as #lt;client#gt; build run
+    participant S as #lt;service#gt; content layer
+    participant D as #lt;data-store#gt; content files
+    participant O as #lt;data-store#gt; published site
+
+    Note over C,S: Precondition: the publication gate has passed (flow 5)
+    C->>S: ask for visible products and site settings
+    S->>D: read products, categories and site settings
+    D-->>S: all product files
+    S->>S: split products into visible and hidden
+    S-->>C: visible products only, resolved per locale
+    Note over C,S: hidden products never leave the content layer (AC-05, AC-14)
+    loop each visible product and each locale
+        alt in stock
+            C->>C: show price and gift-wrapping note, compose a buy request message
+        else made to order
+            C->>C: show price, gift-wrapping note and «ready in about N days», compose an order request message
+        else sold out
+            C->>C: leave out price, lead time, embossing and gift-wrapping notes, compose a similar-item question
+        end
+        opt name embossing offered and not sold out
+            C->>C: add the embossing note and invite initials in the message
+        end
+        C->>C: leave out empty materials, dimensions and colours (AC-13)
+        C->>C: show the Ukrainian text where an English field is empty
+        C->>C: set title and description naming product and brand, canonical at the permanent address, share card from the main photo
+    end
+    C->>O: write the prebuilt pages and the not-found page
+    Note over C,O: persists one prebuilt page per visible product and locale, keyed by locale and address
+    Note over C,O: Postcondition: every visible product has a uk and an en page, a hidden or unknown address has none
+```
+
+### Flow 4: a visitor or a crawler opens a product address
+
+Runtime, synchronous, UI-driven. Covers US-01, US-03, US-04, US-05, US-06, US-07 (AC-01, AC-05, AC-06, AC-07, AC-11, AC-13). Follows ux-flows SCR-05 or SCR-03, then SCR-01, or SCR-02 for a missing page.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as #lt;user#gt; visitor or crawler
+    participant UI as #lt;ui#gt; product page
+    participant S as #lt;service#gt; static hosting
+    participant O as #lt;data-store#gt; published site
+    participant X as #lt;external-system#gt; Instagram
+
+    Note over U,S: Precondition: the last complete publication is live (flow 3)
+    opt a follower meets a shared link in Instagram (SCR-05)
+        X->>S: fetch the page for the link preview
+        S->>O: look up the page by locale and address
+        O-->>S: prebuilt page
+        S-->>X: share card with main photo, name and price (no price when sold out)
+    end
+    U->>S: open the product address under its locale
+    S->>O: look up the page by locale and address
+    alt a page exists (visible product, SCR-01)
+        O-->>S: prebuilt page
+        S-->>UI: page with title, description and canonical naming product and brand
+        alt in stock
+            UI-->>U: name, photos, price, «in stock», details, gift-wrapping note, Direct handoff (AC-01)
+        else made to order
+            UI-->>U: «made to order», «ready in about N days», embossing note if offered, order handoff (AC-07)
+        else sold out
+            UI-->>U: «sold out», photos and details without price, «ask about a similar item» (AC-06)
+        end
+        Note over U,UI: empty optional details are simply absent (AC-13)
+        U->>UI: chooses the Direct handoff (flow 1)
+    else no page (hidden, never published or mistyped, SCR-02)
+        O-->>S: nothing at that address
+        S-->>UI: the site's not-found page
+        UI-->>U: page not found, no trace of the product, a way on to the home page (AC-05)
+    end
+    Note over U,S: Postcondition: nothing is computed at request time, a crawler reads the same title and description at the same address (AC-11)
+```
+
+### Flow 5: the publication gate decides pass or stop
+
+Build time and CI, asynchronous (started by a push). Covers US-05, US-07, US-08 (AC-03, AC-04, AC-08, AC-09, AC-11, AC-14). This is the inside of the "Publication gate" participant in flow 2. ADR-0001, ADR-0002, ADR-0003.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as #lt;client#gt; build or CI run
+    participant G as #lt;service#gt; publication gate
+    participant S as #lt;service#gt; content layer
+    participant D as #lt;data-store#gt; content files and history
+    participant X as #lt;external-system#gt; CI job summary
+
+    Note over C,G: Trigger: a pushed commit starts the hosting build and the CI check (flow 2)
+    C->>G: run the gate for the pushed commit
+    G->>G: key the run by commit id, a re-run of the same commit gives the same verdict
+    G->>S: load every product file
+    S->>D: read products, categories and site settings
+    D-->>S: all files
+    S->>S: check the base shape of every file, hidden ones included
+    S->>S: apply the strict publication rules to visible products only
+    Note over S: a hidden incomplete product is exempt, one made visible while incomplete is checked like any other (AC-14)
+    S-->>G: rule violations per visible product and field
+    G->>D: read every address ever published from the history
+    opt the clone is shallow
+        G->>D: fetch the full history
+    end
+    G->>G: compare current file names with past addresses and their products
+    alt every visible product passes and no address conflict
+        G-->>C: pass, rendering continues (flow 3)
+    else a publication rule is broken (AC-03, AC-04, AC-08, AC-09)
+        G-->>C: fail, one plain-Ukrainian reason per product and field
+    else an address is reused or a published file is renamed (AC-11)
+        G-->>C: fail, naming the product and the address it conflicts with
+    else the full history cannot be read
+        G-->>C: fail closed, the address check could not run
+    end
+    Note over C,G: retry: none automatic, the next save starts a fresh run for its own commit
+    alt the run failed
+        C->>C: keep the previous deployment live
+        C->>X: write the reasons to the job summary
+        Note over C,X: persists the failure reasons per commit in the job summary, linked from the failure email (flow 2)
+        Note over C,G: dead-letter: the failed commit is never published, it waits until a later commit fixes it
+    end
+    Note over C,G: Postcondition: either every visible product passes and the new version renders, or the live site stays on its last complete version
+```
+
+### Flow 6: a saved change reaches an already shared link
+
+Runtime plus a CI check, asynchronous (starts after a deploy). Covers US-03 (AC-10) and quality goal 2. Caching rules are in §7.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as #lt;user#gt; social follower
+    participant UI as #lt;ui#gt; in-app browser page
+    participant S as #lt;service#gt; static hosting
+    participant O as #lt;data-store#gt; published site
+    participant K as #lt;client#gt; CI freshness check
+
+    Note over U,S: Precondition: the owner changed a product from in stock to sold out and the gate passed (flows 2, 5)
+    S->>O: deploy the new version with its commit id
+    Note over S,O: persists the new deployment, HTML revalidates on every request, hashed assets stay immutable
+    par freshness check in CI
+        K->>K: key the check by the pushed commit id
+        loop until the commit id matches or 15 min pass
+            K->>S: request the product page with caching bypassed
+            S->>O: read the current page
+            O-->>S: page with its commit id
+            S-->>K: page
+        end
+        Note over K,S: retry: repeated polling is the retry, bounded at 15 min
+        alt the commit id matches
+            K->>K: record the commit-to-live latency
+        else 15 min pass without a match
+            K->>K: fail the CI check with the measured delay (dead-letter)
+        end
+    and the follower opens the shared link
+        U->>UI: opens the link inside Instagram
+        alt the in-app browser holds an older copy
+            UI->>S: ask whether the copy is still current
+            S->>O: read the current page
+            O-->>S: new page
+            S-->>UI: newer page replaces the old copy
+        else no copy held
+            UI->>S: request the page
+            S->>O: read the current page
+            O-->>S: page
+            S-->>UI: current page
+        end
+        UI-->>U: product shown as sold out (AC-10)
+    end
+    Note over U,UI: if the in-app browser ignores revalidation, a version query on shared links is the fallback (§11)
+    Note over U,S: Postcondition: 10 minutes after the save, any fresh or revalidated open shows the new state
+```
+
+**Coverage.**
+
+| Spec item | Shown by |
+|---|---|
+| US-01 | Flows 3, 4 |
+| US-02 | Flow 1, flow 3 (message per state) |
+| US-03 | Flow 4 (share card), flow 6 |
+| US-04 | Flow 4 «sold out» branch, flow 1 |
+| US-05 | Flow 3 (visible / hidden split), flow 4 «no page» branch, flow 5 (hidden exempt) |
+| US-06 | Flow 3 «made to order» branch and embossing option, flow 4 |
+| US-07 | Flow 3 (title, description, canonical), flow 4 postcondition, flow 5 (address guard) |
+| US-08 | Flow 2 (email), flow 5 (reasons) |
+| AC-01 | Flow 3 «in stock», flow 4 «in stock» |
+| AC-02 | Flow 1 «phone with the Instagram app» |
+| AC-03 | Flow 5 «a publication rule is broken», flow 2 failure branch |
+| AC-04 | Flow 5 «a publication rule is broken» |
+| AC-05 | Flow 3 (hidden never leaves the content layer), flow 4 «no page» |
+| AC-06 | Flow 3 «sold out», flow 4 «sold out», flow 1 |
+| AC-07 | Flow 3 «made to order» and embossing option, flow 4 «made to order» |
+| AC-08 | Flow 5 «a publication rule is broken» |
+| AC-09 | Flow 5 «a publication rule is broken» |
+| AC-10 | Flow 6 |
+| AC-11 | Flow 3 (canonical at the permanent address), flow 4 postcondition, flow 5 «address reused or renamed» |
+| AC-12 | Flow 1 «no app, not signed in, or desktop» with the clipboard branches |
+| AC-13 | Flow 3 (empty details left out), flow 4 note |
+| AC-14 | Flow 3 (hidden split), flow 5 (hidden exempt, checked once made visible) |
+
+No acceptance criterion is non-runtime: every one is shown by a flow or a branch.
+
+**Notes for later stages (flagged, not decided here).**
+- Flows 1 and 2 were drawn by `design` with concrete participants (Instagram, GitHub, Cloudflare Pages) and without `###` headings. They are kept unchanged. Flows 3–6 use the generic vocabulary. Aligning the two styles is a manual edit if wanted.
+- Participants that §5 shows only as external systems: «static hosting» (Cloudflare Pages in the C4 view), «in-app browser page» (Instagram's in-app browser) and «CI job summary» (GitHub). No new container is implied.
+- Persist steps for `data-model`: there is no database. What gets written is files and records: one prebuilt page per visible product and locale, keyed by locale and address (flow 3). The failure reasons per commit go to the job summary (flow 5), and each deployment carries its commit id (flow 6). The address guard looks up past addresses in the repository history (flow 5). The content schema itself changes (§5 `schema.ts`, `content/site.json`), and that is the `data-model` input.
+- The publication gate has no automatic retry because its verdict is deterministic per commit. A failed history fetch therefore stops publication until the next save or a manual re-run (flow 5, ADR-0003 fail-closed). Worth a line in `tasks` if a fetch retry is wanted.
+- The CI freshness check gives up at 15 minutes (§7). That is above the 10-minute target in AC-10, so a 10–15-minute delay is recorded but does not fail CI (flow 6).
+
 ## 7. Deployment view
 
 Cloudflare Pages builds every push to the default branch and serves `out/` from its edge network. There are no replicas or servers to operate. GitHub Actions runs the CI check (lint, typecheck, tests, publication gate with the address guard, build, e2e, Lighthouse, freshness) on the same push, with a full-history checkout. The Cloudflare build runs the same gate and fetches full history itself if its clone is shallow. A failed Cloudflare build leaves the previous deployment live, which is the publication gate's fallback (ADR-0001).
