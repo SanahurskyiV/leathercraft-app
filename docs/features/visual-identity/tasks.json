@@ -16,7 +16,7 @@
         "src/lib/brand-tokens.test.ts"
       ],
       "file": "docs/features/visual-identity/tasks/brand-tokens.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T2",

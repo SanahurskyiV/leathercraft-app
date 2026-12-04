@@ -9,8 +9,8 @@ files_hint: ["src/app/globals.css", "src/lib/brand-tokens.test.ts"]
 owner: "developer"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T1 — Define the brand palette and role tokens, reset Tailwind's default palette, and guard them with contrast and raw-value tests

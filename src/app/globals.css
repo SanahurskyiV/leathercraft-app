@@ -1,14 +1,38 @@
 @import "tailwindcss";
 
-/* Design tokens. Placeholder values; the visual identity is set by /sdd:design-system. */
+/*
+ * Brand tokens (visual-identity, ADR-0003). The only colour and typeface vocabulary of the site.
+ * Palette: the brand's own colours plus the helper shades derived from them.
+ * Roles: what a colour does; components use only role tokens.
+ * Contrast of every pair in use is checked by src/lib/brand-tokens.test.ts (spec §6).
+ */
 @theme {
-  --color-background: oklch(0.985 0.004 75);
-  --color-foreground: oklch(0.22 0.02 50);
-  --color-muted: oklch(0.94 0.01 70);
-  --color-muted-foreground: oklch(0.5 0.02 55);
-  --color-primary: oklch(0.45 0.09 50);
-  --color-primary-foreground: oklch(0.98 0.005 75);
-  --color-border: oklch(0.88 0.015 65);
+  /* Tailwind's default palette is reset: off-brand colour utilities do not exist. */
+  --color-*: initial;
+
+  /* Brand palette */
+  --color-terracotta: #8c1f02;
+  --color-cream: #fff4c5;
+  --color-white: #ffffff;
+
+  /* Helper shades */
+  --color-terracotta-dark: #6e1801; /* hover only */
+  --color-brown-ink: #2b1a12; /* long text */
+  --color-brown-muted: #6b4e3d; /* muted text */
+  --color-brown-line: #9c7a66; /* button and label outlines */
+
+  /* Role tokens */
+  --color-background: var(--color-white);
+  --color-foreground: var(--color-brown-ink);
+  --color-primary: var(--color-terracotta);
+  --color-primary-foreground: var(--color-cream);
+  --color-primary-hover: var(--color-terracotta-dark);
+  --color-highlight: var(--color-cream);
+  --color-highlight-foreground: var(--color-brown-ink);
+  --color-muted: var(--color-cream);
+  --color-muted-foreground: var(--color-brown-muted);
+  --color-border: var(--color-brown-line);
+
   --radius-lg: 0.75rem;
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-serif: ui-serif, Georgia, "Times New Roman", serif;
@@ -18,4 +42,5 @@ body {
   background: var(--color-background);
   color: var(--color-foreground);
   font-family: var(--font-sans);
+  font-variant-numeric: lining-nums;
 }
