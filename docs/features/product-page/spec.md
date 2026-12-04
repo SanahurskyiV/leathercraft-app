@@ -53,9 +53,9 @@ Traceability:
 - On-site cart, payment, reservation or order records. The purchase happens in Instagram (idea brief §5).
 - Choosing a colour or variant on the site. Colours are listed for information, and the details are settled in Direct, which keeps the page a description rather than a configurator.
 - Catalog, category and home listings. That is roadmap step 3; this step links only to what already exists.
-- A full English translation, the delivery-terms page and most search work. Those are roadmap steps 4, 5 and 6; this step follows the existing language and page conventions. From step 6 it takes only what every page must have by convention: the product page's own title, description and a stable address. The sitemap, listings, language alternates and rich search-result data stay in step 6.
+- A full English translation, the delivery-terms page and most search work. Those are roadmap steps 4, 5 and 6; this step follows the existing language and page conventions. From step 6 it takes only what every page must have by convention: the product page's own title, description and a stable address. It also takes the share preview card (photo, name, price) that a product link shows when it is shared in Instagram, because sharing is a core goal (§1). The sitemap, listings, language alternates and rich search-result data stay in step 6. The English product page already exists in this step with English interface text; where the owner left an English field empty, it shows the Ukrainian text (§5 Product rules).
 - A "last updated" date on availability. The owner decided against it, so an old date doesn't put buyers off.
-- The editing screens themselves. That is roadmap step 7; this step defines what a product consists of and what must hold before it can be published. Step 7 inherits one obligation from this spec: the catalog editor should refuse to save a product that breaks the rules in AC-03, AC-04 and AC-08 and say why, so the owner sees the problem before publication.
+- The editing screens themselves. That is roadmap step 7; this step defines what a product consists of and what must hold before it can be published. Step 7 inherits one obligation from this spec: the catalog editor should refuse to save a visible product that breaks any publication rule in §5 Product rules and say why, so the owner sees the problem before publication.
 
 ## 4. User stories
 
@@ -111,6 +111,21 @@ The developer role from the glossary has no story here on purpose: the developer
 
 ## 5. Acceptance criteria
 
+### Product rules (apply to every AC below)
+
+- **Publication rules** (must hold for every product that is not hidden): a Ukrainian name, a Ukrainian description, a price that is a positive whole number of hryvnias, an availability, at least one photo, a category that exists, and, for made-to-order products, a lead time. Materials, dimensions, colours and all English fields are optional.
+- **Hidden products are exempt:** a hidden product may be incomplete and never stops a publication. It must meet every publication rule at the moment it stops being hidden.
+- **Publication:** every change the business owner saves is published automatically, with no further step by the owner. If any visible product breaks a publication rule, the whole publication stops and the live site stays on its last complete version. A product that was never published and breaks a rule simply stays off the site.
+- **Empty optional details** are left out of the page: no empty row, no placeholder.
+- **Dimensions** are a short free-text line written by the owner (for example «20 × 10 × 2 см»). **Colours** are a list of colour names, shown for information only.
+- **Lead time** is a whole number of days, at least 1, shown as «ready in about N days», and only on made-to-order products. A lead time on any other product is ignored.
+- **Photos:** the owner sets the order, and the first photo is the main one (used on the page first and in the share preview). When the owner leaves a photo description empty, the product name is used as its description.
+- **Category:** the product page shows its category's name as plain text. It becomes a link once category pages exist (roadmap step 3).
+- **Page address:** the owner sets it when creating the product and may correct it until the product is first published; from then on it never changes, it comes back unchanged if the product is hidden and shown again, and it is never given to another product.
+- **Language:** the product page exists in Ukrainian and English. On the English page the interface is English, and any empty English field shows the Ukrainian text instead.
+- **Ready Direct message:** written in the page's language and always names the product and links to its page. In stock: a request to buy. Made to order: an order request. Sold out: a question about a similar item. Whenever name embossing is offered and the product is not sold out, the message invites the visitor to add the initials they want.
+- **Sold-out page:** keeps the photos, description, materials, dimensions and colours, and leaves out the price, lead time, name-embossing note and gift-wrapping note.
+
 ### AC-01 (US-01) — happy path
 
 **Given** a published product in stock with three photos, a price, materials, dimensions and two colours
@@ -125,7 +140,7 @@ The developer role from the glossary has no story here on purpose: the developer
 
 ### AC-03 (US-08) — error
 
-**Given** the catalog contains a product without a Ukrainian name, or with a price that is not a positive whole number of hryvnias
+**Given** the catalog contains a visible product without a Ukrainian name or description, without an availability, or with a price that is not a positive whole number of hryvnias
 **When** the catalog is published
 **Then** the publication is stopped, the public product page keeps showing the last valid version, and the reason names the product and the field that is wrong, ready to be shown to the business owner (how it reaches the owner is §8)
 
@@ -145,7 +160,7 @@ The developer role from the glossary has no story here on purpose: the developer
 
 **Given** a published product whose availability is sold out
 **When** a visitor opens its product page
-**Then** the page still shows the product with the label «sold out», the buy action is replaced by «ask about a similar item», and that action opens Direct with a ready message naming the sold-out product
+**Then** the page still shows the product's photos, description and details with the label «sold out» and without a price, the buy action is replaced by «ask about a similar item», and that action opens Direct with a ready message naming the sold-out product
 
 ### AC-07 (US-06) — happy path
 
@@ -155,20 +170,20 @@ The developer role from the glossary has no story here on purpose: the developer
 
 ### AC-08 (US-06) — domain invariant
 
-**Given** the catalog contains a product marked made to order without a lead time
+**Given** the catalog contains a visible product marked made to order without a lead time
 **When** the catalog is published
 **Then** the publication is stopped, the live site stays on the previous complete version, and the reason says that a made-to-order product must state how many days it takes, ready to be shown to the business owner (how it reaches the owner is §8)
 
 ### AC-09 (US-08) — cross-context
 
-**Given** a product points to a category that no longer exists in the catalog
+**Given** a visible product points to a category that no longer exists in the catalog
 **When** the catalog is published
 **Then** the publication is stopped, the live site stays on the previous complete version, and the reason names the product that points to a missing category, ready to be shown to the business owner (how it reaches the owner is §8)
 
 ### AC-10 (US-03) — happy path
 
 **Given** a social follower has a shared link to a product that the business owner has just changed from in stock to sold out
-**When** the follower opens the link after that change has been published
+**When** the follower opens the link 10 minutes or more after the owner saved that change, including from inside Instagram
 **Then** the follower sees the product as sold out, not the old state
 
 ### AC-11 (US-07) — domain invariant
@@ -177,13 +192,31 @@ The developer role from the glossary has no story here on purpose: the developer
 **When** the business owner changes its name or price and the change is published
 **Then** the product keeps the same page address, so existing shared links and search results still open it, and the page's title and description name the product and the brand in the page's language
 
+### AC-12 (US-02) — error
+
+**Given** a visitor on a product page who is not signed in to Instagram or has no Instagram account
+**When** the visitor chooses the Direct handoff
+**Then** the page still shows the brand's Instagram profile name and lets the visitor copy the ready message in one action, so the visitor leaves with the product named and knows where to send it
+
+### AC-13 (US-01) — happy path
+
+**Given** a published in-stock product whose owner left materials, dimensions and colours empty
+**When** a visitor opens its product page
+**Then** the page shows no row, label or placeholder for those details, and everything else from AC-01 is shown as usual
+
+### AC-14 (US-05) — domain invariant
+
+**Given** the business owner keeps a hidden product with no price and no photos while preparing it
+**When** any other change is published
+**Then** the publication completes and the hidden product stays off the site; once the owner tries to make it visible while it still has no price or photos, the publication is stopped as in AC-03 and AC-04
+
 ## 6. Non-functional requirements
 
 | Aspect | Target | Measurement |
 |---|---|---|
 | Page speed — Largest Contentful Paint, mobile | ≤ 2.5 s | Lighthouse mobile run on the built product page in CI; real-user field data once indexed |
 | First-view page weight (HTML, styles, scripts, first photo) | ≤ 500 KB | Lighthouse transfer-size audit in CI |
-| Publication latency (owner change → visible on the site) | ≤ 5 min median, ≤ 10 min worst | Time from the owner's saved change landing in the catalog to the publication finishing, from the publication pipeline's records |
+| Publication latency (owner change → what a visitor sees) | ≤ 5 min median, ≤ 10 min worst, including copies kept by browsers and Instagram's in-app browser | Time from the owner's saved change to the live product page, opened fresh, showing it: publication pipeline records plus a check of the live page after each change |
 | Accessibility | Lighthouse accessibility score ≥ 95; every photo has alt text in the page's language | Lighthouse in CI + content-schema check |
 | On-page search basics (title, description, stable address, crawlable links, image alt text) | Lighthouse SEO score = 100 on the product page | Lighthouse in CI |
 | Site availability | ≥ 99.9% monthly | External uptime check on one product page |
@@ -211,6 +244,7 @@ The developer role from the glossary has no story here on purpose: the developer
 
 - [ ] How does the reason for a stopped publication (AC-03, AC-04, AC-08, AC-09) reach the business owner, so US-08 holds? Default now: the developer receives the failure notice and the owner sees nothing. — owner: developer, due: before `sdd:design product-page`
 - [ ] Can the Direct conversation open with the message already filled in, or does the visitor copy it in one tap and paste it? Default now: copy in one tap, then open Direct. — owner: developer, due: before `sdd:design product-page`
-- [ ] What does an English product page show when the owner left the English text empty? Default now: the Ukrainian text (existing fallback convention). — owner: developer, due: before `sdd:specify` of roadmap step 5 (English version)
+- [ ] Is showing Ukrainian text on English product pages acceptable for launch, or must English fields be filled before a product is shown in English? Default now: Ukrainian fallback (§5 Product rules). — owner: developer, due: before `sdd:specify` of roadmap step 5 (English version)
+- [ ] Is name embossing free or extra, and should the page say so? Default now: the page says only «name embossing available», with no price. — owner: developer (asks the business owner), due: before the real launch (roadmap step 10)
 - [ ] How is the demo preview kept out of search engines until the business owner agrees to launch? Default now: the preview tells search engines not to index it. — owner: developer, due: before roadmap step 8 (Live preview)
 - [ ] Does the business owner confirm the mixed assortment, lead time in days and per-product name embossing? Default now: as specified here. — owner: developer (asks the business owner), due: before the real launch (roadmap step 10)
