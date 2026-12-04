@@ -240,7 +240,7 @@
         ".github/workflows/ci.yml"
       ],
       "file": "docs/features/product-page/tasks/freshness-check.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T12",

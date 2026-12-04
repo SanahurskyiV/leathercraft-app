@@ -34,6 +34,16 @@ describe("CI workflow", () => {
   });
 });
 
+describe("freshness check (AC-10)", () => {
+  it("is the last step and runs only on pushes to main once the live site exists", () => {
+    const last = steps[steps.length - 1];
+    expect(last.run).toBe("npm run check:freshness");
+    expect(last.if).toContain("github.event_name == 'push'");
+    expect(last.if).toContain("github.ref == 'refs/heads/main'");
+    expect(last.if).toContain("vars.FRESHNESS_CHECK == 'on'");
+  });
+});
+
 describe("Lighthouse budgets (spec §6)", () => {
   const rc = JSON.parse(fs.readFileSync(path.join(root, "lighthouserc.json"), "utf8")) as {
     ci: {

@@ -9,8 +9,8 @@ files_hint: ["scripts/check-freshness.ts", "scripts/check-freshness.test.ts", ".
 owner: "developer"
 estimate: "S"
 context_budget: "S"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T11 — Poll the live product page after deploy and record commit-to-live latency
