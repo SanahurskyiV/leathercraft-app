@@ -63,6 +63,7 @@ Instagram to buy, and the business owner keeps that catalog current without the 
 - Locale-prefixed URLs with next-intl (`uk` default, `en`) → [`ADR-0004`](adr/0004-use-locale-prefixed-urls-with-next-intl.md)
 - D1 resolved: the assortment is a mix (in stock / made to order / sold out), still to be confirmed with the business owner → [`features/product-page/spec.md` §1](features/product-page/spec.md)
 - Skeleton plan (5 tasks) → [`features/_scaffold/tasks.json`](features/_scaffold/tasks.json)
+- Order: finish every page type (9 → 3 ∥ 4 → 5 ∥ 6) before the deploy (8), then owner editing (7); the owner sees the site locally meanwhile (2026-12-04) → [Execution path](#execution-path)
 
 ## Dependency graph
 
@@ -93,9 +94,17 @@ marked `(new)` are created by their step; the rest are real paths. Re-cut if the
 | Wave | Steps | Zone per step (why parallel-safe) | Unlocks |
 |:---:|---|---|---|
 | 1 | 1 | whole repo skeleton — done | 2, 4, 8, 9 |
-| 2 | 2 ∥ 8 ∥ 9 | 2: `src/lib/content/`, `src/features/catalog/`, `content/` · 8: Cloudflare Pages project settings (new), `public/_redirects` · 9: `src/app/globals.css`, `src/components/ui/` — disjoint | 3, 7 |
-| 3 | 3 ∥ 4 ∥ 7 | 3: `src/features/catalog/`, `src/app/[locale]/catalog/` (new) · 4: `src/app/[locale]/delivery/` (new) · 7: `public/admin/`, OAuth relay worker (new) — disjoint; 3 and 4 both append keys to `messages/uk.json` and a header nav link (append-only, merge-trivial) | 5, 6 |
-| 4 | 5 ∥ 6 | 5: `messages/en.json`, `en` content fields, `src/components/` language switcher · 6: `src/features/seo/`, `src/app/sitemap.ts` (new), `src/app/robots.ts` (new) — disjoint | 10 (after recon) |
+| 2 | 2 | product page — shipped 2026-12-04 | 3, 7 |
+| 3 | 9 | `src/app/globals.css`, `src/components/ui/`, shared layout in `src/components/` — first, so every later page is built in the final look rather than restyled | 3, 4 (look) |
+| 4 | 3 ∥ 4 | 3: `src/features/catalog/`, `src/app/[locale]/catalog/` (new) · 4: `src/app/[locale]/delivery/` (new) — disjoint; both append keys to `messages/uk.json` and a header nav link (append-only, merge-trivial) | 5, 6 |
+| 5 | 5 ∥ 6 | 5: `messages/en.json`, `en` content fields, `src/components/` language switcher · 6: `src/features/seo/`, `src/app/sitemap.ts` (new), `src/app/robots.ts` (new) — disjoint | 8 |
+| 6 | 8 | Cloudflare Pages project settings (new), `public/_redirects` — deploy once every page type exists | 7 |
+| 7 | 7 | `public/admin/`, OAuth relay worker (new) — needs the live origin from 8 | 10 (after recon) |
+
+Order decision (2026-12-04): the business owner lives with the developer and sees the site
+locally at any time, so the live preview (8) no longer has to come early. Every page type is
+finished first and deployed once; owner editing (7) follows the deploy because its OAuth relay
+needs a live origin.
 
 ## Shipped
 
