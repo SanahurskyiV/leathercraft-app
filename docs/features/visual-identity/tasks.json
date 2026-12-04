@@ -39,7 +39,7 @@
         "src/lib/brand-fonts.test.ts"
       ],
       "file": "docs/features/visual-identity/tasks/brand-fonts.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T3",

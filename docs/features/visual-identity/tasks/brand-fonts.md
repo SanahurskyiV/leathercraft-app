@@ -9,8 +9,8 @@ files_hint: ["src/app/fonts.ts", "src/app/fonts/", "src/app/globals.css", "src/l
 owner: "developer"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T2 — Self-host Cormorant Garamond and Montserrat through next/font/local with a font-file check

@@ -9,7 +9,7 @@
 | # | Task | Layer | Owner | Estimate | Blocked by | Status | Step |
 |---|---|---|---|---|---|---|---|
 | T1 | Brand palette and role tokens, contrast + raw-value tests | ui | developer | M | — | done | COMMIT |
-| T2 | Self-host the brand fonts with a font-file check | ui | developer | M | T1, T3 | todo | — |
+| T2 | Self-host the brand fonts with a font-file check | ui | developer | M | T1, T3 | done | COMMIT |
 | T3 | Fonts-plus-logo budget check | tests | developer | S | — | done | COMMIT |
 | T4 | BrandLogo with text fallback | ui | developer | S | T1 | done | COMMIT |
 | T5 | Site namespace, SiteHeader, SiteFooter | ui | developer | M | T1, T4 | todo | — |
