@@ -1,0 +1,50 @@
+{
+  "slug": "_scaffold",
+  "tasks": [
+    {
+      "id": "S1",
+      "title": "Create the Next.js 16 static-export project: package.json (npm, Node 26 via .nvmrc), TypeScript strict, next.config with output 'export', Tailwind 4 + globals.css tokens, the src/ layout from the architecture map, next-intl routing (uk default, en) with src/app/[locale]/layout.tsx + page.tsx placeholder home, not-found page, and public/_redirects sending / to /uk/",
+      "layer": "scaffold",
+      "deps": [],
+      "acs": [],
+      "dod": "`npm run build` succeeds and produces out/uk/index.html and out/en/index.html",
+      "files_hint": ["package.json", ".nvmrc", "tsconfig.json", "next.config.ts", "postcss.config.mjs", "src/app/globals.css", "src/app/[locale]/layout.tsx", "src/app/[locale]/page.tsx", "src/app/[locale]/not-found.tsx", "src/i18n/routing.ts", "src/i18n/request.ts", "messages/uk.json", "messages/en.json", "public/_redirects"]
+    },
+    {
+      "id": "S2",
+      "title": "Wire the test harness: Vitest for unit tests, Playwright e2e against the built out/ served locally, with a smoke test that both locale home pages render with lang attribute and hreflang alternates",
+      "layer": "scaffold",
+      "deps": ["S1"],
+      "acs": [],
+      "dod": "`npm test` runs green (empty suite allowed plus one sanity test); `npm run test:e2e` smoke test passes against the static build",
+      "files_hint": ["vitest.config.ts", "playwright.config.ts", "e2e/smoke.spec.ts", "src/lib/sanity.test.ts"]
+    },
+    {
+      "id": "S3",
+      "title": "Set up the content layer in place of DB migrations: zod schemas for Product and Category with { uk, en } localized fields, the typed reader in src/lib/content/, two demo products + one demo category in content/, the Sveltia CMS admin (public/admin/index.html + config.yml mirroring the schemas), and a schema test that validates all content files and checks config.yml drift",
+      "layer": "scaffold",
+      "deps": ["S1"],
+      "acs": [],
+      "dod": "content schema test passes on the demo content and fails on a deliberately broken fixture; out/admin/index.html is present after build",
+      "files_hint": ["src/lib/content/schema.ts", "src/lib/content/index.ts", "src/lib/content/schema.test.ts", "content/products/", "content/categories/", "public/images/products/", "public/admin/index.html", "public/admin/config.yml"]
+    },
+    {
+      "id": "S4",
+      "title": "Add lint/format tooling and the GitHub Actions CI workflow: ESLint (eslint-config-next) + Prettier + typecheck script, ci.yml running npm ci, lint, typecheck, test, build, e2e on push and pull_request",
+      "layer": "scaffold",
+      "deps": ["S2", "S3"],
+      "acs": [],
+      "dod": "`npm run lint` and `npm run typecheck` pass locally; ci.yml is valid YAML and its commands match package.json scripts",
+      "files_hint": ["eslint.config.mjs", ".prettierrc", ".github/workflows/ci.yml"]
+    },
+    {
+      "id": "S5",
+      "title": "Write CLAUDE.md from the architecture map conventions (layout, content access rule, i18n and SEO rules, commands, ADR pointers) and extend .gitignore for Next.js build output",
+      "layer": "scaffold",
+      "deps": ["S1"],
+      "acs": [],
+      "dod": "CLAUDE.md reflects every convention in docs/architecture-map.md; .gitignore covers .next/, out/, node_modules/, test reports",
+      "files_hint": ["CLAUDE.md", ".gitignore"]
+    }
+  ]
+}
