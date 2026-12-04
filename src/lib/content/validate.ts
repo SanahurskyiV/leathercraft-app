@@ -1,5 +1,6 @@
-import { isVisible, loadCategories, readRawCollection, type RawFile } from "./index";
-import { productBaseSchema, productSchema } from "./schema";
+import { isVisible, readRawCollection, type RawFile } from "./index";
+import { categorySchema, productBaseSchema, productSchema, siteSettingsSchema } from "./schema";
+import { readRawSiteSettings } from "./settings";
 
 // Publication rules → plain-Ukrainian reasons, one per product × field (spec §5, sad §8).
 // Every reason fails the publication; all of them are collected so the owner sees every
@@ -15,7 +16,15 @@ export type Reason = {
   message: string;
 };
 
-export type CatalogInput = { products: RawFile[]; categories: string[] };
+export type CatalogInput = {
+  products: RawFile[];
+  /** Slugs of the categories that exist (valid category files). */
+  categories: string[];
+  /** Category files to check field by field (review F4). */
+  categoryFiles?: RawFile[];
+  /** content/site.json: `null` = missing; omitted = not checked. */
+  site?: RawFile | null;
+};
 
 const MESSAGES: Record<string, string> = {
   title: "Потрібна назва українською.",
@@ -28,6 +37,20 @@ const MESSAGES: Record<string, string> = {
   slug: "Адреса має бути латиницею в нижньому регістрі, слова через дефіс.",
 };
 
+const SITE_MESSAGES: Record<string, string> = {
+  instagramHandle:
+    "Ім'я профілю Instagram має бути без @: лише латинські літери, цифри, крапка і підкреслення, до 30 символів.",
+  giftWrapping: "Потрібен текст про подарункове пакування українською.",
+  файл: "Файл налаштувань сайту content/site.json відсутній або пошкоджений.",
+};
+
+const CATEGORY_MESSAGES: Record<string, string> = {
+  title: "Потрібна назва категорії українською.",
+  description: "Опис категорії заповнений неправильно: потрібен український текст.",
+  order: "Порядок має бути цілим числом від 0.",
+  slug: MESSAGES.slug,
+};
+
 function messageFor(field: string): string {
   return MESSAGES[field] ?? `Поле «${field}» заповнене неправильно.`;
 }
@@ -37,9 +60,36 @@ function topField(issuePath: readonly PropertyKey[]): string {
 }
 
 /** Pure check over already-read files: what the publication gate and the tests call. */
-export function checkCatalog({ products, categories }: CatalogInput): Reason[] {
+export function checkCatalog({ products, categories, categoryFiles = [], site }: CatalogInput): Reason[] {
   const known = new Set(categories);
   const reasons: Reason[] = [];
+  const once = (product: string, field: string, message: string) => {
+    if (!reasons.some((r) => r.product === product && r.field === field)) reasons.push({ product, field, message });
+  };
+
+  if (site === null) once("site", "файл", SITE_MESSAGES["файл"]);
+  if (site) {
+    const parsed = siteSettingsSchema.safeParse(site.data);
+    if (!parsed.success) {
+      for (const issue of parsed.error.issues) {
+        const field = topField(issue.path);
+        once("site", field, SITE_MESSAGES[field] ?? `Поле «${field}» заповнене неправильно.`);
+      }
+    }
+  }
+
+  for (const { file, data } of categoryFiles) {
+    const product = `category:${file.replace(/\.json$/, "")}`;
+    const parsed = categorySchema.safeParse(data);
+    if (!parsed.success) {
+      for (const issue of parsed.error.issues) {
+        const field = topField(issue.path);
+        once(product, field, CATEGORY_MESSAGES[field] ?? `Поле «${field}» заповнене неправильно.`);
+      }
+    } else if (`${parsed.data.slug}.json` !== file) {
+      once(product, "slug", `Адреса «${parsed.data.slug}» має збігатися з назвою файлу «${file}».`);
+    }
+  }
 
   for (const { file, data } of products) {
     const product = file.replace(/\.json$/, "");
@@ -84,10 +134,17 @@ export function checkCatalog({ products, categories }: CatalogInput): Reason[] {
   return reasons.sort((a, b) => a.product.localeCompare(b.product) || a.field.localeCompare(b.field));
 }
 
-/** Checks the catalog on disk (content/**). */
+/** Checks the catalog on disk (content/**): products, category files and site settings. */
 export function validateCatalog(): Reason[] {
+  const categoryFiles = readRawCollection("categories");
+  const categories = categoryFiles.flatMap(({ file, data }) => {
+    const parsed = categorySchema.safeParse(data);
+    return parsed.success && `${parsed.data.slug}.json` === file ? [parsed.data.slug] : [];
+  });
   return checkCatalog({
     products: readRawCollection("products"),
-    categories: loadCategories().map((c) => c.slug),
+    categories,
+    categoryFiles,
+    site: readRawSiteSettings(),
   });
 }

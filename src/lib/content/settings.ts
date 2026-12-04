@@ -11,6 +11,17 @@ const SETTINGS_FILE = "site.json";
 
 export type LocalizedSiteSettings = { instagramHandle: string; giftWrapping: string };
 
+/** Raw JSON of content/site.json, or null when the file is missing (for the publication gate). */
+export function readRawSiteSettings(): { file: string; data: unknown } | null {
+  const full = path.join(CONTENT_DIR, SETTINGS_FILE);
+  if (!fs.existsSync(full)) return null;
+  try {
+    return { file: SETTINGS_FILE, data: JSON.parse(fs.readFileSync(full, "utf8")) as unknown };
+  } catch {
+    return { file: SETTINGS_FILE, data: undefined }; // not JSON: reported as a broken file
+  }
+}
+
 export function loadSiteSettings(): SiteSettings {
   const full = path.join(CONTENT_DIR, SETTINGS_FILE);
   if (!fs.existsSync(full)) throw new Error(`content/${SETTINGS_FILE} is missing`);

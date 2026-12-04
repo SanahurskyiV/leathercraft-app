@@ -18,6 +18,9 @@ const FIELD_NAMES: Record<string, string> = {
   leadTimeDays: "строк виготовлення",
   category: "категорія",
   slug: "адреса",
+  instagramHandle: "профіль Instagram",
+  giftWrapping: "подарункове пакування",
+  order: "порядок",
 };
 
 export type GateOptions = {

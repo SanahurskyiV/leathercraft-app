@@ -101,3 +101,50 @@ describe("publication rules → reasons", () => {
     expect(validateCatalog()).toEqual([]);
   });
 });
+
+describe("site settings and category files (review F4, US-08)", () => {
+  const site = (name: string) => ({ file: "site.json", data: fixture(name).data });
+
+  it("names a bad Instagram handle in content/site.json", () => {
+    const reasons = checkCatalog({ products: [], categories, site: site("site-bad-handle.json") });
+    expect(fields(reasons)).toEqual(["site:instagramHandle"]);
+    expect(reasons[0].message).toMatch(/Instagram/);
+  });
+
+  it("names a blank gift-wrapping note", () => {
+    const reasons = checkCatalog({
+      products: [],
+      categories,
+      site: { file: "site.json", data: { instagramHandle: "example_brand", giftWrapping: { uk: " " } } },
+    });
+    expect(fields(reasons)).toEqual(["site:giftWrapping"]);
+    expect(reasons[0].message).toMatch(/пакування/);
+  });
+
+  it("reports a missing site settings file", () => {
+    expect(fields(checkCatalog({ products: [], categories, site: null }))).toEqual(["site:файл"]);
+  });
+
+  it("accepts valid site settings", () => {
+    expect(checkCatalog({ products: [], categories, site: site("site-valid.json") })).toEqual([]);
+  });
+
+  it("names each wrong field of a broken category file, in Ukrainian", () => {
+    const reasons = checkCatalog({
+      products: [],
+      categories: [],
+      categoryFiles: [{ file: "belts.json", data: { slug: "belts", title: { en: "Belts" }, order: -1 } }],
+    });
+    expect(fields(reasons)).toEqual(["category:belts:order", "category:belts:title"]);
+    for (const r of reasons) expect(r.message).toMatch(/[а-яіїєґ]/i);
+  });
+
+  it("a product naming a broken category file also gets the missing-category reason", () => {
+    const reasons = checkCatalog({
+      products: [fixture("unknown-category.json")],
+      categories: [],
+      categoryFiles: [{ file: "belts.json", data: { slug: "belts", title: { en: "Belts" } } }],
+    });
+    expect(fields(reasons)).toEqual(["category:belts:title", "unknown-category:category"]);
+  });
+});
