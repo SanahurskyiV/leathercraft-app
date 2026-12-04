@@ -44,6 +44,9 @@ const SITE_MESSAGES: Record<string, string> = {
   файл: "Файл налаштувань сайту content/site.json відсутній або пошкоджений.",
 };
 
+const BROKEN_FILE =
+  "Файл пошкоджений: це не коректний JSON. Відкрийте його в редакторі каталогу і збережіть знову (або поверніть попередню версію).";
+
 const CATEGORY_MESSAGES: Record<string, string> = {
   title: "Потрібна назва категорії українською.",
   description: "Опис категорії заповнений неправильно: потрібен український текст.",
@@ -78,8 +81,12 @@ export function checkCatalog({ products, categories, categoryFiles = [], site }:
     }
   }
 
-  for (const { file, data } of categoryFiles) {
+  for (const { file, data, invalidJson } of categoryFiles) {
     const product = `category:${file.replace(/\.json$/, "")}`;
+    if (invalidJson) {
+      once(product, "файл", BROKEN_FILE);
+      continue;
+    }
     const parsed = categorySchema.safeParse(data);
     if (!parsed.success) {
       for (const issue of parsed.error.issues) {
@@ -91,8 +98,12 @@ export function checkCatalog({ products, categories, categoryFiles = [], site }:
     }
   }
 
-  for (const { file, data } of products) {
+  for (const { file, data, invalidJson } of products) {
     const product = file.replace(/\.json$/, "");
+    if (invalidJson) {
+      once(product, "файл", BROKEN_FILE);
+      continue;
+    }
     const seen = new Set<string>();
     const add = (field: string, message = messageFor(field)) => {
       if (seen.has(field)) return;

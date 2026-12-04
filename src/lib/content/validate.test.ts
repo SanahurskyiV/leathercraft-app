@@ -148,3 +148,15 @@ describe("site settings and category files (review F4, US-08)", () => {
     expect(fields(reasons)).toEqual(["category:belts:title", "unknown-category:category"]);
   });
 });
+
+describe("files that are not valid JSON (review R3)", () => {
+  it("names a broken product or category file in Ukrainian instead of throwing", () => {
+    const reasons = checkCatalog({
+      products: [{ file: "wallet.json", data: undefined, invalidJson: true }],
+      categories,
+      categoryFiles: [{ file: "belts.json", data: undefined, invalidJson: true }],
+    });
+    expect(fields(reasons)).toEqual(["category:belts:файл", "wallet:файл"]);
+    for (const r of reasons) expect(r.message).toMatch(/пошкоджен/);
+  });
+});

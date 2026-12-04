@@ -22,8 +22,20 @@ import {
 export { resolveLocalized } from "./localize";
 export { getSiteSettings, type LocalizedSiteSettings } from "./settings";
 
-/** One raw content file: its name and parsed JSON, before any schema is applied. */
-export type RawFile = { file: string; data: unknown };
+/**
+ * One raw content file: its name and parsed JSON, before any schema is applied. A file whose
+ * text is not JSON has `invalidJson: true` and no data, so the publication gate can name it.
+ */
+export type RawFile = { file: string; data: unknown; invalidJson?: true };
+
+/** Parses the text of one content file without throwing on a JSON syntax error. */
+export function parseRawFile(file: string, text: string): RawFile {
+  try {
+    return { file, data: JSON.parse(text) as unknown };
+  } catch {
+    return { file, data: undefined, invalidJson: true };
+  }
+}
 
 /** Raw JSON of every file in a content collection, sorted by file name. */
 export function readRawCollection(dir: string): RawFile[] {
@@ -33,7 +45,7 @@ export function readRawCollection(dir: string): RawFile[] {
     .readdirSync(full)
     .filter((f) => f.endsWith(".json"))
     .sort()
-    .map((file) => ({ file, data: JSON.parse(fs.readFileSync(path.join(full, file), "utf8")) as unknown }));
+    .map((file) => parseRawFile(file, fs.readFileSync(path.join(full, file), "utf8")));
 }
 
 function readCollection<T extends { slug: string }>(dir: string, parse: (data: unknown) => T): T[] {
