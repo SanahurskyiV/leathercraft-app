@@ -219,6 +219,119 @@ sequenceDiagram
 
 The `sequences` stage covers every remaining AC (AC-03, AC-06, AC-07, AC-08) as branches or explicit N/A.
 
+The flows below use the generic runtime vocabulary: `<service>` is the site build (the Next.js build plus its CI checks), `<data-store>` is the files the build reads (site settings, message files, brand tokens, font files), `<ui>` is the prebuilt page in the browser, `<external-system>` is Instagram and `<client>` is the developer. Nothing is written at page view, so these flows carry no persist step.
+
+### US-03 — Read product details comfortably (AC-06, AC-07 glyphs)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as #lt;user#gt; visitor
+    participant UI as #lt;ui#gt; prebuilt page
+    participant S as #lt;service#gt; site build
+    participant D as #lt;data-store#gt; site files
+
+    Note over S,D: Precondition: brand tokens and the prepared font files are committed
+    S->>D: read the colour pairs in use and the font files
+    D-->>S: token values, Latin and Cyrillic font files
+    alt a listed pair is below its contrast floor
+        S-->>S: fail the contrast test, no page is published
+    else a font file lacks a used letter or full-height figures
+        S-->>S: fail the font check, no page is published
+    else every pair and font passes
+        S->>UI: prebuild pages with lining figures set once on the body
+    end
+    U->>UI: reads name, price, dimensions, lead time, labels and buttons (SCR-01)
+    UI-->>U: long names wrap inside the layout, every letter incl. ї, є, ґ in the brand typeface
+    UI-->>U: numbers in full-height figures, text at least 4.5 to 1, outlines at least 3 to 1
+    Note over U,UI: Postcondition: no price or size can be misread, no glyph is substituted
+```
+
+### US-04 — Find the brand from any page (AC-03, AC-07 profile)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as #lt;user#gt; visitor
+    participant UI as #lt;ui#gt; prebuilt page
+    participant S as #lt;service#gt; site build
+    participant D as #lt;data-store#gt; site files
+    participant X as #lt;external-system#gt; Instagram
+
+    Note over S,D: Precondition: site settings hold the single Instagram profile, both message files hold the Site strings
+    S->>D: read site settings and the Site strings
+    D-->>S: Instagram profile, brand name, delivery note, home link label
+    alt settings or strings missing or invalid
+        S-->>S: fail the build, no page is published
+    else settings and strings valid
+        S->>UI: prebuild every page inside the same header and footer
+        Note over S,D: read-only at build time, nothing persisted
+    end
+    U->>UI: opens any page (SCR-01, SCR-02, SCR-03, SCR-04)
+    UI-->>U: header with logo and Instagram profile, footer with brand name, profile and delivery note
+    alt taps the logo
+        UI-->>U: home page (SCR-04)
+    else taps the Instagram profile in the header or the footer
+        UI->>X: open the one profile from site settings
+        X-->>U: brand profile (SCR-07)
+    end
+    Note over U,UI: Postcondition: the frame links only to pages that exist, every profile shown is the same one
+```
+
+### US-06 — Build later pages in the same look (AC-08)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Dev as #lt;client#gt; developer
+    participant S as #lt;service#gt; site build
+    participant D as #lt;data-store#gt; site files
+    participant UI as #lt;ui#gt; prebuilt page
+    actor U as #lt;user#gt; visitor
+
+    Note over Dev,S: Precondition: shared tokens, fonts and the site frame exist
+    Dev->>S: add a page under the locale layout
+    S->>D: read brand tokens, fonts and frame building blocks
+    D-->>S: role tokens, typeface tokens, header and footer
+    S->>S: search the source for raw colour or typeface values
+    alt raw colour or typeface found outside the allow-list
+        S-->>Dev: guard test fails, the page is not published
+    else only tokens and building blocks used
+        S->>UI: prebuild the page inside the shared frame
+        Note over S,D: read-only at build time, nothing persisted
+        S-->>Dev: build passes
+    end
+    U->>UI: opens the new page
+    UI-->>U: same header, footer, palette and typefaces as the product page
+    Note over Dev,UI: Postcondition: the new page writes no colour or typeface of its own
+```
+
+**AC coverage (sequences, 2026-12-04).**
+
+| Story / AC | Shown by |
+|---|---|
+| US-01 | Critical flow 1 |
+| US-02 | Critical flow 1 |
+| US-03 | Critical flow 1 (fallback branches), flow US-03 |
+| US-04 | Flow US-04 |
+| US-05 | Critical flow 2 |
+| US-06 | Flow US-06 |
+| AC-01 | Critical flow 1, happy path (frame, tokens and inline logo delivered with the page, fonts arrive) |
+| AC-02 | Critical flow 1, first render of header, photo, name and price. The first-screen geometry at 375 by 667 and 1280 by 800 is a layout property checked by e2e, not a separate runtime step |
+| AC-03 | Flow US-04, both branches (logo to home, profile to Instagram) and the postcondition (no link to a page that does not exist) |
+| AC-04 | Critical flow 1, `alt` fonts slow / fonts fail and `opt` logo not available |
+| AC-05 | Critical flow 2, both branches (site-wide and per-language not-found view) |
+| AC-06 | Flow US-03, `alt` contrast pair below its floor, and full-height figures in the happy path |
+| AC-07 | Flow US-03 (`alt` font file lacks a used letter, wrapping of long names) and flow US-04 (the one profile from site settings in header and footer). The Direct handoff reads the same setting (product-page SAD) |
+| AC-08 | Flow US-06, `alt` raw colour or typeface outside the allow-list |
+
+**Flags for later stages (not decided here).**
+
+- Critical flows 1 and 2 predate this stage and name concrete participants (Cloudflare Pages, Static site). They are left as drawn. The flows above use the repo's `#lt;role#gt;` participant convention.
+- No flow persists anything: every write in this feature is a committed file, so there is no entity, column or index for `data-model`.
+- Flow US-03 shows a font check for used letters and full-height figures as a build gate. It is the §11 `lnum` mitigation, so `plan-tests` / `tasks` must make it a real test, or this branch has nothing behind it.
+- Flow US-06's guard catches hard-coded colour and typeface values only. A page placed outside the locale layout would miss the frame without tripping it, so `plan-tests` should add an e2e assertion that every built page has the header and footer.
+
 ## 7. Deployment view
 
 <!-- N/A: reuses existing deployment unit, no infra change -->
