@@ -9,8 +9,8 @@ files_hint: ["src/app/[locale]/layout.tsx", "src/app/[locale]/not-found.tsx", "s
 owner: "developer"
 estimate: "S"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T6 — Wire the fonts and the site frame into the locale layout and restyle the home and per-language 404 pages

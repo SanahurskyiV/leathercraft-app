@@ -27,7 +27,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <main className="mx-auto flex max-w-3xl flex-col gap-4 px-4 py-24 text-center">
-      <h1 className="font-serif text-4xl">{t("heading")}</h1>
+      <h1 className="font-serif text-4xl font-semibold text-primary">{t("heading")}</h1>
       <p className="text-muted-foreground">{t("tagline")}</p>
     </main>
   );

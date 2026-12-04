@@ -118,7 +118,7 @@
         "src/app/[locale]/page.tsx"
       ],
       "file": "docs/features/visual-identity/tasks/locale-layout-frame.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T7",
