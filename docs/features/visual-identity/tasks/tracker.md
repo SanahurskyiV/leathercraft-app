@@ -20,6 +20,6 @@
 | T10 | e2e: first screen, delayed fonts, long names | tests | developer | M | T6, T8 | todo | — |
 | T11 | Lighthouse per-URL budgets + brand budget in CI | wiring | developer | S | T3, T7 | todo | — |
 | T12 | The owner's outlined wordmark (waits for spec §8 OQ 1) | ui | developer (asks the business owner) | S | T4 | todo | — |
-| T13 | Design canon update | docs | developer | S | T1, T5 | todo | — |
+| T13 | Design canon update | docs | developer | S | T1, T5 | done | COMMIT |
 
 **Total:** 13 tasks, ~6 person-days (S ≈ ½ day, M ≈ 1 day).

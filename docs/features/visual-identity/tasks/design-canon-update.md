@@ -9,8 +9,8 @@ files_hint: ["docs/design-system.md"]
 owner: "developer"
 estimate: "S"
 context_budget: "S"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T13 — Register the brand tokens, SiteHeader, SiteFooter and BrandLogo in the design canon
