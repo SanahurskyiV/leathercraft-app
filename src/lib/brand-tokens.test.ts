@@ -106,7 +106,12 @@ const RULES: [string, RegExp][] = [
     "arbitrary colour utility",
     // a hex/function/var value, or a bare word such as [red] or [tomato] (a named colour);
     // CSS-wide keywords and currentColor are not raw colours
-    /\b(?:bg|text|border(?:-[trblxyse])?|fill|stroke|ring|outline|decoration|shadow|accent|caret|from|via|to|divide|placeholder)-\[(?:#|rgb|hsl|oklch|color:|var\(|(?!(?:inherit|initial|unset|currentColor|transparent)\])[a-zA-Z]+\])/,
+    /\b(?:bg|text|border(?:-[trblxyse])?|fill|stroke|ring(?:-offset)?|outline|decoration|shadow|accent|caret|from|via|to|divide|placeholder)-\[(?:#|rgb|hsl|oklch|color:|var\(|(?!(?:inherit|initial|unset|currentColor|transparent)\])[a-zA-Z]+\])/,
+  ],
+  [
+    "colour variable shorthand",
+    // Tailwind 4's bg-(--x) / text-(color:--x): the same as bg-[var(--x)], which the rule above flags
+    /\b(?:bg|text|border(?:-[trblxyse])?|fill|stroke|ring(?:-offset)?|outline|decoration|shadow|accent|caret|from|via|to|divide|placeholder)-\((?:color:)?--/,
   ],
   [
     "arbitrary colour property",
@@ -153,6 +158,11 @@ describe("raw colour and typeface guard", () => {
       'className="border-[navy]"',
       'className="[color:red]"',
       'className="[background-color:papayawhip]"',
+      'className="bg-(--brand-red)"',
+      'className="text-(color:--x)"',
+      'className="border-t-(--line)"',
+      'className="ring-offset-[red]"',
+      'className="ring-offset-[#fff]"',
     ];
     for (const s of samples) expect(findRawValues("x.tsx", s), s).not.toHaveLength(0);
     expect(findRawValues("x.tsx", 'className="font-serif text-primary bg-highlight"')).toHaveLength(0);
@@ -165,6 +175,8 @@ describe("raw colour and typeface guard", () => {
       'className="[overflow-wrap:anywhere]"',
       'className="outline-[2px]"',
       'className="shadow-[0_1px_2px_var(--shadow)]"',
+      'className="ring-offset-[2px]"',
+      'className="w-(--sidebar-width)"',
     ])
       expect(findRawValues("x.tsx", ok), ok).toHaveLength(0);
   });
