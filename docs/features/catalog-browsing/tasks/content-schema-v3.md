@@ -9,8 +9,8 @@ files_hint: ["src/lib/content/schema.ts", "src/lib/content/schema.test.ts", "src
 owner: "developer"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T1 — Add dateAdded and the category photo to the content schema, CMS config and demo content

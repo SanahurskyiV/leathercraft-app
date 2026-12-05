@@ -43,11 +43,43 @@ const colorsSchema = z.preprocess(
   z.array(localizedSchema).default([]),
 );
 
+/**
+ * A plain calendar day, `YYYY-MM-DD`, no time or time zone (feature SAD §4 D). Only orders
+ * listings; never rendered. An impossible day (2026-02-30) fails the shape.
+ */
+export const dateSchema = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "date must be YYYY-MM-DD")
+  .refine((v) => {
+    const [y, m, d] = v.split("-").map(Number);
+    const date = new Date(Date.UTC(y, m - 1, d));
+    return date.getUTCFullYear() === y && date.getUTCMonth() === m - 1 && date.getUTCDate() === d;
+  }, "date must be a real calendar day");
+
+/** A category's own photo (feature ADR-0004): kept in its own folder so unpublished ones can be pruned. */
+export const categoryImageSchema = z.object({
+  /** Path under /images/categories/, e.g. "/images/categories/wallets.jpg". */
+  src: z.string().startsWith("/images/categories/"),
+  /** The photo description, separate from the category description. Blank = absent. */
+  alt: optionalLocalized,
+});
+
+function isBlankImage(value: unknown): boolean {
+  if (value === undefined || value === null) return true;
+  if (typeof value === "object" && !Array.isArray(value)) {
+    const src = (value as { src?: unknown }).src;
+    return src === undefined || src === null || (typeof src === "string" && src.trim() === "");
+  }
+  return false;
+}
+
 export const categorySchema = z.object({
   slug: slugSchema,
   title: localizedSchema,
   description: localizedSchema.optional(),
   order: z.number().int().nonnegative().default(0),
+  /** An emptied photo ({ src: "" }) reads as no photo. */
+  image: z.preprocess((v) => (isBlankImage(v) ? undefined : v), categoryImageSchema.optional()),
 });
 export type Category = z.infer<typeof categorySchema>;
 
@@ -82,6 +114,8 @@ export const productBaseSchema = z.object({
   leadTimeDays: blankToUndefined(z.number().int()),
   /** Name embossing offered. */
   embossing: blankToUndefined(z.boolean()),
+  /** Orders listings only, never shown (feature SAD §4 D). Absent = after the dated products. */
+  dateAdded: blankToUndefined(dateSchema),
 });
 export type ProductBase = z.infer<typeof productBaseSchema>;
 

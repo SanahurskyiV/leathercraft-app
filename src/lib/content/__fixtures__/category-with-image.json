@@ -1,0 +1,9 @@
+{
+  "slug": "belts",
+  "title": { "uk": "Ремені", "en": "Belts" },
+  "order": 5,
+  "image": {
+    "src": "/images/categories/belts.jpg",
+    "alt": { "uk": "Ремені на дерев'яному столі", "en": "Belts on a wooden table" }
+  }
+}

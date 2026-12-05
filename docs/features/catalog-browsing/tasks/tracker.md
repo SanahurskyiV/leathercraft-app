@@ -8,7 +8,7 @@
 
 | # | Task | Layer | Owner | Estimate | Blocked by | Status | Step |
 |---|---|---|---|---|---|---|---|
-| T1 | Add dateAdded and the category photo to the content schema, CMS config and demo content | domain | developer | M | — | todo | — |
+| T1 | Add dateAdded and the category photo to the content schema, CMS config and demo content | domain | developer | M | — | done | COMMIT |
 | T2 | Implement the pure listing order and published-category functions in the content layer | domain | developer | M | T1 | todo | — |
 | T3 | Stop the publication on a future date added and on a category photo outside its folder | domain | developer | S | T1 | todo | — |
 | T4 | Expose localized listings, published categories with their photo, and the home selection | app | developer | M | T2 | todo | — |
