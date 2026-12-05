@@ -9,8 +9,8 @@ files_hint: ["src/features/catalog/components/product-card.tsx", "src/features/c
 owner: "developer"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T7 — Build the product card and the listing grid with first-row eager photos

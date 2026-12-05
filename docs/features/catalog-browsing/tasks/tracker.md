@@ -14,7 +14,7 @@
 | T4 | Expose localized listings, published categories with their photo, and the home selection | app | developer | M | T2 | done | COMMIT |
 | T5 | Extend the git address guard to freeze category addresses at first publication | infra | developer | L | T2 | done | COMMIT |
 | T6 | Prune unpublished category photos from the build output and cache category photos briefly | infra | developer | S | T2 | done | COMMIT |
-| T7 | Build the product card and the listing grid with first-row eager photos | ui | developer | M | — | todo | — |
+| T7 | Build the product card and the listing grid with first-row eager photos | ui | developer | M | — | done | COMMIT |
 | T8 | Build the listing share-preview metadata and add the fixed brand photo | app | developer | S | T4 | todo | — |
 | T9 | Add the catalog page route with the category row, empty-catalog note and header link | ui | developer | M | T4, T7, T8 | todo | — |
 | T10 | Add the category page route generated only for published categories | ui | developer | M | T9 | todo | — |
