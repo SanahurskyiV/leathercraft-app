@@ -90,7 +90,7 @@ for (const size of SIZES) {
       });
     }
 
-    test("AC-01: white header and page, oxblood heading and price in the brand typefaces", async ({ page }) => {
+    test("AC-01: porcelain header and page, oxblood heading and price in the brand typefaces", async ({ page }) => {
       await page.goto("/ua/products/demo-bifold-wallet/");
       await page.evaluate(() => document.fonts.ready);
       const style = (sel: string, prop: string) =>
@@ -98,9 +98,10 @@ for (const size of SIZES) {
           .locator(sel)
           .first()
           .evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), prop);
-      expect(await style("header", "background-color")).toBe("rgb(255, 255, 255)");
+      // the porcelain page colour at 95 % behind a blur; Chromium reports it in oklab
+      expect(await style("header", "background-color")).toMatch(/^oklab\(0\.97\d* .* \/ 0\.95\)$/);
       expect(await style("header", "color")).toBe("rgb(42, 31, 24)");
-      expect(await style("body", "background-color")).toBe("rgb(255, 255, 255)");
+      expect(await style("body", "background-color")).toBe("rgb(247, 245, 242)");
       expect(await style("main h1", "color")).toBe("rgb(107, 30, 26)");
       expect(await style('[data-testid="price"]', "color")).toBe("rgb(107, 30, 26)");
       expect(await style("main h1", "font-family")).toMatch(/^["']?pundykDisplay/i);

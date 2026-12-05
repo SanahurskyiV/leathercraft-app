@@ -4,9 +4,9 @@ import { Badge, type BadgeVariant } from "@/components/ui/badge";
 import type { LocalizedProduct } from "@/lib/content";
 import type { Availability } from "@/lib/content/schema";
 
-// Product card (spec §5 Product card): the main photo (portrait 4:5 on a sand plate, the
-// availability label on its corner), the name in the heading face, the price in hryvnias (none when sold
-// out); the whole card opens the product page. Presentational:
+// Product card (spec §5 Product card): the main photo (portrait 4:5 on a white plate, the
+// availability label on its corner), the name in small spaced capitals and the price in hryvnias
+// (none when sold out), centred below in the gallery-shop layout; the whole card opens the product page. Presentational:
 // strings and the locale-aware Link come in as props, so it renders in tests without next-intl.
 // The date added is never rendered, and nothing here counts products (sad §8).
 
@@ -42,9 +42,9 @@ export function ProductCard({ product, labels, Link, eager = false, priority = f
   return (
     <Link
       href={`/products/${product.slug}/`}
-      className="group flex h-full flex-col gap-4 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+      className="group flex h-full flex-col bg-surface focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
     >
-      <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-muted">
+      <div className="relative aspect-[4/5] overflow-hidden bg-surface">
         {main && (
           <ExportedImage
             src={main.src}
@@ -61,11 +61,11 @@ export function ProductCard({ product, labels, Link, eager = false, priority = f
           {labels.availability[product.availability]}
         </Badge>
       </div>
-      <div className="flex flex-col gap-1">
-        <h3 className="font-serif text-lg leading-snug font-medium break-words group-hover:text-accent">
+      <div className="flex flex-col items-center gap-1.5 px-3 pt-4 pb-5 text-center">
+        <h3 className="text-xs leading-snug font-medium tracking-[0.12em] break-words uppercase group-hover:text-accent">
           {product.title}
         </h3>
-        {!soldOut && <span className="text-sm text-muted-foreground">{labels.price(product.price)}</span>}
+        {!soldOut && <span className="text-sm text-accent">{labels.price(product.price)}</span>}
       </div>
     </Link>
   );

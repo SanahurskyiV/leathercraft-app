@@ -43,11 +43,13 @@ export function contrast(a: string, b: string): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-// Exactly the pairs in use, as role tokens: [foreground, background, floor]. White is the page,
+// Exactly the pairs in use, as role tokens: [foreground, background, floor]. Porcelain is the page, white the card plates,
 // sand the photo plates; oxblood is the button, the footer and the Direct strip (owner's revision
 // of 2026-12-05).
 const PAIRS: [string, string, number][] = [
-  ["foreground", "background", 4.5], // ink text on white
+  ["foreground", "background", 4.5], // ink text on the porcelain page
+  ["foreground", "surface", 4.5], // ink card names on the white plates
+  ["accent", "surface", 4.5], // oxblood prices on the white plates
   ["foreground", "highlight", 4.5], // ink text on linen
   ["muted-foreground", "background", 4.5], // secondary text on white
   ["muted-foreground", "highlight", 4.5], // secondary text on linen
@@ -67,6 +69,7 @@ describe("brand palette and role tokens", () => {
 
   it("holds the brand palette of direction B exactly", () => {
     expect(tokens.get("color-white")?.toUpperCase()).toBe("#FFFFFF");
+    expect(tokens.get("color-porcelain")?.toUpperCase()).toBe("#F7F5F2");
     expect(tokens.get("color-linen")?.toUpperCase()).toBe("#EFE7DC");
     expect(tokens.get("color-sand")?.toUpperCase()).toBe("#D9C7B0");
     expect(tokens.get("color-oxblood")?.toUpperCase()).toBe("#6B1E1A");
@@ -83,7 +86,8 @@ describe("brand palette and role tokens", () => {
 
   it("points the colour roles at the palette", () => {
     const role = (n: string) => tokens.get(`color-${n}`);
-    expect(role("background")).toBe("var(--color-white)");
+    expect(role("background")).toBe("var(--color-porcelain)");
+    expect(role("surface")).toBe("var(--color-white)");
     expect(role("foreground")).toBe("var(--color-ink)");
     expect(role("primary")).toBe("var(--color-oxblood)");
     expect(role("primary-foreground")).toBe("var(--color-white)");

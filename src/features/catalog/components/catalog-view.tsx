@@ -32,8 +32,8 @@ export function CatalogView({
   empty,
 }: CatalogViewProps) {
   return (
-    <main className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-12 md:gap-10 md:px-8 md:py-20">
-      <div className="flex flex-col gap-4 border-b border-divider pb-8">
+    <main className="mx-auto flex max-w-6xl flex-col gap-8 px-3 py-12 md:gap-12 md:px-8 md:py-20">
+      <div className="flex flex-col items-center gap-4 px-2 text-center">
         <h1 className="font-serif text-4xl font-medium tracking-tight break-words text-accent md:text-6xl">
           {heading}
         </h1>
@@ -42,7 +42,9 @@ export function CatalogView({
         )}
       </div>
       {categories.length > 0 && (
-        <CategoryRow categories={categories} current={currentCategory} Link={Link} label={categoriesLabel} />
+        <div className="flex justify-center px-2">
+          <CategoryRow categories={categories} current={currentCategory} Link={Link} label={categoriesLabel} />
+        </div>
       )}
       {products.length > 0 ? (
         <ProductGrid products={products} labels={labels} Link={Link} />

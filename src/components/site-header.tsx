@@ -46,14 +46,17 @@ export function SiteHeader({
 }: SiteHeaderProps) {
   const Home = HomeLink ?? "a";
   return (
-    <header className="flex h-16 flex-nowrap items-center justify-between gap-2 border-b border-divider bg-background px-4 text-foreground sm:px-5 md:px-8">
-      <Home href={homeHref} className={`inline-flex min-h-11 items-center rounded-sm ${FOCUS}`}>
+    <header className="sticky top-0 z-20 grid h-16 grid-cols-[1fr_auto_1fr] flex-nowrap items-center border-b border-divider bg-background/95 px-3 text-foreground backdrop-blur sm:px-5 md:px-8">
+      {/* Three zones after the gallery-shop layout the owner chose: the catalog on the left, the
+          logo in the middle, Instagram and the language switch on the right. The logo comes first
+          in the DOM (and in the tab order); `order` places it in the middle. */}
+      <Home href={homeHref} className={`order-2 inline-flex min-h-11 items-center justify-center rounded-sm ${FOCUS}`}>
         <BrandLogo name={brandName} />
       </Home>
-      <nav className="flex shrink-0 flex-nowrap items-center">
-        <Home href={catalogHref} className={`${LINK} ${FOCUS}`}>
-          {catalogLabel}
-        </Home>
+      <Home href={catalogHref} className={`order-1 justify-self-start ${LINK} ${FOCUS}`}>
+        {catalogLabel}
+      </Home>
+      <nav className="order-3 flex shrink-0 flex-nowrap items-center justify-self-end">
         <a
           href={profileUrl(instagramHandle)}
           aria-label={`${profileLabel} @${instagramHandle}`}

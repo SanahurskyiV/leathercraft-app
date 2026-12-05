@@ -59,6 +59,7 @@ describe("HomeView", () => {
     intro: ["Шкіряні аксесуари ручної роботи.", "Тиснення імені й безкоштовне подарункове пакування."],
     ctaLabel: "Каталог",
     photo: { src: "/images/brand/hero.jpg", alt: "Сумка й гаманець" },
+    band: { src: "/images/brand/brand.jpg", alt: "Майстерня" },
     categoriesHeading: "Категорії",
     categories,
     steps: {
@@ -87,13 +88,13 @@ describe("HomeView", () => {
     expect(html).toContain("Нові й доступні");
     expect(links(html)).toEqual([
       "/ua/catalog/",
+      "/ua/products/a/",
+      "/ua/products/b/",
+      "/ua/catalog/",
       "/ua/catalog/wallets/",
       "/ua/catalog/card-holders/",
       "/ua/catalog/belts/",
       "https://ig.me/m/brand",
-      "/ua/products/a/",
-      "/ua/products/b/",
-      "/ua/catalog/",
     ]);
   });
 
@@ -103,11 +104,11 @@ describe("HomeView", () => {
     expect(html).not.toContain('id="home-selection"');
     expect(links(html)).toEqual([
       "/ua/catalog/",
+      "/ua/catalog/",
       "/ua/catalog/wallets/",
       "/ua/catalog/card-holders/",
       "/ua/catalog/belts/",
       "https://ig.me/m/brand",
-      "/ua/catalog/",
     ]);
   });
 

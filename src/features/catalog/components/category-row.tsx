@@ -19,7 +19,7 @@ const BASE =
 export function CategoryRow({ categories, current, Link, label }: CategoryRowProps) {
   return (
     <nav aria-label={label}>
-      <ul className="flex flex-wrap gap-2">
+      <ul className="flex flex-wrap justify-center gap-2">
         {categories.map((c) => {
           const active = c.slug === current;
           return (

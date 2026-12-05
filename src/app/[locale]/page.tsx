@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getCardLabels, HomeView } from "@/features/catalog";
-import { homeMetadata } from "@/features/seo";
+import { BRAND_PHOTO, homeMetadata } from "@/features/seo";
 import { ListingLink } from "@/components/listing-link";
 import { routeLocale } from "@/i18n/route-locale";
 import { getHomeSelection, getPublishedCategories, getSiteSettings } from "@/lib/content";
@@ -27,6 +27,7 @@ export default async function HomePage({ params }: Params) {
   const locale = routeLocale((await params).locale);
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "Home" });
+  const tm = await getTranslations({ locale, namespace: "Listing.meta" });
   const { instagramHandle } = getSiteSettings(locale);
 
   return (
@@ -36,6 +37,7 @@ export default async function HomePage({ params }: Params) {
       intro={[t("intro1"), t("intro2")]}
       ctaLabel={t("heroCta")}
       photo={{ src: HERO_PHOTO, alt: t("photoAlt") }}
+      band={{ src: BRAND_PHOTO, alt: tm("brandPhotoAlt") }}
       categoriesHeading={t("categories")}
       categories={getPublishedCategories(locale)}
       steps={{

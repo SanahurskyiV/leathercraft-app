@@ -4,13 +4,13 @@ import { CategoryTiles, type CategoryTilesProps } from "./category-tiles";
 import type { CardLabels, LinkComponent } from "./product-card";
 import { ProductGrid, type ProductGridProps } from "./product-grid";
 
-// The home page body (catalog-browsing spec §5 Home page; warm-sand spec §5). Layout after the
-// Aveon reference the owner chose: a quiet white rail with the introduction and the catalog button,
-// all in the oxblood and at a readable size (the owner's revision of 2026-12-05: fewer details, one
-// colour), beside one large studio photo carrying the headline. Below: a tile per published category, how ordering works in three numbered steps, the
-// oxblood Direct strip, and up to eight available products with a link to the whole catalog. When
-// no product is available the selection — heading included — is left out (AC-13). The hero photo
-// is the page's priority photo (the LCP element); everything below loads lazily.
+// The home page body (catalog-browsing spec §5 Home page; warm-sand spec §5), in the gallery-shop
+// layout the owner chose on 2026-12-05: a full-width photo with the headline, the introduction and
+// the catalog link centred over it; then up to eight available products on white plates, a
+// full-width brand photo carrying the second line of the introduction, a tile per published
+// category, how ordering works in three numbered steps and the oxblood Direct strip. When no
+// product is available the selection — heading included — is left out (AC-13). The hero photo is
+// the page's priority photo (the LCP element); everything below loads lazily.
 
 export type HomeViewProps = {
   heading: string;
@@ -19,6 +19,8 @@ export type HomeViewProps = {
   intro: string[];
   ctaLabel: string;
   photo: { src: string; alt: string };
+  /** The full-width brand photo between the selection and the categories. */
+  band: { src: string; alt: string };
   categoriesHeading: string;
   categories: CategoryTilesProps["categories"];
   steps: { heading: string; items: { title: string; text: string }[] };
@@ -30,8 +32,9 @@ export type HomeViewProps = {
   catalogLinkLabel: string;
 };
 
-const H2 = "font-serif text-3xl font-medium tracking-tight text-accent md:text-4xl";
+const H2 = "text-center font-serif text-3xl font-medium tracking-tight text-accent md:text-5xl";
 const LABEL = "text-[0.6875rem] font-medium tracking-[0.16em] uppercase";
+const SECTION = "mx-auto flex w-full max-w-6xl flex-col gap-10 px-5 md:gap-14 md:px-8";
 
 function Arrow() {
   return <span aria-hidden="true">→</span>;
@@ -43,6 +46,7 @@ export function HomeView({
   intro,
   ctaLabel,
   photo,
+  band,
   categoriesHeading,
   categories,
   steps,
@@ -55,71 +59,95 @@ export function HomeView({
 }: HomeViewProps) {
   const [lead, ...rest] = intro;
   return (
-    <main className="flex flex-col">
-      <section className="grid border-b border-divider md:min-h-[calc(100svh-4rem)] md:grid-cols-[minmax(20rem,28rem)_1fr]">
-        <div className="relative aspect-[4/5] overflow-hidden bg-muted sm:aspect-[4/3] md:order-2 md:aspect-auto">
-          <ExportedImage
-            src={photo.src}
-            alt={photo.alt}
-            width={2000}
-            height={1116}
-            priority
-            fetchPriority="high"
-            sizes="(min-width: 768px) 75vw, 100vw"
-            className="absolute inset-0 h-full w-full object-cover object-[80%_50%]"
-          />
-          <div className="absolute inset-0 bg-linear-to-t from-foreground/80 via-foreground/10 to-transparent" />
-          <h1 className="absolute inset-x-0 bottom-0 p-5 font-serif text-5xl leading-[1.02] font-medium tracking-tight text-primary-foreground sm:text-6xl md:p-10 lg:text-7xl">
+    <main className="flex flex-col gap-20 md:gap-32">
+      <section className="relative h-[calc(100svh-4rem)] min-h-[34rem] overflow-hidden bg-muted">
+        <ExportedImage
+          src={photo.src}
+          alt={photo.alt}
+          width={2000}
+          height={1116}
+          priority
+          fetchPriority="high"
+          sizes="100vw"
+          className="absolute inset-0 h-full w-full object-cover object-[70%_50%]"
+        />
+        <div className="absolute inset-0 bg-linear-to-t from-foreground/75 via-foreground/20 to-foreground/10" />
+        <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-5 px-5 pb-14 text-center text-primary-foreground md:pb-20">
+          <h1 className="font-serif text-5xl leading-[1.02] font-medium tracking-tight sm:text-6xl lg:text-8xl">
             <span className="block">{heading}</span>{" "}
             <span className="block font-serif-italic font-normal italic">{headingAccent}</span>
           </h1>
-        </div>
-
-        <div className="flex flex-col justify-center gap-8 px-5 py-12 text-accent md:order-1 md:border-r md:border-divider md:px-10 md:py-16">
-          <p className="font-serif text-3xl leading-snug tracking-tight md:text-4xl">{lead}</p>
-          {rest.map((line) => (
-            <p key={line} className="text-lg leading-relaxed">
-              {line}
-            </p>
-          ))}
-          <p>
-            <Link href="/catalog/" className={buttonClasses("default")}>
-              {ctaLabel} <Arrow />
-            </Link>
-          </p>
+          <p className={`max-w-md ${LABEL}`}>{lead}</p>
+          <Link
+            href="/catalog/"
+            className="inline-flex min-h-11 items-center gap-2 text-xs font-medium tracking-[0.16em] uppercase underline underline-offset-8 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"
+          >
+            {ctaLabel} <Arrow />
+          </Link>
         </div>
       </section>
 
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-20 px-5 py-16 md:gap-28 md:px-8 md:py-24">
-        {categories.length > 0 && (
-          <section aria-labelledby="home-categories" className="flex flex-col gap-8">
-            <h2 id="home-categories" className={`${H2} border-b border-divider pb-4`}>
-              {categoriesHeading}
-            </h2>
-            <CategoryTiles categories={categories} Link={Link} priority={false} />
-          </section>
-        )}
-
-        <section aria-labelledby="home-steps" className="flex flex-col gap-8">
-          <h2 id="home-steps" className={`${H2} border-b border-divider pb-4`}>
-            {steps.heading}
+      {selection.length > 0 && (
+        <section aria-labelledby="home-selection" className={SECTION}>
+          <h2 id="home-selection" className={H2}>
+            {selectionHeading}
           </h2>
-          {/* The step numbers are CSS counters, not text: a listing shows no digits but prices. */}
-          <ol className="grid gap-8 [counter-reset:step] md:grid-cols-3 md:gap-10">
-            {steps.items.map((step) => (
-              <li
-                key={step.title}
-                className="flex gap-4 [counter-increment:step] before:flex before:size-8 before:shrink-0 before:items-center before:justify-center before:rounded-full before:border before:border-border before:text-xs before:font-medium before:content-[counter(step)]"
-              >
-                <div className="flex flex-col gap-1">
-                  <p className="font-medium">{step.title}</p>
-                  <p className="text-sm leading-relaxed text-muted-foreground">{step.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <ProductGrid products={selection} labels={labels} Link={Link} eagerCount={0} priority={false} />
         </section>
-      </div>
+      )}
+      <p className="-mt-10 text-center md:-mt-20">
+        <Link href="/catalog/" className={buttonClasses("outline")}>
+          {catalogLinkLabel} <Arrow />
+        </Link>
+      </p>
+
+      <section className="relative flex min-h-[26rem] items-center justify-center overflow-hidden bg-muted md:min-h-[36rem]">
+        <ExportedImage
+          src={band.src}
+          alt={band.alt}
+          width={1200}
+          height={800}
+          sizes="100vw"
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-foreground/45" />
+        {rest.map((line) => (
+          <p
+            key={line}
+            className="relative max-w-3xl px-6 text-center font-serif text-2xl leading-snug text-primary-foreground md:text-4xl"
+          >
+            {line}
+          </p>
+        ))}
+      </section>
+
+      {categories.length > 0 && (
+        <section aria-labelledby="home-categories" className={SECTION}>
+          <h2 id="home-categories" className={H2}>
+            {categoriesHeading}
+          </h2>
+          <CategoryTiles categories={categories} Link={Link} priority={false} />
+        </section>
+      )}
+
+      <section aria-labelledby="home-steps" className={SECTION}>
+        <h2 id="home-steps" className={H2}>
+          {steps.heading}
+        </h2>
+        {/* The step numbers are CSS counters, not text: a listing shows no digits but prices. */}
+        <ol className="grid gap-10 text-center [counter-reset:step] md:grid-cols-3">
+          {steps.items.map((step) => (
+            <li
+              key={step.title}
+              className="flex flex-col items-center gap-3 [counter-increment:step] before:font-serif before:text-4xl before:text-accent before:content-[counter(step)]"
+            >
+              <p className={`${LABEL} text-foreground`}>{step.title}</p>
+              <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
 
       <a
         href={direct.href}
@@ -135,22 +163,6 @@ export function HomeView({
           </span>
         </span>
       </a>
-
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-5 py-16 md:px-8 md:py-24">
-        {selection.length > 0 && (
-          <section aria-labelledby="home-selection" className="flex flex-col gap-8">
-            <h2 id="home-selection" className={`${H2} border-b border-divider pb-4`}>
-              {selectionHeading}
-            </h2>
-            <ProductGrid products={selection} labels={labels} Link={Link} eagerCount={0} priority={false} />
-          </section>
-        )}
-        <p>
-          <Link href="/catalog/" className={buttonClasses("outline")}>
-            {catalogLinkLabel} <Arrow />
-          </Link>
-        </p>
-      </div>
     </main>
   );
 }

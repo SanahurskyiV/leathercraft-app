@@ -26,7 +26,9 @@ describe("SiteHeader", () => {
 
   it("is a light bar of fixed height with a hairline below that stays on one line", () => {
     const header = /<header[^>]*class="([^"]*)"/.exec(html)?.[1].split(" ") ?? [];
-    expect(header).toEqual(expect.arrayContaining(["bg-background", "text-foreground", "border-b", "border-divider"]));
+    expect(header).toEqual(
+      expect.arrayContaining(["bg-background/95", "text-foreground", "border-b", "border-divider"]),
+    );
     expect(html).toMatch(/class="[^"]*\bh-16\b[^"]*\bflex-nowrap\b/);
   });
 
