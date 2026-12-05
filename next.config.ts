@@ -28,7 +28,7 @@ const nextConfig: NextConfig = {
     // generates WebP variants at build time instead.
     loader: "custom",
     imageSizes: [64, 128, 256, 384],
-    deviceSizes: [640, 828, 1080, 1200, 1920],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
   },
   transpilePackages: ["next-image-export-optimizer"],
   env: {
