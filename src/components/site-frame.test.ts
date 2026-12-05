@@ -15,8 +15,8 @@ describe("SiteHeader", () => {
   const html = renderToStaticMarkup(
     createElement(SiteHeader, {
       brandName: "Pundyk Leathercraft",
-      homeHref: "/uk/",
-      catalogHref: "/uk/catalog/",
+      homeHref: "/ua/",
+      catalogHref: "/ua/catalog/",
       catalogLabel: "Каталог",
       instagramHandle: HANDLE,
       instagramLabel: "Instagram",
@@ -31,10 +31,17 @@ describe("SiteHeader", () => {
   });
 
   it("links the logo to the home page, then the catalog and the brand's single Instagram profile, nothing else", () => {
-    expect(links(html)).toEqual(["/uk/", "/uk/catalog/", PROFILE]);
-    expect(html).toMatch(/<a\b[^>]*href="\/uk\/catalog\/"[^>]*>Каталог<\/a>/);
-    expect(html).toMatch(/<a\b[^>]*href="\/uk\/"[^>]*>\s*<span data-brand-logo/);
+    expect(links(html)).toEqual(["/ua/", "/ua/catalog/", PROFILE]);
+    expect(html).toMatch(/<a\b[^>]*href="\/ua\/catalog\/"[^>]*>Каталог<\/a>/);
+    expect(html).toMatch(/<a\b[^>]*href="\/ua\/"[^>]*>\s*<span data-brand-logo/);
     expect(html).toContain("Pundyk Leathercraft");
+  });
+
+  it("names the profile link for screen readers and shows the Instagram glyph instead of the word below 640 px", () => {
+    expect(html).toMatch(
+      /<a\b[^>]*aria-label="Наш профіль в Instagram: @test\.handle_1"[^>]*>\s*<span class="hidden sm:inline">Instagram<\/span>/,
+    );
+    expect(html).toMatch(/<svg data-instagram-glyph=""[^>]*aria-hidden="true"[^>]*class="size-5 sm:hidden"/);
   });
 
   it("gives every link a touch target of at least 44 px", () => {
@@ -62,7 +69,7 @@ describe("SiteHeader", () => {
 
 describe("SiteFooter", () => {
   const blocks = [
-    { lang: "uk", delivery: "Доставка лише по Україні.", home: { href: "/uk/", label: "На головну" } },
+    { lang: "uk", delivery: "Доставка лише по Україні.", home: { href: "/ua/", label: "На головну" } },
     {
       lang: "en",
       delivery: "We deliver within Ukraine only; no international shipping.",
@@ -82,7 +89,7 @@ describe("SiteFooter", () => {
     expect(/<footer[^>]*class="([^"]*)"/.exec(html)?.[1]).toMatch(/\bbg-primary\b.*\btext-primary-foreground\b/);
     expect(html).toContain("Pundyk Leathercraft");
     expect(html).toContain(`@${HANDLE}`);
-    expect(links(html)).toEqual([PROFILE, "/uk/", "/en/"]);
+    expect(links(html)).toEqual([PROFILE, "/ua/", "/en/"]);
     expect(html).toMatch(/<p lang="uk"[^>]*>Доставка лише по Україні\.<\/p>/);
     expect(html).toMatch(/<p lang="en"[^>]*>We deliver within Ukraine only; no international shipping\.<\/p>/);
   });

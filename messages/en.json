@@ -9,7 +9,10 @@
     "profile": "Our Instagram profile:",
     "home": "Back to home",
     "delivery": "We deliver within Ukraine only; no international shipping.",
-    "catalog": "Catalog"
+    "catalog": "Catalog",
+    "language": "Site language",
+    "languageShort": { "uk": "UA", "en": "EN" },
+    "languageName": { "uk": "Українська", "en": "English" }
   },
   "Home": {
     "eyebrow": "Handmade leather goods",

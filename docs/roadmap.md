@@ -25,7 +25,7 @@ Instagram to buy, and the business owner keeps that catalog current without the 
 | 2 | Product page on demo data — a visitor opens a product and sees photos, price, availability and a "buy via Instagram" button; fixes the content schema ([`product-page`](features/product-page/)) | `idea-brief.md` §7. Recommendation | M | shipped |
 | 3 | Catalog & categories browsing — home, full catalog, category pages, product cards; a link to share instead of the Instagram feed ([`catalog-browsing`](features/catalog-browsing/)) | `idea-brief.md` §2. Problem | M | shipped |
 | 4 | Delivery & purchase terms page — how buying via Instagram works and where the business delivers | `idea-brief.md` §6. Risks | S | idea |
-| 5 | English version — EN translation of every page type, language switcher, honest "no international shipping" wording | `idea-brief.md` §5. Out of scope | S | idea |
+| 5 | English version — EN translation of every page type, language switcher, honest "no international shipping" wording. The UA / EN switcher in the header and the `/ua/` address of Ukrainian pages (ADR-0004 amendment) are in; a review of the EN copy is left | `idea-brief.md` §5. Out of scope | S | in progress |
 | 6 | SEO layer — titles/descriptions, canonical, hreflang, sitemap, robots, JSON-LD `Product` / `Organization` / `BreadcrumbList` | `idea-brief.md` §5. Out of scope | S | idea |
 | 7 | Owner edits the catalog at `/admin` — Sveltia CMS collections mirroring the schema (UA/EN fields) + GitHub OAuth relay | `idea-brief.md` §3. Users | M | idea |
 | 8 | Live preview on Cloudflare Pages — a public URL to show the owner, rebuilt on every push | `idea-brief.md` §4. Why now | S | idea |

@@ -9,7 +9,7 @@ import type { CardLabels } from "./product-card";
 // Home page (spec §5 Home page; AC-02, AC-13).
 
 const TestLink = ({ href, className, children }: { href: string; className?: string; children?: ReactNode }) =>
-  createElement("a", { href: `/uk${href}`, className }, children);
+  createElement("a", { href: `/ua${href}`, className }, children);
 const links = (html: string) => [...html.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)].map((m) => m[1]);
 const imgs = (html: string) => [...html.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
 const labels: CardLabels = {
@@ -34,7 +34,7 @@ describe("CategoryTiles", () => {
   const html = renderToStaticMarkup(createElement(CategoryTiles, { categories, Link: TestLink }));
 
   it("shows a tile per category in the given order, linking to its page, with its photo and name", () => {
-    expect(links(html)).toEqual(["/uk/catalog/wallets/", "/uk/catalog/card-holders/", "/uk/catalog/belts/"]);
+    expect(links(html)).toEqual(["/ua/catalog/wallets/", "/ua/catalog/card-holders/", "/ua/catalog/belts/"]);
     expect(imgs(html)).toHaveLength(3);
     expect(imgs(html)[0]).toContain('alt="Гаманці на столі"');
     expect(imgs(html)[1]).toContain('alt="Картхолдер"');
@@ -92,15 +92,15 @@ describe("HomeView", () => {
     expect(html).toContain("Як замовити");
     expect(html).toContain("Нові й доступні");
     expect(links(html)).toEqual([
-      "/uk/catalog/",
+      "/ua/catalog/",
       "https://www.instagram.com/brand/",
-      "/uk/catalog/wallets/",
-      "/uk/catalog/card-holders/",
-      "/uk/catalog/belts/",
+      "/ua/catalog/wallets/",
+      "/ua/catalog/card-holders/",
+      "/ua/catalog/belts/",
       "https://ig.me/m/brand",
-      "/uk/products/a/",
-      "/uk/products/b/",
-      "/uk/catalog/",
+      "/ua/products/a/",
+      "/ua/products/b/",
+      "/ua/catalog/",
     ]);
   });
 
@@ -109,13 +109,13 @@ describe("HomeView", () => {
     expect(html).not.toContain("Нові й доступні");
     expect(html).not.toContain('id="home-selection"');
     expect(links(html)).toEqual([
-      "/uk/catalog/",
+      "/ua/catalog/",
       "https://www.instagram.com/brand/",
-      "/uk/catalog/wallets/",
-      "/uk/catalog/card-holders/",
-      "/uk/catalog/belts/",
+      "/ua/catalog/wallets/",
+      "/ua/catalog/card-holders/",
+      "/ua/catalog/belts/",
       "https://ig.me/m/brand",
-      "/uk/catalog/",
+      "/ua/catalog/",
     ]);
   });
 

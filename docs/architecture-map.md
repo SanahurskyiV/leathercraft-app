@@ -93,7 +93,7 @@ Decided conventions. Citations point at the files `scaffold` will create.
 - **Migrations:** none, because there is no database (ADR-0002). A content-schema change ships with an update to `public/admin/config.yml` and to the demo content in the same commit. The schema test fails if they drift. See `src/lib/content/schema.test.ts`.
 - **Tests:** Vitest for unit and content-schema tests (`*.test.ts` next to the code). Playwright e2e in `e2e/` runs against the built `out/`: smoke (pages render, language switch), SEO checks (title/description, `hreflang`, canonical, JSON-LD present, sitemap lists every product). See `vitest.config.ts`, `e2e/smoke.spec.ts`.
 - **Inter-module communication:** direct imports only (routes → features → `lib/content`). Features never import each other's internals, only their `index.ts`.
-- **i18n:** every user-facing string comes from `messages/{uk,en}.json` or from localized content fields. Hard-coded copy in components is not allowed. URLs are always locale-prefixed (`/uk/...`, `/en/...`). See `src/i18n/routing.ts`.
+- **i18n:** every user-facing string comes from `messages/{uk,en}.json` or from localized content fields. Hard-coded copy in components is not allowed. URLs are always locale-prefixed (`/ua/...`, `/en/...`). The locale code stays `uk` (`lang`, `hreflang`); only its URL segment is `ua` (ADR-0004 amendment 2026-12-05). Routes read the locale with `routeLocale()` from `src/i18n/route-locale.ts`. See `src/i18n/routing.ts`.
 - **SEO:** every page sets `generateMetadata` (title, description, canonical, `alternates.languages`, Open Graph). Product pages add JSON-LD `Product` with `offers.availability`. See `src/features/seo/metadata.ts`.
 - **UI / styling:** Tailwind utility classes plus shadcn/ui primitives; design tokens live as CSS variables in `src/app/globals.css`. Details are in §Frontend / UI foundation below.
 - **Code style / CI:** ESLint (`eslint-config-next`) and Prettier; TypeScript strict. GitHub Actions `ci.yml` runs lint → typecheck → test → build → e2e on each push and PR. See `.github/workflows/ci.yml`.
@@ -126,7 +126,7 @@ Decided conventions. Citations point at the files `scaffold` will create.
 ## Constraints & known tech-debt
 
 - **No server runtime.** Static export means no API routes, no middleware, no server actions, no ISR. Forms, a cart or payments would need a new ADR (e.g. Cloudflare Pages Functions). Checkout is out of scope per the idea brief.
-- **The root `/` is redirected** to `/uk/` by Cloudflare Pages `public/_redirects`, because middleware is unavailable in a static export.
+- **The root `/` is redirected** to `/ua/` by Cloudflare Pages `public/_redirects` (old `/uk/*` addresses get a 301 to `/ua/*`), because middleware is unavailable in a static export.
 - **Content changes go live only after a rebuild** (about 1–3 minutes). Cloudflare Pages free plan: 500 builds/month.
 - **The owner needs a GitHub account** to use the admin UI. That is an onboarding step when the prototype is shown.
 - **Images in git** keep the repo growing. That is acceptable for this catalog size. Revisit (e.g. Cloudflare R2) if the image folder passes about 1 GB.

@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import en from "../../../messages/en.json";
 import uk from "../../../messages/uk.json";
 import LocaleNotFound from "./not-found";
+import { LOCALE_SEGMENT } from "@/i18n/routing";
 
 // The per-language "page not found" view (visual-identity AC-05, ux-flows SCR-03; review
 // 2026-12-05 F5). The locale layout wraps it in the shared header and footer, so it brings its
@@ -34,7 +35,7 @@ describe.each([
   });
 
   it("leads home within the current language", () => {
-    expect([...html.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)].map((m) => m[1])).toEqual([`/${locale}`]);
+    expect([...html.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)].map((m) => m[1])).toEqual([`/${LOCALE_SEGMENT[locale]}`]);
   });
 
   it("renders no header or footer of its own: the locale layout's frame is the only one", () => {

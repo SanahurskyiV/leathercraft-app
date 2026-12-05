@@ -2,7 +2,7 @@
   "ci": {
     "collect": {
       "staticDistDir": "./out",
-      "url": ["http://localhost/uk/catalog/", "http://localhost/uk/catalog/wallets/"],
+      "url": ["http://localhost/ua/catalog/", "http://localhost/ua/catalog/wallets/"],
       "numberOfRuns": 3,
       "settings": {
         "formFactor": "mobile"

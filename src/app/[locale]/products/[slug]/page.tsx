@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ProductPage } from "@/features/catalog";
 import { buildProductMetadata } from "@/features/seo";
-import { routing, type Locale } from "@/i18n/routing";
+import { localeFromSegment, routing } from "@/i18n/routing";
+import { routeLocale } from "@/i18n/route-locale";
 import { getCategories, getProductBySlug, getProducts, getSiteSettings } from "@/lib/content";
 
 // One prebuilt page per VISIBLE product × locale (ADR-0005 address: /<locale>/products/<slug>/).
@@ -12,9 +13,7 @@ import { getCategories, getProductBySlug, getProducts, getSiteSettings } from "@
 export const dynamicParams = false;
 
 export function generateStaticParams({ params }: { params: { locale: string } }) {
-  const locale = (routing.locales as readonly string[]).includes(params.locale)
-    ? (params.locale as Locale)
-    : routing.defaultLocale;
+  const locale = localeFromSegment(params.locale) ?? routing.defaultLocale;
   return getProducts(locale).map((p) => ({ slug: p.slug }));
 }
 
@@ -22,8 +21,8 @@ type Params = { params: Promise<{ locale: string; slug: string }> };
 
 // Title, description, canonical and share card. No hreflang / JSON-LD in this step (sad §2).
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const { locale: raw, slug } = await params;
-  const locale = raw as Locale;
+  const { locale: segment, slug } = await params;
+  const locale = routeLocale(segment);
   const product = getProductBySlug(slug, locale);
   if (!product) return {};
   const t = await getTranslations({ locale, namespace: "ProductPage" });
@@ -31,8 +30,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 export default async function ProductRoute({ params }: Params) {
-  const { locale: raw, slug } = await params;
-  const locale = raw as Locale;
+  const { locale: segment, slug } = await params;
+  const locale = routeLocale(segment);
   setRequestLocale(locale);
 
   const product = getProductBySlug(slug, locale);

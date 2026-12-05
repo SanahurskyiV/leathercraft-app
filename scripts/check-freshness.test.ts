@@ -21,7 +21,7 @@ function harness(liveAfterMs: number | null, sha = "abc1234", liveSha = sha) {
     requests,
     run: () =>
       checkFreshness({
-        url: "https://example.test/uk/products/demo-bifold-wallet/",
+        url: "https://example.test/ua/products/demo-bifold-wallet/",
         expected: sha,
         startedAt: 0,
         now: () => now,
@@ -90,15 +90,15 @@ describe("freshness pages (catalog-browsing QG-5)", () => {
   it("polls the live catalog page as well as the product page", () => {
     const urls = freshnessUrls();
     expect(urls).toHaveLength(2);
-    expect(urls[0]).toMatch(/\/uk\/products\/demo-bifold-wallet\/$/);
-    expect(urls[1]).toMatch(/\/uk\/catalog\/$/);
+    expect(urls[0]).toMatch(/\/ua\/products\/demo-bifold-wallet\/$/);
+    expect(urls[1]).toMatch(/\/ua\/catalog\/$/);
   });
 
   it("passes only when every page carries the commit, reporting each", async () => {
     let now = 0;
-    const live = new Set(["https://example.test/uk/products/x/"]);
+    const live = new Set(["https://example.test/ua/products/x/"]);
     const result = await checkFreshnessPages({
-      urls: ["https://example.test/uk/products/x/", "https://example.test/uk/catalog/"],
+      urls: ["https://example.test/ua/products/x/", "https://example.test/ua/catalog/"],
       expected: "abc1234",
       startedAt: 0,
       now: () => now,
@@ -114,14 +114,14 @@ describe("freshness pages (catalog-browsing QG-5)", () => {
       }),
     });
     expect(result.exitCode).toBe(1);
-    expect(result.summary).toContain("/uk/catalog/");
-    expect(result.summary).toContain("/uk/products/x/");
+    expect(result.summary).toContain("/ua/catalog/");
+    expect(result.summary).toContain("/ua/products/x/");
   });
 
   it("passes when both pages carry the commit", async () => {
     let now = 0;
     const result = await checkFreshnessPages({
-      urls: ["https://example.test/uk/products/x/", "https://example.test/uk/catalog/"],
+      urls: ["https://example.test/ua/products/x/", "https://example.test/ua/catalog/"],
       expected: "abc1234",
       startedAt: 0,
       now: () => now,

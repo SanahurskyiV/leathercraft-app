@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
+import { SEGMENT } from "./locales";
 
 // AC-10 (freshness): HTML revalidates on every request, hashed assets are immutable, and every
 // page carries the build's commit id so a check can confirm which version is live.
@@ -40,7 +41,7 @@ test("the build ships cache rules: HTML revalidates, hashed assets are immutable
 
 for (const locale of ["uk", "en"] as const) {
   test(`every ${locale} page carries the build's commit id`, async ({ page }) => {
-    await page.goto(`/${locale}/`);
+    await page.goto(`/${SEGMENT[locale]}/`);
     await expect(page.locator('meta[name="commit"]')).toHaveAttribute("content", /^([0-9a-f]{7,40}|unknown)$/);
   });
 }

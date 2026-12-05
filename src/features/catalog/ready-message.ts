@@ -1,3 +1,4 @@
+import type { Locale } from "@/i18n/routing";
 import type { Availability } from "@/lib/content/schema";
 import { productUrl } from "@/lib/site";
 
@@ -13,7 +14,7 @@ export type ReadyMessageTranslator = (key: ReadyMessageKey, values: { title: str
 export type ReadyMessageInput = {
   title: string;
   slug: string;
-  locale: string;
+  locale: Locale;
   availability: Availability;
   embossing: boolean;
 };

@@ -7,7 +7,7 @@ import { BUDGET_BYTES, measureBrandBudget } from "./check-brand-budget";
 // Fonts + inline logo budget (spec §6 NFR: ≤ 150 KB; ADR-0001, ADR-0002).
 
 let out: string;
-const PAGE = "uk/products/demo/index.html";
+const PAGE = "ua/products/demo/index.html";
 
 function write(rel: string, content: string | Buffer) {
   const p = path.join(out, rel);

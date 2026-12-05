@@ -13,7 +13,7 @@ export default defineConfig({
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
     command: `npx serve out -l ${PORT}`,
-    url: `http://localhost:${PORT}/uk/`,
+    url: `http://localhost:${PORT}/ua/`,
     reuseExistingServer: !process.env.CI,
   },
 });

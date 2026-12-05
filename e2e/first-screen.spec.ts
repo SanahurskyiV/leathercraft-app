@@ -12,8 +12,8 @@ const SIZES = [
   { width: 1280, height: 800 },
 ];
 const PRODUCTS = [
-  "/uk/products/demo-long-clutch/",
-  "/uk/products/demo-bifold-wallet/",
+  "/ua/products/demo-long-clutch/",
+  "/ua/products/demo-bifold-wallet/",
   "/en/products/demo-long-clutch/",
 ];
 const uk = JSON.parse(fs.readFileSync(path.join(process.cwd(), "messages/uk.json"), "utf8"));
@@ -91,7 +91,7 @@ for (const size of SIZES) {
     }
 
     test("AC-01: light header, linen page, ink heading and oxblood price in the brand typefaces", async ({ page }) => {
-      await page.goto("/uk/products/demo-bifold-wallet/");
+      await page.goto("/ua/products/demo-bifold-wallet/");
       await page.evaluate(() => document.fonts.ready);
       const style = (sel: string, prop: string) =>
         page
@@ -119,7 +119,7 @@ for (const size of SIZES) {
         await held;
         await route.continue();
       });
-      await page.goto("/uk/products/demo-long-clutch/", { waitUntil: "domcontentloaded" });
+      await page.goto("/ua/products/demo-long-clutch/", { waitUntil: "domcontentloaded" });
       await expect(page.locator("main h1")).toBeVisible();
       await expect(page.locator("header a").first()).toHaveAccessibleName(uk.Site.brandName);
       expect((await page.locator("header").boundingBox())!.height).toBe(HEADER_HEIGHT);
@@ -136,7 +136,7 @@ for (const size of SIZES) {
     test("AC-04: with the fonts blocked the fallback stays readable and CLS ≤ 0.1", async ({ page }) => {
       await trackLayoutShift(page);
       await page.route(FONTS, (route) => route.abort());
-      await page.goto("/uk/products/demo-long-clutch/");
+      await page.goto("/ua/products/demo-long-clutch/");
       await mainPhotoLoaded(page);
       await expect(page.locator("main h1")).toBeVisible();
       await expect(page.locator('[data-testid="price"]')).toBeVisible();
@@ -145,7 +145,7 @@ for (const size of SIZES) {
     });
 
     test("AC-07: a long name with ї, є, ґ and an apostrophe wraps inside the column", async ({ page }) => {
-      await page.goto("/uk/products/demo-long-clutch/");
+      await page.goto("/ua/products/demo-long-clutch/");
       await page.evaluate(() => document.fonts.ready);
       const h1 = page.locator("main h1");
       await expect(h1).toContainText(/ї.*є|є.*ї/);

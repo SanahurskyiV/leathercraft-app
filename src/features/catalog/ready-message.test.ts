@@ -5,6 +5,7 @@ import uk from "../../../messages/uk.json";
 import type { Locale } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/site";
 import { buildReadyMessage } from "./ready-message";
+import { LOCALE_SEGMENT } from "@/i18n/routing";
 
 const messages = { uk, en };
 const t = (locale: Locale) =>
@@ -23,7 +24,7 @@ describe("ready Direct message", () => {
             t(locale),
           );
           expect(message).toContain(titles[locale]);
-          expect(message).toContain(`${SITE_URL}/${locale}/products/demo-card-holder/`);
+          expect(message).toContain(`${SITE_URL}/${LOCALE_SEGMENT[locale]}/products/demo-card-holder/`);
 
           const invitesInitials = embossing && availability !== "sold_out";
           const initials = locale === "uk" ? /ініціал/i : /initials/i;

@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
+import { SEGMENT } from "./locales";
 
 // catalog-browsing AC-09 (hidden items leave no trace in the build) and AC-04 (share previews use
 // the right photo), against the built out/. Demo: the hidden demo-draft-passport-cover sits in
@@ -55,7 +56,7 @@ test("AC-09: only the published category's photo is in out/images/categories", (
 
 for (const locale of ["uk", "en"] as const) {
   test(`AC-09 (${locale}): the hidden-only category's address is the site's not-found view`, async ({ page }) => {
-    const response = await page.goto(`/${locale}/catalog/mini-bags/`);
+    const response = await page.goto(`/${SEGMENT[locale]}/catalog/mini-bags/`);
     expect(response?.status()).toBe(404);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(uk.NotFound.heading);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(en.NotFound.heading);
@@ -70,14 +71,14 @@ async function ogImage(page: import("@playwright/test").Page, url: string): Prom
 }
 
 test("AC-04: previews use the category photo, the first product's photo, or the brand photo", async ({ page }) => {
-  for (const locale of ["uk", "en"]) {
-    expect(await ogImage(page, `/${locale}/catalog/wallets/`)).toMatch(
+  for (const locale of ["uk", "en"] as const) {
+    expect(await ogImage(page, `/${SEGMENT[locale]}/catalog/wallets/`)).toMatch(
       /^https?:\/\/[^/]+\/images\/categories\/demo-wallets\.jpg$/,
     );
-    expect(await ogImage(page, `/${locale}/catalog/card-holders/`)).toMatch(
+    expect(await ogImage(page, `/${SEGMENT[locale]}/catalog/card-holders/`)).toMatch(
       /^https?:\/\/[^/]+\/images\/products\/demo-slim-card-holder-1\.jpg$/,
     );
-    for (const url of [`/${locale}/catalog/`, `/${locale}/`]) {
+    for (const url of [`/${SEGMENT[locale]}/catalog/`, `/${SEGMENT[locale]}/`]) {
       expect(await ogImage(page, url)).toMatch(/^https?:\/\/[^/]+\/images\/brand\/demo-brand\.jpg$/);
     }
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", /— Pundyk Leathercraft$/);
@@ -85,7 +86,7 @@ test("AC-04: previews use the category photo, the first product's photo, or the 
 });
 
 test("AC-04: every preview photo exists in the build", async ({ page }) => {
-  for (const url of ["/uk/", "/uk/catalog/", "/uk/catalog/wallets/", "/en/catalog/card-holders/"]) {
+  for (const url of ["/ua/", "/ua/catalog/", "/ua/catalog/wallets/", "/en/catalog/card-holders/"]) {
     const src = new URL(await ogImage(page, url)).pathname;
     expect(fs.existsSync(path.join(out, src)), `${url} → ${src}`).toBe(true);
   }
@@ -93,11 +94,11 @@ test("AC-04: every preview photo exists in the build", async ({ page }) => {
 
 test("no listing renders a number of products", async ({ page }) => {
   for (const url of [
-    "/uk/",
+    "/ua/",
     "/en/",
-    "/uk/catalog/",
+    "/ua/catalog/",
     "/en/catalog/",
-    "/uk/catalog/wallets/",
+    "/ua/catalog/wallets/",
     "/en/catalog/card-holders/",
   ]) {
     await page.goto(url);
