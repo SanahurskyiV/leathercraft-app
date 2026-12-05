@@ -31,5 +31,7 @@
 | T21 | No fixed sleeps in the delayed-fonts e2e (review F8) | tests | developer | S | — | done | COMMIT |
 | T22 | Instagram URLs built in one place (review F9) | ui | developer | S | — | done | COMMIT |
 | T23 | Unused Latin-1 glyphs in on-demand font files (re-review N1) | ui | developer | S | T16 | done | COMMIT |
+| T24 | Brand faces checked by exact family name in e2e (re-review N2) | tests | developer | S | T21 | done | COMMIT |
+| T25 | Colour-variable shorthand and ring-offset in the colour guard (re-review N3) | tests | developer | S | T20 | done | COMMIT |
 
-**Total:** 23 tasks (T14–T22: fixes from review-2026-12-05; T23: from review-2026-12-05-2), ~10.5 person-days (S ≈ ½ day, M ≈ 1 day).
+**Total:** 25 tasks (T14–T22: fixes from review-2026-12-05; T23–T25: from review-2026-12-05-2), ~10.5 person-days (S ≈ ½ day, M ≈ 1 day).

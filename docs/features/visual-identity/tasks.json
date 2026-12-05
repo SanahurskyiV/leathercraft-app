@@ -468,6 +468,43 @@
       "file": "docs/features/visual-identity/tasks/fix-latin1-on-demand.md",
       "review": "docs/features/visual-identity/_review/review-2026-12-05-2.md N1",
       "status": "done"
+    },
+    {
+      "id": "T24",
+      "title": "Check the brand faces loaded by exact family name in the first-screen e2e",
+      "layer": "tests",
+      "deps": [
+        "T21"
+      ],
+      "acs": [
+        "AC-01",
+        "AC-04"
+      ],
+      "dod": "The fonts-loaded checks compare whole family names, so the metric-matched fallback faces no longer satisfy them; npm run test:e2e passes",
+      "files_hint": [
+        "e2e/first-screen.spec.ts"
+      ],
+      "file": "docs/features/visual-identity/tasks/tracker.md",
+      "review": "docs/features/visual-identity/_review/review-2026-12-05-2.md N2",
+      "status": "done"
+    },
+    {
+      "id": "T25",
+      "title": "Catch Tailwind 4 colour-variable shorthand and ring-offset in the raw-colour guard",
+      "layer": "tests",
+      "deps": [
+        "T20"
+      ],
+      "acs": [
+        "AC-08"
+      ],
+      "dod": "The guard flags bg-(--x), text-(color:--x), border-t-(--x) and ring-offset-[red|#fff]; ring-offset-[2px] and w-(--x) stay allowed; npm test passes",
+      "files_hint": [
+        "src/lib/brand-tokens.test.ts"
+      ],
+      "file": "docs/features/visual-identity/tasks/tracker.md",
+      "review": "docs/features/visual-identity/_review/review-2026-12-05-2.md N3",
+      "status": "done"
     }
   ]
 }
