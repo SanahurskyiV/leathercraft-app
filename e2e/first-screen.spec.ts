@@ -38,13 +38,13 @@ async function trackLayoutShift(page: Page) {
 }
 const cls = (page: Page) => page.evaluate(() => (window as unknown as { __cls: number }).__cls);
 
-/** Families whose face finished loading, by exact name: "cormorantGaramond Fallback" is a
+/** Families whose face finished loading, by exact name: "pundykDisplay Fallback" is a
  * local() face that reports "loaded" too, so a substring match would pass with no brand font. */
 const loadedFamilies = (page: Page) =>
   page.evaluate(() =>
     [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family.replace(/["']/g, "").toLowerCase()),
   );
-const BRAND_FACES = ["cormorantgaramond", "montserrat"];
+const BRAND_FACES = ["pundykdisplay", "inter"];
 
 async function mainPhotoLoaded(page: Page) {
   const img = page.locator("main img").first();
@@ -90,9 +90,7 @@ for (const size of SIZES) {
       });
     }
 
-    test("AC-01: terracotta header, white page, terracotta headings and price in the brand typefaces", async ({
-      page,
-    }) => {
+    test("AC-01: light header, linen page, ink heading and oxblood price in the brand typefaces", async ({ page }) => {
       await page.goto("/uk/products/demo-bifold-wallet/");
       await page.evaluate(() => document.fonts.ready);
       const style = (sel: string, prop: string) =>
@@ -100,13 +98,13 @@ for (const size of SIZES) {
           .locator(sel)
           .first()
           .evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), prop);
-      expect(await style("header", "background-color")).toBe("rgb(140, 31, 2)");
-      expect(await style("header", "color")).toBe("rgb(255, 244, 197)");
-      expect(await style("body", "background-color")).toBe("rgb(255, 255, 255)");
-      expect(await style("main h1", "color")).toBe("rgb(140, 31, 2)");
-      expect(await style('[data-testid="price"]', "color")).toBe("rgb(140, 31, 2)");
-      expect(await style("main h1", "font-family")).toMatch(/^["']?cormorant/i);
-      expect(await style("main p", "font-family")).toMatch(/^["']?montserrat/i);
+      expect(await style("header", "background-color")).toBe("rgb(239, 231, 220)");
+      expect(await style("header", "color")).toBe("rgb(42, 31, 24)");
+      expect(await style("body", "background-color")).toBe("rgb(239, 231, 220)");
+      expect(await style("main h1", "color")).toBe("rgb(42, 31, 24)");
+      expect(await style('[data-testid="price"]', "color")).toBe("rgb(107, 30, 26)");
+      expect(await style("main h1", "font-family")).toMatch(/^["']?pundykDisplay/i);
+      expect(await style("main p", "font-family")).toMatch(/^["']?inter/i);
       expect(await style("body", "font-variant-numeric")).toBe("lining-nums");
       expect(await loadedFamilies(page)).toEqual(expect.arrayContaining(BRAND_FACES));
     });
@@ -178,7 +176,7 @@ test("AC-07: the Latin-1 font files load only for a page that uses é, ü or ®"
   await page.goto("/en/products/demo-long-clutch/");
   await page.evaluate(() => document.fonts.ready);
   await mainPhotoLoaded(page);
-  expect(fonts.filter((u) => /cormorant|montserrat/.test(u))).toHaveLength(2);
+  expect(fonts.filter((u) => /playfair|inter/.test(u))).toHaveLength(2);
   expect(fonts.filter((u) => /latin1/.test(u))).toEqual([]);
 
   await page.locator("main h1").evaluate((el) => el.append(" Café ®"));
@@ -186,8 +184,6 @@ test("AC-07: the Latin-1 font files load only for a page that uses é, ü or ®"
     .locator("main p")
     .first()
     .evaluate((el) => el.append(" Müller ½"));
-  await expect
-    .poll(() => loadedFamilies(page))
-    .toEqual(expect.arrayContaining(["cormorantgaramondlatin1", "montserratlatin1"]));
+  await expect.poll(() => loadedFamilies(page)).toEqual(expect.arrayContaining(["pundykdisplaylatin1", "interlatin1"]));
   expect(fonts.filter((u) => /latin1/.test(u))).toHaveLength(2);
 });

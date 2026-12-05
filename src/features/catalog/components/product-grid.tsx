@@ -22,7 +22,7 @@ export type ProductGridProps = {
 
 export function ProductGrid({ products, labels, Link, eagerCount = EAGER_CARDS, priority = true }: ProductGridProps) {
   return (
-    <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4">
+    <ul className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
       {products.map((product, i) => (
         <li key={product.slug}>
           <ProductCard

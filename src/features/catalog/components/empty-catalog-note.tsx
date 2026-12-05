@@ -11,11 +11,11 @@ export type EmptyCatalogNoteProps = {
 
 export function EmptyCatalogNote({ text, linkLabel, instagramHandle }: EmptyCatalogNoteProps) {
   return (
-    <div className="flex flex-col items-start gap-3 rounded-lg border border-border bg-highlight p-6">
-      <p>{text}</p>
+    <div className="flex flex-col items-start gap-3 rounded-sm bg-highlight p-8">
+      <p className="font-serif text-2xl tracking-tight">{text}</p>
       <a
         href={profileUrl(instagramHandle)}
-        className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4"
+        className="inline-flex min-h-11 items-center font-medium text-accent underline underline-offset-4"
       >
         {linkLabel} @{instagramHandle}
       </a>

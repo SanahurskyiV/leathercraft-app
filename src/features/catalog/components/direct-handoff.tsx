@@ -53,20 +53,20 @@ export function DirectHandoff({ message, handle, soldOut }: DirectHandoffProps) 
     <section
       data-testid="direct-handoff"
       aria-labelledby="direct-handoff-heading"
-      className="flex flex-col gap-3 rounded-lg border border-border bg-highlight p-4 text-highlight-foreground"
+      className="flex flex-col gap-4 rounded-sm bg-highlight p-5 text-highlight-foreground md:p-6"
     >
-      <h2 id="direct-handoff-heading" className="font-serif text-xl font-semibold text-primary">
+      <h2 id="direct-handoff-heading" className="font-serif text-2xl font-medium tracking-tight">
         {soldOut ? t("headingSoldOut") : t("heading")}
       </h2>
       <p data-testid="profile" className="text-sm text-muted-foreground">
         {t("profile")}{" "}
-        <a className="font-medium text-primary underline underline-offset-4" href={profileUrl(handle)}>
+        <a className="font-medium text-accent underline underline-offset-4" href={profileUrl(handle)}>
           @{handle}
         </a>
       </p>
       <p
         data-testid="ready-message"
-        className="rounded-md border border-border bg-background p-3 text-sm whitespace-pre-wrap select-all [overflow-wrap:anywhere]"
+        className="rounded-sm bg-background p-4 text-sm whitespace-pre-wrap select-all [overflow-wrap:anywhere]"
       >
         {message}
       </p>
