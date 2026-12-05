@@ -61,6 +61,8 @@ export default async function LocaleLayout({
             brandName={t("brandName")}
             homeHref="/"
             HomeLink={HomeLink}
+            catalogHref="/catalog/"
+            catalogLabel={t("catalog")}
             instagramHandle={instagramHandle}
             instagramLabel={t("instagram")}
             profileLabel={t("profile")}

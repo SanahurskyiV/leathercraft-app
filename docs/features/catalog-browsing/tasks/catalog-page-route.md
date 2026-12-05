@@ -9,8 +9,8 @@ files_hint: ["src/app/[locale]/catalog/page.tsx", "src/features/catalog/componen
 owner: "developer"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T9 — Add the catalog page route with the category row, empty-catalog note and header link

@@ -29,7 +29,15 @@ function builtFile(href: string): string | undefined {
   return candidates.map((c) => path.join(out, c)).find((f) => fs.existsSync(f) && fs.statSync(f).isFile());
 }
 
-const PAGES = ["/uk/", "/en/", "/uk/products/demo-bifold-wallet/", "/en/products/demo-bifold-wallet/", "/404.html"];
+const PAGES = [
+  "/uk/",
+  "/en/",
+  "/uk/catalog/",
+  "/en/catalog/",
+  "/uk/products/demo-bifold-wallet/",
+  "/en/products/demo-bifold-wallet/",
+  "/404.html",
+];
 
 test("every built page has exactly one header with the logo and one footer", () => {
   const pages = sitePages();
@@ -61,8 +69,10 @@ for (const url of PAGES) {
     await page.goto(url);
     const header = await frameLinks(page, "header");
     const footer = await frameLinks(page, "footer");
-    expect(header).toHaveLength(2);
-    expect(header[1]).toBe(PROFILE);
+    // logo → home, catalog (catalog-browsing spec §5 Navigation), the single profile
+    expect(header).toHaveLength(3);
+    expect(header[1]).toMatch(/^\/(uk|en)\/catalog\/$/);
+    expect(header[2]).toBe(PROFILE);
     expect(footer).toContain(PROFILE);
     for (const href of [...header, ...footer]) {
       if (href.startsWith("https://")) expect(href).toBe(PROFILE);

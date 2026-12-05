@@ -8,7 +8,8 @@
     "instagram": "Instagram",
     "profile": "Our Instagram profile:",
     "home": "Back to home",
-    "delivery": "We deliver within Ukraine only; no international shipping."
+    "delivery": "We deliver within Ukraine only; no international shipping.",
+    "catalog": "Catalog"
   },
   "Home": {
     "heading": "Pundyk Leathercraft",
@@ -57,6 +58,10 @@
     }
   },
   "Listing": {
+    "catalogHeading": "Catalog",
+    "categories": "Categories",
+    "empty": "New pieces are in the workshop and will appear here soon.",
+    "emptyLink": "Follow the news on Instagram:",
     "meta": {
       "catalogName": "Catalog",
       "catalogDescription": "Every handmade leather item by Pundyk Leathercraft: wallets, card holders and more. Purchase via Instagram.",

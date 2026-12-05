@@ -16,7 +16,7 @@
 | T6 | Prune unpublished category photos from the build output and cache category photos briefly | infra | developer | S | T2 | done | COMMIT |
 | T7 | Build the product card and the listing grid with first-row eager photos | ui | developer | M | — | done | COMMIT |
 | T8 | Build the listing share-preview metadata and add the fixed brand photo | app | developer | S | T4 | done | COMMIT |
-| T9 | Add the catalog page route with the category row, empty-catalog note and header link | ui | developer | M | T4, T7, T8 | todo | — |
+| T9 | Add the catalog page route with the category row, empty-catalog note and header link | ui | developer | M | T4, T7, T8 | done | COMMIT |
 | T10 | Add the category page route generated only for published categories | ui | developer | M | T9 | todo | — |
 | T11 | Rewrite the home page with the introduction, category tiles, selection and catalog link | ui | developer | M | T9 | todo | — |
 | T12 | Turn the product page's category name into a link to its category page | ui | developer | S | T9 | todo | — |
