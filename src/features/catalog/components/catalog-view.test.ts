@@ -100,3 +100,31 @@ describe("CatalogView", () => {
     expect(html).toContain("https://www.instagram.com/brand_1/");
   });
 });
+
+describe("CatalogView on a category page (AC-03)", () => {
+  const render = (description?: string) =>
+    renderToStaticMarkup(
+      createElement(CatalogView, {
+        heading: "Wallets",
+        description,
+        categories,
+        currentCategory: "wallets",
+        categoriesLabel: "Categories",
+        products: [product("w1")],
+        labels,
+        Link: TestLink,
+      }),
+    );
+
+  it("shows the category name, its description and marks it in the row", () => {
+    const html = render("Leather wallets.");
+    expect(html).toMatch(/<h1\b[^>]*>Wallets<\/h1>/);
+    expect(html).toContain("Leather wallets.");
+    expect(html).toMatch(/href="\/en\/catalog\/wallets\/"[^>]*aria-current="page"/);
+  });
+
+  it("leaves no description element when the owner wrote none", () => {
+    const html = render(undefined);
+    expect(html.match(/<p\b/g) ?? []).toHaveLength(0);
+  });
+});

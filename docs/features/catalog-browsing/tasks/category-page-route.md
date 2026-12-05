@@ -9,8 +9,8 @@ files_hint: ["src/app/[locale]/catalog/[category]/page.tsx", "messages/uk.json",
 owner: "developer"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T10 — Add the category page route generated only for published categories
