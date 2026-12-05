@@ -9,8 +9,8 @@ files_hint: ["src/lib/instagram.ts","src/components/site-header.tsx","src/featur
 owner: "developer"
 estimate: "S"
 source: "review-2026-12-05 F9"
-status: "todo"
-step: "—"
+status: "done"
+step: "COMMIT"
 ---
 
 # T22 — Build the Instagram profile and Direct URLs in one place

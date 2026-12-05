@@ -1,4 +1,4 @@
-import { instagramUrl } from "./site-header";
+import { profileUrl } from "@/lib/instagram";
 
 // The site footer (ADR-0004): brand name, the single Instagram profile and the delivery note,
 // one block per language. The locale layout passes one block; the bilingual site-wide 404 passes
@@ -23,7 +23,7 @@ export function SiteFooter({ brandName, instagramHandle, profileLabel, blocks }:
         <p className="font-serif text-xl font-semibold">{brandName}</p>
         <p className="flex flex-wrap items-center gap-x-2">
           <span>{profileLabel}</span>
-          <a className={LINK} href={instagramUrl(instagramHandle)}>
+          <a className={LINK} href={profileUrl(instagramHandle)}>
             @{instagramHandle}
           </a>
         </p>

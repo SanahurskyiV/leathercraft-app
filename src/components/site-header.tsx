@@ -1,4 +1,5 @@
 import type { ComponentType, ReactNode } from "react";
+import { profileUrl } from "@/lib/instagram";
 import { BrandLogo } from "./brand-logo";
 
 // The site header (ADR-0004): a presentational server component. Every string, the home link
@@ -22,10 +23,6 @@ export type SiteHeaderProps = {
 
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground";
 
-export function instagramUrl(handle: string): string {
-  return `https://www.instagram.com/${handle}/`;
-}
-
 export function SiteHeader({
   brandName,
   homeHref,
@@ -42,7 +39,7 @@ export function SiteHeader({
           <BrandLogo name={brandName} />
         </Home>
         <a
-          href={instagramUrl(instagramHandle)}
+          href={profileUrl(instagramHandle)}
           aria-label={`${profileLabel} @${instagramHandle}`}
           className={`inline-flex min-h-11 shrink-0 items-center rounded-sm px-2 text-sm font-medium tracking-wide whitespace-nowrap underline-offset-4 hover:underline ${FOCUS}`}
         >

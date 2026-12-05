@@ -3,6 +3,7 @@
 import { useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { Button, ButtonLink } from "@/components/ui/button";
+import { directUrl, profileUrl } from "@/lib/instagram";
 
 // The Direct handoff — the only client island of the product page (sad §8, feature ADR-0004).
 // The ready message is server-rendered as selectable text beside the brand's profile name, so it
@@ -46,7 +47,7 @@ export function DirectHandoff({ message, handle, soldOut }: DirectHandoffProps) 
   const [state, setState] = useState<CopyState>("idle");
 
   const onCopy = async () => setState((await copy(message)) ? "copied" : "refused");
-  const href = phone ? `https://ig.me/m/${handle}` : `https://www.instagram.com/${handle}/`;
+  const href = phone ? directUrl(handle) : profileUrl(handle);
 
   return (
     <section
@@ -59,10 +60,7 @@ export function DirectHandoff({ message, handle, soldOut }: DirectHandoffProps) 
       </h2>
       <p data-testid="profile" className="text-sm text-muted-foreground">
         {t("profile")}{" "}
-        <a
-          className="font-medium text-primary underline underline-offset-4"
-          href={`https://www.instagram.com/${handle}/`}
-        >
+        <a className="font-medium text-primary underline underline-offset-4" href={profileUrl(handle)}>
           @{handle}
         </a>
       </p>
