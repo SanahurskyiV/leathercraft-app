@@ -38,6 +38,14 @@ async function trackLayoutShift(page: Page) {
 }
 const cls = (page: Page) => page.evaluate(() => (window as unknown as { __cls: number }).__cls);
 
+/** Families whose face finished loading, by exact name: "cormorantGaramond Fallback" is a
+ * local() face that reports "loaded" too, so a substring match would pass with no brand font. */
+const loadedFamilies = (page: Page) =>
+  page.evaluate(() =>
+    [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family.replace(/["']/g, "").toLowerCase()),
+  );
+const BRAND_FACES = ["cormorantgaramond", "montserrat"];
+
 async function mainPhotoLoaded(page: Page) {
   const img = page.locator("main img").first();
   await expect(img).toBeVisible();
@@ -100,11 +108,7 @@ for (const size of SIZES) {
       expect(await style("main h1", "font-family")).toMatch(/^["']?cormorant/i);
       expect(await style("main p", "font-family")).toMatch(/^["']?montserrat/i);
       expect(await style("body", "font-variant-numeric")).toBe("lining-nums");
-      const loaded = await page.evaluate(() =>
-        [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family.toLowerCase()),
-      );
-      expect(loaded.join(" ")).toMatch(/cormorant/);
-      expect(loaded.join(" ")).toMatch(/montserrat/);
+      expect(await loadedFamilies(page)).toEqual(expect.arrayContaining(BRAND_FACES));
     });
 
     test("AC-04: with the fonts delayed text shows at once, the header keeps its height, CLS ≤ 0.1", async ({
@@ -124,10 +128,7 @@ for (const size of SIZES) {
       release();
       await page.evaluate(() => document.fonts.ready);
       // the brand typefaces did replace the fallback, so the CLS below includes the swap
-      const loaded = await page.evaluate(() =>
-        [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family.toLowerCase()),
-      );
-      expect(loaded.join(" ")).toMatch(/cormorant/);
+      expect(await loadedFamilies(page)).toEqual(expect.arrayContaining(BRAND_FACES));
       await mainPhotoLoaded(page);
       await nextFrames(page);
       await expectOneLineHeaderAndNoSideScroll(page);
@@ -186,9 +187,7 @@ test("AC-07: the Latin-1 font files load only for a page that uses é, ü or ®"
     .first()
     .evaluate((el) => el.append(" Müller ½"));
   await expect
-    .poll(() =>
-      page.evaluate(() => [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family.toLowerCase())),
-    )
+    .poll(() => loadedFamilies(page))
     .toEqual(expect.arrayContaining(["cormorantgaramondlatin1", "montserratlatin1"]));
   expect(fonts.filter((u) => /latin1/.test(u))).toHaveLength(2);
 });
