@@ -112,4 +112,4 @@ needs a live origin.
 |---|---|---|
 | Scaffold the skeleton | 2026-12-04 | commit `62a8d7e` (`scaffold: materialize skeleton`) |
 | Product page on demo data | 2026-12-04 | [changelog](features/product-page/changelog.md) · [PR #1](https://github.com/SanahurskyiV/leathercraft-app/pull/1) |
-| Visual identity (the wordmark waits for the owner's SVG, task T12, before step 8) | 2026-12-05 | [changelog](features/visual-identity/changelog.md) |
+| Visual identity (the wordmark waits for the owner's SVG, task T12, before step 8) | 2026-12-05 | [changelog](features/visual-identity/changelog.md) · [PR #2](https://github.com/SanahurskyiV/leathercraft-app/pull/2) |
