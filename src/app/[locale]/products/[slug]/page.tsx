@@ -45,7 +45,7 @@ export default async function ProductRoute({ params }: Params) {
     <ProductPage
       product={product}
       locale={locale}
-      categoryTitle={category?.title}
+      category={category && { slug: category.slug, title: category.title }}
       giftWrapping={settings.giftWrapping}
       instagramHandle={settings.instagramHandle}
     />

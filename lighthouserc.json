@@ -2,7 +2,13 @@
   "ci": {
     "collect": {
       "staticDistDir": "./out",
-      "url": ["http://localhost/uk/products/demo-bifold-wallet/", "http://localhost/404.html"],
+      "url": [
+        "http://localhost/uk/products/demo-bifold-wallet/",
+        "http://localhost/404.html",
+        "http://localhost/uk/",
+        "http://localhost/uk/catalog/",
+        "http://localhost/uk/catalog/wallets/"
+      ],
       "numberOfRuns": 3,
       "settings": {
         "formFactor": "mobile"
@@ -57,6 +63,23 @@
               "error",
               {
                 "maxNumericValue": 2500
+              }
+            ]
+          }
+        },
+        {
+          "matchingUrlPattern": "/uk/(catalog/([a-z0-9-]+/)?)?$",
+          "assertions": {
+            "largest-contentful-paint": [
+              "error",
+              {
+                "maxNumericValue": 2900
+              }
+            ],
+            "categories:seo": [
+              "error",
+              {
+                "minScore": 1
               }
             ]
           }

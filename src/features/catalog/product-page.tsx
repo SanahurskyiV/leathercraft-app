@@ -1,5 +1,6 @@
 import ExportedImage from "next-image-export-optimizer";
 import { getTranslations } from "next-intl/server";
+import { ListingLink } from "@/components/listing-link";
 import { Badge, type BadgeVariant } from "@/components/ui/badge";
 import type { Locale } from "@/i18n/routing";
 import type { LocalizedProduct } from "@/lib/content";
@@ -20,13 +21,14 @@ const BADGE: Record<Availability, BadgeVariant> = {
 export type ProductPageProps = {
   product: LocalizedProduct;
   locale: Locale;
-  categoryTitle?: string;
+  /** The product's category; its name links to the category page (catalog-browsing AC-08). */
+  category?: { slug: string; title: string };
   giftWrapping: string;
   /** The brand's Instagram handle (site settings), for the Direct handoff. */
   instagramHandle: string;
 };
 
-export async function ProductPage({ product, locale, categoryTitle, giftWrapping, instagramHandle }: ProductPageProps) {
+export async function ProductPage({ product, locale, category, giftWrapping, instagramHandle }: ProductPageProps) {
   const t = await getTranslations({ locale, namespace: "ProductPage" });
   const tm = await getTranslations({ locale, namespace: "ProductPage.message" });
   const ts = await getTranslations({ locale, namespace: "Site" });
@@ -84,10 +86,15 @@ export async function ProductPage({ product, locale, categoryTitle, giftWrapping
       )}
 
       <section className="row-start-2 flex min-w-0 flex-col gap-5 md:col-start-2 md:row-span-2 md:row-start-1">
-        {categoryTitle && (
+        {category && (
           <p data-testid="category" className="text-sm text-muted-foreground">
             <span className="sr-only">{t("category")}: </span>
-            {categoryTitle}
+            <ListingLink
+              href={`/catalog/${category.slug}/`}
+              className="-my-3 inline-block py-3 underline underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              {category.title}
+            </ListingLink>
           </p>
         )}
         <h1 className="font-serif text-3xl font-semibold text-primary break-words md:text-4xl">{product.title}</h1>

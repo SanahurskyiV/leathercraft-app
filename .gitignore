@@ -27,4 +27,8 @@ coverage/
 # next-image-export-optimizer build output (regenerated on every build)
 public/images/**/nextImageExportOptimizer/
 lighthouse-report/
+lighthouse-report-listing-budgets/
 .lighthouseci/
+
+# Listing-budgets fixture photos (ADR-0005): generated in CI, never committed.
+public/images/products/fixture-*

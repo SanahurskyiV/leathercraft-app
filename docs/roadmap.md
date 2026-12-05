@@ -1,6 +1,6 @@
 ---
 status: living
-updated_at: "2026-12-04"
+updated_at: "2026-12-05"
 ---
 
 # Roadmap — pundyk-leathercraft-site
@@ -23,7 +23,7 @@ Instagram to buy, and the business owner keeps that catalog current without the 
 |---|---|---|:---:|---|
 | 1 | Scaffold the skeleton — static-export Next.js project with i18n routing, test harness, CI ([`_scaffold`](features/_scaffold/)) | `architecture-map.md` §Module inventory | S | shipped |
 | 2 | Product page on demo data — a visitor opens a product and sees photos, price, availability and a "buy via Instagram" button; fixes the content schema ([`product-page`](features/product-page/)) | `idea-brief.md` §7. Recommendation | M | shipped |
-| 3 | Catalog & categories browsing — home, full catalog, category pages, product cards; a link to share instead of the Instagram feed | `idea-brief.md` §2. Problem | S | idea |
+| 3 | Catalog & categories browsing — home, full catalog, category pages, product cards; a link to share instead of the Instagram feed ([`catalog-browsing`](features/catalog-browsing/)) | `idea-brief.md` §2. Problem | M | shipped |
 | 4 | Delivery & purchase terms page — how buying via Instagram works and where the business delivers | `idea-brief.md` §6. Risks | S | idea |
 | 5 | English version — EN translation of every page type, language switcher, honest "no international shipping" wording | `idea-brief.md` §5. Out of scope | S | idea |
 | 6 | SEO layer — titles/descriptions, canonical, hreflang, sitemap, robots, JSON-LD `Product` / `Organization` / `BreadcrumbList` | `idea-brief.md` §5. Out of scope | S | idea |
@@ -113,3 +113,4 @@ needs a live origin.
 | Scaffold the skeleton | 2026-12-04 | commit `62a8d7e` (`scaffold: materialize skeleton`) |
 | Product page on demo data | 2026-12-04 | [changelog](features/product-page/changelog.md) · [PR #1](https://github.com/SanahurskyiV/leathercraft-app/pull/1) |
 | Visual identity (the wordmark waits for the owner's SVG, task T12, before step 8) | 2026-12-05 | [changelog](features/visual-identity/changelog.md) · [PR #2](https://github.com/SanahurskyiV/leathercraft-app/pull/2) |
+| Catalog & categories browsing (an empty catalog cannot be published yet, review F1, before the real launch) | 2026-12-05 | [changelog](features/catalog-browsing/changelog.md) · [PR #3](https://github.com/SanahurskyiV/leathercraft-app/pull/3) |

@@ -16,6 +16,8 @@ describe("SiteHeader", () => {
     createElement(SiteHeader, {
       brandName: "Pundyk Leathercraft",
       homeHref: "/uk/",
+      catalogHref: "/uk/catalog/",
+      catalogLabel: "Каталог",
       instagramHandle: HANDLE,
       instagramLabel: "Instagram",
       profileLabel: "Наш профіль в Instagram:",
@@ -28,8 +30,9 @@ describe("SiteHeader", () => {
     expect(html).toMatch(/class="[^"]*\bh-16\b[^"]*\bflex-nowrap\b/);
   });
 
-  it("links the logo to the home page and the brand's single Instagram profile, nothing else", () => {
-    expect(links(html)).toEqual(["/uk/", PROFILE]);
+  it("links the logo to the home page, then the catalog and the brand's single Instagram profile, nothing else", () => {
+    expect(links(html)).toEqual(["/uk/", "/uk/catalog/", PROFILE]);
+    expect(html).toMatch(/<a\b[^>]*href="\/uk\/catalog\/"[^>]*>Каталог<\/a>/);
     expect(html).toMatch(/<a\b[^>]*href="\/uk\/"[^>]*>\s*<span data-brand-logo/);
     expect(html).toContain("Pundyk Leathercraft");
   });
@@ -45,13 +48,15 @@ describe("SiteHeader", () => {
       createElement(SiteHeader, {
         brandName: "B",
         homeHref: "/",
+        catalogHref: "/catalog/",
+        catalogLabel: "Catalog",
         instagramHandle: HANDLE,
         instagramLabel: "Instagram",
         profileLabel: "Profile:",
         HomeLink: Home,
       }),
     );
-    expect(links(custom)).toEqual(["/locale-aware/", PROFILE]);
+    expect(links(custom)).toEqual(["/locale-aware/", "/locale-aware/catalog/", PROFILE]);
   });
 });
 

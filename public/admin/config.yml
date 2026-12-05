@@ -15,6 +15,9 @@ collections:
     label: Категорії
     label_singular: Категорія
     folder: content/categories
+    # Category photos live in their own folder so unpublished ones can be pruned (feature ADR-0004).
+    media_folder: /public/images/categories
+    public_folder: /images/categories
     extension: json
     format: json
     create: true
@@ -41,6 +44,19 @@ collections:
           - { name: uk, label: Українська, widget: text }
           - { name: en, label: English, widget: text, required: false }
       - { name: order, label: Порядок, widget: number, value_type: int, default: 0 }
+      - name: image
+        label: "Фото категорії (для плитки й попереднього перегляду)"
+        widget: object
+        required: false
+        fields:
+          - { name: src, label: Фото, widget: image, required: false }
+          - name: alt
+            label: "Опис фото (порожньо — назва категорії)"
+            widget: object
+            required: false
+            fields:
+              - { name: uk, label: Українська, widget: string, required: false }
+              - { name: en, label: English, widget: string, required: false }
 
   - name: products
     label: Товари
@@ -143,6 +159,18 @@ collections:
           required: false,
         }
       - { name: embossing, label: "Тиснення імені", widget: boolean, default: false, required: false }
+      # Saved as a plain YYYY-MM-DD day: `format` fixes the stored value, `time_format: false` drops
+      # the time, so the publication gate never sees a time zone suffix (feature SAD §11).
+      - {
+          name: dateAdded,
+          label: "Дата додавання (для порядку в каталозі, на сайті не показується)",
+          widget: datetime,
+          format: "YYYY-MM-DD",
+          date_format: "YYYY-MM-DD",
+          time_format: false,
+          default: "{{now}}",
+          required: false,
+        }
 
   - name: settings
     label: Налаштування

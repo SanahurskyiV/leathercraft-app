@@ -16,3 +16,8 @@
 /images/products/*
   ! Cache-Control
   Cache-Control: public, max-age=600, stale-while-revalidate=86400
+
+# Category photos (catalog-browsing ADR-0004): same short lifetime as product photos.
+/images/categories/*
+  ! Cache-Control
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400

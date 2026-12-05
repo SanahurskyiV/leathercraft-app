@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Locale } from "@/i18n/routing";
-import { CONTENT_DIR, resolveLocalized } from "./localize";
+import { contentDir, resolveLocalized } from "./localize";
 import {
   categorySchema,
   productBaseSchema,
@@ -21,6 +21,17 @@ import {
 
 export { resolveLocalized } from "./localize";
 export { getSiteSettings, type LocalizedSiteSettings } from "./settings";
+export {
+  getHomeSelection,
+  getListing,
+  getPublishedCategories,
+  getPublishedCategory,
+  HOME_SELECTION_SIZE,
+  orderListing,
+  publishedCategories,
+  type ListingPhoto,
+  type PublishedCategory,
+} from "./listing";
 
 /**
  * One raw content file: its name and parsed JSON, before any schema is applied. A file whose
@@ -39,7 +50,7 @@ export function parseRawFile(file: string, text: string): RawFile {
 
 /** Raw JSON of every file in a content collection, sorted by file name. */
 export function readRawCollection(dir: string): RawFile[] {
-  const full = path.join(CONTENT_DIR, dir);
+  const full = path.join(contentDir(), dir);
   if (!fs.existsSync(full)) return [];
   return fs
     .readdirSync(full)

@@ -1,0 +1,18 @@
+{
+  "slug": "demo-slim-card-holder",
+  "title": { "uk": "Демо: тонкий картхолдер", "en": "Demo: slim card holder" },
+  "description": {
+    "uk": "Демонстраційний товар для прототипу. Тонкий картхолдер на дві картки.",
+    "en": "Demo product for the prototype. A slim card holder for two cards."
+  },
+  "category": "card-holders",
+  "price": 650,
+  "availability": "in_stock",
+  "dateAdded": "2026-12-02",
+  "images": [
+    {
+      "src": "/images/products/demo-slim-card-holder-1.jpg",
+      "alt": { "uk": "Тонкий картхолдер зі шкіри", "en": "Slim leather card holder" }
+    }
+  ]
+}

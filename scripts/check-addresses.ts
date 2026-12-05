@@ -1,5 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { parseRawFile, type RawFile } from "../src/lib/content/index";
+import { publishedCategories } from "../src/lib/content/listing";
+import { categorySchema } from "../src/lib/content/schema";
 import { checkCatalogFiles, type Reason } from "../src/lib/content/validate";
 
 // Address guard (feature ADR-0003, AC-11): a product's page address is its file name, fixed at
@@ -16,6 +18,13 @@ import { checkCatalogFiles, type Reason } from "../src/lib/content/validate";
 // and a deleted product restored with the content of any of its deleted versions (re-add or git
 // revert) is the same product (reviews F2, R1). If the history cannot be read in full, the guard
 // fails closed.
+//
+// Categories (catalog-browsing ADR-0003, AC-10/AC-11) follow the same lineage rules with one
+// difference: a category is published at the first deployable commit in which a visible product
+// points to it (publishedCategories over that commit's files). From then on its file name is
+// frozen. Another category at a first-published address stops the publication only while it
+// holds a visible product: an empty or all-hidden category never stops a publication. Renaming
+// the category's title never touches its address.
 
 const CONTENT_DIR = "content";
 const PRODUCTS_DIR = `${CONTENT_DIR}/products`;
@@ -41,12 +50,52 @@ function fileIn(dir: string, file: string): string | undefined {
   return /^[^/]+\.json$/.test(name) ? name : undefined;
 }
 
-function addressOf(file: string): string | undefined {
-  return fileIn(PRODUCTS_DIR, file)?.replace(/\.json$/, "");
-}
+/** One kind of addressed content (products or categories): lineages and first published addresses. */
+type Lineages = {
+  dir: string;
+  lineageAt: Map<string, number>; // current address → lineage id
+  firstPublished: Map<number, string>; // lineage id → its first published address
+  deleted: Map<string, Map<string, number[]>>; // address → deleted blob → the lineages that held it (review R1)
+};
 
-/** The address rules over one state of the branch: lineage per address + first published addresses. */
-function addressReasons(lineageAt: Map<string, number>, firstPublished: Map<number, string>): Reason[] {
+const lineages = (dir: string): Lineages => ({
+  dir,
+  lineageAt: new Map(),
+  firstPublished: new Map(),
+  deleted: new Map(),
+});
+
+const addressIn = (kind: Lineages, file: string) => fileIn(kind.dir, file)?.replace(/\.json$/, "");
+
+const PRODUCT_MESSAGES = {
+  label: (address: string) => address,
+  renamed: (published: string, address: string) =>
+    `Товар уже опублікований за адресою «${published}», тому його файл не можна перейменувати на «${address}»: старі посилання перестануть працювати. Поверніть назву файлу «${published}.json».`,
+  reused: (address: string) =>
+    `Адреса «${address}» уже належала іншому опублікованому товару і не може бути використана повторно. Виберіть нову адресу (назву файлу).`,
+};
+
+const CATEGORY_RULE =
+  "Адреса категорії ніколи не змінюється після її першої публікації і не передається іншій категорії.";
+const CATEGORY_MESSAGES = {
+  label: (address: string) => `category:${address}`,
+  renamed: (published: string, address: string) =>
+    `${CATEGORY_RULE} Категорію вже опубліковано за адресою «${published}», тому її файл не можна перейменувати на «${address}»: старі посилання перестануть працювати. Поверніть назву файлу «${published}.json».`,
+  reused: (address: string) =>
+    `${CATEGORY_RULE} Адреса «${address}» уже належала іншій опублікованій категорії. Виберіть для нової категорії іншу адресу (назву файлу).`,
+};
+
+/**
+ * The address rules over one state of the branch: lineage per address + first published addresses.
+ * `reuseCounts` says whether another lineage at a published address stops the publication (for
+ * categories: only while it holds a visible product).
+ */
+function addressReasons(
+  lineageAt: Map<string, number>,
+  firstPublished: Map<number, string>,
+  messages: typeof PRODUCT_MESSAGES,
+  reuseCounts: (address: string) => boolean = () => true,
+): Reason[] {
   const reasons: Reason[] = [];
   const ownerOf = new Map<string, number>();
   for (const [lineage, address] of firstPublished) if (!ownerOf.has(address)) ownerOf.set(address, lineage);
@@ -54,20 +103,12 @@ function addressReasons(lineageAt: Map<string, number>, firstPublished: Map<numb
   for (const [address, lineage] of lineageAt) {
     const published = firstPublished.get(lineage);
     if (published !== undefined && published !== address) {
-      reasons.push({
-        product: address,
-        field: "slug",
-        message: `Товар уже опублікований за адресою «${published}», тому його файл не можна перейменувати на «${address}»: старі посилання перестануть працювати. Поверніть назву файлу «${published}.json».`,
-      });
+      reasons.push({ product: messages.label(address), field: "slug", message: messages.renamed(published, address) });
       continue;
     }
     const owner = ownerOf.get(address);
-    if (owner !== undefined && owner !== lineage) {
-      reasons.push({
-        product: address,
-        field: "slug",
-        message: `Адреса «${address}» уже належала іншому опублікованому товару і не може бути використана повторно. Виберіть нову адресу (назву файлу).`,
-      });
+    if (owner !== undefined && owner !== lineage && reuseCounts(address)) {
+      reasons.push({ product: messages.label(address), field: "slug", message: messages.reused(address) });
     }
   }
   return reasons.sort((a, b) => a.product.localeCompare(b.product));
@@ -115,14 +156,16 @@ export function checkAddresses({ cwd = process.cwd() }: AddressCheckOptions = {}
     return failClosed("не вдалося прочитати історію змін");
   }
 
-  const lineageAt = new Map<string, number>(); // current address → lineage id
-  const firstPublished = new Map<number, string>(); // lineage id → its first published address
+  const products = lineages(PRODUCTS_DIR);
+  const categories = lineages(CATEGORIES_DIR);
+  const kinds = [products, categories];
+  const kindOf = (file: string) => kinds.find((k) => addressIn(k, file) !== undefined);
   let nextLineage = 0;
+  /** Categories holding a visible product in the latest commit walked (the current state). */
+  let categoriesInUse = new Set<string>();
 
-  // address → every deleted version there: blob → the lineages that held it (review R1).
-  const deleted = new Map<string, Map<string, number[]>>();
-  const path = (address: string) => `${PRODUCTS_DIR}/${address}.json`;
-  const blobAt = (rev: string, address: string) => git("rev-parse", `${rev}:${path(address)}`).trim();
+  const blobAt = (rev: string, kind: Lineages, address: string) =>
+    git("rev-parse", `${rev}:${kind.dir}/${address}.json`).trim();
 
   const texts = new Map<string, string>(); // blob → file text
   const textOf = (blob: string) => {
@@ -135,18 +178,24 @@ export function checkAddresses({ cwd = process.cwd() }: AddressCheckOptions = {}
   };
 
   /** A re-added file with the content of any deleted version at that address is a restore. */
-  const lineageForAdded = (commit: string, address: string): number => {
-    const candidates = deleted.get(address)?.get(blobAt(commit, address));
+  const lineageForAdded = (kind: Lineages, commit: string, address: string): number => {
+    const candidates = kind.deleted.get(address)?.get(blobAt(commit, kind, address));
     if (!candidates || candidates.length === 0) return nextLineage++;
-    return candidates.find((l) => firstPublished.get(l) === address) ?? candidates[candidates.length - 1];
+    return candidates.find((l) => kind.firstPublished.get(l) === address) ?? candidates[candidates.length - 1];
   };
+
+  const productReasons = (firstPublished: Map<number, string>) =>
+    addressReasons(products.lineageAt, firstPublished, PRODUCT_MESSAGES);
+  const categoryReasons = (firstPublished: Map<number, string>, inUse: Set<string>) =>
+    addressReasons(categories.lineageAt, firstPublished, CATEGORY_MESSAGES, (address) => inUse.has(address));
 
   /**
    * If this commit would have gone live — the whole catalog passes the publication rules and the
-   * address rules hold — every visible product in it is published at its current address.
+   * address rules hold — every visible product in it is published at its current address, and so
+   * is every category a visible product points to.
    */
   const recordDeploy = (commit: string) => {
-    const products: RawFile[] = [];
+    const productFiles: RawFile[] = [];
     const categoryFiles: RawFile[] = [];
     let site: RawFile | null = null;
     const blobs = new Map<string, string>(); // product address → blob
@@ -160,7 +209,7 @@ export function checkAddresses({ cwd = process.cwd() }: AddressCheckOptions = {}
       const product = fileIn(PRODUCTS_DIR, file);
       const category = fileIn(CATEGORIES_DIR, file);
       if (product !== undefined) {
-        products.push(parseRawFile(product, textOf(blob)));
+        productFiles.push(parseRawFile(product, textOf(blob)));
         blobs.set(product.replace(/\.json$/, ""), blob);
       } else if (category !== undefined) {
         categoryFiles.push(parseRawFile(category, textOf(blob)));
@@ -168,18 +217,38 @@ export function checkAddresses({ cwd = process.cwd() }: AddressCheckOptions = {}
         site = parseRawFile("site.json", textOf(blob));
       }
     }
-    if (checkCatalogFiles({ products, categoryFiles, site }).length > 0) return;
 
-    const tentative = new Map(firstPublished);
-    for (const [address, lineage] of lineageAt) {
-      if (tentative.has(lineage)) continue;
+    const refs = productFiles.map(({ data }) => {
+      const d = (typeof data === "object" && data !== null ? data : {}) as { category?: unknown; hidden?: unknown };
+      return { category: typeof d.category === "string" ? d.category : undefined, hidden: d.hidden === true };
+    });
+    categoriesInUse = new Set(refs.filter((r) => !r.hidden && r.category).map((r) => r.category!));
+
+    if (checkCatalogFiles({ products: productFiles, categoryFiles, site }).length > 0) return;
+
+    const tentativeProducts = new Map(products.firstPublished);
+    for (const [address, lineage] of products.lineageAt) {
+      if (tentativeProducts.has(lineage)) continue;
       const blob = blobs.get(address);
       if (blob === undefined) continue;
       const data = parseRawFile(address, textOf(blob)).data as { hidden?: unknown } | undefined;
-      if (data?.hidden !== true) tentative.set(lineage, address);
+      if (data?.hidden !== true) tentativeProducts.set(lineage, address);
     }
-    if (addressReasons(lineageAt, tentative).length > 0) return;
-    for (const [lineage, address] of tentative) firstPublished.set(lineage, address);
+
+    const validCategories = categoryFiles.flatMap(({ data }) => {
+      const parsed = categorySchema.safeParse(data);
+      return parsed.success ? [parsed.data] : [];
+    });
+    const published = new Set(publishedCategories(validCategories, refs).map((c) => c.slug));
+    const tentativeCategories = new Map(categories.firstPublished);
+    for (const [address, lineage] of categories.lineageAt) {
+      if (!tentativeCategories.has(lineage) && published.has(address)) tentativeCategories.set(lineage, address);
+    }
+
+    if (productReasons(tentativeProducts).length > 0) return;
+    if (categoryReasons(tentativeCategories, categoriesInUse).length > 0) return;
+    for (const [lineage, address] of tentativeProducts) products.firstPublished.set(lineage, address);
+    for (const [lineage, address] of tentativeCategories) categories.firstPublished.set(lineage, address);
   };
 
   try {
@@ -188,28 +257,33 @@ export function checkAddresses({ cwd = process.cwd() }: AddressCheckOptions = {}
       for (const line of lines) {
         const [status, ...paths] = line.split("\t");
         if (!status) continue;
-        const kind = status[0];
-        if (kind === "R") {
-          const from = addressOf(paths[0]);
-          const to = addressOf(paths[1]);
-          const lineage = (from !== undefined ? lineageAt.get(from) : undefined) ?? nextLineage++;
-          if (from !== undefined) lineageAt.delete(from);
-          if (to !== undefined) lineageAt.set(to, lineage);
+        const kindChar = status[0];
+        if (kindChar === "R") {
+          const fromKind = kindOf(paths[0]);
+          const toKind = kindOf(paths[1]);
+          const from = fromKind && addressIn(fromKind, paths[0]);
+          const to = toKind && addressIn(toKind, paths[1]);
+          const lineage =
+            (fromKind && fromKind === toKind && from !== undefined ? fromKind.lineageAt.get(from) : undefined) ??
+            nextLineage++;
+          if (fromKind && from !== undefined) fromKind.lineageAt.delete(from);
+          if (toKind && to !== undefined) toKind.lineageAt.set(to, lineage);
           continue;
         }
-        const address = addressOf(paths[0]);
-        if (address === undefined) continue;
-        if (kind === "D") {
-          const lineage = lineageAt.get(address);
+        const kind = kindOf(paths[0]);
+        const address = kind && addressIn(kind, paths[0]);
+        if (!kind || address === undefined) continue;
+        if (kindChar === "D") {
+          const lineage = kind.lineageAt.get(address);
           if (lineage !== undefined) {
-            const versions = deleted.get(address) ?? new Map<string, number[]>();
-            const blob = blobAt(`${commit}^`, address);
+            const versions = kind.deleted.get(address) ?? new Map<string, number[]>();
+            const blob = blobAt(`${commit}^`, kind, address);
             versions.set(blob, [...(versions.get(blob) ?? []).filter((l) => l !== lineage), lineage]);
-            deleted.set(address, versions);
+            kind.deleted.set(address, versions);
           }
-          lineageAt.delete(address);
-        } else if (kind === "A" || kind === "C" || !lineageAt.has(address)) {
-          lineageAt.set(address, lineageForAdded(commit, address));
+          kind.lineageAt.delete(address);
+        } else if (kindChar === "A" || kindChar === "C" || !kind.lineageAt.has(address)) {
+          kind.lineageAt.set(address, lineageForAdded(kind, commit, address));
         }
       }
       recordDeploy(commit);
@@ -219,5 +293,8 @@ export function checkAddresses({ cwd = process.cwd() }: AddressCheckOptions = {}
     return failClosed("не вдалося прочитати версію товару з історії змін");
   }
 
-  return addressReasons(lineageAt, firstPublished);
+  return [
+    ...productReasons(products.firstPublished),
+    ...categoryReasons(categories.firstPublished, categoriesInUse),
+  ].sort((a, b) => a.product.localeCompare(b.product));
 }

@@ -26,6 +26,8 @@ export default function GlobalNotFound() {
         <SiteHeader
           brandName={uk.Site.brandName}
           homeHref="/uk/"
+          catalogHref="/uk/catalog/"
+          catalogLabel={uk.Site.catalog}
           instagramHandle={instagramHandle}
           instagramLabel={uk.Site.instagram}
           profileLabel={uk.Site.profile}

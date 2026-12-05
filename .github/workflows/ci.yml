@@ -29,10 +29,32 @@ jobs:
         run: npm run check:brand-budget
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
-      # Page speed, weight, layout shift and accessibility budgets on the product page and the
-      # site-wide 404; SEO on the product page only (lighthouserc.json assertMatrix, spec §6).
+      # Page speed, weight, layout shift and accessibility budgets on the product page, the
+      # site-wide 404 and the home, catalog and wallets pages; SEO on all but the 404
+      # (lighthouserc.json assertMatrix, spec §6).
       - name: Lighthouse budgets
         run: npx --yes @lhci/cli@0.16.1 autorun
+
+  # Listing budgets (catalog-browsing ADR-0005): build a generated 200-product catalog and hold
+  # its catalog and one category page to the LCP and transfer-size budgets (spec §6). In
+  # parallel with the main job; the only place CONTENT_DIR is ever set (never on Cloudflare).
+  listing-budgets:
+    runs-on: ubuntu-latest
+    steps:
+      # Full history: the publication gate's address guard runs before the build.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Generate the 200-product fixture
+        run: echo "CONTENT_DIR=$(node --import ./scripts/register-ts.mjs scripts/generate-listing-fixture.ts "$RUNNER_TEMP/listing-fixture/content")" >> "$GITHUB_ENV"
+      - run: npm run build
+      - name: Listing budgets (Lighthouse)
+        run: npx --yes @lhci/cli@0.16.1 autorun --config=./lighthouserc.listing-budgets.json
 
   # Freshness (AC-10): poll the live product page until it carries this commit. Its own job, so
   # polling starts right after the push rather than after the CI run (review F5). Only on main,
