@@ -9,8 +9,8 @@ files_hint: ["src/lib/content/listing.ts", "src/lib/content/listing.test.ts"]
 owner: "developer"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T2 — Implement the pure listing order and published-category functions in the content layer

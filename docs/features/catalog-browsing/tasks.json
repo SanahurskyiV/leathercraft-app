@@ -44,7 +44,7 @@
         "src/lib/content/listing.test.ts"
       ],
       "file": "docs/features/catalog-browsing/tasks/listing-order-and-published-categories.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T3",
