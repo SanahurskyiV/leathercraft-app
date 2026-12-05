@@ -104,7 +104,13 @@ const RULES: [string, RegExp][] = [
   ["colour function", /\b(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb|color-mix)\(/],
   [
     "arbitrary colour utility",
-    /\b(?:bg|text|border|fill|stroke|ring|outline|decoration|shadow|accent|caret|from|via|to|divide|placeholder)-\[(?:#|rgb|hsl|oklch|color:|var\()/,
+    // a hex/function/var value, or a bare word such as [red] or [tomato] (a named colour);
+    // CSS-wide keywords and currentColor are not raw colours
+    /\b(?:bg|text|border(?:-[trblxyse])?|fill|stroke|ring|outline|decoration|shadow|accent|caret|from|via|to|divide|placeholder)-\[(?:#|rgb|hsl|oklch|color:|var\(|(?!(?:inherit|initial|unset|currentColor|transparent)\])[a-zA-Z]+\])/,
+  ],
+  [
+    "arbitrary colour property",
+    /\[(?:color|background(?:-color)?|border(?:-[a-z]+)?-color|fill|stroke|outline-color|text-decoration-color|caret-color|accent-color):/,
   ],
   ["arbitrary font utility", /\bfont-\[/],
   ["inline colour style", /style=\{\{[^}]*\b(?:color|background|backgroundColor|borderColor|fill)\s*:/],
@@ -142,10 +148,25 @@ describe("raw colour and typeface guard", () => {
       "fontFamily: x",
       'font: "Montserrat"',
       'className="font-[Georgia]"',
+      'className="text-[red]"',
+      'className="bg-[tomato]"',
+      'className="border-[navy]"',
+      'className="[color:red]"',
+      'className="[background-color:papayawhip]"',
     ];
     for (const s of samples) expect(findRawValues("x.tsx", s), s).not.toHaveLength(0);
     expect(findRawValues("x.tsx", 'className="font-serif text-primary bg-highlight"')).toHaveLength(0);
     expect(findRawValues("x.tsx", 'href="#direct-handoff"')).toHaveLength(0);
+    // lengths, numbers and keywords in arbitrary values are not colours
+    for (const ok of [
+      'className="text-[15px]"',
+      'className="border-[3px]"',
+      'className="max-h-[60vh]"',
+      'className="[overflow-wrap:anywhere]"',
+      'className="outline-[2px]"',
+      'className="shadow-[0_1px_2px_var(--shadow)]"',
+    ])
+      expect(findRawValues("x.tsx", ok), ok).toHaveLength(0);
   });
 
   it("finds no raw colour or typeface value in src/ outside the allow-list", () => {

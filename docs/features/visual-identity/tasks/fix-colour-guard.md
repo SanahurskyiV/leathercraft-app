@@ -9,8 +9,8 @@ files_hint: ["src/lib/brand-tokens.test.ts"]
 owner: "developer"
 estimate: "S"
 source: "review-2026-12-05 F7"
-status: "todo"
-step: "—"
+status: "done"
+step: "COMMIT"
 ---
 
 # T20 — Catch named colours and arbitrary colour properties in the raw-value guard
