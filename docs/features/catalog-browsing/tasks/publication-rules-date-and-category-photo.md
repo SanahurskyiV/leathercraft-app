@@ -9,8 +9,8 @@ files_hint: ["src/lib/content/validate.ts", "src/lib/content/validate.test.ts", 
 owner: "developer"
 estimate: "S"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T3 — Stop the publication on a future date added and on a category photo outside its folder

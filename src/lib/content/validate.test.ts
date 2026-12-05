@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import type { RawFile } from "./index";
-import { checkCatalog, validateCatalog, type Reason } from "./validate";
+import { checkCatalog, kyivToday, validateCatalog, type Reason } from "./validate";
 
 const fixture = (name: string, file = name): RawFile => ({
   file,
@@ -158,5 +158,85 @@ describe("files that are not valid JSON (review R3)", () => {
     });
     expect(fields(reasons)).toEqual(["category:belts:файл", "wallet:файл"]);
     for (const r of reasons) expect(r.message).toMatch(/пошкоджен/);
+  });
+});
+
+describe("date added never in the future (AC-06, QG-7)", () => {
+  const dated = (dateAdded: string, hidden?: boolean): RawFile => {
+    const p = fixture("future-date-visible.json");
+    p.data = { ...(p.data as object), dateAdded, ...(hidden === undefined ? {} : { hidden }) };
+    return p;
+  };
+
+  it("stops a visible product dated after today, naming the product and the date added", () => {
+    const reasons = checkCatalog({ products: [dated("2026-12-06")], categories, today: "2026-12-05" });
+    expect(fields(reasons)).toEqual(["future-date-visible:dateAdded"]);
+    expect(reasons[0].message).toMatch(/дата додавання/i);
+    expect(reasons[0].message).toMatch(/майбутньому/i);
+  });
+
+  it("passes a visible product dated today or earlier, and one without a date", () => {
+    expect(checkCatalog({ products: [dated("2026-12-05")], categories, today: "2026-12-05" })).toEqual([]);
+    expect(checkCatalog({ products: [dated("2020-01-01")], categories, today: "2026-12-05" })).toEqual([]);
+    expect(checkCatalog({ products: [dated("")], categories, today: "2026-12-05" })).toEqual([]);
+  });
+
+  it("does not check a hidden product's date", () => {
+    expect(checkCatalog({ products: [dated("2099-01-01", true)], categories, today: "2026-12-05" })).toEqual([]);
+  });
+
+  it("reports the future date alongside other reasons of the same product", () => {
+    const p = dated("2099-01-01");
+    p.data = { ...(p.data as object), images: [] };
+    expect(fields(checkCatalog({ products: [p], categories, today: "2026-12-05" }))).toEqual([
+      "future-date-visible:dateAdded",
+      "future-date-visible:images",
+    ]);
+  });
+
+  it("uses today in Kyiv when no day is injected", () => {
+    expect(fields(checkCatalog({ products: [dated("2099-01-01")], categories }))).toEqual([
+      "future-date-visible:dateAdded",
+    ]);
+    expect(checkCatalog({ products: [dated(kyivToday())], categories })).toEqual([]);
+  });
+});
+
+describe("today in Kyiv (QG-7 midnight boundary)", () => {
+  it("is the Kyiv calendar day, not the UTC one", () => {
+    // 00:30 on 5 Dec in Kyiv (UTC+2) is still 4 Dec in UTC.
+    expect(kyivToday(new Date("2026-12-04T22:30:00Z"))).toBe("2026-12-05");
+    // 23:59 on 4 Dec in Kyiv.
+    expect(kyivToday(new Date("2026-12-04T21:59:00Z"))).toBe("2026-12-04");
+    // Summer time (UTC+3): 00:01 on 1 Jul in Kyiv.
+    expect(kyivToday(new Date("2026-06-30T21:01:00Z"))).toBe("2026-07-01");
+  });
+
+  it("never counts a product saved just after midnight in Kyiv with that day as future", () => {
+    const today = kyivToday(new Date("2026-12-04T22:30:00Z"));
+    const p = fixture("future-date-visible.json");
+    p.data = { ...(p.data as object), dateAdded: "2026-12-05" };
+    expect(checkCatalog({ products: [p], categories, today })).toEqual([]);
+  });
+});
+
+describe("category photo folder (SAD §8 Validation)", () => {
+  it("names the category whose photo is outside the categories photo folder", () => {
+    const reasons = checkCatalog({
+      products: [],
+      categories: [],
+      categoryFiles: [fixture("category-image-wrong-folder.json", "belts.json")],
+    });
+    expect(fields(reasons)).toEqual(["category:belts:image"]);
+    expect(reasons[0].message).toMatch(/фото категорії/i);
+  });
+
+  it("accepts a category photo in its folder", () => {
+    const reasons = checkCatalog({
+      products: [],
+      categories: [],
+      categoryFiles: [fixture("category-with-image.json", "belts.json")],
+    });
+    expect(reasons).toEqual([]);
   });
 });

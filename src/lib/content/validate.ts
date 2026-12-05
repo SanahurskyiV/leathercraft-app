@@ -24,7 +24,19 @@ export type CatalogInput = {
   categoryFiles?: RawFile[];
   /** content/site.json: `null` = missing; omitted = not checked. */
   site?: RawFile | null;
+  /** Today as YYYY-MM-DD; defaults to today in Europe/Kyiv when the gate runs (sad §8). */
+  today?: string;
 };
+
+/** The calendar day of an instant in Kyiv time, as YYYY-MM-DD (spec §5 Date added). */
+export function kyivToday(instant: Date = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Kyiv",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(instant);
+}
 
 const MESSAGES: Record<string, string> = {
   title: "Потрібна назва українською.",
@@ -35,7 +47,11 @@ const MESSAGES: Record<string, string> = {
   leadTimeDays: "Товар під замовлення має вказувати, за скільки днів його буде виготовлено (щонайменше 1 день).",
   category: "Потрібно вибрати категорію.",
   slug: "Адреса має бути латиницею в нижньому регістрі, слова через дефіс.",
+  dateAdded: "Дата додавання має бути справжнім днем у форматі РРРР-ММ-ДД (наприклад, 2026-12-05).",
 };
+
+const FUTURE_DATE =
+  "Дата додавання не може бути в майбутньому: вкажіть сьогоднішній або попередній день (за київським часом).";
 
 const SITE_MESSAGES: Record<string, string> = {
   instagramHandle:
@@ -52,6 +68,8 @@ const CATEGORY_MESSAGES: Record<string, string> = {
   description: "Опис категорії заповнений неправильно: потрібен український текст.",
   order: "Порядок має бути цілим числом від 0.",
   slug: MESSAGES.slug,
+  image:
+    "Фото категорії має бути завантажене через поле «Фото категорії» в редакторі каталогу (папка /images/categories/).",
 };
 
 function messageFor(field: string): string {
@@ -63,7 +81,13 @@ function topField(issuePath: readonly PropertyKey[]): string {
 }
 
 /** Pure check over already-read files: what the publication gate and the tests call. */
-export function checkCatalog({ products, categories, categoryFiles = [], site }: CatalogInput): Reason[] {
+export function checkCatalog({
+  products,
+  categories,
+  categoryFiles = [],
+  site,
+  today = kyivToday(),
+}: CatalogInput): Reason[] {
   const known = new Set(categories);
   const reasons: Reason[] = [];
   const once = (product: string, field: string, message: string) => {
@@ -133,7 +157,9 @@ export function checkCatalog({ products, categories, categoryFiles = [], site }:
     if (!base.success) continue;
 
     // Checked from the base data too, so it is reported even when other rules already fail.
-    const { availability, leadTimeDays, category } = base.data;
+    const { availability, leadTimeDays, category, dateAdded } = base.data;
+    // Plain YYYY-MM-DD string comparison; a hidden product never reaches this point.
+    if (dateAdded && dateAdded > today) add("dateAdded", FUTURE_DATE);
     if (availability === "made_to_order" && !(typeof leadTimeDays === "number" && leadTimeDays >= 1)) {
       add("leadTimeDays");
     }

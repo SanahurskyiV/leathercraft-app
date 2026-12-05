@@ -44,6 +44,20 @@ describe("publication gate", () => {
     expect(out.join("\n")).toContain("visible-no-photos");
   });
 
+  it("stops on a visible product dated in the future, naming it in the summary (AC-06)", () => {
+    const summary = summaryFile();
+    const out: string[] = [];
+    const code = runGate({
+      catalog: { products: [fixture("future-date-visible.json")], categories: ["wallets"] },
+      summaryPath: summary,
+      print: (line) => out.push(line),
+    });
+    expect(code).not.toBe(0);
+    expect(fs.readFileSync(summary, "utf8")).toMatch(
+      /- \*\*future-date-visible\*\* — дата додавання — .*не може бути в майбутньому/,
+    );
+  });
+
   it("prints to stdout only when not in GitHub Actions", () => {
     const out: string[] = [];
     const code = runGate({
