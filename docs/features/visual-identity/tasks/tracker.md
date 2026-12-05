@@ -28,7 +28,7 @@
 | T18 | AC-05 per-language view aligned + render test (review F5) | tests | developer | S | — | done | COMMIT |
 | T19 | Footer content in the every-page e2e (review F6) | tests | developer | S | — | done | COMMIT |
 | T20 | Named colours in the raw-value guard (review F7) | tests | developer | S | — | done | COMMIT |
-| T21 | No fixed sleeps in the delayed-fonts e2e (review F8) | tests | developer | S | — | todo | — |
+| T21 | No fixed sleeps in the delayed-fonts e2e (review F8) | tests | developer | S | — | done | COMMIT |
 | T22 | Instagram URLs built in one place (review F9) | ui | developer | S | — | done | COMMIT |
 
 **Total:** 22 tasks (T14–T22: fixes from review-2026-12-05), ~10.5 person-days (S ≈ ½ day, M ≈ 1 day).

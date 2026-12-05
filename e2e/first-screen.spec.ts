@@ -20,6 +20,11 @@ const uk = JSON.parse(fs.readFileSync(path.join(process.cwd(), "messages/uk.json
 const HEADER_HEIGHT = 64;
 const FONTS = "**/_next/static/media/*.woff2";
 
+/** Wait two animation frames, so layout-shift entries from the last change are recorded. */
+async function nextFrames(page: Page) {
+  await page.evaluate(() => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))));
+}
+
 /** Sum of layout-shift entries without recent input (the CLS of a short visit). */
 async function trackLayoutShift(page: Page) {
   await page.addInitScript(() => {
@@ -116,11 +121,15 @@ for (const size of SIZES) {
       await expect(page.locator("main h1")).toBeVisible();
       await expect(page.locator("header a").first()).toHaveAccessibleName(uk.Site.brandName);
       expect((await page.locator("header").boundingBox())!.height).toBe(HEADER_HEIGHT);
-      await page.waitForTimeout(2000);
       release();
       await page.evaluate(() => document.fonts.ready);
+      // the brand typefaces did replace the fallback, so the CLS below includes the swap
+      const loaded = await page.evaluate(() =>
+        [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family.toLowerCase()),
+      );
+      expect(loaded.join(" ")).toMatch(/cormorant/);
       await mainPhotoLoaded(page);
-      await page.waitForTimeout(300);
+      await nextFrames(page);
       await expectOneLineHeaderAndNoSideScroll(page);
       expect(await cls(page)).toBeLessThanOrEqual(0.1);
     });

@@ -9,8 +9,8 @@ files_hint: ["e2e/first-screen.spec.ts"]
 owner: "developer"
 estimate: "S"
 source: "review-2026-12-05 F8"
-status: "todo"
-step: "—"
+status: "done"
+step: "COMMIT"
 ---
 
 # T21 — Replace the fixed sleeps in the delayed-fonts e2e with font and frame readiness
