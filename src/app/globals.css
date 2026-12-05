@@ -34,9 +34,13 @@
   --color-border: var(--color-brown-line);
 
   --radius-lg: 0.75rem;
-  /* Typefaces: fed by src/app/fonts.ts (next/font/local), system fallbacks after them. */
-  --font-sans: var(--font-brand-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-serif: var(--font-brand-serif), ui-serif, Georgia, "Times New Roman", serif;
+  /* Typefaces: fed by src/app/fonts.ts (next/font/local), system fallbacks after them. The
+     Latin-1 face goes first: its unicode-range excludes the space and every character the main
+     file carries, so it never becomes the first available font and only serves é, ü, ½, ®… */
+  --font-sans:
+    var(--font-brand-sans-latin1), var(--font-brand-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    sans-serif;
+  --font-serif: var(--font-brand-serif-latin1), var(--font-brand-serif), ui-serif, Georgia, "Times New Roman", serif;
 }
 
 body {

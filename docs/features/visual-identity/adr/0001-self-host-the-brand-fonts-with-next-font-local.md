@@ -44,6 +44,7 @@ Headings use Cormorant Garamond semibold (600) and body text uses Montserrat at 
 
 **Negative**
 - The font files have to be prepared once (subset, keep `lnum`, Latin + Cyrillic) and updated by hand if the upstream fonts change.
+- Addendum (re-review 2026-12-05 N1): each typeface ships as two files: the main subset, preloaded, and the rest of the Latin-1 Supplement as a second next/font face with a `unicode-range` and no preload, so only a page that uses é, ü, ½ or ® downloads it. `src/lib/brand-fonts.test.ts` checks that the two files split the range exactly and together cover every character in the content.
 - About 100–150 KB of binary files in git.
 - The weight split (one variable file vs static weights per family) is chosen at implement by measured size against the 150 KB budget, so the budget check must exist before the files are picked.
 

@@ -8,6 +8,8 @@ instead of ≤ 2.5 s; `lighthouserc.json` asserts 2900 ms on `/uk/products/demo-
 **Why:** the self-hosted brand fonts of [visual-identity](../visual-identity/spec.md) (§6, review
 2026-12-05 F2) add ≈ 0.4 s of simulated slow-4G LCP, and dropping their preloads does not help.
 Returning to 2.5 s by trimming the page's scripts is an open question in visual-identity spec §8.
+At visual-identity re-review 2026-12-05 (N1) the rarely used Latin-1 glyphs moved into on-demand
+font files; the page now measures 2594–2626 ms locally, and the 2.9 s budget stays as headroom.
 
 ## product-page — every product has its own bilingual page that hands the buyer to Instagram Direct
 

@@ -445,6 +445,29 @@
       "file": "docs/features/visual-identity/tasks/fix-instagram-url.md",
       "review": "docs/features/visual-identity/_review/review-2026-12-05.md F9",
       "status": "done"
+    },
+    {
+      "id": "T23",
+      "title": "Serve the unused Latin-1 glyphs from on-demand font files",
+      "layer": "ui",
+      "deps": [
+        "T16"
+      ],
+      "acs": [
+        "AC-04",
+        "AC-07"
+      ],
+      "dod": "npm test checks the main and Latin-1 files split the declared unicode-range exactly and together cover every content/messages character; e2e shows the product page downloads only the main font files and é/ü/½/® load the Latin-1 faces; check:brand-budget and Lighthouse (product page ≤ 2.9 s) pass",
+      "files_hint": [
+        "src/app/fonts/",
+        "src/app/fonts.ts",
+        "src/app/globals.css",
+        "src/lib/brand-fonts.test.ts",
+        "e2e/first-screen.spec.ts"
+      ],
+      "file": "docs/features/visual-identity/tasks/fix-latin1-on-demand.md",
+      "review": "docs/features/visual-identity/_review/review-2026-12-05-2.md N1",
+      "status": "done"
     }
   ]
 }

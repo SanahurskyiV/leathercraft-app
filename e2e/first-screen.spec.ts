@@ -165,3 +165,30 @@ for (const size of SIZES) {
     });
   });
 }
+
+// The rest of the Latin-1 Supplement lives in on-demand files (src/app/fonts.ts; review
+// 2026-12-05-2 N1): a page without such a character never downloads them, and one that gets
+// an é, ü or ® loads them and renders that character in the brand faces.
+test("AC-07: the Latin-1 font files load only for a page that uses é, ü or ®", async ({ page }) => {
+  const fonts: string[] = [];
+  page.on("request", (r) => {
+    if (r.url().endsWith(".woff2")) fonts.push(r.url());
+  });
+  await page.goto("/en/products/demo-long-clutch/");
+  await page.evaluate(() => document.fonts.ready);
+  await mainPhotoLoaded(page);
+  expect(fonts.filter((u) => /cormorant|montserrat/.test(u))).toHaveLength(2);
+  expect(fonts.filter((u) => /latin1/.test(u))).toEqual([]);
+
+  await page.locator("main h1").evaluate((el) => el.append(" Café ®"));
+  await page
+    .locator("main p")
+    .first()
+    .evaluate((el) => el.append(" Müller ½"));
+  await expect
+    .poll(() =>
+      page.evaluate(() => [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family.toLowerCase())),
+    )
+    .toEqual(expect.arrayContaining(["cormorantgaramondlatin1", "montserratlatin1"]));
+  expect(fonts.filter((u) => /latin1/.test(u))).toHaveLength(2);
+});

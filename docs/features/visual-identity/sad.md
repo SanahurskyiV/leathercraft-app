@@ -336,7 +336,7 @@ sequenceDiagram
 
 <!-- N/A: reuses existing deployment unit, no infra change -->
 
-The output is still the static `out/` folder on Cloudflare Site, rebuilt on every push (repo ADR-0003). The font files are emitted by next/font under `/_next/static/media/` with hashed names, so the existing `public/_headers` rule (one-year immutable cache) already covers them. The logo is inline in the HTML, so it follows the HTML's revalidate-on-every-request rule. `public/_headers`, `public/_redirects` and the build command do not change. The only CI change is that `lighthouserc.json` also collects the site-wide "page not found" view (§10 QG-1), with the assertions split per URL (`assertMatrix`): LCP (2.7 s on the product page, 2.5 s on the 404), weight, layout shift and accessibility on both pages, the SEO score of 1 on the product page only (§11).
+The output is still the static `out/` folder on Cloudflare Site, rebuilt on every push (repo ADR-0003). The font files are emitted by next/font under `/_next/static/media/` with hashed names, so the existing `public/_headers` rule (one-year immutable cache) already covers them. The logo is inline in the HTML, so it follows the HTML's revalidate-on-every-request rule. `public/_headers`, `public/_redirects` and the build command do not change. The only CI change is that `lighthouserc.json` also collects the site-wide "page not found" view (§10 QG-1), with the assertions split per URL (`assertMatrix`): LCP (2.9 s on the product page, 2.5 s on the 404; spec §6), weight, layout shift and accessibility on both pages, the SEO score of 1 on the product page only (§11).
 
 ## 8. Crosscutting concepts
 

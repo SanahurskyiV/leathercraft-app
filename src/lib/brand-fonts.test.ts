@@ -10,6 +10,11 @@ import { describe, expect, it } from "vitest";
 const FONTS = path.resolve(__dirname, "../app/fonts");
 const SERIF = "cormorant-garamond-600.woff2";
 const SANS = "montserrat-300-500.woff2";
+/** Each main file and the Latin-1 file a unicode-range face serves on demand (fonts.ts). */
+const PAIRS = [
+  [SERIF, "cormorant-garamond-600-latin1.woff2"],
+  [SANS, "montserrat-300-500-latin1.woff2"],
+] as const;
 
 // woff2 known-table tags (W3C WOFF2 §5.1), as far as this test needs them.
 const KNOWN_TAGS = [
@@ -123,19 +128,39 @@ const range = (a: string, b: string) =>
     String.fromCodePoint(a.codePointAt(0)! + i),
   );
 
+/** The code points of the unicode-range src/app/fonts.ts declares on both Latin-1 faces. */
+function latin1Range(): Set<number> {
+  const src = fs.readFileSync(path.resolve(__dirname, "../app/fonts.ts"), "utf8");
+  const values = [...src.matchAll(/prop: "unicode-range", value: "([^"]+)"/g)].map((m) => m[1]);
+  expect(values).toHaveLength(PAIRS.length);
+  expect(new Set(values).size).toBe(1);
+  const cps = new Set<number>();
+  for (const part of values[0].split(",")) {
+    const [a, b = a] = part.trim().replace(/^U\+/, "").split("-");
+    for (let c = parseInt(a, 16); c <= parseInt(b, 16); c++) cps.add(c);
+  }
+  return cps;
+}
+const LATIN1 = latin1Range();
+const cp = (ch: string) => ch.codePointAt(0)!;
+
+/** What the preloaded main files must carry: everything the demo catalog and the UI use. */
 const REQUIRED = [
   ...range("А", "Я"),
   ...range("а", "я"),
-  ..."їєґіЇЄҐІ’ʼ«»×₴–—№“”‘•…™€",
+  ..."їєґіЇЄҐІ’ʼ«»×₴–—№“”‘•…™€ ",
   ...range("0", "9"),
   ...range("A", "Z"),
   ...range("a", "z"),
-  // Latin-1 Supplement: the owner may write é, ü, ½ or ® in an English name or description
-  // through /admin (review 2026-12-05 F3). The source fonts themselves lack two of its code
-  // points: µ (Cormorant) and the invisible soft hyphen (Montserrat); the content check below
-  // still fails if either ever appears in the content.
-  ...range(" ", "ÿ").filter((ch) => ch !== "µ" && ch !== "­"),
+  ...range(" ", "~"),
 ];
+
+// The rest of the Latin-1 Supplement: the owner may write é, ü, ½ or ® in an English name or
+// description through /admin (review 2026-12-05 F3). It lives in the on-demand Latin-1 files
+// (review 2026-12-05-2 N1). The source fonts themselves lack two of its code points: µ
+// (Cormorant) and the invisible soft hyphen (Montserrat); the content check below still fails
+// if either ever appears in the content.
+const REQUIRED_LATIN1 = [...LATIN1].map((c) => String.fromCodePoint(c)).filter((ch) => ch !== "µ" && ch !== "­");
 
 /** Every visible character the owner's content and the UI messages can put on a page. */
 function contentCharacters(): string[] {
@@ -153,23 +178,39 @@ function contentCharacters(): string[] {
   return [...new Set(text)].filter((ch) => !/\s/.test(ch) || ch === " ");
 }
 
-describe.each([SERIF, SANS])("%s", (name) => {
-  const tables = woff2Tables(fs.readFileSync(path.join(FONTS, name)));
+describe("the Latin-1 unicode-range", () => {
+  it("is the Latin-1 Supplement minus the no-break space, «, » and ×", () => {
+    const expected = range(" ", "ÿ")
+      .map(cp)
+      .filter((c) => ![0xa0, 0xab, 0xbb, 0xd7].includes(c));
+    expect([...LATIN1].sort((a, b) => a - b)).toEqual(expected);
+  });
+});
 
-  it("covers Ukrainian Cyrillic, Latin, figures and the price and size signs", () => {
-    const cps = codePoints(tables.get("cmap")!);
-    const missing = REQUIRED.filter((ch) => !cps.has(ch.codePointAt(0)!));
-    expect(missing).toEqual([]);
+describe.each(PAIRS)("%s + %s", (mainName, latin1Name) => {
+  const main = codePoints(woff2Tables(fs.readFileSync(path.join(FONTS, mainName))).get("cmap")!);
+  const latin1 = codePoints(woff2Tables(fs.readFileSync(path.join(FONTS, latin1Name))).get("cmap")!);
+
+  it("main file covers Ukrainian Cyrillic, Latin, figures and the price and size signs", () => {
+    expect(REQUIRED.filter((ch) => !main.has(cp(ch)))).toEqual([]);
+  });
+
+  it("main file leaves the Latin-1 range to the on-demand file", () => {
+    expect([...main].filter((c) => LATIN1.has(c))).toEqual([]);
+  });
+
+  it("Latin-1 file covers its unicode-range and nothing else", () => {
+    expect(REQUIRED_LATIN1.filter((ch) => !latin1.has(cp(ch)))).toEqual([]);
+    expect([...latin1].filter((c) => !LATIN1.has(c))).toEqual([]);
   });
 
   it("has a glyph for every character in content/** and messages/*.json", () => {
-    const cps = codePoints(tables.get("cmap")!);
-    expect(contentCharacters().filter((ch) => !cps.has(ch.codePointAt(0)!))).toEqual([]);
+    const covered = (c: number) => main.has(c) || (LATIN1.has(c) && latin1.has(c));
+    expect(contentCharacters().filter((ch) => !covered(cp(ch)))).toEqual([]);
   });
 
   it("is a Latin + Cyrillic subset only", () => {
-    const cps = codePoints(tables.get("cmap")!);
-    expect([...cps].filter((c) => c >= 0x0500 && c < 0x2000)).toEqual([]);
+    expect([...main, ...latin1].filter((c) => c >= 0x0500 && c < 0x2000)).toEqual([]);
   });
 });
 

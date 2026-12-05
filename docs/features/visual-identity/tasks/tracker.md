@@ -30,5 +30,6 @@
 | T20 | Named colours in the raw-value guard (review F7) | tests | developer | S | — | done | COMMIT |
 | T21 | No fixed sleeps in the delayed-fonts e2e (review F8) | tests | developer | S | — | done | COMMIT |
 | T22 | Instagram URLs built in one place (review F9) | ui | developer | S | — | done | COMMIT |
+| T23 | Unused Latin-1 glyphs in on-demand font files (re-review N1) | ui | developer | S | T16 | done | COMMIT |
 
-**Total:** 22 tasks (T14–T22: fixes from review-2026-12-05), ~10.5 person-days (S ≈ ½ day, M ≈ 1 day).
+**Total:** 23 tasks (T14–T22: fixes from review-2026-12-05; T23: from review-2026-12-05-2), ~10.5 person-days (S ≈ ½ day, M ≈ 1 day).
