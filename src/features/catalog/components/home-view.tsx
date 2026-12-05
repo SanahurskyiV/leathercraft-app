@@ -34,7 +34,8 @@ export type HomeViewProps = {
 
 const H2 = "text-center font-serif text-3xl font-medium tracking-tight text-accent md:text-5xl";
 const LABEL = "text-[0.6875rem] font-medium tracking-[0.16em] uppercase";
-const SECTION = "mx-auto flex w-full max-w-6xl flex-col gap-10 px-5 md:gap-14 md:px-8";
+// Wide: the photo grids run almost edge to edge, as in the reference shop.
+const SECTION = "mx-auto flex w-full max-w-[120rem] flex-col gap-10 px-3 md:gap-14 md:px-6 lg:px-10";
 
 function Arrow() {
   return <span aria-hidden="true">→</span>;

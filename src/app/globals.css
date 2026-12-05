@@ -14,8 +14,7 @@
 
   /* Brand palette (direction B «Warm sand» with the logo's oxblood, approved by the owner; the
      owner's revision of 2026-12-05: a white page and the oxblood as the main colour) */
-  --color-white: #ffffff; /* photo plates, cards */
-  --color-porcelain: #f7f5f2; /* page background: a faint warm shade of white */
+  --color-white: #ffffff; /* page background, photo plates, cards */
   --color-linen: #efe7dc; /* light surfaces */
   --color-sand: #d9c7b0; /* photo plates, hairlines */
   --color-oxblood: #6b1e1a; /* accent: the leather of the logo */
@@ -27,7 +26,7 @@
   --color-line: #7d6651; /* outlines of buttons and labels (≥ 3:1 on linen and sand) */
 
   /* Role tokens */
-  --color-background: var(--color-porcelain);
+  --color-background: var(--color-white);
   --color-surface: var(--color-white);
   --color-foreground: var(--color-ink);
   --color-primary: var(--color-oxblood);
