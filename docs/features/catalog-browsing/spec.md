@@ -127,10 +127,11 @@ The developer role has no story here on purpose: the developer builds the listin
 - **Catalog page:** every visible product on one page, with no paging, filters or sorting for the visitor. If no product is visible at all, the page shows a short note that new items are coming and a link to the brand's Instagram profile instead of an empty list.
 - **Category page:** the category name, its description when the owner wrote one, and the visible products of that category. A category with no visible product has no page, no tile and no navigation entry until a visible product appears in it; its address stays reserved for it.
 - **Home page:** a short introduction to the workshop (handmade leather accessories, name embossing, free gift wrapping, buying through Instagram), a tile for every category that has a visible product in the owner's category order, a selection of up to eight available products in listing order, and a link to the whole catalog. When no product is available, the selection is left out and everything else stays.
-- **Category photo:** each category may have one photo set by the owner, with an optional description; when the description is empty, the category name is used instead. A category tile and the category's share preview use it; without it, they use the main photo of the first product in that category's listing, with that photo's own description.
-- **Share preview:** every listing page has a title that names the page and the brand, a description, and a photo. The catalog and home pages use one fixed brand photo; a category page uses its category photo as above.
+- **Category photo:** each category may have one photo set by the owner, with an optional photo description of its own, separate from the category's description. The photo's text alternative is, in order: the photo description in the page's language, the Ukrainian photo description, the category name in the page's language, the Ukrainian category name. A category tile and the category's share preview use the photo; without it, they use the main photo of the first product in that category's listing, with that photo's own description. The photos of a category without a visible product are absent from the published site, as hidden products' photos are.
+- **Share preview:** every listing page has a title of the form «<page name> — Pundyk Leathercraft», a description, and a photo. A category page's description is the category's own description, or a fixed interface text when the owner wrote none; the catalog and home pages use fixed interface texts. The catalog and home pages use one fixed brand photo; a category page uses its category photo as above.
 - **Category address:** the owner sets it when creating the category and may correct it until the category is first published (the first publication in which it holds a visible product). From then on it never changes, it comes back unchanged if the category is emptied and filled again, and it is never given to another category. Renaming a category does not change its address. Like a hidden product, a category without a visible product never stops a publication: an address it reuses is only checked once it gets its first visible product.
-- **Navigation:** the site header links to the catalog page. The product page's category name becomes a link to that category's page.
+- **Navigation:** the site header links to the catalog page. The catalog page and every category page show a row of links to the categories above the cards, with the current category marked; the row holds the same categories in the same order as the home page's tiles. The product page's category name becomes a link to that category's page. These tiles and rows are the only category navigation.
+- **Category order:** the owner's category order; categories with the same order follow their addresses alphabetically, in both languages.
 - **Language:** every listing exists in Ukrainian and English. On English pages the interface is English, and any empty English field (product name, category name or description) shows the Ukrainian text instead.
 
 ### AC-01 (US-01) — happy path
@@ -185,12 +186,12 @@ The developer role has no story here on purpose: the developer builds the listin
 
 **Given** the owner keeps a hidden product in the wallets category and a new category, mini bags, whose only products are hidden
 **When** any visitor opens the home, catalog and category pages, sends their links in Instagram, or opens the mini bags category's address directly
-**Then** no card, tile, navigation entry, preview photo or count reveals the hidden product or the mini bags category, and the mini bags address shows the site's "page not found" view with no trace of the category, because hiding means withholding even the fact that it exists
+**Then** no card, tile, navigation entry, preview photo or count reveals the hidden product or the mini bags category, and the mini bags address shows the site's "page not found" view with no trace of the category, and none of the mini bags photos is published, because hiding means withholding even the fact that it exists
 
 ### AC-10 (US-08) — domain invariant
 
 **Given** a category whose page has already been published
-**When** the owner changes that category's address, or gives a new category an address another category already used and makes a product in that new category visible, and the catalog is published
+**When** the owner changes that category's address, or gives a new category an address another category has already published and makes a product in that new category visible, and the catalog is published
 **Then** the publication is stopped, the live site stays on its last complete version, and the reason says that a category's address never changes after its first publication and is never given to another category, ready to be shown to the business owner
 
 ### AC-11 (US-08) — domain invariant
@@ -227,7 +228,7 @@ The developer role has no story here on purpose: the developer builds the listin
 | Accessibility | Lighthouse accessibility score ≥ 95; every card photo and category tile has alt text in the page's language | Lighthouse in CI + content-schema check |
 | On-page search basics (title, description, stable address, crawlable links to every listed product) | Lighthouse SEO score = 100 on the home, catalog and category pages | Lighthouse in CI |
 | Publication latency (owner change → what every listing shows) | ≤ 5 min median, ≤ 10 min worst, the same as the product page | The product page's publication check, extended to the catalog page |
-| Order stability | Two publications of unchanged content give the same card order on every listing, in both languages | Content test in CI |
+| Order stability | Two publications of unchanged content give the same card order on every listing and the same category order in the tiles and rows, in both languages | Content test in CI |
 
 ## 6.1 Security / privacy
 
