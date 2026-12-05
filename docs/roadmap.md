@@ -30,6 +30,7 @@ Instagram to buy, and the business owner keeps that catalog current without the 
 | 7 | Owner edits the catalog at `/admin` — Sveltia CMS collections mirroring the schema (UA/EN fields) + GitHub OAuth relay | `idea-brief.md` §3. Users | M | idea |
 | 8 | Live preview on Cloudflare Pages — a public URL to show the owner, rebuilt on every push | `idea-brief.md` §4. Why now | S | idea |
 | 9 | Visual identity — design tokens and look-and-feel so the prototype convinces the owner ([`visual-identity`](features/visual-identity/)) | `architecture-map.md` §Frontend / UI foundation | S | shipped |
+| 11 | Redesign «Warm sand» — the owner rejected the terracotta look; linen/sand/ink with the logo's oxblood, Playfair Display + Inter, Aveon-style home ([`warm-sand`](features/warm-sand/)) | owner feedback 2026-12-05 | S | in review |
 | 10 | Real launch with the owner's catalog → see [Not yet specified](#not-yet-specified) | `idea-brief.md` §8. Open questions | fog | idea |
 
 ## Not yet specified
