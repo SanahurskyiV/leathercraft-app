@@ -29,7 +29,7 @@ Instagram to buy, and the business owner keeps that catalog current without the 
 | 6 | SEO layer — titles/descriptions, canonical, hreflang, sitemap, robots, JSON-LD `Product` / `Organization` / `BreadcrumbList` | `idea-brief.md` §5. Out of scope | S | idea |
 | 7 | Owner edits the catalog at `/admin` — Sveltia CMS collections mirroring the schema (UA/EN fields) + GitHub OAuth relay | `idea-brief.md` §3. Users | M | idea |
 | 8 | Live preview on Cloudflare Pages — a public URL to show the owner, rebuilt on every push | `idea-brief.md` §4. Why now | S | idea |
-| 9 | Visual identity — design tokens and look-and-feel so the prototype convinces the owner ([`visual-identity`](features/visual-identity/)) | `architecture-map.md` §Frontend / UI foundation | S | building |
+| 9 | Visual identity — design tokens and look-and-feel so the prototype convinces the owner ([`visual-identity`](features/visual-identity/)) | `architecture-map.md` §Frontend / UI foundation | S | shipped |
 | 10 | Real launch with the owner's catalog → see [Not yet specified](#not-yet-specified) | `idea-brief.md` §8. Open questions | fog | idea |
 
 ## Not yet specified
@@ -112,3 +112,4 @@ needs a live origin.
 |---|---|---|
 | Scaffold the skeleton | 2026-12-04 | commit `62a8d7e` (`scaffold: materialize skeleton`) |
 | Product page on demo data | 2026-12-04 | [changelog](features/product-page/changelog.md) · [PR #1](https://github.com/SanahurskyiV/leathercraft-app/pull/1) |
+| Visual identity (the wordmark waits for the owner's SVG, task T12, before step 8) | 2026-12-05 | [changelog](features/visual-identity/changelog.md) |
