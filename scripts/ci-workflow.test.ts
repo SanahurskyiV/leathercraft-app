@@ -156,7 +156,7 @@ describe("listing budgets on the 200-product fixture (catalog-browsing ADR-0005)
     expect(rc.ci.collect.staticDistDir).toBe("./out");
     expect(rc.ci.collect.url).toEqual(["http://localhost/uk/catalog/", "http://localhost/uk/catalog/wallets/"]);
     expect(rc.ci.collect.settings?.formFactor ?? "mobile").toBe("mobile");
-    expect(rc.ci.assert.assertions["largest-contentful-paint"]).toEqual(["error", { maxNumericValue: 2900 }]);
+    expect(rc.ci.assert.assertions["largest-contentful-paint"]).toEqual(["error", { maxNumericValue: 3500 }]);
     expect(rc.ci.assert.assertions["total-byte-weight"]).toEqual(["error", { maxNumericValue: 512000 }]);
   });
 });

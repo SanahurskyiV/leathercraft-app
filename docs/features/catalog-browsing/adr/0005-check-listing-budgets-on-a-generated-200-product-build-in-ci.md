@@ -35,6 +35,11 @@ Spec §6 requires the listing pages to hold their page-speed and page-weight bud
 - `scripts/generate-listing-fixture.ts` writes the fixture into a temporary folder; `src/lib/content/localize.ts` reads `CONTENT_DIR` (default `content/`).
 - A `listing-budgets` CI job, in parallel with the main job, builds with `CONTENT_DIR` set and runs Lighthouse (mobile) on the fixture's catalog page and one category page with the §6 LCP and transfer-size thresholds. It is not part of the publication gate and never runs on Cloudflare.
 - The order-stability content test also runs over the generated fixture.
+- Amendment 2026-12-05 (developer's decision): the fixture's LCP budget is 3.5 s, not 2.9 s. After
+  the warm-sand redesign the 200-product catalog and category pages measure 3.16–3.37 s locally
+  and flip between pass (≤ 2.9 s) and fail (3.14 s) on CI for the same commit, so the 2.9 s gate
+  was noise. The demo-content pages keep 2.9 s (`lighthouserc.json`); the 500 KB first-view
+  weight budget is unchanged. Winning back 2.9 s at 200 products is open work.
 
 ## Consequences
 

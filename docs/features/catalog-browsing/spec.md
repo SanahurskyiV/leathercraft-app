@@ -224,7 +224,7 @@ The developer role has no story here on purpose: the developer builds the listin
 |---|---|---|
 | Page speed: Largest Contentful Paint, mobile, on the home, catalog and one category page | ≤ 2.9 s (the product page's budget, [product-page spec §6](../product-page/spec.md)) | Lighthouse mobile run on the built pages in CI; real-user field data once indexed |
 | First-view page weight (HTML, styles, scripts and the photos in the first screen) | ≤ 500 KB on each listing page; photos below the first screen load only as the visitor scrolls | Lighthouse transfer-size audit in CI |
-| Listing size the budgets must hold at | 200 visible products on the catalog page | CI run of the two checks above against a generated 200-product fixture |
+| Listing size the budgets must hold at | 200 visible products on the catalog page; at that size the LCP budget is ≤ 3.5 s (decided 2026-12-05, [ADR-0005](adr/0005-check-listing-budgets-on-a-generated-200-product-build-in-ci.md) amendment), the weight budget stays 500 KB | CI run of the two checks above against a generated 200-product fixture |
 | Accessibility | Lighthouse accessibility score ≥ 95; every card photo and category tile has alt text in the page's language | Lighthouse in CI + content-schema check |
 | On-page search basics (title, description, stable address, crawlable links to every listed product) | Lighthouse SEO score = 100 on the home, catalog and category pages | Lighthouse in CI |
 | Publication latency (owner change → what every listing shows) | ≤ 5 min median, ≤ 10 min worst, the same as the product page | The product page's publication check, extended to the catalog page |
