@@ -28,3 +28,6 @@ coverage/
 public/images/**/nextImageExportOptimizer/
 lighthouse-report/
 .lighthouseci/
+
+# Listing-budgets fixture photos (ADR-0005): generated in CI, never committed.
+public/images/products/fixture-*

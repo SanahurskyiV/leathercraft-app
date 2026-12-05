@@ -279,7 +279,7 @@
         "src/lib/content/listing.test.ts"
       ],
       "file": "docs/features/catalog-browsing/tasks/listing-fixture-generator.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T14",

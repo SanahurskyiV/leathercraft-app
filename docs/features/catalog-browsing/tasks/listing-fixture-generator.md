@@ -9,8 +9,8 @@ files_hint: ["scripts/generate-listing-fixture.ts", "scripts/generate-listing-fi
 owner: "developer"
 estimate: "M"
 context_budget: "S"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T13 — Generate the 200-product listing fixture and read the content root from CONTENT_DIR

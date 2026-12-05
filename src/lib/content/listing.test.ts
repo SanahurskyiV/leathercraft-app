@@ -1,4 +1,8 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { generateListingFixture } from "../../../scripts/generate-listing-fixture";
 import { loadAllProducts } from "./index";
 import {
   categoryPhoto,
@@ -258,4 +262,49 @@ describe("content getters over the demo catalog (AC-02, AC-03, AC-04, AC-09, AC-
       expect(photos).not.toContain("/images/categories/demo-mini-bags.jpg");
     }
   });
+});
+
+// --- Order stability (spec §6) over the demo content and the ADR-0005 fixture -----------------
+
+describe("order stability (spec §6)", () => {
+  const listings = () =>
+    (["uk", "en"] as const).map((locale) => ({
+      catalog: getListing(locale).map((p) => p.slug),
+      categories: getPublishedCategories(locale).map((c) => c.slug),
+      perCategory: getPublishedCategories(locale).map((c) => getListing(locale, c.slug).map((p) => p.slug)),
+      home: getHomeSelection(locale).map((p) => p.slug),
+    }));
+
+  const expectStable = () => {
+    const [uk, en] = listings();
+    expect(en).toEqual(uk);
+    expect(listings()).toEqual([uk, en]);
+    return uk;
+  };
+
+  it("gives the same orders twice and in both languages over the demo content", () => {
+    expectStable();
+  });
+
+  it(
+    "gives the same orders twice and in both languages over the 200-product fixture (CONTENT_DIR)",
+    { timeout: 60_000 },
+    () => {
+      const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "listing-order-"));
+      const before = process.env.CONTENT_DIR;
+      try {
+        generateListingFixture({ root: path.join(tmp, "content"), publicDir: path.join(tmp, "public") });
+        process.env.CONTENT_DIR = path.join(tmp, "content");
+        const uk = expectStable();
+        expect(uk.catalog).toHaveLength(200);
+        expect(uk.categories).toHaveLength(5);
+        expect(uk.home).toHaveLength(8);
+      } finally {
+        if (before === undefined) delete process.env.CONTENT_DIR;
+        else process.env.CONTENT_DIR = before;
+        fs.rmSync(tmp, { recursive: true, force: true });
+      }
+      expect(getListing("uk").length).toBeLessThan(200);
+    },
+  );
 });
