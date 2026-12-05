@@ -8,6 +8,10 @@ feature_size: "S"
 
 # Spec — visual-identity
 
+> **Superseded in part (2026-12-05):** the palette, typefaces and look of the frame are replaced by
+> [`warm-sand`](../warm-sand/spec.md) (ADR-0005); the mechanisms below (self-hosted fonts, role tokens,
+> the wordmark slot, one frame in both 404 views) still hold.
+
 > **Glossary:** [CONTEXT](../../../CONTEXT.md)
 > **Reference module / docs / channels used:** the business owner's brand assets shared in the session on 2026-12-04 (logo variants, gift certificate, the palette card #8C1F02 / #FFF4C5 / #FFFFFF); [`docs/design-system.md`](../../design-system.md); [`docs/idea-brief.md`](../../idea-brief.md) §3, §7; [`product-page/spec.md`](../product-page/spec.md) §6.
 

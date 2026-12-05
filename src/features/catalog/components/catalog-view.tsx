@@ -32,9 +32,13 @@ export function CatalogView({
   empty,
 }: CatalogViewProps) {
   return (
-    <main className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-8 md:py-12">
-      <h1 className="font-serif text-3xl font-semibold break-words text-primary md:text-4xl">{heading}</h1>
-      {description && <p className="max-w-3xl leading-relaxed whitespace-pre-line">{description}</p>}
+    <main className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-12 md:gap-10 md:px-8 md:py-20">
+      <div className="flex flex-col gap-4 border-b border-divider pb-8">
+        <h1 className="font-serif text-4xl font-medium tracking-tight break-words md:text-6xl">{heading}</h1>
+        {description && (
+          <p className="max-w-2xl leading-relaxed whitespace-pre-line text-muted-foreground">{description}</p>
+        )}
+      </div>
       {categories.length > 0 && (
         <CategoryRow categories={categories} current={currentCategory} Link={Link} label={categoriesLabel} />
       )}

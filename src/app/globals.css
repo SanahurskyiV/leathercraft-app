@@ -1,37 +1,45 @@
 @import "tailwindcss";
 
 /*
- * Brand tokens (visual-identity, ADR-0003). The only colour and typeface vocabulary of the site.
+ * Brand tokens (visual-identity ADR-0003; warm-sand ADR-0005: the warm-sand page with the oxblood
+ * of the owner's logo as the accent). The only
+ * colour and typeface vocabulary of the site.
  * Palette: the brand's own colours plus the helper shades derived from them.
  * Roles: what a colour does; components use only role tokens.
- * Contrast of every pair in use is checked by src/lib/brand-tokens.test.ts (spec §6).
+ * Contrast of every pair in use is checked by src/lib/brand-tokens.test.ts.
  */
 @theme {
   /* Tailwind's default palette is reset: off-brand colour utilities do not exist. */
   --color-*: initial;
 
-  /* Brand palette */
-  --color-terracotta: #8c1f02;
-  --color-cream: #fff4c5;
-  --color-white: #ffffff;
+  /* Brand palette (direction B «Warm sand» with the logo's oxblood, approved by the owner) */
+  --color-linen: #efe7dc; /* page background */
+  --color-sand: #d9c7b0; /* surfaces and photo plates */
+  --color-oxblood: #6b1e1a; /* accent: the leather of the logo */
+  --color-ink: #2a1f18; /* text and the dark button */
 
   /* Helper shades */
-  --color-terracotta-dark: #6e1801; /* hover only */
-  --color-brown-ink: #2b1a12; /* long text */
-  --color-brown-muted: #6b4e3d; /* muted text */
-  --color-brown-line: #9c7a66; /* button and label outlines */
+  --color-ink-soft: #3d2e24; /* hover of ink surfaces only */
+  --color-ink-muted: #5e4b3c; /* secondary text on linen and sand */
+  --color-oxblood-dark: #561613; /* hover of oxblood surfaces only */
+  --color-line: #7d6651; /* outlines of buttons and labels (≥ 3:1 on linen and sand) */
 
   /* Role tokens */
-  --color-background: var(--color-white);
-  --color-foreground: var(--color-brown-ink);
-  --color-primary: var(--color-terracotta);
-  --color-primary-foreground: var(--color-cream);
-  --color-primary-hover: var(--color-terracotta-dark);
-  --color-highlight: var(--color-cream);
-  --color-highlight-foreground: var(--color-brown-ink);
-  --color-muted: var(--color-cream);
-  --color-muted-foreground: var(--color-brown-muted);
-  --color-border: var(--color-brown-line);
+  --color-background: var(--color-linen);
+  --color-foreground: var(--color-ink);
+  --color-primary: var(--color-ink);
+  --color-primary-foreground: var(--color-linen);
+  --color-primary-muted-foreground: var(--color-sand);
+  --color-primary-hover: var(--color-ink-soft);
+  --color-accent: var(--color-oxblood);
+  --color-accent-foreground: var(--color-linen);
+  --color-accent-hover: var(--color-oxblood-dark);
+  --color-highlight: var(--color-sand);
+  --color-highlight-foreground: var(--color-ink);
+  --color-muted: var(--color-sand);
+  --color-muted-foreground: var(--color-ink-muted);
+  --color-border: var(--color-line);
+  --color-divider: var(--color-sand);
 
   --radius-lg: 0.75rem;
   /* Typefaces: fed by src/app/fonts.ts (next/font/local), system fallbacks after them. The
@@ -41,6 +49,7 @@
     var(--font-brand-sans-latin1), var(--font-brand-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     sans-serif;
   --font-serif: var(--font-brand-serif-latin1), var(--font-brand-serif), ui-serif, Georgia, "Times New Roman", serif;
+  --font-serif-italic: var(--font-brand-serif-italic), ui-serif, Georgia, "Times New Roman", serif;
 }
 
 body {

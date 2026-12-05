@@ -52,7 +52,7 @@ export async function ProductPage({ product, locale, category, giftWrapping, ins
   ].filter((d): d is { id: string; label: string; value: string } => Boolean(d));
 
   return (
-    <main className="mx-auto grid max-w-6xl gap-5 px-4 py-8 md:grid-cols-2 md:gap-x-12 md:gap-y-3 md:py-12">
+    <main className="mx-auto grid max-w-6xl gap-4 px-4 py-4 sm:px-5 md:grid-cols-2 md:gap-x-16 md:gap-y-4 md:px-8 md:py-16">
       {/* Phones: main photo, then name and price (first screen, AC-02), then the other photos.
           Desktop: photos in the left column, details in the right. */}
       <section aria-label={t("photos")} className="md:col-start-1 md:row-start-1">
@@ -65,12 +65,12 @@ export async function ProductPage({ product, locale, category, giftWrapping, ins
             priority
             fetchPriority="high"
             sizes="(min-width: 768px) 50vw, 100vw"
-            className="h-auto max-h-56 w-full rounded-lg bg-muted object-contain md:max-h-144"
+            className="h-auto max-h-56 w-full rounded-sm bg-muted object-contain md:max-h-144"
           />
         )}
       </section>
       {rest.length > 0 && (
-        <div className="grid grid-cols-2 gap-3 self-start md:col-start-1 md:row-start-2">
+        <div className="grid grid-cols-2 gap-4 self-start md:col-start-1 md:row-start-2">
           {rest.map((img) => (
             <ExportedImage
               key={img.src}
@@ -79,32 +79,34 @@ export async function ProductPage({ product, locale, category, giftWrapping, ins
               width={1200}
               height={800}
               sizes="(min-width: 768px) 25vw, 50vw"
-              className="h-auto w-full rounded-lg bg-muted"
+              className="h-auto w-full rounded-sm bg-muted"
             />
           ))}
         </div>
       )}
 
-      <section className="row-start-2 flex min-w-0 flex-col gap-5 md:col-start-2 md:row-span-2 md:row-start-1">
+      <section className="row-start-2 flex min-w-0 flex-col gap-4 md:col-start-2 md:row-span-2 md:row-start-1">
         {category && (
-          <p data-testid="category" className="text-sm text-muted-foreground">
+          <p data-testid="category" className="text-[0.6875rem] font-medium tracking-[0.16em] text-accent uppercase">
             <span className="sr-only">{t("category")}: </span>
             <ListingLink
               href={`/catalog/${category.slug}/`}
-              className="-my-3 inline-block py-3 underline underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="-my-3 inline-block py-3 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               {category.title}
             </ListingLink>
           </p>
         )}
-        <h1 className="font-serif text-3xl font-semibold text-primary break-words md:text-4xl">{product.title}</h1>
+        <h1 className="font-serif text-2xl leading-tight font-medium tracking-tight text-foreground break-words md:text-4xl lg:text-5xl">
+          {product.title}
+        </h1>
 
         <div className="flex flex-wrap items-center gap-3">
           <Badge data-testid="availability" variant={BADGE[product.availability]}>
             {t(`availability.${product.availability}`)}
           </Badge>
           {!soldOut && (
-            <p data-testid="price" className="font-serif text-3xl font-semibold text-primary">
+            <p data-testid="price" className="font-serif text-2xl font-medium text-accent md:text-3xl">
               {t("price", { price: product.price })}
             </p>
           )}
@@ -117,10 +119,12 @@ export async function ProductPage({ product, locale, category, giftWrapping, ins
         <p className="leading-relaxed whitespace-pre-line">{product.description}</p>
 
         {details.length > 0 && (
-          <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 border-t border-border pt-4 text-sm">
+          <dl className="grid grid-cols-[auto_1fr] gap-x-8 gap-y-3 border-t border-divider pt-5 text-sm">
             {details.map((d) => (
               <div key={d.id} data-testid={`detail-${d.id}`} className="contents">
-                <dt className="text-muted-foreground">{d.label}</dt>
+                <dt className="text-[0.6875rem] font-medium tracking-[0.16em] text-muted-foreground uppercase">
+                  {d.label}
+                </dt>
                 <dd>{d.value}</dd>
               </div>
             ))}

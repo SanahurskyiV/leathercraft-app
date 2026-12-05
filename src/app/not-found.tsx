@@ -32,9 +32,15 @@ export default function GlobalNotFound() {
           instagramLabel={uk.Site.instagram}
           profileLabel={uk.Site.profile}
         />
-        <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-4 px-4 py-24 text-center">
-          <h1 className="font-serif text-3xl font-semibold text-primary">
-            {uk.NotFound.heading} · <span lang="en">{en.NotFound.heading}</span>
+        <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-8 px-5 py-24 text-center md:py-36">
+          <p aria-hidden="true" className="font-serif text-7xl text-accent md:text-8xl">
+            404
+          </p>
+          <h1 className="flex flex-col gap-2 font-serif text-4xl font-medium tracking-tight md:text-5xl">
+            <span>{uk.NotFound.heading}</span>{" "}
+            <span lang="en" className="font-serif-italic text-3xl font-normal text-muted-foreground italic md:text-4xl">
+              {en.NotFound.heading}
+            </span>
           </h1>
         </main>
         <SiteFooter

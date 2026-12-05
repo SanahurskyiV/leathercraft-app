@@ -4,7 +4,8 @@ import { BrandLogo } from "./brand-logo";
 
 // The site header (ADR-0004): a presentational server component. Every string, the home link
 // and the Instagram handle come in as props, so the locale layout (next-intl) and the bilingual
-// site-wide 404 (both message files) render the same frame. A fixed-height terracotta bar that
+// site-wide 404 (both message files) render the same frame. Direction B «Warm sand»: a light,
+// fixed-height bar on the linen page with the brand name in the serif and a hairline below; it
 // stays on one line from 375 px; no link to a page that does not exist yet (spec AC-03). It links
 // to the catalog page (catalog-browsing spec §5 Navigation).
 
@@ -25,9 +26,9 @@ export type SiteHeaderProps = {
   profileLabel: string;
 };
 
-const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground";
+const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 const LINK =
-  "inline-flex min-h-11 shrink-0 items-center rounded-sm px-2 text-sm font-medium tracking-wide whitespace-nowrap underline-offset-4 hover:underline";
+  "inline-flex min-h-11 shrink-0 items-center rounded-sm px-1.5 text-xs font-medium tracking-[0.06em] whitespace-nowrap uppercase underline-offset-8 hover:text-accent hover:underline sm:px-3 sm:tracking-[0.14em]";
 
 export function SiteHeader({
   brandName,
@@ -41,24 +42,22 @@ export function SiteHeader({
 }: SiteHeaderProps) {
   const Home = HomeLink ?? "a";
   return (
-    <header className="bg-primary text-primary-foreground">
-      <div className="mx-auto flex h-16 max-w-6xl flex-nowrap items-center justify-between gap-2 px-4">
-        <Home href={homeHref} className={`inline-flex min-h-11 items-center rounded-sm ${FOCUS}`}>
-          <BrandLogo name={brandName} />
+    <header className="flex h-16 flex-nowrap items-center justify-between gap-2 border-b border-divider bg-background px-4 text-foreground sm:px-5 md:px-8">
+      <Home href={homeHref} className={`inline-flex min-h-11 items-center rounded-sm ${FOCUS}`}>
+        <BrandLogo name={brandName} />
+      </Home>
+      <nav className="flex shrink-0 flex-nowrap items-center">
+        <Home href={catalogHref} className={`${LINK} ${FOCUS}`}>
+          {catalogLabel}
         </Home>
-        <nav className="flex shrink-0 flex-nowrap items-center">
-          <Home href={catalogHref} className={`${LINK} ${FOCUS}`}>
-            {catalogLabel}
-          </Home>
-          <a
-            href={profileUrl(instagramHandle)}
-            aria-label={`${profileLabel} @${instagramHandle}`}
-            className={`${LINK} ${FOCUS}`}
-          >
-            {instagramLabel}
-          </a>
-        </nav>
-      </div>
+        <a
+          href={profileUrl(instagramHandle)}
+          aria-label={`${profileLabel} @${instagramHandle}`}
+          className={`${LINK} ${FOCUS}`}
+        >
+          {instagramLabel}
+        </a>
+      </nav>
     </header>
   );
 }

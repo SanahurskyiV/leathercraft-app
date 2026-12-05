@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
 // The brand logo area (ADR-0002): a fixed-size box holding the owner's wordmark as inline SVG
-// paths coloured through currentColor, so the parent's role token (cream on the terracotta
-// header) colours it. Until the owner's outlined SVG arrives (spec §8 OQ 1, task T12) the box
+// paths coloured through currentColor, so the parent's role token (ink on the light header)
+// colours it. Until the owner's outlined SVG arrives (spec §8 OQ 1, task T12) the box
 // shows the brand name as text in the heading typeface: the AC-04 fallback, at the same size.
 
 /** The owner's outlined wordmark paths. Empty until T12 inserts them. */
@@ -27,7 +27,7 @@ export function BrandLogoView({ name, wordmark }: { name: string; wordmark?: Rea
           {wordmark}
         </svg>
       ) : (
-        <span className="font-serif text-xl leading-none font-semibold whitespace-nowrap">{name}</span>
+        <span className="font-serif text-xl leading-none font-medium tracking-tight whitespace-nowrap">{name}</span>
       )}
     </span>
   );

@@ -2,8 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
-// Brand tokens guard (spec AC-06, AC-08; ADR-0003; sad §10 QG-3).
-// 1. Contrast of exactly the spec §6 colour pairs, read from the shipped globals.css.
+// Brand tokens guard (visual-identity AC-06, AC-08, ADR-0003; warm-sand spec §6, ADR-0005).
+// 1. Contrast of exactly the colour pairs in use, read from the shipped globals.css.
 // 2. No raw colour or typeface value anywhere in src/ outside the allow-list.
 
 const ROOT = path.resolve(__dirname, "../..");
@@ -43,44 +43,51 @@ export function contrast(a: string, b: string): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-// Exactly the spec §6 pair list, as role tokens: [foreground, background, floor].
-// Chosen helper shades (globals.css): terracotta-dark #6E1801, brown-ink #2B1A12,
-// brown-muted #6B4E3D, brown-line #9C7A66 — every pair below clears its floor.
+// Exactly the pairs in use, as role tokens: [foreground, background, floor]. Linen and sand are
+// the two light surfaces; ink is the dark button and the footer.
 const PAIRS: [string, string, number][] = [
-  ["primary", "background", 4.5], // terracotta on white
-  ["primary", "highlight", 4.5], // terracotta on cream
-  ["primary-foreground", "primary", 4.5], // cream on terracotta
-  ["white", "primary", 4.5], // white on terracotta
-  ["foreground", "background", 4.5], // near-black brown on white
-  ["foreground", "highlight", 4.5], // near-black brown on cream
-  ["muted-foreground", "background", 4.5], // muted text on white
-  ["muted-foreground", "highlight", 4.5], // muted text on cream
-  ["border", "background", 3], // button and label outlines on white
-  ["border", "highlight", 3], // button and label outlines on cream
+  ["foreground", "background", 4.5], // ink text on linen
+  ["foreground", "highlight", 4.5], // ink text on sand
+  ["muted-foreground", "background", 4.5], // secondary text on linen
+  ["muted-foreground", "highlight", 4.5], // secondary text on sand
+  ["primary-foreground", "primary", 4.5], // linen on the dark button and footer
+  ["primary-muted-foreground", "primary", 4.5], // sand secondary text in the footer
+  ["accent", "background", 4.5], // oxblood text (italic accents, prices, labels) on linen
+  ["accent", "highlight", 4.5], // oxblood text on sand
+  ["accent-foreground", "accent", 4.5], // linen on the oxblood Direct strip
+  ["primary", "background", 3], // the dark button against linen (non-text contrast)
+  ["border", "background", 3], // button and label outlines on linen
+  ["border", "highlight", 3], // button and label outlines on sand
 ];
 
 describe("brand palette and role tokens", () => {
   const css = fs.readFileSync(GLOBALS, "utf8");
   const tokens = themeTokens(css);
 
-  it("holds the brand palette exactly", () => {
-    expect(tokens.get("color-terracotta")?.toUpperCase()).toBe("#8C1F02");
-    expect(tokens.get("color-cream")?.toUpperCase()).toBe("#FFF4C5");
-    expect(tokens.get("color-white")?.toUpperCase()).toBe("#FFFFFF");
+  it("holds the brand palette of direction B exactly", () => {
+    expect(tokens.get("color-linen")?.toUpperCase()).toBe("#EFE7DC");
+    expect(tokens.get("color-sand")?.toUpperCase()).toBe("#D9C7B0");
+    expect(tokens.get("color-oxblood")?.toUpperCase()).toBe("#6B1E1A");
+    expect(tokens.get("color-ink")?.toUpperCase()).toBe("#2A1F18");
+  });
+
+  it("drops the cancelled terracotta and cream completely", () => {
+    expect(css).not.toMatch(/terracotta|cream|cognac|#8c1f02|#fff4c5|#9a5a2b/i);
   });
 
   it("resets Tailwind's default palette before the brand tokens", () => {
     expect(css).toMatch(/--color-\*\s*:\s*initial\s*;/);
   });
 
-  it("points the colour roles of spec §1 at the palette", () => {
+  it("points the colour roles at the palette", () => {
     const role = (n: string) => tokens.get(`color-${n}`);
-    expect(role("background")).toBe("var(--color-white)");
-    expect(role("primary")).toBe("var(--color-terracotta)");
-    expect(role("primary-foreground")).toBe("var(--color-cream)");
-    expect(role("primary-hover")).toBe("var(--color-terracotta-dark)");
-    expect(role("highlight")).toBe("var(--color-cream)");
-    expect(role("foreground")).toBe("var(--color-brown-ink)");
+    expect(role("background")).toBe("var(--color-linen)");
+    expect(role("foreground")).toBe("var(--color-ink)");
+    expect(role("primary")).toBe("var(--color-ink)");
+    expect(role("primary-foreground")).toBe("var(--color-linen)");
+    expect(role("accent")).toBe("var(--color-oxblood)");
+    expect(role("highlight")).toBe("var(--color-sand)");
+    expect(role("muted")).toBe("var(--color-sand)");
   });
 
   it.each(PAIRS)("%s on %s keeps a contrast of at least %s:1", (fg, bg, floor) => {
@@ -122,7 +129,7 @@ const RULES: [string, RegExp][] = [
   ["inline font style", /\bfontFamily\s*:/],
   [
     "literal font family",
-    /\b(?:Cormorant|Montserrat|Georgia|Helvetica|Arial|Roboto|Times New Roman|Segoe UI)\b|\b(?:ui-)?(?:sans-serif|serif|monospace)\b(?=["',;])/,
+    /\b(?:Cormorant|Montserrat|Playfair|Inter|Georgia|Helvetica|Arial|Roboto|Times New Roman|Segoe UI)\b|\b(?:ui-)?(?:sans-serif|serif|monospace)\b(?=["',;])/,
   ],
 ];
 
@@ -145,13 +152,15 @@ export function findRawValues(file: string, text: string): string[] {
 describe("raw colour and typeface guard", () => {
   it("catches each kind of raw value (self-check of the patterns)", () => {
     const samples = [
-      'className="bg-[#8C1F02]"',
+      'className="bg-[#6B1E1A]"',
       "color: #fff;",
       "background: rgb(1, 2, 3)",
       "x: oklch(0.4 0.1 50)",
       "style={{ color: x }}",
       "fontFamily: x",
       'font: "Montserrat"',
+      'font: "Playfair Display"',
+      'font: "Inter"',
       'className="font-[Georgia]"',
       'className="text-[red]"',
       'className="bg-[tomato]"',

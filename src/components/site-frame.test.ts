@@ -24,9 +24,9 @@ describe("SiteHeader", () => {
     }),
   );
 
-  it("is a terracotta bar of fixed height that stays on one line", () => {
+  it("is a light bar of fixed height with a hairline below that stays on one line", () => {
     const header = /<header[^>]*class="([^"]*)"/.exec(html)?.[1].split(" ") ?? [];
-    expect(header).toEqual(expect.arrayContaining(["bg-primary", "text-primary-foreground"]));
+    expect(header).toEqual(expect.arrayContaining(["bg-background", "text-foreground", "border-b", "border-divider"]));
     expect(html).toMatch(/class="[^"]*\bh-16\b[^"]*\bflex-nowrap\b/);
   });
 

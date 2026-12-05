@@ -42,7 +42,7 @@ describe("CategoryTiles", () => {
   });
 
   it("reserves the photo's space and loads only the first row eagerly", () => {
-    expect(html).toMatch(/class="[^"]*\baspect-square\b/);
+    expect(html).toMatch(/class="[^"]*\baspect-\[4\/5\]/);
     expect(imgs(html)[0]).not.toContain('loading="lazy"');
     expect(imgs(html)[2]).toContain('loading="lazy"');
   });
@@ -54,10 +54,28 @@ describe("CategoryTiles", () => {
 
 describe("HomeView", () => {
   const props = (selection: LocalizedProduct[]): HomeViewProps => ({
-    heading: "Pundyk Leathercraft",
+    eyebrow: "Шкіряні вироби ручної роботи",
+    heading: "Один виріб.",
+    headingAccent: "Одна пара рук.",
     intro: ["Шкіряні аксесуари ручної роботи.", "Тиснення імені й безкоштовне подарункове пакування."],
+    ctaLabel: "Каталог",
+    meta: ["Італійська шкіра", "Ручна робота"],
+    photo: { src: "/images/brand/hero.jpg", alt: "Сумка й гаманець" },
+    facts: [
+      { label: "Матеріал", text: "Італійська шкіра" },
+      { label: "Instagram", text: "@brand", href: "https://www.instagram.com/brand/" },
+    ],
     categoriesHeading: "Категорії",
     categories,
+    steps: {
+      heading: "Як замовити",
+      items: [
+        { title: "Оберіть", text: "У каталозі." },
+        { title: "Напишіть", text: "У Direct." },
+        { title: "Отримайте", text: "Поштою." },
+      ],
+    },
+    direct: { label: "Написати в Direct", handle: "brand", href: "https://ig.me/m/brand" },
     selectionHeading: "Нові й доступні",
     selection,
     labels,
@@ -65,15 +83,21 @@ describe("HomeView", () => {
     catalogLinkLabel: "Увесь каталог",
   });
 
-  it("shows the introduction, the tiles, the selection and a link to the whole catalog (AC-02)", () => {
+  it("shows the hero, the tiles, the steps, the Direct strip, the selection and a catalog link (AC-02)", () => {
     const html = renderToStaticMarkup(createElement(HomeView, props([product("a"), product("b")])));
-    expect(html).toMatch(/<h1\b[^>]*>Pundyk Leathercraft<\/h1>/);
+    const h1 = /<h1\b[^>]*>([\s\S]*?)<\/h1>/.exec(html)?.[1].replace(/<[^>]*>/g, "");
+    expect(h1).toBe("Один виріб. Одна пара рук.");
+    expect(html).toMatch(/class="[^"]*\bitalic\b[^"]*">Одна пара рук\./);
     expect(html).toContain("Тиснення імені");
+    expect(html).toContain("Як замовити");
     expect(html).toContain("Нові й доступні");
     expect(links(html)).toEqual([
+      "/uk/catalog/",
+      "https://www.instagram.com/brand/",
       "/uk/catalog/wallets/",
       "/uk/catalog/card-holders/",
       "/uk/catalog/belts/",
+      "https://ig.me/m/brand",
       "/uk/products/a/",
       "/uk/products/b/",
       "/uk/catalog/",
@@ -83,20 +107,24 @@ describe("HomeView", () => {
   it("leaves out the selection block and its heading when nothing is available (AC-13)", () => {
     const html = renderToStaticMarkup(createElement(HomeView, props([])));
     expect(html).not.toContain("Нові й доступні");
-    expect(html).not.toMatch(/<ul\b[^>]*grid-cols-2 gap-x-4/);
-    expect(html.match(/<section\b/g)).toHaveLength(1);
+    expect(html).not.toContain('id="home-selection"');
     expect(links(html)).toEqual([
+      "/uk/catalog/",
+      "https://www.instagram.com/brand/",
       "/uk/catalog/wallets/",
       "/uk/catalog/card-holders/",
       "/uk/catalog/belts/",
+      "https://ig.me/m/brand",
       "/uk/catalog/",
     ]);
   });
 
-  it("gives the first photo on the page (a tile) the high fetch priority, not a selection card", () => {
+  it("gives the hero photo the high fetch priority and loads the tiles and cards below lazily", () => {
     const html = renderToStaticMarkup(createElement(HomeView, props([product("a")])));
     const photos = imgs(html);
+    expect(photos[0]).toContain('alt="Сумка й гаманець"');
     expect(photos[0]).toMatch(/fetchpriority="high"/i);
     expect(photos.slice(1).some((i) => /fetchpriority="high"/i.test(i))).toBe(false);
+    for (const img of photos.slice(1)) expect(img).toContain('loading="lazy"');
   });
 });

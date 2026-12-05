@@ -1,9 +1,9 @@
 ---
 status: Living
-tool: figma
-figma_file: "https://www.figma.com/design/iWBSaHinbBRauUMyHvMTaD/Pundyk-Leathercraft-%E2%80%94-design"
+tool: code-only
+figma_file: ""
 pen_file: ""
-updated_at: "2026-12-04"
+updated_at: "2026-12-05"
 ---
 
 # Design system — pundyk-leathercraft-site
@@ -25,10 +25,11 @@ updated_at: "2026-12-04"
 
 ## Design tool
 
-- **Tool:** figma — the owner of the look chose Figma for screen mock-ups; screens reference
-  frames by node id.
-- **Library location:** the Figma file in `figma_file` (frontmatter). Its variables mirror the
-  tokens in `src/app/globals.css`; the code stays the source of truth when the two differ.
+- **Tool:** code-only — the design is made directly in code and reviewed on the built site in the
+  browser (warm-sand, 2026-12-05). The Figma file listed earlier was never drawn in and is dropped;
+  a mock-up, when one is needed, is a throwaway HTML sketch.
+- **Library location:** the code itself — tokens in `src/app/globals.css`, primitives in
+  `src/components/ui/`, composed components in `src/features/*/components/`.
 
 ## Token source
 
@@ -39,50 +40,61 @@ Components use **role tokens only**; the palette names exist so the roles can po
 (`src/lib/brand-tokens.test.ts`); raw colour or typeface values outside `globals.css`,
 `fonts.ts` and `brand-logo.tsx` fail the same test file.
 
-- **Brand palette:** `--color-terracotta` (#8C1F02), `--color-cream` (#FFF4C5), `--color-white`
-  (#FFFFFF) — `src/app/globals.css:14`.
-- **Helper shades:** `--color-terracotta-dark` (hover only), `--color-brown-ink` (long text),
-  `--color-brown-muted` (muted text), `--color-brown-line` (button and label outlines, ≥ 3:1 on
-  white and cream).
-- **Role tokens** (`src/app/globals.css:25`):
+- **Brand palette** (direction B «Warm sand» with the logo's oxblood; warm-sand ADR-0005):
+  `--color-linen` (#EFE7DC, page), `--color-sand` (#D9C7B0, surfaces and photo plates),
+  `--color-oxblood` (#6B1E1A, accent), `--color-ink` (#2A1F18, text and the dark button).
+- **Helper shades:** `--color-ink-soft` (hover of ink only), `--color-ink-muted` (secondary
+  text), `--color-oxblood-dark` (hover of oxblood only), `--color-line` (outlines, ≥ 3:1 on linen
+  and sand).
+- **Role tokens:**
 
   | Role token | Points at | What it is for |
   |---|---|---|
-  | `--color-background` | white | the page background |
-  | `--color-foreground` | brown-ink | long text |
-  | `--color-primary` | terracotta | header and footer bar, headings, prices, main buttons |
-  | `--color-primary-foreground` | cream | text and logo on terracotta |
-  | `--color-primary-hover` | terracotta-dark | hover of terracotta surfaces only |
-  | `--color-highlight` | cream | highlighted blocks (the Direct handoff) |
-  | `--color-highlight-foreground` | brown-ink | text on a highlighted block |
-  | `--color-muted` | cream | quiet surfaces (photo letterbox, muted badge) |
-  | `--color-muted-foreground` | brown-muted | secondary text on white or cream |
-  | `--color-border` | brown-line | outlines of buttons, labels and blocks |
+  | `--color-background` | linen | the page, the header |
+  | `--color-foreground` | ink | text, headings |
+  | `--color-primary` | ink | the dark pill button, the footer, the active category |
+  | `--color-primary-foreground` | linen | text on ink |
+  | `--color-primary-muted-foreground` | sand | secondary text in the footer |
+  | `--color-primary-hover` | ink-soft | hover of ink surfaces only |
+  | `--color-accent` | oxblood | prices, eyebrow and fact labels, the 404 numeral, the Direct strip |
+  | `--color-accent-foreground` | linen | text on the oxblood strip |
+  | `--color-accent-hover` | oxblood-dark | hover of the oxblood strip only |
+  | `--color-highlight` | sand | highlighted blocks (the Direct handoff, the empty note) |
+  | `--color-highlight-foreground` | ink | text on a highlighted block |
+  | `--color-muted` | sand | photo plates, the muted badge |
+  | `--color-muted-foreground` | ink-muted | secondary text on linen or sand |
+  | `--color-border` | line | outlines of buttons, labels and step numbers |
+  | `--color-divider` | sand | decorative hairlines (header, section rules) |
 
 - **Spacing / sizing:** Tailwind's default spacing scale; radius token `--radius-lg` —
   `src/app/globals.css:36`. Touch targets are at least 44 px (`min-h-11`,
   `src/components/ui/button.tsx:9`).
-- **Typography:** `--font-serif` for headings and prices — Cormorant Garamond 600;
-  `--font-sans` for body text — Montserrat 400, 500 for emphasis, 300 only for large
-  capital-letter captions (`src/app/globals.css:38`). Both are self-hosted Latin + Cyrillic woff2
-  subsets fed through `next/font/local` (`src/app/fonts.ts`, `src/app/fonts/`, OFL), with a
-  size-matched fallback and `font-display: swap`. Full-height figures everywhere through
-  `font-variant-numeric: lining-nums`, set once on the body (`src/app/globals.css:46`).
-- **Figma:** the Figma variables mirror `src/app/globals.css`; update them whenever it changes
-  (the code wins when the two differ).
+- **Typography:** `--font-serif` for headings, names and prices — Playfair Display 500
+  ("Pundyk Display" inside the subset files); `--font-serif-italic` (with the `italic` utility)
+  for the italic lines (the hero's second line, the English line of the site-wide 404) —
+  Playfair Display Italic 400 as a 3.5 KB headline subset of exactly those lines' glyphs, never
+  preloaded; a new italic line means re-subsetting the file (brand-fonts.test.ts guards it);
+  `--font-sans` for text — Inter 400, 500 for emphasis. Labels and the header links are 11–12 px
+  Inter, uppercase, letter-spaced (`tracking-[0.14em]`–`[0.16em]`). Self-hosted Latin + Cyrillic
+  woff2 subsets through `next/font/local` (`src/app/fonts.ts`, `src/app/fonts/`, OFL), with a
+  size-matched fallback and `font-display: swap`. Full-height figures through
+  `font-variant-numeric: lining-nums`, set once on the body.
+- **Shape:** pills (`rounded-full`) for buttons, badges and category links; photos and blocks
+  nearly square-cornered (`rounded-sm`); photos portrait 4:5 in listings.
 
 ## Component inventory
 
 | Component | Source (`file:line` / node / URL) | States it supports | Notes |
 |---|---|---|---|
-| Button | `src/components/ui/button.tsx:21` | default / outline · hover · focus-visible · disabled | `<button>`; min height 44 px |
+| Button | `src/components/ui/button.tsx` | default (ink pill) / outline (line pill) · hover · focus-visible · disabled | `<button>`; min height 44 px; `buttonClasses()` styles locale links as buttons |
 | ButtonLink | `src/components/ui/button.tsx:31` | default / outline · hover · focus-visible | the same look on an `<a>` (external links such as Direct) |
-| Badge | `src/components/ui/badge.tsx:14` | default / secondary / muted | availability label: in stock / made to order / sold out |
+| Badge | `src/components/ui/badge.tsx` | default (ink) / secondary (outline, oxblood text) / muted (sand) | uppercase availability label: in stock / made to order / sold out; on the card photo's corner |
 | ProductPhoto | `src/features/catalog/product-page.tsx:58` | main (priority, capped at `max-h-56` on phones and `md:max-h-144` on desktop, `object-contain`) / further photos | `ExportedImage` from `next-image-export-optimizer`; alt text required |
 | DirectHandoff | `src/features/catalog/components/direct-handoff.tsx:43` | buy / order / sold-out · copied · copy refused | the only client island; message, Direct link, copy button, status line |
 | ProductPage | `src/features/catalog/product-page.tsx:29` | in stock / made to order / sold out | two columns from `md` up; on phones main photo → name and price → further photos |
 | BrandLogo | `src/components/brand-logo.tsx:36` | wordmark (inline SVG, `currentColor`) / text fallback (brand name in `font-serif`) | props `{ name }`; fixed `h-10 w-44` box in both states; rendered by `SiteHeader` |
-| SiteHeader | `src/components/site-header.tsx:29` | default · focus-visible | props `brandName`, `homeHref`, `HomeLink?`, `instagramHandle`, `instagramLabel`, `profileLabel`; terracotta `h-16` bar on one line; rendered by `src/app/[locale]/layout.tsx` and `src/app/not-found.tsx` |
+| SiteHeader | `src/components/site-header.tsx:29` | default · focus-visible | props `brandName`, `homeHref`, `HomeLink?`, `instagramHandle`, `instagramLabel`, `profileLabel`; light `h-16` bar on linen with a sand hairline, on one line; rendered by `src/app/[locale]/layout.tsx` and `src/app/not-found.tsx` |
+| HomeView | `src/features/catalog/components/home-view.tsx` | with / without the selection | the Aveon-style hero (rail + photo with headline), category tiles, numbered steps, oxblood Direct strip, selection |
 | SiteFooter | `src/components/site-footer.tsx:19` | one language block / two (site-wide 404) | props `brandName`, `instagramHandle`, `profileLabel`, `blocks: { lang, delivery, home? }[]`; rendered by the same two files |
 
 The LanguageSwitcher and the Card and Sheet primitives that `architecture-map.md` §Frontend lists

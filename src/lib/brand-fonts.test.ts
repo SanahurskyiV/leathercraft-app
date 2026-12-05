@@ -3,17 +3,19 @@ import path from "node:path";
 import { brotliDecompressSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 
-// Font-file check (spec AC-04, AC-06, AC-07; ADR-0001): the committed woff2 subsets cover
-// Ukrainian Cyrillic and the figures and signs prices and sizes use, and Cormorant Garamond
-// keeps its lining-figures (`lnum`) feature, so «1 800 грн» never shows old-style figures.
+// Font-file check (visual-identity AC-04, AC-06, AC-07; ADR-0001; warm-sand ADR-0005): the
+// committed woff2 subsets cover Ukrainian Cyrillic and the figures and signs prices and sizes use,
+// and the heading serif keeps its lining-figures (`lnum`) feature, so «1 800 грн» never shows
+// old-style figures.
 
 const FONTS = path.resolve(__dirname, "../app/fonts");
-const SERIF = "cormorant-garamond-600.woff2";
-const SANS = "montserrat-300-500.woff2";
+const SERIF = "playfair-display-500.woff2";
+const SERIF_ITALIC = "playfair-display-italic-400-headline.woff2";
+const SANS = "inter-400-600.woff2";
 /** Each main file and the Latin-1 file a unicode-range face serves on demand (fonts.ts). */
 const PAIRS = [
-  [SERIF, "cormorant-garamond-600-latin1.woff2"],
-  [SANS, "montserrat-300-500-latin1.woff2"],
+  [SERIF, "playfair-display-500-latin1.woff2"],
+  [SANS, "inter-400-600-latin1.woff2"],
 ] as const;
 
 // woff2 known-table tags (W3C WOFF2 §5.1), as far as this test needs them.
@@ -148,7 +150,7 @@ const cp = (ch: string) => ch.codePointAt(0)!;
 const REQUIRED = [
   ...range("А", "Я"),
   ...range("а", "я"),
-  ..."їєґіЇЄҐІ’ʼ«»×₴–—№“”‘•…™€ ",
+  ..."їєґіЇЄҐІ’ʼ«»×–—№“”‘•…™€→ ",
   ...range("0", "9"),
   ...range("A", "Z"),
   ...range("a", "z"),
@@ -158,7 +160,7 @@ const REQUIRED = [
 // The rest of the Latin-1 Supplement: the owner may write é, ü, ½ or ® in an English name or
 // description through /admin (review 2026-12-05 F3). It lives in the on-demand Latin-1 files
 // (review 2026-12-05-2 N1). The source fonts themselves lack two of its code points: µ
-// (Cormorant) and the invisible soft hyphen (Montserrat); the content check below still fails
+// (Playfair Display) and the invisible soft hyphen (Inter); the content check below still fails
 // if either ever appears in the content.
 const REQUIRED_LATIN1 = [...LATIN1].map((c) => String.fromCodePoint(c)).filter((ch) => ch !== "µ" && ch !== "­");
 
@@ -187,12 +189,17 @@ describe("the Latin-1 unicode-range", () => {
   });
 });
 
+// The hryvnia sign: Playfair Display has none, so only the text face must carry it; prices are
+// written «грн», and the content check below fails if ₴ ever reaches the content.
+const REQUIRED_SANS_ONLY = ["₴"];
+
 describe.each(PAIRS)("%s + %s", (mainName, latin1Name) => {
   const main = codePoints(woff2Tables(fs.readFileSync(path.join(FONTS, mainName))).get("cmap")!);
   const latin1 = codePoints(woff2Tables(fs.readFileSync(path.join(FONTS, latin1Name))).get("cmap")!);
 
   it("main file covers Ukrainian Cyrillic, Latin, figures and the price and size signs", () => {
     expect(REQUIRED.filter((ch) => !main.has(cp(ch)))).toEqual([]);
+    if (mainName === SANS) expect(REQUIRED_SANS_ONLY.filter((ch) => !main.has(cp(ch)))).toEqual([]);
   });
 
   it("main file leaves the Latin-1 range to the on-demand file", () => {
@@ -214,10 +221,42 @@ describe.each(PAIRS)("%s + %s", (mainName, latin1Name) => {
   });
 });
 
-describe("Cormorant Garamond", () => {
+describe("Playfair Display", () => {
   it("keeps the lining-figures feature (lnum) for full-height numbers", () => {
     const tables = woff2Tables(fs.readFileSync(path.join(FONTS, SERIF)));
     expect(gsubFeatures(tables.get("GSUB"))).toContain("lnum");
+  });
+});
+
+// The italic is a headline subset (fonts.ts): it carries exactly the glyphs of the lines the site
+// sets in italic, so a changed message cannot silently fall back to a system italic.
+describe("Playfair Display Italic headline subset", () => {
+  const read = (locale: string) =>
+    JSON.parse(fs.readFileSync(path.resolve(__dirname, `../../messages/${locale}.json`), "utf8"));
+  const [uk, en] = [read("uk"), read("en")];
+  const italicText = [uk.Home.headingAccent, en.Home.headingAccent, en.NotFound.heading].join(" ");
+  const glyphs = codePoints(woff2Tables(fs.readFileSync(path.join(FONTS, SERIF_ITALIC))).get("cmap")!);
+
+  it("covers every character of the italic lines", () => {
+    expect([...new Set(italicText)].filter((ch) => !glyphs.has(cp(ch)))).toEqual([]);
+  });
+
+  it("stays a small headline subset", () => {
+    expect(fs.statSync(path.join(FONTS, SERIF_ITALIC)).size).toBeLessThan(8 * 1024);
+  });
+
+  it("is used only by the two italic lines in the code", () => {
+    const users = ["src/features/catalog/components/home-view.tsx", "src/app/not-found.tsx"];
+    const root = path.resolve(__dirname, "../..");
+    const walk = (dir: string): string[] =>
+      fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+        const p = path.join(dir, e.name);
+        return e.isDirectory() ? walk(p) : /\.tsx$/.test(e.name) ? [p] : [];
+      });
+    const found = walk(path.join(root, "src"))
+      .filter((p) => fs.readFileSync(p, "utf8").includes("font-serif-italic"))
+      .map((p) => path.relative(root, p).split(path.sep).join("/"));
+    expect(found.sort()).toEqual(users.sort());
   });
 });
 

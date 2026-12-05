@@ -68,7 +68,7 @@ describe("ProductCard", () => {
   });
 
   it("reserves the photo's space with a fixed aspect ratio", () => {
-    expect(card(product("wallet", "in_stock"))).toMatch(/class="[^"]*\baspect-square\b/);
+    expect(card(product("wallet", "in_stock"))).toMatch(/class="[^"]*\baspect-\[4\/5\]/);
   });
 
   it("loads the photo lazily unless asked to load it eagerly", () => {

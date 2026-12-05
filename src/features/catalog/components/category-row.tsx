@@ -14,7 +14,7 @@ export type CategoryRowProps = {
 };
 
 const BASE =
-  "inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+  "inline-flex min-h-11 items-center rounded-full border px-5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 export function CategoryRow({ categories, current, Link, label }: CategoryRowProps) {
   return (
@@ -26,7 +26,7 @@ export function CategoryRow({ categories, current, Link, label }: CategoryRowPro
             <li key={c.slug}>
               <Link
                 href={`/catalog/${c.slug}/`}
-                className={`${BASE} ${active ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary"}`}
+                className={`${BASE} ${active ? "border-primary bg-primary text-primary-foreground" : "border-border hover:bg-highlight"}`}
                 {...(active ? { "aria-current": "page" } : {})}
               >
                 {c.title}

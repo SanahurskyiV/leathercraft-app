@@ -4,8 +4,9 @@ import { Badge, type BadgeVariant } from "@/components/ui/badge";
 import type { LocalizedProduct } from "@/lib/content";
 import type { Availability } from "@/lib/content/schema";
 
-// Product card (spec §5 Product card): the main photo, the name, the price in hryvnias (none when
-// sold out) and the availability label; the whole card opens the product page. Presentational:
+// Product card (spec §5 Product card): the main photo (portrait 4:5 on a sand plate, the
+// availability label on its corner), the name in the heading face, the price in hryvnias (none when sold
+// out); the whole card opens the product page. Presentational:
 // strings and the locale-aware Link come in as props, so it renders in tests without next-intl.
 // The date added is never rendered, and nothing here counts products (sad §8).
 
@@ -41,28 +42,30 @@ export function ProductCard({ product, labels, Link, eager = false, priority = f
   return (
     <Link
       href={`/products/${product.slug}/`}
-      className="group flex h-full flex-col gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+      className="group flex h-full flex-col gap-4 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
     >
-      <div className="aspect-square overflow-hidden rounded-lg bg-muted">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-muted">
         {main && (
           <ExportedImage
             src={main.src}
             alt={main.alt}
             width={640}
-            height={640}
+            height={800}
             sizes={sizes}
             loading={eager || priority ? "eager" : "lazy"}
             fetchPriority={priority ? "high" : undefined}
-            className="h-full w-full object-cover transition-transform group-hover:scale-[1.02]"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
         )}
+        <Badge variant={AVAILABILITY_BADGE[product.availability]} className="absolute top-3 left-3">
+          {labels.availability[product.availability]}
+        </Badge>
       </div>
-      <div className="flex flex-col gap-2">
-        <h3 className="font-serif text-lg leading-snug font-semibold break-words text-primary">{product.title}</h3>
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge variant={AVAILABILITY_BADGE[product.availability]}>{labels.availability[product.availability]}</Badge>
-          {!soldOut && <span className="font-semibold text-primary">{labels.price(product.price)}</span>}
-        </div>
+      <div className="flex flex-col gap-1">
+        <h3 className="font-serif text-lg leading-snug font-medium break-words group-hover:text-accent">
+          {product.title}
+        </h3>
+        {!soldOut && <span className="text-sm text-muted-foreground">{labels.price(product.price)}</span>}
       </div>
     </Link>
   );
