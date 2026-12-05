@@ -1,0 +1,365 @@
+{
+  "slug": "catalog-browsing",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Add dateAdded and the category photo to the content schema, CMS config and demo content",
+      "layer": "domain",
+      "deps": [],
+      "acs": [
+        "AC-05",
+        "AC-07",
+        "AC-09"
+      ],
+      "dod": "`npm test` passes, including the drift test over the new `image` object and the new fixtures; `npm run build` passes on the backfilled demo content; the schema, `config.yml`, demo content and demo photos land in ONE commit; `npm run test:e2e` still passes (existing specs untouched)",
+      "files_hint": [
+        "src/lib/content/schema.ts",
+        "src/lib/content/schema.test.ts",
+        "src/lib/content/__fixtures__/",
+        "public/admin/config.yml",
+        "content/",
+        "public/images/categories/",
+        "public/images/products/"
+      ],
+      "file": "docs/features/catalog-browsing/tasks/content-schema-v3.md",
+      "status": "todo"
+    },
+    {
+      "id": "T2",
+      "title": "Implement the pure listing order and published-category functions in the content layer",
+      "layer": "domain",
+      "deps": [
+        "T1"
+      ],
+      "acs": [
+        "AC-01",
+        "AC-05",
+        "AC-07",
+        "AC-09",
+        "AC-12"
+      ],
+      "dod": "unit tests for every order rule and every published-category case pass; both functions are pure (no `fs`, no locale argument) and exported for scripts; lint + typecheck clean",
+      "files_hint": [
+        "src/lib/content/listing.ts",
+        "src/lib/content/listing.test.ts"
+      ],
+      "file": "docs/features/catalog-browsing/tasks/listing-order-and-published-categories.md",
+      "status": "todo"
+    },
+    {
+      "id": "T3",
+      "title": "Stop the publication on a future date added and on a category photo outside its folder",
+      "layer": "domain",
+      "deps": [
+        "T1"
+      ],
+      "acs": [
+        "AC-06"
+      ],
+      "dod": "unit tests for the date rule (incl. boundary and hidden case) and the category-photo reason pass; `npm run validate` on a future-dated fixture exits non-zero with the reason naming the product; `npm run validate` on the demo content passes",
+      "files_hint": [
+        "src/lib/content/validate.ts",
+        "src/lib/content/validate.test.ts",
+        "scripts/validate-content.ts",
+        "scripts/validate-content.test.ts",
+        "src/lib/content/__fixtures__/"
+      ],
+      "file": "docs/features/catalog-browsing/tasks/publication-rules-date-and-category-photo.md",
+      "status": "todo"
+    },
+    {
+      "id": "T4",
+      "title": "Expose localized listings, published categories with their photo, and the home selection",
+      "layer": "app",
+      "deps": [
+        "T2"
+      ],
+      "acs": [
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-13",
+        "AC-14"
+      ],
+      "dod": "unit tests for every getter and the photo/alt fallback chain pass in `uk` and `en`; no public function returns a hidden product or an unpublished category (test over the demo content); lint + typecheck clean",
+      "files_hint": [
+        "src/lib/content/listing.ts",
+        "src/lib/content/listing.test.ts",
+        "src/lib/content/index.ts"
+      ],
+      "file": "docs/features/catalog-browsing/tasks/listing-queries.md",
+      "status": "todo"
+    },
+    {
+      "id": "T5",
+      "title": "Extend the git address guard to freeze category addresses at first publication",
+      "layer": "infra",
+      "deps": [
+        "T2"
+      ],
+      "acs": [
+        "AC-10",
+        "AC-11"
+      ],
+      "dod": "scratch-repo tests for all seven cases above pass; `npm run validate` passes on this repository's real history; product address checks unchanged (existing tests green)",
+      "files_hint": [
+        "scripts/check-addresses.ts",
+        "scripts/check-addresses.test.ts"
+      ],
+      "file": "docs/features/catalog-browsing/tasks/category-address-guard.md",
+      "status": "todo"
+    },
+    {
+      "id": "T6",
+      "title": "Prune unpublished category photos from the build output and cache category photos briefly",
+      "layer": "infra",
+      "deps": [
+        "T2"
+      ],
+      "acs": [
+        "AC-09"
+      ],
+      "dod": "prune unit tests pass; after `npm run build`, `out/images/categories/` holds only the demo `wallets` photo and its variants; cache-header e2e passes for a category photo",
+      "files_hint": [
+        "scripts/prune-images.ts",
+        "scripts/prune-images.test.ts",
+        "public/_headers",
+        "e2e/cache-headers.spec.ts"
+      ],
+      "file": "docs/features/catalog-browsing/tasks/category-photo-pruning.md",
+      "status": "todo"
+    },
+    {
+      "id": "T7",
+      "title": "Build the product card and the listing grid with first-row eager photos",
+      "layer": "ui",
+      "deps": [],
+      "acs": [
+        "AC-01",
+        "AC-12",
+        "AC-14"
+      ],
+      "dod": "component tests for card states and lazy loading pass; card markup contains no date and no product count; lint + typecheck clean",
+      "files_hint": [
+        "src/features/catalog/components/product-card.tsx",
+        "src/features/catalog/components/product-grid.tsx",
+        "src/features/catalog/index.ts",
+        "messages/uk.json",
+        "messages/en.json"
+      ],
+      "file": "docs/features/catalog-browsing/tasks/product-card-and-grid.md",
+      "status": "todo"
+    },
+    {
+      "id": "T8",
+      "title": "Build the listing share-preview metadata and add the fixed brand photo",
+      "layer": "app",
+      "deps": [
+        "T4"
+      ],
+      "acs": [
+        "AC-04"
+      ],
+      "dod": "unit tests for each page kind and photo case pass; every preview image URL is absolute and exists after build",
+      "files_hint": [
+        "src/features/seo/listing-metadata.ts",
+        "src/features/seo/listing-metadata.test.ts",
+        "src/features/seo/index.ts",
+        "public/images/brand/",
+        "messages/uk.json",
+        "messages/en.json"
+      ],
+      "file": "docs/features/catalog-browsing/tasks/listing-metadata.md",
+      "status": "todo"
+    },
+    {
+      "id": "T9",
+      "title": "Add the catalog page route with the category row, empty-catalog note and header link",
+      "layer": "ui",
+      "deps": [
+        "T4",
+        "T7",
+        "T8"
+      ],
+      "acs": [
+        "AC-01",
+        "AC-14"
+      ],
+      "dod": "`npm run build` emits `out/uk/catalog/index.html` and `out/en/catalog/index.html`; a render test shows the empty-catalog note when no product is visible; header link present on every page incl. 404; site-frame tests updated and green",
+      "files_hint": [
+        "src/app/[locale]/catalog/page.tsx",
+        "src/features/catalog/components/category-row.tsx",
+        "src/features/catalog/components/empty-catalog-note.tsx",
+        "src/features/catalog/index.ts",
+        "src/components/site-header.tsx",
+        "src/app/[locale]/layout.tsx",
+        "src/app/not-found.tsx",
+        "src/lib/site.ts",
+        "messages/uk.json",
+        "messages/en.json"
+      ],
+      "file": "docs/features/catalog-browsing/tasks/catalog-page-route.md",
+      "status": "todo"
+    },
+    {
+      "id": "T10",
+      "title": "Add the category page route generated only for published categories",
+      "layer": "ui",
+      "deps": [
+        "T9"
+      ],
+      "acs": [
+        "AC-03",
+        "AC-09",
+        "AC-11"
+      ],
+      "dod": "`out/<locale>/catalog/wallets/` and `.../card-holders/` exist; `.../mini-bags/`, `.../shoppers/` and `.../glasses-cases/` do not; a render/build test shows only that category's products, available first",
+      "files_hint": [
+        "src/app/[locale]/catalog/[category]/page.tsx",
+        "messages/uk.json",
+        "messages/en.json"
+      ],
+      "file": "docs/features/catalog-browsing/tasks/category-page-route.md",
+      "status": "todo"
+    },
+    {
+      "id": "T11",
+      "title": "Rewrite the home page with the introduction, category tiles, selection and catalog link",
+      "layer": "ui",
+      "deps": [
+        "T9"
+      ],
+      "acs": [
+        "AC-02",
+        "AC-13"
+      ],
+      "dod": "render tests for the selection present / absent pass; `/uk/` and `/en/` keep `alternates.languages` incl. `x-default`; Lighthouse total-byte-weight on `/uk/` ≤ 500 KB locally (T16 enforces in CI)",
+      "files_hint": [
+        "src/app/[locale]/page.tsx",
+        "src/features/catalog/components/category-tiles.tsx",
+        "src/features/catalog/index.ts",
+        "messages/uk.json",
+        "messages/en.json"
+      ],
+      "file": "docs/features/catalog-browsing/tasks/home-page.md",
+      "status": "todo"
+    },
+    {
+      "id": "T12",
+      "title": "Turn the product page's category name into a link to its category page",
+      "layer": "ui",
+      "deps": [
+        "T9"
+      ],
+      "acs": [
+        "AC-08"
+      ],
+      "dod": "e2e: the category link on a product page opens `/<same locale>/catalog/<category>/`; existing product-page e2e stays green",
+      "files_hint": [
+        "src/features/catalog/product-page.tsx",
+        "src/app/[locale]/products/[slug]/page.tsx",
+        "e2e/product-page.spec.ts"
+      ],
+      "file": "docs/features/catalog-browsing/tasks/product-page-category-link.md",
+      "status": "todo"
+    },
+    {
+      "id": "T13",
+      "title": "Generate the 200-product listing fixture and read the content root from CONTENT_DIR",
+      "layer": "tests",
+      "deps": [
+        "T4"
+      ],
+      "acs": [],
+      "dod": "generator test and order-stability tests pass; `CONTENT_DIR=<tmp> npm run build` builds the fixture catalog",
+      "files_hint": [
+        "scripts/generate-listing-fixture.ts",
+        "scripts/generate-listing-fixture.test.ts",
+        "src/lib/content/localize.ts",
+        "src/lib/content/listing.test.ts"
+      ],
+      "file": "docs/features/catalog-browsing/tasks/listing-fixture-generator.md",
+      "status": "todo"
+    },
+    {
+      "id": "T14",
+      "title": "Cover the listing pages end to end on the built site",
+      "layer": "tests",
+      "deps": [
+        "T10",
+        "T11",
+        "T12"
+      ],
+      "acs": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-08",
+        "AC-14"
+      ],
+      "dod": "`npm run test:e2e` passes with the new spec; each AC listed above has at least one assertion",
+      "files_hint": [
+        "e2e/listings.spec.ts"
+      ],
+      "file": "docs/features/catalog-browsing/tasks/listings-e2e.md",
+      "status": "todo"
+    },
+    {
+      "id": "T15",
+      "title": "Prove on the build that hidden items leave no trace and previews use the right photo",
+      "layer": "tests",
+      "deps": [
+        "T6",
+        "T10",
+        "T11"
+      ],
+      "acs": [
+        "AC-04",
+        "AC-09"
+      ],
+      "dod": "`npm run test:e2e` passes with the new spec",
+      "files_hint": [
+        "e2e/visibility.spec.ts"
+      ],
+      "file": "docs/features/catalog-browsing/tasks/visibility-and-preview-e2e.md",
+      "status": "todo"
+    },
+    {
+      "id": "T16",
+      "title": "Add listing pages to Lighthouse, the 200-product budgets job and the freshness check",
+      "layer": "wiring",
+      "deps": [
+        "T13",
+        "T14",
+        "T15"
+      ],
+      "acs": [],
+      "dod": "CI green with the new assertions on a branch push; workflow and freshness unit tests pass",
+      "files_hint": [
+        "lighthouserc.json",
+        ".github/workflows/ci.yml",
+        "scripts/ci-workflow.test.ts",
+        "scripts/check-freshness.ts",
+        "scripts/check-freshness.test.ts"
+      ],
+      "file": "docs/features/catalog-browsing/tasks/ci-listing-budgets.md",
+      "status": "todo"
+    },
+    {
+      "id": "T17",
+      "title": "Record the catalog routes, category photos and fixture in CLAUDE.md and the architecture map",
+      "layer": "docs",
+      "deps": [
+        "T16"
+      ],
+      "acs": [],
+      "dod": "both docs mention the catalog routes, the category photo folder and `CONTENT_DIR`; `npm run format` clean",
+      "files_hint": [
+        "CLAUDE.md",
+        "docs/architecture-map.md"
+      ],
+      "file": "docs/features/catalog-browsing/tasks/docs-catalog-layout.md",
+      "status": "todo"
+    }
+  ]
+}
