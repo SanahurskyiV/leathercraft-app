@@ -9,8 +9,8 @@ files_hint: ["scripts/check-addresses.ts", "scripts/check-addresses.test.ts"]
 owner: "developer"
 estimate: "L"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T5 — Extend the git address guard to freeze category addresses at first publication

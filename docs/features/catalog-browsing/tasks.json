@@ -107,7 +107,7 @@
         "scripts/check-addresses.test.ts"
       ],
       "file": "docs/features/catalog-browsing/tasks/category-address-guard.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T6",
