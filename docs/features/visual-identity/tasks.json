@@ -343,7 +343,7 @@
       ],
       "file": "docs/features/visual-identity/tasks/fix-latin1-glyphs.md",
       "review": "docs/features/visual-identity/_review/review-2026-12-05.md F3",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T17",

@@ -126,11 +126,32 @@ const range = (a: string, b: string) =>
 const REQUIRED = [
   ...range("А", "Я"),
   ...range("а", "я"),
-  ..."їєґіЇЄҐІ’ʼ«»×₴–—№",
+  ..."їєґіЇЄҐІ’ʼ«»×₴–—№“”‘•…™€",
   ...range("0", "9"),
   ...range("A", "Z"),
   ...range("a", "z"),
+  // Latin-1 Supplement: the owner may write é, ü, ½ or ® in an English name or description
+  // through /admin (review 2026-12-05 F3). The source fonts themselves lack two of its code
+  // points: µ (Cormorant) and the invisible soft hyphen (Montserrat); the content check below
+  // still fails if either ever appears in the content.
+  ...range(" ", "ÿ").filter((ch) => ch !== "µ" && ch !== "­"),
 ];
+
+/** Every visible character the owner's content and the UI messages can put on a page. */
+function contentCharacters(): string[] {
+  const root = path.resolve(__dirname, "../..");
+  const files = (dir: string): string[] =>
+    fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+      const p = path.join(dir, e.name);
+      return e.isDirectory() ? files(p) : e.name.endsWith(".json") ? [p] : [];
+    });
+  const strings = (v: unknown): string[] =>
+    typeof v === "string" ? [v] : v && typeof v === "object" ? Object.values(v).flatMap(strings) : [];
+  const text = [...files(path.join(root, "content")), ...files(path.join(root, "messages"))]
+    .flatMap((f) => strings(JSON.parse(fs.readFileSync(f, "utf8"))))
+    .join("");
+  return [...new Set(text)].filter((ch) => !/\s/.test(ch) || ch === " ");
+}
 
 describe.each([SERIF, SANS])("%s", (name) => {
   const tables = woff2Tables(fs.readFileSync(path.join(FONTS, name)));
@@ -139,6 +160,11 @@ describe.each([SERIF, SANS])("%s", (name) => {
     const cps = codePoints(tables.get("cmap")!);
     const missing = REQUIRED.filter((ch) => !cps.has(ch.codePointAt(0)!));
     expect(missing).toEqual([]);
+  });
+
+  it("has a glyph for every character in content/** and messages/*.json", () => {
+    const cps = codePoints(tables.get("cmap")!);
+    expect(contentCharacters().filter((ch) => !cps.has(ch.codePointAt(0)!))).toEqual([]);
   });
 
   it("is a Latin + Cyrillic subset only", () => {

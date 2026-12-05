@@ -9,8 +9,8 @@ files_hint: ["src/app/fonts/cormorant-garamond-600.woff2","src/app/fonts/montser
 owner: "developer"
 estimate: "S"
 source: "review-2026-12-05 F3"
-status: "todo"
-step: "—"
+status: "done"
+step: "COMMIT"
 ---
 
 # T16 — Restore Latin-1 in the font subsets and check every content and message character against both fonts
