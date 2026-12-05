@@ -3,17 +3,20 @@ import path from "node:path";
 import { brotliDecompressSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 
-// Font-file check (spec AC-04, AC-06, AC-07; ADR-0001): the committed woff2 subsets cover
-// Ukrainian Cyrillic and the figures and signs prices and sizes use, and Cormorant Garamond
-// keeps its lining-figures (`lnum`) feature, so «1 800 грн» never shows old-style figures.
+// Font-file check (visual-identity AC-04, AC-06, AC-07; ADR-0001; warm-sand ADR-0005): the
+// committed woff2 subsets cover Ukrainian Cyrillic and the figures and signs prices and sizes use,
+// and the heading serif keeps its lining-figures (`lnum`) feature, so «1 800 грн» never shows
+// old-style figures.
 
 const FONTS = path.resolve(__dirname, "../app/fonts");
-const SERIF = "cormorant-garamond-600.woff2";
-const SANS = "montserrat-300-500.woff2";
+const SERIF = "playfair-display-500.woff2";
+const SERIF_ITALIC = "playfair-display-italic-400.woff2";
+const SANS = "inter-400-600.woff2";
 /** Each main file and the Latin-1 file a unicode-range face serves on demand (fonts.ts). */
 const PAIRS = [
-  [SERIF, "cormorant-garamond-600-latin1.woff2"],
-  [SANS, "montserrat-300-500-latin1.woff2"],
+  [SERIF, "playfair-display-500-latin1.woff2"],
+  [SERIF_ITALIC, "playfair-display-italic-400-latin1.woff2"],
+  [SANS, "inter-400-600-latin1.woff2"],
 ] as const;
 
 // woff2 known-table tags (W3C WOFF2 §5.1), as far as this test needs them.
@@ -148,7 +151,7 @@ const cp = (ch: string) => ch.codePointAt(0)!;
 const REQUIRED = [
   ...range("А", "Я"),
   ...range("а", "я"),
-  ..."їєґіЇЄҐІ’ʼ«»×₴–—№“”‘•…™€ ",
+  ..."їєґіЇЄҐІ’ʼ«»×–—№“”‘•…™€→ ",
   ...range("0", "9"),
   ...range("A", "Z"),
   ...range("a", "z"),
@@ -158,7 +161,7 @@ const REQUIRED = [
 // The rest of the Latin-1 Supplement: the owner may write é, ü, ½ or ® in an English name or
 // description through /admin (review 2026-12-05 F3). It lives in the on-demand Latin-1 files
 // (review 2026-12-05-2 N1). The source fonts themselves lack two of its code points: µ
-// (Cormorant) and the invisible soft hyphen (Montserrat); the content check below still fails
+// (Playfair Display) and the invisible soft hyphen (Inter); the content check below still fails
 // if either ever appears in the content.
 const REQUIRED_LATIN1 = [...LATIN1].map((c) => String.fromCodePoint(c)).filter((ch) => ch !== "µ" && ch !== "­");
 
@@ -187,12 +190,17 @@ describe("the Latin-1 unicode-range", () => {
   });
 });
 
+// The hryvnia sign: Playfair Display has none, so only the text face must carry it; prices are
+// written «грн», and the content check below fails if ₴ ever reaches the content.
+const REQUIRED_SANS_ONLY = ["₴"];
+
 describe.each(PAIRS)("%s + %s", (mainName, latin1Name) => {
   const main = codePoints(woff2Tables(fs.readFileSync(path.join(FONTS, mainName))).get("cmap")!);
   const latin1 = codePoints(woff2Tables(fs.readFileSync(path.join(FONTS, latin1Name))).get("cmap")!);
 
   it("main file covers Ukrainian Cyrillic, Latin, figures and the price and size signs", () => {
     expect(REQUIRED.filter((ch) => !main.has(cp(ch)))).toEqual([]);
+    if (mainName === SANS) expect(REQUIRED_SANS_ONLY.filter((ch) => !main.has(cp(ch)))).toEqual([]);
   });
 
   it("main file leaves the Latin-1 range to the on-demand file", () => {
@@ -214,9 +222,9 @@ describe.each(PAIRS)("%s + %s", (mainName, latin1Name) => {
   });
 });
 
-describe("Cormorant Garamond", () => {
+describe.each([SERIF, SERIF_ITALIC])("%s (Playfair Display)", (file) => {
   it("keeps the lining-figures feature (lnum) for full-height numbers", () => {
-    const tables = woff2Tables(fs.readFileSync(path.join(FONTS, SERIF)));
+    const tables = woff2Tables(fs.readFileSync(path.join(FONTS, file)));
     expect(gsubFeatures(tables.get("GSUB"))).toContain("lnum");
   });
 });

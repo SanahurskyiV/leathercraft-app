@@ -1,12 +1,14 @@
-Cormorant Garamond (cormorant-garamond-600.woff2) and Montserrat (montserrat-300-500.woff2)
-are subset to Latin + Cyrillic from github.com/google/fonts and licensed under the SIL OFL 1.1.
+Playfair Display (playfair-display-500*.woff2, playfair-display-italic-400*.woff2) and Inter
+(inter-400-600*.woff2) are instanced and subset to Latin + Cyrillic from github.com/google/fonts
+and licensed under the SIL OFL 1.1. Playfair Display carries the Reserved Font Name "Playfair
+Display", so the modified (subset) files are renamed "Pundyk Display" inside the font.
 
-=== Cormorant Garamond ===
-Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+=== Playfair Display ===
+Copyright 2017 The Playfair Display Project Authors (https://github.com/clauseggers/Playfair-Display), with Reserved Font Name "Playfair Display"
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
-https://scripts.sil.org/OFL
+http://scripts.sil.org/OFL
 
 
 -----------------------------------------------------------
@@ -96,12 +98,13 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
-=== Montserrat ===
-Copyright 2024 The Montserrat.Git Project Authors (https://github.com/JulietaUla/Montserrat.git)
+
+=== Inter ===
+Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
-https://openfontlicense.org
+https://scripts.sil.org/OFL
 
 
 -----------------------------------------------------------
