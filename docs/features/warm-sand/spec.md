@@ -70,8 +70,8 @@ owner's outlined wordmark (visual-identity T12, still pending), a CMS field for 
   the italic, and both home links in the footer.
 - **AC-07 Demo photos.** The demo photos are studio-like renders in the new palette (warm sweep,
   soft shadow, burnished edges, stitching) at the same paths and sizes. The home hero
-  `public/images/brand/demo-hero.jpg` (2000×1116, the bag in the right third, cropped to it on
-  phones) and the brand/Open Graph photo `public/images/brand/demo-brand.jpg` are stock studio
+  `public/images/brand/demo-hero.jpg` (2000×1116: the studio shot of a tote and wallet on slate, the bag
+  in the right half, cropped to it on phones; swapped in for the workshop photo on 2026-12-05) and the brand/Open Graph photo `public/images/brand/demo-brand.jpg` are stock studio
   photos chosen by the developer on 2026-12-05 — not the owner's products; they are replaced by
   her own photos before launch (§8).
 
