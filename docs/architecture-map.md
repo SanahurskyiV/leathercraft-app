@@ -73,14 +73,14 @@ There is no backend domain, because the "data layer" is typed, build-time readin
 
 | Module | Path | Layers | Wired at | Responsibility |
 |---|---|---|---|---|
-| routes | `src/app/[locale]/` | ui (route segments) | `src/app/[locale]/layout.tsx` | Pages per locale: home, catalog, category, product; `generateStaticParams` for every locale × slug |
+| routes | `src/app/[locale]/` | ui (route segments) | `src/app/[locale]/layout.tsx` | Pages per locale: home (`page.tsx`), catalog (`catalog/`), category (`catalog/[category]/`), product (`products/[slug]/`); `generateStaticParams` for every locale × slug |
 | seo | `src/app/sitemap.ts`, `src/app/robots.ts`, `src/features/seo/` | ui + lib | `src/app/[locale]/layout.tsx` (metadata) | Metadata builders, hreflang alternates, canonical URLs, JSON-LD (`Product`, `Organization`, `BreadcrumbList`) |
 | catalog | `src/features/catalog/` | content-access + ui | imported by route segments | Product and category listings, product card, product detail, Instagram CTA |
 | content | `src/lib/content/` | content-access | imported by features | Reads `content/**` JSON, validates it with zod schemas, returns typed locale-resolved objects |
 | i18n | `src/i18n/` + `messages/{uk,en}.json` | config | `src/i18n/routing.ts`, `src/i18n/request.ts` | Locale list (`uk` default, `en`), UI strings, locale-aware `Link` |
 | ui | `src/components/ui/`, `src/components/` | ui primitives | — | shadcn/ui primitives and shared layout (header, footer, language switcher) |
 | cms | `public/admin/` | config | `public/admin/config.yml` | Sveltia CMS collections that mirror the zod schemas (UK/EN fields) |
-| content data | `content/products/`, `content/categories/`, `public/images/products/` | data | read at build | Demo data for the prototype, later the owner's real catalog |
+| content data | `content/products/`, `content/categories/`, `public/images/products/`, `public/images/categories/`, `public/images/brand/` | data | read at build | Demo data for the prototype, later the owner's real catalog. Category photos and the brand photo (share previews of the home and catalog pages) live beside the product photos |
 
 ## Conventions (cited — the rules a new feature must match)
 
@@ -104,6 +104,7 @@ Decided conventions. Citations point at the files `scaffold` will create.
 |---|---|---|---|
 | Content files | JSON files in git (`content/**`) | `src/lib/content/` at build time | Written by Sveltia CMS (owner) or by hand (developer). Validated by zod |
 | Product images | Files in git (`public/images/products/`) | `next-image-export-optimizer` at build time | Uploaded through Sveltia CMS. Sized for a catalog of tens to hundreds of items, not thousands |
+| Category photos | Files in git (`public/images/categories/`) | `next-image-export-optimizer` at build time | Optional, uploaded through Sveltia CMS on the category form. Only published categories' photos reach `out/` (`scripts/prune-images.ts`) |
 
 ## Frontend / UI foundation
 
@@ -119,6 +120,8 @@ Decided conventions. Citations point at the files `scaffold` will create.
 - A new page type → `src/app/[locale]/<route>/page.tsx` with `generateStaticParams` and `generateMetadata`, modelled on the scaffolded home page (`src/app/[locale]/page.tsx`).
 - A new content type → zod schema in `src/lib/content/schema.ts`, files under `content/<type>/`, a collection in `public/admin/config.yml`, and access functions in `src/lib/content/index.ts`.
 - A new screen / UI component → composed from `src/components/ui/` and placed in `src/features/<feature>/components/`.
+- A listing (home selection, catalog, category page) → order and visibility come from `src/lib/content/listing.ts` (`getListing`, `getHomeSelection`, `getPublishedCategories`); the views live in `src/features/catalog/components/` (`catalog-view.tsx`, `home-view.tsx`, `product-grid.tsx`), and listing links use `ListingLink` (`src/components/listing-link.tsx`, no prefetch).
+- A large-catalog check → `scripts/generate-listing-fixture.ts` writes a 200-product content root; building with `CONTENT_DIR=<that root>` reads it instead of `content/`. Only the CI `listing-budgets` job sets `CONTENT_DIR`; normal builds never do.
 
 ## Constraints & known tech-debt
 

@@ -24,6 +24,6 @@
 | T14 | Cover the listing pages end to end on the built site | tests | developer | M | T10, T11, T12 | done | COMMIT |
 | T15 | Prove on the build that hidden items leave no trace and previews use the right photo | tests | developer | S | T6, T10, T11 | done | COMMIT |
 | T16 | Add listing pages to Lighthouse, the 200-product budgets job and the freshness check | wiring | developer | M | T13, T14, T15 | done | COMMIT |
-| T17 | Record the catalog routes, category photos and fixture in CLAUDE.md and the architecture map | docs | developer | S | T16 | todo | — |
+| T17 | Record the catalog routes, category photos and fixture in CLAUDE.md and the architecture map | docs | developer | S | T16 | done | COMMIT |
 
 **Total:** 17 tasks, ~14 person-days.

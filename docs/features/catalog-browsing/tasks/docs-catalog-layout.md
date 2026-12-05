@@ -9,8 +9,8 @@ files_hint: ["CLAUDE.md", "docs/architecture-map.md"]
 owner: "developer"
 estimate: "S"
 context_budget: "S"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T17 — Record the catalog routes, category photos and fixture in CLAUDE.md and the architecture map
@@ -62,8 +62,8 @@ No spec §5 acceptance criterion: a documentation task. Done is the Definition o
 
 ## Checklist
 
-- [ ] Layout table: routes `catalog/` and `catalog/[category]/`; content data row adds `public/images/categories/`, `public/images/brand/` — `CLAUDE.md`
-- [ ] Datastores: category photos row; where-things-live: listings; mention `CONTENT_DIR` (CI only) — `docs/architecture-map.md`
+- [x] Layout table: routes `catalog/` and `catalog/[category]/`; content data row adds `public/images/categories/`, `public/images/brand/` — `CLAUDE.md`
+- [x] Datastores: category photos row; where-things-live: listings; mention `CONTENT_DIR` (CI only) — `docs/architecture-map.md`
 
 ## Edge cases
 
@@ -73,7 +73,7 @@ No spec §5 acceptance criterion: a documentation task. Done is the Definition o
 
 ## Definition of Done
 
-- [ ] both docs mention the catalog routes, the category photo folder and `CONTENT_DIR`
-- [ ] `npm run format` clean
-- [ ] every Hard Rule inlined above still holds
-- [ ] `npm run lint` + `npm run typecheck` + `npm test` clean
+- [x] both docs mention the catalog routes, the category photo folder and `CONTENT_DIR`
+- [x] `npm run format` clean
+- [x] every Hard Rule inlined above still holds
+- [x] `npm run lint` + `npm run typecheck` + `npm test` clean
