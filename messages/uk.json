@@ -55,5 +55,14 @@
       "description": "{title} — шкіряний виріб ручної роботи від Pundyk Leathercraft. {description}",
       "shareTitle": "{title} — {state}"
     }
+  },
+  "Listing": {
+    "meta": {
+      "catalogName": "Каталог",
+      "catalogDescription": "Усі шкіряні вироби ручної роботи Pundyk Leathercraft: гаманці, картхолдери та інше. Купівля через Instagram.",
+      "homeDescription": "Шкіряні аксесуари ручної роботи з тисненням імені й безкоштовним подарунковим пакуванням. Купівля через Instagram.",
+      "categoryDescription": "{name} ручної роботи від Pundyk Leathercraft. Купівля через Instagram.",
+      "brandPhotoAlt": "Шкіряні вироби ручної роботи Pundyk Leathercraft"
+    }
   }
 }

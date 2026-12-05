@@ -9,8 +9,8 @@ files_hint: ["src/features/seo/listing-metadata.ts", "src/features/seo/listing-m
 owner: "developer"
 estimate: "S"
 context_budget: "S"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T8 — Build the listing share-preview metadata and add the fixed brand photo

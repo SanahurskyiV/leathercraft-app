@@ -55,5 +55,14 @@
       "description": "{title} — handmade leather goods by Pundyk Leathercraft. {description}",
       "shareTitle": "{title} — {state}"
     }
+  },
+  "Listing": {
+    "meta": {
+      "catalogName": "Catalog",
+      "catalogDescription": "Every handmade leather item by Pundyk Leathercraft: wallets, card holders and more. Purchase via Instagram.",
+      "homeDescription": "Handmade leather accessories with name embossing and free gift wrapping. Purchase via Instagram.",
+      "categoryDescription": "{name}, handmade by Pundyk Leathercraft. Purchase via Instagram.",
+      "brandPhotoAlt": "Handmade leather goods by Pundyk Leathercraft"
+    }
   }
 }
