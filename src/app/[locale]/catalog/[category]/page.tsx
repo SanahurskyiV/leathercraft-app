@@ -4,7 +4,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CatalogView, getCardLabels } from "@/features/catalog";
 import { categoryMetadata } from "@/features/seo";
 import { ListingLink } from "@/components/listing-link";
-import { routing, type Locale } from "@/i18n/routing";
+import { localeFromSegment, routing } from "@/i18n/routing";
+import { routeLocale } from "@/i18n/route-locale";
 import { getListing, getPublishedCategories, getPublishedCategory } from "@/lib/content";
 
 // A category page (spec §5 Category page; ADR-0002 address /<locale>/catalog/<category>/): its
@@ -15,17 +16,15 @@ import { getListing, getPublishedCategories, getPublishedCategory } from "@/lib/
 export const dynamicParams = false;
 
 export function generateStaticParams({ params }: { params: { locale: string } }) {
-  const locale = (routing.locales as readonly string[]).includes(params.locale)
-    ? (params.locale as Locale)
-    : routing.defaultLocale;
+  const locale = localeFromSegment(params.locale) ?? routing.defaultLocale;
   return getPublishedCategories(locale).map((c) => ({ category: c.slug }));
 }
 
 type Params = { params: Promise<{ locale: string; category: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const { locale: raw, category: slug } = await params;
-  const locale = raw as Locale;
+  const { locale: segment, category: slug } = await params;
+  const locale = routeLocale(segment);
   const category = getPublishedCategory(slug, locale);
   if (!category) return {};
   const t = await getTranslations({ locale, namespace: "Listing.meta" });
@@ -33,8 +32,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 export default async function CategoryPage({ params }: Params) {
-  const { locale: raw, category: slug } = await params;
-  const locale = raw as Locale;
+  const { locale: segment, category: slug } = await params;
+  const locale = routeLocale(segment);
   setRequestLocale(locale);
 
   const category = getPublishedCategory(slug, locale);

@@ -26,11 +26,11 @@ Node 26 (`.nvmrc`), npm.
 ## Stack (do not re-decide here; change via an ADR)
 
 - Next.js 16 App Router, `output: 'export'`, `trailingSlash: true`: the whole site is static HTML (ADR-0001). TypeScript strict.
-- next-intl 4, locales `uk` (default) and `en`, always locale-prefixed URLs (ADR-0004).
+- next-intl 4, locales `uk` (default) and `en`, always locale-prefixed URLs (ADR-0004). Ukrainian's URL segment is `/ua/`; its locale code (`lang`, `hreflang`, content fields) stays `uk`.
 - Content is JSON in git, validated by zod; the owner edits it with Sveltia CMS at `/admin` (ADR-0002).
 - Tailwind CSS 4 with tokens in `src/app/globals.css`; shadcn/ui primitives go in `src/components/ui/`.
 - Images: `next-image-export-optimizer` (WebP variants at build time). `next/image` optimization does not work in a static export.
-- Hosting: Cloudflare Pages free plan, rebuilds on push (ADR-0003). `public/_redirects` sends `/` to `/uk/`.
+- Hosting: Cloudflare Pages free plan, rebuilds on push (ADR-0003). `public/_redirects` sends `/` to `/ua/` and old `/uk/*` to `/ua/*`.
 
 ## Layout
 
@@ -47,7 +47,7 @@ Node 26 (`.nvmrc`), npm.
 
 ## Rules
 
-- **Pages:** every page is a static route segment under `src/app/[locale]/`. Each dynamic segment exports `generateStaticParams` (locale × slug) and `dynamicParams = false`, and calls `setRequestLocale(locale)`. No API routes, middleware, server actions or ISR: there is no server runtime.
+- **Pages:** every page is a static route segment under `src/app/[locale]/`. Each dynamic segment exports `generateStaticParams` (locale × slug) and `dynamicParams = false`, and calls `setRequestLocale(locale)` with the locale from `routeLocale(params.locale)` (the segment is `ua`/`en`, the locale `uk`/`en`). No API routes, middleware, server actions or ISR: there is no server runtime.
 - **Features** export server components from `src/features/<feature>/index.ts`. Features never import each other's internals. Imports go one way: routes → features → `lib/content`.
 - **Content access:** only `src/lib/content/` reads `content/**`. Everything else calls its functions (`getProducts(locale)`, `getProductBySlug(slug, locale)`, `getCategories(locale)`), never `fs`.
 - **Localized fields** are `{ uk, en }` objects. `uk` is required, and the `en` → `uk` fallback lives only in `resolveLocalized`.

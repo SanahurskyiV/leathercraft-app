@@ -9,7 +9,10 @@
     "profile": "Наш профіль в Instagram:",
     "home": "На головну",
     "delivery": "Доставка лише по Україні.",
-    "catalog": "Каталог"
+    "catalog": "Каталог",
+    "language": "Мова сайту",
+    "languageShort": { "uk": "UA", "en": "EN" },
+    "languageName": { "uk": "Українська", "en": "English" }
   },
   "Home": {
     "eyebrow": "Шкіряні вироби ручної роботи",

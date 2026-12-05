@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { LocalizedProduct } from "@/lib/content";
+import type { Locale } from "@/i18n/routing";
 import { SITE_URL, productUrl } from "@/lib/site";
 
 // Product page metadata (sad §8 SEO): title and description name the product and the brand in
@@ -18,7 +19,7 @@ function clip(text: string, limit: number): string {
   return flat.length <= limit ? flat : `${flat.slice(0, limit - 1).trimEnd()}…`;
 }
 
-export function buildProductMetadata(product: LocalizedProduct, locale: string, t: ProductPageTranslator): Metadata {
+export function buildProductMetadata(product: LocalizedProduct, locale: Locale, t: ProductPageTranslator): Metadata {
   const url = productUrl(locale, product.slug);
   const soldOut = product.availability === "sold_out";
   const title = t("meta.title", { title: product.title });

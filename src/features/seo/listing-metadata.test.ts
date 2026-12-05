@@ -8,6 +8,7 @@ import type { Locale } from "@/i18n/routing";
 import { getPublishedCategory } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 import { BRAND_PHOTO, buildListingMetadata, catalogMetadata, categoryMetadata, homeMetadata } from "./listing-metadata";
+import { LOCALE_SEGMENT } from "@/i18n/routing";
 
 // Listing share previews (spec §5 Share preview, sad §8 SEO metadata; AC-04).
 
@@ -27,8 +28,8 @@ describe("buildListingMetadata", () => {
     });
     expect(m.title).toBe("Гаманці — Pundyk Leathercraft");
     expect(m.description).toBe("Опис.");
-    expect(m.alternates?.canonical).toBe(`${SITE_URL}/uk/catalog/wallets/`);
-    expect(m.openGraph?.url).toBe(`${SITE_URL}/uk/catalog/wallets/`);
+    expect(m.alternates?.canonical).toBe(`${SITE_URL}/ua/catalog/wallets/`);
+    expect(m.openGraph?.url).toBe(`${SITE_URL}/ua/catalog/wallets/`);
     expect(m.openGraph?.title).toBe("Гаманці — Pundyk Leathercraft");
     expect(ogImages(m)).toEqual([{ url: `${SITE_URL}/images/categories/w.jpg`, alt: "Гаманці" }]);
   });
@@ -51,7 +52,7 @@ describe("catalog page preview (AC-04)", () => {
       const m = catalogMetadata(locale, t(locale));
       expect(m.title).toBe(`${messages[locale].Listing.meta.catalogName} — Pundyk Leathercraft`);
       expect(m.description).toBe(messages[locale].Listing.meta.catalogDescription);
-      expect(m.alternates?.canonical).toBe(`${SITE_URL}/${locale}/catalog/`);
+      expect(m.alternates?.canonical).toBe(`${SITE_URL}/${LOCALE_SEGMENT[locale]}/catalog/`);
       expect(ogImages(m)[0].url).toBe(`${SITE_URL}${BRAND_PHOTO}`);
     });
   }
@@ -94,11 +95,11 @@ describe("home page preview (AC-04)", () => {
       const m = homeMetadata(locale, t(locale));
       expect(m.title).toBe(`${messages[locale].Listing.meta.homeName} — Pundyk Leathercraft`);
       expect(m.description).toBe(messages[locale].Listing.meta.homeDescription);
-      expect(m.alternates?.canonical).toBe(`${SITE_URL}/${locale}/`);
+      expect(m.alternates?.canonical).toBe(`${SITE_URL}/${LOCALE_SEGMENT[locale]}/`);
       expect(m.alternates?.languages).toEqual({
-        uk: `${SITE_URL}/uk/`,
+        uk: `${SITE_URL}/ua/`,
         en: `${SITE_URL}/en/`,
-        "x-default": `${SITE_URL}/uk/`,
+        "x-default": `${SITE_URL}/ua/`,
       });
       expect(ogImages(m)[0].url).toBe(`${SITE_URL}${BRAND_PHOTO}`);
     });

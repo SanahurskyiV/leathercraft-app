@@ -55,3 +55,25 @@ crawlable URL tree and makes `hreflang` and sitemaps trivial. Slugs are shared a
 - Idea brief: [[../idea-brief.md]] §5
 - Architecture map: [[../architecture-map.md]] §Conventions (i18n, SEO)
 - Related ADR: [[0001-use-nextjs-static-export-with-typescript]]
+
+## Amendment 2026-12-05: Ukrainian pages live under `/ua/`
+
+**Why.** The owner pointed out that visitors read `/uk/` as the United Kingdom. Ukrainian
+customers expect `ua`, the country's code, which they know from `.ua` and «UA».
+
+**Decision.** Only the URL segment changes. Ukrainian pages are served at `/ua/…` and English
+stays at `/en/…`. The locale code stays `uk` everywhere else: `<html lang>`, `hreflang`,
+`og:locale` (`uk_UA`), `messages/uk.json` and the `{ uk, en }` content fields. `uk` is the
+ISO 639-1 code of the Ukrainian language, while `ua` is a country code, and `hreflang="ua"` is not
+a valid language tag, so search engines would ignore it.
+
+**How.** In `src/i18n/routing.ts`, `localePrefix: { mode: "always", prefixes: { uk: "/ua", en: "/en" } }`
+makes next-intl's `Link` write `/ua/…`. The static export's `[locale]` folder holds the segment
+(`LOCALE_SEGMENTS`), so routes map it back with `routeLocale()` / `localeFromSegment()`, and
+absolute URLs come from `localeRoot()` in `src/lib/site.ts`. `public/_redirects` sends `/` to
+`/ua/` (302), plus `/uk` and `/uk/*` to the same page under `/ua/` (301), so links already shared
+and pages already indexed keep working. `x-default` now points to `/ua/`.
+
+**Consequence.** No page is built under `/uk/` any more. A new route reads its locale with
+`routeLocale()`, never by casting `params.locale`. `src/i18n/routing.test.ts` and
+`e2e/language-switcher.spec.ts` pin the mapping and the redirects.

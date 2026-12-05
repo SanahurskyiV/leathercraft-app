@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
+import { SEGMENT } from "./locales";
 
 // Product page states (spec §5 AC-01, AC-05, AC-06, AC-07, AC-13) against the built out/.
 // Demo content: demo-bifold-wallet (in stock, 3 photos, details), demo-card-holder (made to
@@ -10,16 +11,18 @@ import { expect, test } from "@playwright/test";
 const out = path.join(process.cwd(), "out");
 
 test("a page is built for every visible demo product in both locales, none for the hidden draft", () => {
-  for (const locale of ["uk", "en"]) {
+  for (const locale of ["uk", "en"] as const) {
     for (const slug of ["demo-bifold-wallet", "demo-card-holder", "demo-sold-out-key-case", "demo-long-clutch"]) {
-      expect(fs.existsSync(path.join(out, locale, "products", slug, "index.html")), `${locale}/${slug}`).toBe(true);
+      expect(fs.existsSync(path.join(out, SEGMENT[locale], "products", slug, "index.html")), `${locale}/${slug}`).toBe(
+        true,
+      );
     }
-    expect(fs.existsSync(path.join(out, locale, "products", "demo-draft-passport-cover"))).toBe(false);
+    expect(fs.existsSync(path.join(out, SEGMENT[locale], "products", "demo-draft-passport-cover"))).toBe(false);
   }
 });
 
 test("AC-01: in-stock product shows name, photos, price, label, details, gift wrapping", async ({ page }) => {
-  await page.goto("/uk/products/demo-bifold-wallet/");
+  await page.goto("/ua/products/demo-bifold-wallet/");
   const main = page.locator("main");
   await expect(main.getByRole("heading", { level: 1 })).toHaveText("Демо: гаманець бі-фолд");
   await expect(main.locator("img[alt]")).toHaveCount(3);
@@ -46,7 +49,7 @@ test("AC-01 (en): English interface and English fields", async ({ page }) => {
 });
 
 test("AC-07: made-to-order product shows the label, the lead time and the embossing note", async ({ page }) => {
-  await page.goto("/uk/products/demo-card-holder/");
+  await page.goto("/ua/products/demo-card-holder/");
   const main = page.locator("main");
   await expect(main.getByTestId("availability")).toHaveText("Під замовлення");
   await expect(main.getByTestId("lead-time")).toContainText("14 днів");
@@ -58,7 +61,7 @@ test("AC-07: made-to-order product shows the label, the lead time and the emboss
 });
 
 test("AC-06: sold-out product keeps photos and description, drops price and notes", async ({ page }) => {
-  await page.goto("/uk/products/demo-sold-out-key-case/");
+  await page.goto("/ua/products/demo-sold-out-key-case/");
   const main = page.locator("main");
   await expect(main.getByTestId("availability")).toHaveText("Продано");
   await expect(main.locator("img[alt]")).toHaveCount(1);
@@ -70,7 +73,7 @@ test("AC-06: sold-out product keeps photos and description, drops price and note
 });
 
 test("AC-13: no row, label or placeholder for empty details", async ({ page }) => {
-  await page.goto("/uk/products/demo-card-holder/");
+  await page.goto("/ua/products/demo-card-holder/");
   const main = page.locator("main");
   for (const id of ["detail-materials", "detail-dimensions", "detail-colors"]) {
     await expect(main.getByTestId(id), id).toHaveCount(0);
@@ -81,8 +84,8 @@ test("AC-13: no row, label or placeholder for empty details", async ({ page }) =
 });
 
 test("AC-05: a hidden product's address is the site's not-found page with no trace of it", async ({ page }) => {
-  for (const locale of ["uk", "en"]) {
-    const response = await page.goto(`/${locale}/products/demo-draft-passport-cover/`);
+  for (const locale of ["uk", "en"] as const) {
+    const response = await page.goto(`/${SEGMENT[locale]}/products/demo-draft-passport-cover/`);
     expect(response?.status()).toBe(404);
     await expect(page.locator("body")).not.toContainText("паспорт");
     await expect(page.locator("body")).not.toContainText("demo-draft");
@@ -94,7 +97,7 @@ const visible = ["demo-bifold-wallet", "demo-card-holder", "demo-sold-out-key-ca
 for (const locale of ["uk", "en"] as const) {
   test(`every gallery photo has a non-empty alt and every page has the handoff (${locale})`, async ({ page }) => {
     for (const slug of visible) {
-      await page.goto(`/${locale}/products/${slug}/`);
+      await page.goto(`/${SEGMENT[locale]}/products/${slug}/`);
       const imgs = page.locator("main img");
       const count = await imgs.count();
       expect(count, slug).toBeGreaterThan(0);
@@ -126,7 +129,7 @@ test("AC-06 (en): sold-out action asks about a similar item", async ({ page }) =
 });
 
 test("AC-05: the hidden address shows the not-found view", async ({ page }) => {
-  await page.goto("/uk/products/demo-draft-passport-cover/");
+  await page.goto("/ua/products/demo-draft-passport-cover/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Сторінку не знайдено");
   await expect(page.locator("body")).not.toContainText("обкладинка");
 });
@@ -164,11 +167,11 @@ for (const [locale, name] of [
   ["en", "Wallets"],
 ] as const) {
   test(`AC-08 (${locale}): the category name links to its category page in the same language`, async ({ page }) => {
-    await page.goto(`/${locale}/products/demo-bifold-wallet/`);
+    await page.goto(`/${SEGMENT[locale]}/products/demo-bifold-wallet/`);
     const link = page.locator("main").getByTestId("category").getByRole("link", { name });
-    await expect(link).toHaveAttribute("href", `/${locale}/catalog/wallets/`);
+    await expect(link).toHaveAttribute("href", `/${SEGMENT[locale]}/catalog/wallets/`);
     await link.click();
-    await expect(page).toHaveURL(new RegExp(`/${locale}/catalog/wallets/$`));
+    await expect(page).toHaveURL(new RegExp(`/${SEGMENT[locale]}/catalog/wallets/$`));
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
   });
 }

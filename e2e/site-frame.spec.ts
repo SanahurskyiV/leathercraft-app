@@ -30,11 +30,11 @@ function builtFile(href: string): string | undefined {
 }
 
 const PAGES = [
-  "/uk/",
+  "/ua/",
   "/en/",
-  "/uk/catalog/",
+  "/ua/catalog/",
   "/en/catalog/",
-  "/uk/products/demo-bifold-wallet/",
+  "/ua/products/demo-bifold-wallet/",
   "/en/products/demo-bifold-wallet/",
   "/404.html",
 ];
@@ -69,10 +69,15 @@ for (const url of PAGES) {
     await page.goto(url);
     const header = await frameLinks(page, "header");
     const footer = await frameLinks(page, "footer");
-    // logo → home, catalog (catalog-browsing spec §5 Navigation), the single profile
-    expect(header).toHaveLength(3);
-    expect(header[1]).toMatch(/^\/(uk|en)\/catalog\/$/);
+    // logo → home, catalog (catalog-browsing spec §5 Navigation), the single profile, and on a
+    // language's page the same page in the other language (roadmap step 5); the bilingual 404
+    // has no language switch
+    const isGlobal404 = !/^\/(ua|en)\//.test(url);
+    expect(header).toHaveLength(isGlobal404 ? 3 : 4);
+    expect(header[1]).toMatch(/^\/(ua|en)\/catalog\/$/);
     expect(header[2]).toBe(PROFILE);
+    if (!isGlobal404)
+      expect(header[3]).toBe(url.startsWith("/en/") ? url.replace(/^\/en\//, "/ua/") : url.replace(/^\/ua\//, "/en/"));
     expect(footer).toContain(PROFILE);
     for (const href of [...header, ...footer]) {
       if (href.startsWith("https://")) expect(href).toBe(PROFILE);
@@ -99,7 +104,7 @@ for (const url of PAGES.filter((u) => u !== "/404.html")) {
 
 test("the logo leads to the home page of the current language", async ({ page }) => {
   for (const [url, home] of [
-    ["/uk/products/demo-card-holder/", "/uk/"],
+    ["/ua/products/demo-card-holder/", "/ua/"],
     ["/en/products/demo-card-holder/", "/en/"],
   ]) {
     await page.goto(url);
@@ -109,7 +114,7 @@ test("the logo leads to the home page of the current language", async ({ page })
   }
 });
 
-for (const url of ["/404.html", "/uk/products/demo-draft-passport-cover/", "/uk/products/unknown-slug/"]) {
+for (const url of ["/404.html", "/ua/products/demo-draft-passport-cover/", "/ua/products/unknown-slug/"]) {
   test(`not-found view at ${url} is framed, bilingual and leaves no trace of the hidden product`, async ({ page }) => {
     await page.goto(url);
     await expect(page.locator("header")).toHaveCount(1);
@@ -119,11 +124,11 @@ for (const url of ["/404.html", "/uk/products/demo-draft-passport-cover/", "/uk/
     // a page title in both languages (WCAG 2.4.2), and kept out of search results
     await expect(page).toHaveTitle(`${uk.NotFound.heading} · ${en.NotFound.heading} — ${uk.Site.brandName}`);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-    expect(await page.locator("header a").first().getAttribute("href")).toBe("/uk/");
+    expect(await page.locator("header a").first().getAttribute("href")).toBe("/ua/");
     const footer = page.locator("footer");
     await expect(footer.locator('p[lang="uk"]')).toHaveText(uk.Site.delivery);
     await expect(footer.locator('p[lang="en"]')).toHaveText(en.Site.delivery);
-    expect(await frameLinks(page, "footer")).toEqual([PROFILE, "/uk/", "/en/"]);
+    expect(await frameLinks(page, "footer")).toEqual([PROFILE, "/ua/", "/en/"]);
     const body = page.locator("body");
     await expect(body).not.toContainText("обкладинка");
     await expect(body).not.toContainText("паспорт");

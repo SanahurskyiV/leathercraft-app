@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getCardLabels, HomeView } from "@/features/catalog";
 import { homeMetadata } from "@/features/seo";
 import { ListingLink } from "@/components/listing-link";
-import type { Locale } from "@/i18n/routing";
+import { routeLocale } from "@/i18n/route-locale";
 import { getHomeSelection, getPublishedCategories, getSiteSettings } from "@/lib/content";
 import { directUrl, profileUrl } from "@/lib/instagram";
 
@@ -15,7 +15,7 @@ import { directUrl, profileUrl } from "@/lib/instagram";
 type Params = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const { locale } = await params;
+  const locale = routeLocale((await params).locale);
   const t = await getTranslations({ locale, namespace: "Listing.meta" });
   return homeMetadata(locale, (key, values) => t(key, values));
 }
@@ -24,8 +24,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 const HERO_PHOTO = "/images/brand/demo-hero.jpg";
 
 export default async function HomePage({ params }: Params) {
-  const { locale: raw } = await params;
-  const locale = raw as Locale;
+  const locale = routeLocale((await params).locale);
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "Home" });
   const ts = await getTranslations({ locale, namespace: "Site" });

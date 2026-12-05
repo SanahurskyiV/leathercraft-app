@@ -31,7 +31,7 @@ const product = (slug: string, availability: LocalizedProduct["availability"], e
   }) as LocalizedProduct;
 
 const TestLink = ({ href, className, children }: { href: string; className?: string; children?: ReactNode }) =>
-  createElement("a", { href: `/uk${href}`, className }, children);
+  createElement("a", { href: `/ua${href}`, className }, children);
 
 const card = (p: LocalizedProduct, eager = false) =>
   renderToStaticMarkup(createElement(ProductCard, { product: p, labels, Link: TestLink, eager }));
@@ -41,7 +41,7 @@ const links = (html: string) => [...html.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)]
 describe("ProductCard", () => {
   it("shows the main photo, name, availability and price; the whole card opens the product page (AC-01)", () => {
     const html = card(product("wallet", "in_stock"));
-    expect(links(html)).toEqual(["/uk/products/wallet/"]);
+    expect(links(html)).toEqual(["/ua/products/wallet/"]);
     expect(html).toMatch(/^<a\b/);
     expect(imgs(html)).toHaveLength(1);
     expect(imgs(html)[0]).toContain('alt="Фото wallet"');
@@ -82,7 +82,7 @@ describe("ProductGrid", () => {
   const html = renderToStaticMarkup(createElement(ProductGrid, { products, labels, Link: TestLink }));
 
   it("renders the cards in the given order (AC-01, AC-14)", () => {
-    expect(links(html)).toEqual(products.map((p) => `/uk/products/${p.slug}/`));
+    expect(links(html)).toEqual(products.map((p) => `/ua/products/${p.slug}/`));
   });
 
   it("loads the first row eagerly, the first photo with high priority, and every other photo lazily", () => {

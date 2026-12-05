@@ -6,6 +6,7 @@ import type { Locale } from "@/i18n/routing";
 import { getProductBySlug, type LocalizedProduct } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 import { buildProductMetadata } from "./product-metadata";
+import { LOCALE_SEGMENT } from "@/i18n/routing";
 
 const messages = { uk, en };
 const meta = (slug: string, locale: Locale, patch: Partial<LocalizedProduct> = {}) => {
@@ -31,7 +32,7 @@ describe("product page metadata (AC-11)", () => {
 
     it(`${locale}: canonical and share card use the permanent address and the main photo`, () => {
       const m = meta("demo-bifold-wallet", locale);
-      const url = `${SITE_URL}/${locale}/products/demo-bifold-wallet/`;
+      const url = `${SITE_URL}/${LOCALE_SEGMENT[locale]}/products/demo-bifold-wallet/`;
       expect(m.alternates?.canonical).toBe(url);
       expect(m.openGraph?.url).toBe(url);
       expect(ogImages(m)[0].url).toBe(`${SITE_URL}/images/products/demo-bifold-wallet-1.jpg`);

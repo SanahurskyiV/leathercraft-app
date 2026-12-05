@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { PublishedCategory } from "@/lib/content";
-import { routing } from "@/i18n/routing";
-import { SITE_URL } from "@/lib/site";
+import { routing, type Locale } from "@/i18n/routing";
+import { SITE_URL, localeRoot } from "@/lib/site";
 
 // Listing page metadata (spec §5 Share preview, sad §8 SEO metadata): title «<page name> —
 // Pundyk Leathercraft», a description (the category's own, or a fixed interface text), an
@@ -25,11 +25,11 @@ export type ListingMetadataInput = {
   image: { src: string; alt: string };
   /** Path after the locale, with the trailing slash, e.g. "/catalog/wallets/". */
   path: string;
-  locale: string;
+  locale: Locale;
 };
 
 export function buildListingMetadata({ pageName, description, image, path, locale }: ListingMetadataInput): Metadata {
-  const url = `${SITE_URL}/${locale}${path}`;
+  const url = `${localeRoot(locale)}${path.slice(1)}`;
   const title = `${pageName} — ${BRAND}`;
   return {
     title,
@@ -48,7 +48,7 @@ export function buildListingMetadata({ pageName, description, image, path, local
 }
 
 /** The catalog page: fixed name, fixed description, the brand photo. */
-export function catalogMetadata(locale: string, t: ListingMetaTranslator): Metadata {
+export function catalogMetadata(locale: Locale, t: ListingMetaTranslator): Metadata {
   return buildListingMetadata({
     pageName: t("catalogName"),
     description: t("catalogDescription"),
@@ -59,7 +59,7 @@ export function catalogMetadata(locale: string, t: ListingMetaTranslator): Metad
 }
 
 /** A category page: its name, its own description (or a fixed text naming it), its photo. */
-export function categoryMetadata(category: PublishedCategory, locale: string, t: ListingMetaTranslator): Metadata {
+export function categoryMetadata(category: PublishedCategory, locale: Locale, t: ListingMetaTranslator): Metadata {
   return buildListingMetadata({
     pageName: category.title,
     description: category.description ?? t("categoryDescription", { name: category.title }),
@@ -69,7 +69,7 @@ export function categoryMetadata(category: PublishedCategory, locale: string, t:
   });
 }
 /** The home page: fixed name and description, the brand photo, and the language alternates. */
-export function homeMetadata(locale: string, t: ListingMetaTranslator): Metadata {
+export function homeMetadata(locale: Locale, t: ListingMetaTranslator): Metadata {
   const metadata = buildListingMetadata({
     pageName: t("homeName"),
     description: t("homeDescription"),
@@ -82,8 +82,8 @@ export function homeMetadata(locale: string, t: ListingMetaTranslator): Metadata
     alternates: {
       ...metadata.alternates,
       languages: {
-        ...Object.fromEntries(routing.locales.map((l) => [l, `${SITE_URL}/${l}/`])),
-        "x-default": `${SITE_URL}/${routing.defaultLocale}/`,
+        ...Object.fromEntries(routing.locales.map((l) => [l, localeRoot(l)])),
+        "x-default": localeRoot(routing.defaultLocale),
       },
     },
   };

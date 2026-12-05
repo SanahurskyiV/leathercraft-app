@@ -1,12 +1,13 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteFooter } from "@/components/site-footer";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { SiteHeader } from "@/components/site-header";
 import { Link } from "@/i18n/navigation";
-import { routing } from "@/i18n/routing";
+import { LOCALE_SEGMENTS } from "@/i18n/routing";
+import { routeLocale } from "@/i18n/route-locale";
 import { getSiteSettings } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 import { fontVariables } from "../fonts";
@@ -21,11 +22,11 @@ function HomeLink(props: { href: string; className?: string; children?: ReactNod
 }
 
 export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
+  return LOCALE_SEGMENTS.map((locale) => ({ locale }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
-  const { locale } = await params;
+  const locale = routeLocale((await params).locale);
   const t = await getTranslations({ locale, namespace: "Metadata" });
   return {
     metadataBase: new URL(SITE_URL),
@@ -41,8 +42,7 @@ export default async function LocaleLayout({
   children: ReactNode;
   params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
-  if (!hasLocale(routing.locales, locale)) notFound();
+  const locale = routeLocale((await params).locale);
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "Site" });
   const { instagramHandle } = getSiteSettings(locale);
@@ -66,6 +66,13 @@ export default async function LocaleLayout({
             instagramHandle={instagramHandle}
             instagramLabel={t("instagram")}
             profileLabel={t("profile")}
+            languageSwitcher={
+              <LanguageSwitcher
+                label={t("language")}
+                short={{ uk: t("languageShort.uk"), en: t("languageShort.en") }}
+                names={{ uk: t("languageName.uk"), en: t("languageName.en") }}
+              />
+            }
           />
           <div className="flex-1">{children}</div>
           <SiteFooter

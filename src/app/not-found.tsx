@@ -25,8 +25,8 @@ export default function GlobalNotFound() {
       <body className="flex min-h-screen flex-col antialiased">
         <SiteHeader
           brandName={uk.Site.brandName}
-          homeHref="/uk/"
-          catalogHref="/uk/catalog/"
+          homeHref="/ua/"
+          catalogHref="/ua/catalog/"
           catalogLabel={uk.Site.catalog}
           instagramHandle={instagramHandle}
           instagramLabel={uk.Site.instagram}
@@ -48,7 +48,7 @@ export default function GlobalNotFound() {
           instagramHandle={instagramHandle}
           profileLabel={uk.Site.profile}
           blocks={[
-            { lang: "uk", delivery: uk.Site.delivery, home: { href: "/uk/", label: uk.NotFound.back } },
+            { lang: "uk", delivery: uk.Site.delivery, home: { href: "/ua/", label: uk.NotFound.back } },
             { lang: "en", delivery: en.Site.delivery, home: { href: "/en/", label: en.NotFound.back } },
           ]}
         />
