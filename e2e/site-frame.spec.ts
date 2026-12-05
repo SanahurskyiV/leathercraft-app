@@ -95,6 +95,9 @@ for (const url of ["/404.html", "/uk/products/demo-draft-passport-cover/", "/uk/
     await expect(page.locator("footer")).toHaveCount(1);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(uk.NotFound.heading);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(en.NotFound.heading);
+    // a page title in both languages (WCAG 2.4.2), and kept out of search results
+    await expect(page).toHaveTitle(`${uk.NotFound.heading} · ${en.NotFound.heading} — ${uk.Site.brandName}`);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
     expect(await page.locator("header a").first().getAttribute("href")).toBe("/uk/");
     const footer = page.locator("footer");
     await expect(footer.locator('p[lang="uk"]')).toHaveText(uk.Site.delivery);

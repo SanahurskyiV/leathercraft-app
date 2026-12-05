@@ -9,8 +9,8 @@ files_hint: ["src/app/not-found.tsx","e2e/site-frame.spec.ts"]
 owner: "developer"
 estimate: "S"
 source: "review-2026-12-05 F4"
-status: "todo"
-step: "—"
+status: "done"
+step: "COMMIT"
 ---
 
 # T17 — Give the site-wide 404 a bilingual title from the message files

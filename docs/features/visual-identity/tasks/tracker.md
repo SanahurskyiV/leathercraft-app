@@ -24,7 +24,7 @@
 | T14 | Logo by accessible name, OQ 1 re-dated, AC-01–03 partial (review F1) | tests | developer | S | — | done | COMMIT |
 | T15 | One product-page LCP budget, fonts without preload (review F2) | wiring | developer | S | — | todo | — |
 | T16 | Latin-1 in the font subsets + content glyph check (review F3) | ui | developer | S | — | todo | — |
-| T17 | Bilingual title on the site-wide 404 (review F4) | ui | developer | S | — | todo | — |
+| T17 | Bilingual title on the site-wide 404 (review F4) | ui | developer | S | — | done | COMMIT |
 | T18 | AC-05 per-language view aligned + render test (review F5) | tests | developer | S | — | done | COMMIT |
 | T19 | Footer content in the every-page e2e (review F6) | tests | developer | S | — | todo | — |
 | T20 | Named colours in the raw-value guard (review F7) | tests | developer | S | — | done | COMMIT |

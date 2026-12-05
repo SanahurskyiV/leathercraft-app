@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import en from "../../messages/en.json";
 import uk from "../../messages/uk.json";
 import { SiteFooter } from "@/components/site-footer";
@@ -10,6 +11,13 @@ import "./globals.css";
 // It cannot use next-intl or know the visitor's language, so it renders the shared frame
 // (ADR-0004) with both message files imported directly — the documented bilingual exception to
 // the per-language rule — and plain links (no locale-aware Link). Nothing here names a product.
+
+// A title in both languages (WCAG 2.4.2: the tab names the page), built from the message files.
+// Next adds robots noindex to a not-found view by itself.
+export const metadata: Metadata = {
+  title: `${uk.NotFound.heading} · ${en.NotFound.heading} — ${uk.Site.brandName}`,
+};
+
 export default function GlobalNotFound() {
   const { instagramHandle } = getSiteSettings("uk");
   return (
