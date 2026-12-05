@@ -127,7 +127,7 @@
         "e2e/cache-headers.spec.ts"
       ],
       "file": "docs/features/catalog-browsing/tasks/category-photo-pruning.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T7",

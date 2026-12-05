@@ -9,8 +9,8 @@ files_hint: ["scripts/prune-images.ts", "scripts/prune-images.test.ts", "public/
 owner: "developer"
 estimate: "S"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T6 — Prune unpublished category photos from the build output and cache category photos briefly
