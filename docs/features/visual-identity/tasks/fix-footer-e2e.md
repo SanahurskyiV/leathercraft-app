@@ -9,8 +9,8 @@ files_hint: ["e2e/site-frame.spec.ts"]
 owner: "developer"
 estimate: "S"
 source: "review-2026-12-05 F6"
-status: "todo"
-step: "—"
+status: "done"
+step: "COMMIT"
 ---
 
 # T19 — Assert the footer brand name and delivery note on every locale page in e2e

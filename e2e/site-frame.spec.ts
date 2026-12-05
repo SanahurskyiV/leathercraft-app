@@ -76,6 +76,17 @@ for (const url of PAGES) {
   });
 }
 
+for (const url of PAGES.filter((u) => u !== "/404.html")) {
+  test(`footer on ${url} shows the brand name and that language's delivery note`, async ({ page }) => {
+    const [messages, other] = url.startsWith("/en/") ? [en, uk] : [uk, en];
+    await page.goto(url);
+    const footer = page.locator("footer");
+    await expect(footer).toContainText(uk.Site.brandName);
+    await expect(footer).toContainText(messages.Site.delivery);
+    await expect(footer).not.toContainText(other.Site.delivery);
+  });
+}
+
 test("the logo leads to the home page of the current language", async ({ page }) => {
   for (const [url, home] of [
     ["/uk/products/demo-card-holder/", "/uk/"],
