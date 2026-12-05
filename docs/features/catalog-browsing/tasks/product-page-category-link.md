@@ -9,8 +9,8 @@ files_hint: ["src/features/catalog/product-page.tsx", "src/app/[locale]/products
 owner: "developer"
 estimate: "S"
 context_budget: "S"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T12 — Turn the product page's category name into a link to its category page

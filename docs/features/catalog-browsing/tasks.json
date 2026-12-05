@@ -261,7 +261,7 @@
         "e2e/product-page.spec.ts"
       ],
       "file": "docs/features/catalog-browsing/tasks/product-page-category-link.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T13",

@@ -19,7 +19,7 @@
 | T9 | Add the catalog page route with the category row, empty-catalog note and header link | ui | developer | M | T4, T7, T8 | done | COMMIT |
 | T10 | Add the category page route generated only for published categories | ui | developer | M | T9 | done | COMMIT |
 | T11 | Rewrite the home page with the introduction, category tiles, selection and catalog link | ui | developer | M | T9 | done | COMMIT |
-| T12 | Turn the product page's category name into a link to its category page | ui | developer | S | T9 | todo | — |
+| T12 | Turn the product page's category name into a link to its category page | ui | developer | S | T9 | done | COMMIT |
 | T13 | Generate the 200-product listing fixture and read the content root from CONTENT_DIR | tests | developer | M | T4 | todo | — |
 | T14 | Cover the listing pages end to end on the built site | tests | developer | M | T10, T11, T12 | todo | — |
 | T15 | Prove on the build that hidden items leave no trace and previews use the right photo | tests | developer | S | T6, T10, T11 | todo | — |
