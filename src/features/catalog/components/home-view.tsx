@@ -71,12 +71,12 @@ export function HomeView({
           <ExportedImage
             src={photo.src}
             alt={photo.alt}
-            width={1600}
-            height={1200}
+            width={2000}
+            height={1116}
             priority
             fetchPriority="high"
             sizes="(min-width: 768px) 75vw, 100vw"
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover object-[72%_50%]"
           />
           <div className="absolute inset-0 bg-linear-to-t from-primary/85 via-primary/15 to-transparent" />
           <p className={`absolute inset-x-0 top-0 hidden flex-wrap gap-x-2 gap-y-1 p-5 sm:flex md:p-8 ${LABEL}`}>
