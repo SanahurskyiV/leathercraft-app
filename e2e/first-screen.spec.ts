@@ -90,7 +90,7 @@ for (const size of SIZES) {
       });
     }
 
-    test("AC-01: light header, linen page, ink heading and oxblood price in the brand typefaces", async ({ page }) => {
+    test("AC-01: white header and page, oxblood heading and price in the brand typefaces", async ({ page }) => {
       await page.goto("/ua/products/demo-bifold-wallet/");
       await page.evaluate(() => document.fonts.ready);
       const style = (sel: string, prop: string) =>
@@ -98,10 +98,10 @@ for (const size of SIZES) {
           .locator(sel)
           .first()
           .evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), prop);
-      expect(await style("header", "background-color")).toBe("rgb(239, 231, 220)");
+      expect(await style("header", "background-color")).toBe("rgb(255, 255, 255)");
       expect(await style("header", "color")).toBe("rgb(42, 31, 24)");
-      expect(await style("body", "background-color")).toBe("rgb(239, 231, 220)");
-      expect(await style("main h1", "color")).toBe("rgb(42, 31, 24)");
+      expect(await style("body", "background-color")).toBe("rgb(255, 255, 255)");
+      expect(await style("main h1", "color")).toBe("rgb(107, 30, 26)");
       expect(await style('[data-testid="price"]', "color")).toBe("rgb(107, 30, 26)");
       expect(await style("main h1", "font-family")).toMatch(/^["']?pundykDisplay/i);
       expect(await style("main p", "font-family")).toMatch(/^["']?inter/i);

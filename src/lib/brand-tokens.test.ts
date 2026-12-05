@@ -43,21 +43,22 @@ export function contrast(a: string, b: string): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-// Exactly the pairs in use, as role tokens: [foreground, background, floor]. Linen and sand are
-// the two light surfaces; ink is the dark button and the footer.
+// Exactly the pairs in use, as role tokens: [foreground, background, floor]. White is the page,
+// sand the photo plates; oxblood is the button, the footer and the Direct strip (owner's revision
+// of 2026-12-05).
 const PAIRS: [string, string, number][] = [
-  ["foreground", "background", 4.5], // ink text on linen
-  ["foreground", "highlight", 4.5], // ink text on sand
-  ["muted-foreground", "background", 4.5], // secondary text on linen
-  ["muted-foreground", "highlight", 4.5], // secondary text on sand
-  ["primary-foreground", "primary", 4.5], // linen on the dark button and footer
+  ["foreground", "background", 4.5], // ink text on white
+  ["foreground", "highlight", 4.5], // ink text on linen
+  ["muted-foreground", "background", 4.5], // secondary text on white
+  ["muted-foreground", "highlight", 4.5], // secondary text on linen
+  ["primary-foreground", "primary", 4.5], // white on the oxblood button and footer
   ["primary-muted-foreground", "primary", 4.5], // sand secondary text in the footer
-  ["accent", "background", 4.5], // oxblood text (italic accents, prices, labels) on linen
-  ["accent", "highlight", 4.5], // oxblood text on sand
-  ["accent-foreground", "accent", 4.5], // linen on the oxblood Direct strip
-  ["primary", "background", 3], // the dark button against linen (non-text contrast)
-  ["border", "background", 3], // button and label outlines on linen
-  ["border", "highlight", 3], // button and label outlines on sand
+  ["accent", "background", 4.5], // oxblood text (hero rail, headings, prices, labels) on white
+  ["accent", "highlight", 4.5], // oxblood text on linen
+  ["accent-foreground", "accent", 4.5], // white on the oxblood Direct strip
+  ["primary", "background", 3], // the oxblood button against white (non-text contrast)
+  ["border", "background", 3], // button and label outlines on white
+  ["border", "highlight", 3], // button and label outlines on linen
 ];
 
 describe("brand palette and role tokens", () => {
@@ -65,6 +66,7 @@ describe("brand palette and role tokens", () => {
   const tokens = themeTokens(css);
 
   it("holds the brand palette of direction B exactly", () => {
+    expect(tokens.get("color-white")?.toUpperCase()).toBe("#FFFFFF");
     expect(tokens.get("color-linen")?.toUpperCase()).toBe("#EFE7DC");
     expect(tokens.get("color-sand")?.toUpperCase()).toBe("#D9C7B0");
     expect(tokens.get("color-oxblood")?.toUpperCase()).toBe("#6B1E1A");
@@ -81,12 +83,12 @@ describe("brand palette and role tokens", () => {
 
   it("points the colour roles at the palette", () => {
     const role = (n: string) => tokens.get(`color-${n}`);
-    expect(role("background")).toBe("var(--color-linen)");
+    expect(role("background")).toBe("var(--color-white)");
     expect(role("foreground")).toBe("var(--color-ink)");
-    expect(role("primary")).toBe("var(--color-ink)");
-    expect(role("primary-foreground")).toBe("var(--color-linen)");
+    expect(role("primary")).toBe("var(--color-oxblood)");
+    expect(role("primary-foreground")).toBe("var(--color-white)");
     expect(role("accent")).toBe("var(--color-oxblood)");
-    expect(role("highlight")).toBe("var(--color-sand)");
+    expect(role("highlight")).toBe("var(--color-linen)");
     expect(role("muted")).toBe("var(--color-sand)");
   });
 

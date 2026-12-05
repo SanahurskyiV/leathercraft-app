@@ -5,7 +5,7 @@ import { BrandLogo } from "./brand-logo";
 // The site header (ADR-0004): a presentational server component. Every string, the home link
 // and the Instagram handle come in as props, so the locale layout (next-intl) and the bilingual
 // site-wide 404 (both message files) render the same frame. Direction B «Warm sand»: a light,
-// fixed-height bar on the linen page with the brand name in the serif and a hairline below; it
+// fixed-height bar on the white page with the brand name in the serif and a hairline below; it
 // stays on one line from 375 px; no link to a page that does not exist yet (spec AC-03). It links
 // to the catalog page (catalog-browsing spec §5 Navigation) and, in the locale layout, holds the
 // UA / EN switch (roadmap step 5).

@@ -55,7 +55,7 @@ export function DirectHandoff({ message, handle, soldOut }: DirectHandoffProps) 
       aria-labelledby="direct-handoff-heading"
       className="flex flex-col gap-4 rounded-sm bg-highlight p-5 text-highlight-foreground md:p-6"
     >
-      <h2 id="direct-handoff-heading" className="font-serif text-2xl font-medium tracking-tight">
+      <h2 id="direct-handoff-heading" className="font-serif text-2xl font-medium tracking-tight text-accent">
         {soldOut ? t("headingSoldOut") : t("heading")}
       </h2>
       <p data-testid="profile" className="text-sm text-muted-foreground">

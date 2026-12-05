@@ -5,26 +5,20 @@ import type { CardLabels, LinkComponent } from "./product-card";
 import { ProductGrid, type ProductGridProps } from "./product-grid";
 
 // The home page body (catalog-browsing spec §5 Home page; warm-sand spec §5). Layout after the
-// Aveon reference the owner chose: a quiet linen rail with the introduction, the catalog button and
-// the brand facts anchored at its foot, beside one large studio photo carrying a meta line and the
-// headline. Below: a tile per published category, how ordering works in three numbered steps, the
+// Aveon reference the owner chose: a quiet white rail with the introduction and the catalog button,
+// all in the oxblood and at a readable size (the owner's revision of 2026-12-05: fewer details, one
+// colour), beside one large studio photo carrying the headline. Below: a tile per published category, how ordering works in three numbered steps, the
 // oxblood Direct strip, and up to eight available products with a link to the whole catalog. When
 // no product is available the selection — heading included — is left out (AC-13). The hero photo
 // is the page's priority photo (the LCP element); everything below loads lazily.
 
-export type HomeFact = { label: string; text: string; href?: string };
-
 export type HomeViewProps = {
-  eyebrow: string;
   heading: string;
   /** The second, italic line of the headline. */
   headingAccent: string;
   intro: string[];
   ctaLabel: string;
-  /** The short line over the photo, e.g. material / handmade / design. */
-  meta: string[];
   photo: { src: string; alt: string };
-  facts: HomeFact[];
   categoriesHeading: string;
   categories: CategoryTilesProps["categories"];
   steps: { heading: string; items: { title: string; text: string }[] };
@@ -36,23 +30,19 @@ export type HomeViewProps = {
   catalogLinkLabel: string;
 };
 
-const H2 = "font-serif text-3xl font-medium tracking-tight md:text-4xl";
+const H2 = "font-serif text-3xl font-medium tracking-tight text-accent md:text-4xl";
 const LABEL = "text-[0.6875rem] font-medium tracking-[0.16em] uppercase";
-const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 function Arrow() {
   return <span aria-hidden="true">→</span>;
 }
 
 export function HomeView({
-  eyebrow,
   heading,
   headingAccent,
   intro,
   ctaLabel,
-  meta,
   photo,
-  facts,
   categoriesHeading,
   categories,
   steps,
@@ -66,7 +56,7 @@ export function HomeView({
   const [lead, ...rest] = intro;
   return (
     <main className="flex flex-col">
-      <section className="grid border-b border-divider md:min-h-[calc(100svh-4rem)] md:grid-cols-[minmax(18rem,24rem)_1fr]">
+      <section className="grid border-b border-divider md:min-h-[calc(100svh-4rem)] md:grid-cols-[minmax(20rem,28rem)_1fr]">
         <div className="relative aspect-[4/5] overflow-hidden bg-muted sm:aspect-[4/3] md:order-2 md:aspect-auto">
           <ExportedImage
             src={photo.src}
@@ -78,59 +68,25 @@ export function HomeView({
             sizes="(min-width: 768px) 75vw, 100vw"
             className="absolute inset-0 h-full w-full object-cover object-[80%_50%]"
           />
-          <div className="absolute inset-0 bg-linear-to-t from-primary/85 via-primary/15 to-transparent" />
-          <p className={`absolute inset-x-0 top-0 hidden flex-wrap gap-x-2 gap-y-1 p-5 sm:flex md:p-8 ${LABEL}`}>
-            {meta.map((item, i) => (
-              <span key={item} className="flex gap-2">
-                {i > 0 && <span aria-hidden="true">/</span>}
-                {item}
-              </span>
-            ))}
-          </p>
+          <div className="absolute inset-0 bg-linear-to-t from-foreground/80 via-foreground/10 to-transparent" />
           <h1 className="absolute inset-x-0 bottom-0 p-5 font-serif text-5xl leading-[1.02] font-medium tracking-tight text-primary-foreground sm:text-6xl md:p-10 lg:text-7xl">
             <span className="block">{heading}</span>{" "}
             <span className="block font-serif-italic font-normal italic">{headingAccent}</span>
           </h1>
         </div>
 
-        <div className="flex flex-col justify-between gap-12 px-5 py-10 md:order-1 md:border-r md:border-divider md:px-8">
-          <div className="flex flex-col gap-6">
-            <p className={`${LABEL} text-accent`}>{eyebrow}</p>
-            <p className="font-serif text-2xl leading-snug tracking-tight md:text-[1.7rem]">{lead}</p>
-            {rest.map((line) => (
-              <p key={line} className="text-sm leading-relaxed text-muted-foreground">
-                {line}
-              </p>
-            ))}
-            <p>
-              <Link href="/catalog/" className={buttonClasses("default")}>
-                {ctaLabel} <Arrow />
-              </Link>
+        <div className="flex flex-col justify-center gap-8 px-5 py-12 text-accent md:order-1 md:border-r md:border-divider md:px-10 md:py-16">
+          <p className="font-serif text-3xl leading-snug tracking-tight md:text-4xl">{lead}</p>
+          {rest.map((line) => (
+            <p key={line} className="text-lg leading-relaxed">
+              {line}
             </p>
-          </div>
-          <dl className="flex flex-col gap-5 border-t border-divider pt-6 text-sm">
-            {facts.map((fact) => (
-              <div key={fact.label} className="flex flex-col gap-1">
-                <dt className={`${LABEL} text-accent`}>
-                  <span aria-hidden="true">[ </span>
-                  {fact.label}
-                  <span aria-hidden="true"> ]</span>
-                </dt>
-                <dd className="leading-relaxed">
-                  {fact.href ? (
-                    <a
-                      href={fact.href}
-                      className={`inline-flex min-h-11 items-center underline decoration-border underline-offset-4 hover:text-accent ${FOCUS}`}
-                    >
-                      {fact.text}
-                    </a>
-                  ) : (
-                    fact.text
-                  )}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          ))}
+          <p>
+            <Link href="/catalog/" className={buttonClasses("default")}>
+              {ctaLabel} <Arrow />
+            </Link>
+          </p>
         </div>
       </section>
 

@@ -54,17 +54,11 @@ describe("CategoryTiles", () => {
 
 describe("HomeView", () => {
   const props = (selection: LocalizedProduct[]): HomeViewProps => ({
-    eyebrow: "Шкіряні вироби ручної роботи",
     heading: "Один виріб.",
     headingAccent: "Одна пара рук.",
     intro: ["Шкіряні аксесуари ручної роботи.", "Тиснення імені й безкоштовне подарункове пакування."],
     ctaLabel: "Каталог",
-    meta: ["Італійська шкіра", "Ручна робота"],
     photo: { src: "/images/brand/hero.jpg", alt: "Сумка й гаманець" },
-    facts: [
-      { label: "Матеріал", text: "Італійська шкіра" },
-      { label: "Instagram", text: "@brand", href: "https://www.instagram.com/brand/" },
-    ],
     categoriesHeading: "Категорії",
     categories,
     steps: {
@@ -93,7 +87,6 @@ describe("HomeView", () => {
     expect(html).toContain("Нові й доступні");
     expect(links(html)).toEqual([
       "/ua/catalog/",
-      "https://www.instagram.com/brand/",
       "/ua/catalog/wallets/",
       "/ua/catalog/card-holders/",
       "/ua/catalog/belts/",
@@ -110,7 +103,6 @@ describe("HomeView", () => {
     expect(html).not.toContain('id="home-selection"');
     expect(links(html)).toEqual([
       "/ua/catalog/",
-      "https://www.instagram.com/brand/",
       "/ua/catalog/wallets/",
       "/ua/catalog/card-holders/",
       "/ua/catalog/belts/",

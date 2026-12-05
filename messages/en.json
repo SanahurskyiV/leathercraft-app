@@ -11,27 +11,24 @@
     "delivery": "We deliver within Ukraine only; no international shipping.",
     "catalog": "Catalog",
     "language": "Site language",
-    "languageShort": { "uk": "UA", "en": "EN" },
-    "languageName": { "uk": "Українська", "en": "English" }
+    "languageShort": {
+      "uk": "UA",
+      "en": "EN"
+    },
+    "languageName": {
+      "uk": "Українська",
+      "en": "English"
+    }
   },
   "Home": {
-    "eyebrow": "Handmade leather goods",
     "heading": "One piece.",
     "headingAccent": "One pair of hands.",
-    "intro1": "Handmade leather accessories: wallets, card holders and other everyday pieces.",
+    "intro1": "Handmade leather accessories in natural Italian leather.",
     "intro2": "We emboss a name or initials on request and gift-wrap for free. Buy through Instagram Direct.",
     "categories": "Categories",
     "selection": "Available to buy or order",
     "catalogLink": "The whole catalog",
     "heroCta": "Catalog",
-    "meta1": "Natural Italian leather",
-    "meta2": "Handmade",
-    "meta3": "Original design",
-    "factMaterialLabel": "Material",
-    "factMaterial": "Natural Italian leather only, with a proper lining and sturdy hardware.",
-    "factServicesLabel": "Services",
-    "factServices": "Name embossing and free gift wrapping.",
-    "factDeliveryLabel": "Delivery",
     "stepsHeading": "How to order",
     "step1Title": "Pick a piece",
     "step1Text": "In the catalog here or on our Instagram.",

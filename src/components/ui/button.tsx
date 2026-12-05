@@ -2,7 +2,7 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
 // shadcn/ui-style button primitive (no Radix / cva dependency: two variants are enough here).
-// Direction B «Warm sand»: a pill; the main one is ink with linen text, the outline one sits on
+// Direction B «Warm sand»: a pill; the main one is oxblood with white text, the outline one sits on
 // whatever surface it is placed on.
 
 export type ButtonVariant = "default" | "outline";

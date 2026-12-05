@@ -34,7 +34,9 @@ export function CatalogView({
   return (
     <main className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-12 md:gap-10 md:px-8 md:py-20">
       <div className="flex flex-col gap-4 border-b border-divider pb-8">
-        <h1 className="font-serif text-4xl font-medium tracking-tight break-words md:text-6xl">{heading}</h1>
+        <h1 className="font-serif text-4xl font-medium tracking-tight break-words text-accent md:text-6xl">
+          {heading}
+        </h1>
         {description && (
           <p className="max-w-2xl leading-relaxed whitespace-pre-line text-muted-foreground">{description}</p>
         )}

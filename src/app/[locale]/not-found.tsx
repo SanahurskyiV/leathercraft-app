@@ -10,7 +10,7 @@ export default function LocaleNotFound() {
       <p aria-hidden="true" className="font-serif text-7xl text-accent md:text-8xl">
         404
       </p>
-      <h1 className="font-serif text-4xl font-medium tracking-tight md:text-5xl">{t("heading")}</h1>
+      <h1 className="font-serif text-4xl font-medium tracking-tight text-accent md:text-5xl">{t("heading")}</h1>
       <Link className={buttonClasses("default")} href="/">
         {t("back")}
       </Link>

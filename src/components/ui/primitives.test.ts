@@ -47,9 +47,9 @@ describe("Direct handoff and product page", () => {
     );
   });
 
-  it("sets the title in the ink serif, the price in the oxblood serif and caps the main photo", () => {
+  it("sets the title and the price in the oxblood serif and caps the main photo", () => {
     const page = read("product-page.tsx");
-    expect(page).toMatch(/<h1 className="[^"]*\bfont-serif\b[^"]*\btext-foreground\b[^"]*\bbreak-words\b/);
+    expect(page).toMatch(/<h1 className="[^"]*\bfont-serif\b[^"]*\btext-accent\b[^"]*\bbreak-words\b/);
     expect(page).toMatch(/data-testid="price" className="[^"]*\bfont-serif\b[^"]*\btext-accent\b/);
     expect(page).toMatch(/className="[^"]*\bmax-h-\d+\b[^"]*\bobject-contain\b[^"]*\bmd:max-h-\d+\b/);
   });

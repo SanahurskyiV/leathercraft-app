@@ -97,7 +97,7 @@ export async function ProductPage({ product, locale, category, giftWrapping, ins
             </ListingLink>
           </p>
         )}
-        <h1 className="font-serif text-2xl leading-tight font-medium tracking-tight text-foreground break-words md:text-4xl lg:text-5xl">
+        <h1 className="font-serif text-2xl leading-tight font-medium tracking-tight text-accent break-words md:text-4xl lg:text-5xl">
           {product.title}
         </h1>
 
