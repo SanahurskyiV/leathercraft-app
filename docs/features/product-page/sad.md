@@ -19,7 +19,7 @@ target_surfaces: [web-frontend]  # filled in §4 — subset of: backend-service 
 
 1. **Publication integrity.** A visible product that breaks a publication rule never reaches the live site. The live site stays on its last complete version, and the reason reaches the business owner in plain words.
 2. **Availability freshness.** A change the owner saves is what visitors see within 10 minutes, including inside Instagram's in-app browser.
-3. **Mobile page speed.** The product page's main content paints in ≤ 2.5 s on mobile, and the first view weighs ≤ 500 KB.
+3. **Mobile page speed.** The product page's main content paints in ≤ 2.9 s on mobile (was ≤ 2.5 s; raised by visual-identity spec §6, 2026-12-05), and the first view weighs ≤ 500 KB.
 
 **Stakeholders.**
 
@@ -521,7 +521,7 @@ ADR files live under `docs/features/product-page/adr/NNNN-<title>.md`. Repo-wide
 
 **QG-3. Mobile page speed**
 - **When:** a visitor opens a product page on a phone.
-- **Then:** Largest Contentful Paint "≤ 2.5 s" on mobile, first-view page weight "≤ 500 KB", Lighthouse accessibility "≥ 95" and SEO "= 100" (spec §6).
+- **Then:** Largest Contentful Paint "≤ 2.9 s" on mobile (was 2.5 s; visual-identity spec §6, 2026-12-05), first-view page weight "≤ 500 KB", Lighthouse accessibility "≥ 95" and SEO "= 100" (spec §6).
 - **How verify:** Lighthouse mobile run in CI on a built product page with three photos, failing the check below any threshold. Real-user field data once indexed.
 
 **QG-4. Accessible photos**

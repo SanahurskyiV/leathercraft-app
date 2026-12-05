@@ -214,7 +214,7 @@ The developer role from the glossary has no story here on purpose: the developer
 
 | Aspect | Target | Measurement |
 |---|---|---|
-| Page speed — Largest Contentful Paint, mobile | ≤ 2.5 s | Lighthouse mobile run on the built product page in CI; real-user field data once indexed |
+| Page speed — Largest Contentful Paint, mobile | ≤ 2.9 s (was ≤ 2.5 s; raised by [visual-identity spec §6](../visual-identity/spec.md), 2026-12-05, for the self-hosted brand fonts) | Lighthouse mobile run on the built product page in CI; real-user field data once indexed |
 | First-view page weight (HTML, styles, scripts, first photo) | ≤ 500 KB | Lighthouse transfer-size audit in CI |
 | Publication latency (owner change → what a visitor sees) | ≤ 5 min median, ≤ 10 min worst, including copies kept by browsers and Instagram's in-app browser | Time from the owner's saved change to the live product page, opened fresh, showing it: publication pipeline records plus a check of the live page after each change |
 | Accessibility | Lighthouse accessibility score ≥ 95; every photo has alt text in the page's language | Lighthouse in CI + content-schema check |

@@ -40,7 +40,7 @@ This task makes CI fail when the look costs page speed, weight, stability or acc
 >
 > — `sad.md §7, Deployment view, verbatim` · full text: [sad.md](../sad.md)
 
-> | Largest Contentful Paint, mobile | ≤ 2.5 s (unchanged) | Lighthouse mobile in CI on the product page and the site-wide "page not found" view |
+> | Largest Contentful Paint, mobile | product page ≤ 2.9 s, site-wide 404 ≤ 2.5 s (revised 2026-12-05; was ≤ 2.5 s when this task was written) | Lighthouse mobile in CI on the product page and the site-wide "page not found" view |
 > | First-view page weight including fonts and logo | ≤ 500 KB (unchanged) | Lighthouse transfer-size audit in CI on the same two pages |
 > | Layout shift when fonts arrive | CLS ≤ 0.1 | Lighthouse in CI; e2e with font requests delayed … |
 > | Accessibility | Lighthouse score ≥ 95 | Lighthouse in CI |
@@ -71,7 +71,7 @@ This task owns the Lighthouse CLS ≤ 0.1 assertion; plus the §6 weight/LCP/acc
 
 ## Checklist
 
-- [ ] `lighthouserc.json` — add `http://localhost/404.html`; replace `assertions` with `assertMatrix`: both URLs get LCP ≤ 2500, total-byte-weight ≤ 512000, `cumulative-layout-shift` ≤ 0.1, accessibility ≥ 0.95; the product URL alone keeps SEO ≥ 1.
+- [ ] `lighthouserc.json` — add `http://localhost/404.html`; replace `assertions` with `assertMatrix`: LCP ≤ 2900 on the product page and ≤ 2500 on the 404 (spec §6, revised 2026-12-05), both URLs get total-byte-weight ≤ 512000, `cumulative-layout-shift` ≤ 0.1, accessibility ≥ 0.95; the product URL alone keeps SEO ≥ 1.
 - [ ] `.github/workflows/ci.yml` — a «Brand budget» step `npm run check:brand-budget` after build.
 - [ ] `scripts/ci-workflow.test.ts` — assert the new step and its position (after build).
 

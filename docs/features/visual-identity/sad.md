@@ -17,7 +17,7 @@ target_surfaces: [web-frontend]  # filled in §4 — subset of: backend-service 
 
 **Top-3 quality goals (1-liners; full scenarios in §10):**
 
-1. **Brand assets stay within the page-speed budget.** The fonts and the logo add at most 150 KB to the first view, and the product page keeps ≤ 500 KB and LCP ≤ 2.7 s on mobile (raised from 2.5 s on 2026-12-05, spec §6).
+1. **Brand assets stay within the page-speed budget.** The fonts and the logo add at most 150 KB to the first view, and the product page keeps ≤ 500 KB and LCP ≤ 2.9 s on mobile (raised from 2.5 s on 2026-12-05, revised at review the same day, spec §6).
 2. **Stable, readable first paint on a slow connection.** Text shows at once in a size-matched fallback, the brand typefaces always replace it, and nothing moves beyond CLS ≤ 0.1.
 3. **One source of brand truth.** Every colour and typeface on every page comes from the shared tokens and the shared frame, every colour pair in use meets its contrast floor, and the Instagram profile is always the single one from the site settings.
 
@@ -39,7 +39,7 @@ target_surfaces: [web-frontend]  # filled in §4 — subset of: backend-service 
 - next-intl 4.16, locales `uk` (default) and `en`. The site-wide "page not found" view (`src/app/not-found.tsx`, exported as `out/404.html`) sits outside the `[locale]` segment and cannot use next-intl; it is the documented bilingual exception to the translation rule (CLAUDE.md, ADR-0004).
 - Tailwind CSS 4.3 with tokens as CSS variables in the `@theme` block of `src/app/globals.css`; shadcn/ui-style primitives in `src/components/ui/`. No CSS-in-JS, no CSS modules.
 - Images through next-image-export-optimizer (WebP variants at build time). Hosting on Cloudflare Site, free plan; `public/_headers` already caches `/_next/static/*` for a year as immutable (ADR-0003).
-- CI runs lint → typecheck → test → publication gate → build → e2e → Lighthouse (`lighthouserc.json`: LCP ≤ 2500 ms, total bytes ≤ 512 000, accessibility ≥ 0.95, SEO score = 1, mobile form factor). The assertions apply to every collected URL unless split per URL.
+- CI runs lint → typecheck → test → publication gate → build → e2e → Lighthouse (`lighthouserc.json` before this feature: LCP ≤ 2500 ms, total bytes ≤ 512 000, accessibility ≥ 0.95, SEO score = 1, mobile form factor). The assertions apply to every collected URL unless split per URL.
 
 **Organisational.**
 - One developer, no deadline (idea brief §4). The business owner reviews the look locally at any time (spec §1).
@@ -368,7 +368,7 @@ ADR files live under `docs/features/visual-identity/adr/NNNN-<title>.md`.
 
 **QG-1. Brand assets stay within the page-speed budget**
 - **When:** the built product page and the site-wide "page not found" view are loaded on mobile.
-- **Then:** Largest Contentful Paint ≤ 2.7 s on the product page and ≤ 2.5 s on the "page not found" view (spec §6, revised 2026-12-05); first-view page weight including fonts and logo ≤ 500 KB; fonts plus the logo in the first view (product photos excluded) ≤ 150 KB.
+- **Then:** Largest Contentful Paint ≤ 2.9 s on the product page and ≤ 2.5 s on the "page not found" view (spec §6, revised 2026-12-05); first-view page weight including fonts and logo ≤ 500 KB; fonts plus the logo in the first view (product photos excluded) ≤ 150 KB.
 - **How verify:** Lighthouse mobile in CI on both pages (`lighthouserc.json` gains the site-wide 404 URL; the existing `largest-contentful-paint` and `total-byte-weight` assertions). A CI check sums the font files the built product page loads plus the bytes of the inline logo SVG; there is no separate logo file (ADR-0002).
 
 **QG-2. Stable, readable first paint on a slow connection**

@@ -1,5 +1,14 @@
 # Changelog — product-page
 
+## 2026-12-05 — LCP budget amended by visual-identity
+
+**What:** the product page's mobile LCP budget (spec §6, test plan, SAD QG) is now ≤ 2.9 s
+instead of ≤ 2.5 s; `lighthouserc.json` asserts 2900 ms on `/uk/products/demo-bifold-wallet/`.
+
+**Why:** the self-hosted brand fonts of [visual-identity](../visual-identity/spec.md) (§6, review
+2026-12-05 F2) add ≈ 0.4 s of simulated slow-4G LCP, and dropping their preloads does not help.
+Returning to 2.5 s by trimming the page's scripts is an open question in visual-identity spec §8.
+
 ## product-page — every product has its own bilingual page that hands the buyer to Instagram Direct
 
 **What:** each visible product in the catalog now has a static page in Ukrainian and English at

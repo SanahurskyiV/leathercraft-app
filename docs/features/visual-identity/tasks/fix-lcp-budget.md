@@ -9,8 +9,8 @@ files_hint: ["src/app/fonts.ts","lighthouserc.json","docs/features/visual-identi
 owner: "developer"
 estimate: "S"
 source: "review-2026-12-05 F2"
-status: "todo"
-step: "—"
+status: "done"
+step: "COMMIT"
 ---
 
 # T15 — Measure the product-page LCP without font preloads and settle one LCP budget across both specs

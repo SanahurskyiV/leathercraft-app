@@ -66,6 +66,6 @@ See [tracker.md](./tracker.md) for status. Machine contract: [tasks.json](../tas
 - **No raw colour or typeface outside the allow-list** (`globals.css`, `fonts.ts`, `brand-logo.tsx`): enforced by T1's guard (ADR-0003, AC-08).
 - **One Instagram handle**, only from `content/site.json` via `getSiteSettings` (AC-07, sad §8).
 - **Hidden products leave no trace** on either 404 view (AC-05, sad §8).
-- **Budgets:** fonts + logo ≤ 150 KB, first view ≤ 500 KB, LCP ≤ 2.5 s, CLS ≤ 0.1, accessibility ≥ 95 (spec §6).
+- **Budgets:** fonts + logo ≤ 150 KB, first view ≤ 500 KB, LCP ≤ 2.9 s on the product page and ≤ 2.5 s on the 404 (spec §6, revised 2026-12-05), CLS ≤ 0.1, accessibility ≥ 95 (spec §6).
 - **The commercial logo typeface is never embedded;** the wordmark is outlined paths only (spec §6.1, ADR-0002).
 - **`sdd:implement` blocker:** spec §8 OQ 1 (the owner's SVG) gates T12 and the full pass of AC-01/AC-02/AC-03.

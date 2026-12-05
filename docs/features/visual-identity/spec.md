@@ -154,7 +154,7 @@ look is designed for phones and desktops equally (design canon).
 
 | Aspect | Target | Measurement |
 |---|---|---|
-| Largest Contentful Paint, mobile | product page ≤ 2.7 s (raised from 2.5 s on 2026-12-05); site-wide "page not found" view ≤ 2.5 s | Lighthouse mobile in CI on both pages, asserted per URL |
+| Largest Contentful Paint, mobile | product page ≤ 2.9 s (raised from 2.5 s on 2026-12-05; back to 2.5 s is §8 open); site-wide "page not found" view ≤ 2.5 s | Lighthouse mobile in CI on both pages, asserted per URL |
 | First-view page weight including fonts and logo | ≤ 500 KB (unchanged) | Lighthouse transfer-size audit in CI on the same two pages |
 | Fonts plus the logo in the first view (product photos excluded) | ≤ 150 KB | CI check summing the font files the built product page loads and the bytes of the inline logo (design ADR-0002: no separate logo file) |
 | Layout shift when fonts arrive | CLS ≤ 0.1 | Lighthouse in CI; e2e with font requests delayed, and with a build without the logo (design ADR-0002: the logo is inline, there is no logo request) |
@@ -162,7 +162,7 @@ look is designed for phones and desktops equally (design canon).
 | Contrast of the colour pairs in use | ≥ 4.5:1 for text: terracotta on white and on cream, cream and white on terracotta, near-black brown on white and on cream, muted text on white and on cream; ≥ 3:1 for button and label outlines on white and on cream | unit test over exactly this list of pairs |
 | Phone layout | no sideways scroll; header on one line | e2e at 375 by 667 and 1280 by 800 |
 
-- Decision (implement, 2026-12-05): the product page's LCP budget is raised from 2.5 s to 2.7 s. Measured with Lighthouse on simulated slow 4G, the self-hosted brand fonts (≈ 43 KB after subsetting) add about 0.3–0.5 s to the product page's LCP (≈ 2.3 s before this feature, 2.58 s in CI and 2.60 s locally with them), and the clarify decision that the brand typefaces always replace the fallback rules out `font-display: optional`. Leaner subsets, `fetchpriority=high` on the main photo and no prefetch on the logo link are already applied. — decided by: developer
+- Decision (implement, 2026-12-05; revised at review 2026-12-05, F2): the product page's LCP budget is raised from 2.5 s to 2.9 s. Lighthouse simulates slow 4G and counts every byte requested before the main photo paints: about 160 KB of scripts and the self-hosted brand fonts, while the photo itself is ≈ 5 KB. The fonts, 54.9 KB once the Latin-1 Supplement was restored (review F3), take the product page from ≈ 2.3 s before this feature to 2.68–2.76 s locally. Dropping the font preloads was measured and does not help (2.69–2.76 s), and the clarify decision that the brand typefaces always replace the fallback rules out `font-display: optional`. Leaner subsets, `fetchpriority=high` on the main photo and no prefetch on the logo link are already applied. The amendment is mirrored in product-page spec §6, its test plan and its SAD; winning back 2.5 s by trimming the page's scripts is §8 open. — decided by: developer
 
 ## 6.1 Security / privacy
 
@@ -185,4 +185,5 @@ look is designed for phones and desktops equally (design canon).
 ## 8. Open questions
 
 - [ ] Will the business owner export the logo (wordmark "PUNDYK" + "leathercraft") as a transparent image in cream and terracotta? Design (2026-12-04, [ADR-0002](./adr/0002-inline-the-wordmark-as-svg-markup.md)) needs it as an SVG with the lettering converted to outlines; one colour is enough, because the site colours it through a token. If only a PNG is available, it is traced into vectors and the owner confirms the result. Default now: none. Status (review 2026-12-05, F1): AC-01, AC-02 and AC-03 are met except for the wordmark itself, which waits for task T12; until then the header shows the brand name in the heading typeface, the AC-04 fallback, and the feature is not closed. — owner: developer (asks the business owner), due: before the live preview is shown to the owner (roadmap step 8)
+- [ ] Can the product page get back to LCP ≤ 2.5 s by trimming its scripts (≈ 160 KB in the first view: the Next runtime, next-intl on the client and the Direct handoff island)? Measured at review 2026-12-05 (F2): the main photo is ≈ 5 KB, so the simulated LCP is set by the scripts and fonts requested before it. Default now: the budget stays 2.9 s (§6). — owner: developer, due: before the live preview is shown to the owner (roadmap step 8)
 - [ ] Should the gift certificate's Instagram spelling be corrected in the next print run? Default now: the site uses `pundyk_leathercraft` only. — owner: developer (tells the business owner), due: before the real launch (roadmap step 10)

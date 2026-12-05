@@ -93,7 +93,7 @@ Dedicated rows above for each error / authorization AC: AC-03, AC-05, AC-12. Fur
 
 The numeric NFRs in spec §6 are page-quality budgets and a latency bound. They are checked as follows:
 
-- Largest Contentful Paint (mobile) ≤ 2.5 s → a mobile page-quality audit of the built in-stock demo page (3 photos) on every CI run, failing above 2.5 s.
+- Largest Contentful Paint (mobile) ≤ 2.9 s → a mobile page-quality audit of the built in-stock demo page (3 photos) on every CI run, failing above 2.9 s (was 2.5 s; raised by visual-identity spec §6, 2026-12-05).
 - First-view page weight ≤ 500 KB → the same audit's transfer-size measure, failing above 500 KB.
 - Accessibility score ≥ 95 and on-page search score = 100 → the same audit, failing below either threshold.
 - Publication latency ≤ 5 min median, ≤ 10 min worst → the AC-10 e2e row records each commit-to-live delay; CI fails above 15 min (sad §6 flow 6). The median is reviewed from those records.
