@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 
 // The first screen of a product page (visual-identity spec AC-01, AC-02, AC-04, AC-07; §6 phone
@@ -14,6 +16,7 @@ const PRODUCTS = [
   "/uk/products/demo-bifold-wallet/",
   "/en/products/demo-long-clutch/",
 ];
+const uk = JSON.parse(fs.readFileSync(path.join(process.cwd(), "messages/uk.json"), "utf8"));
 const HEADER_HEIGHT = 64;
 const FONTS = "**/_next/static/media/*.woff2";
 
@@ -111,7 +114,7 @@ for (const size of SIZES) {
       });
       await page.goto("/uk/products/demo-long-clutch/", { waitUntil: "domcontentloaded" });
       await expect(page.locator("main h1")).toBeVisible();
-      await expect(page.locator("header [data-brand-logo]")).toContainText("Pundyk Leathercraft");
+      await expect(page.locator("header a").first()).toHaveAccessibleName(uk.Site.brandName);
       expect((await page.locator("header").boundingBox())!.height).toBe(HEADER_HEIGHT);
       await page.waitForTimeout(2000);
       release();

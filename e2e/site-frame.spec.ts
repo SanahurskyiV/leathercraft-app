@@ -84,7 +84,7 @@ test("the logo leads to the home page of the current language", async ({ page })
     await page.goto(url);
     await page.locator("header a").first().click();
     await expect(page).toHaveURL(new RegExp(`${home}$`));
-    await expect(page.locator("header [data-brand-logo]")).toContainText("Pundyk Leathercraft");
+    await expect(page.locator("header a").first()).toHaveAccessibleName(uk.Site.brandName);
   }
 });
 

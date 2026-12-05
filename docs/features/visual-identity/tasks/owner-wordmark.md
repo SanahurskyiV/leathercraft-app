@@ -5,7 +5,7 @@ layer: "ui"
 deps: ["T4"]
 blocks: []
 acs: ["AC-01", "AC-02", "AC-03"]
-files_hint: ["src/components/brand-logo.tsx", "src/components/brand-logo.test.ts"]
+files_hint: ["src/components/brand-logo.tsx", "src/components/brand-logo.test.ts", "e2e/site-frame.spec.ts"]
 owner: "developer (asks the business owner)"
 estimate: "S"
 context_budget: "M"
@@ -89,6 +89,7 @@ Internal — no API surface.
 - [ ] Check the SVG: paths only (no `<text>`, `<font>`, `@font-face`, embedded raster), a `viewBox`, no fixed colour — replace `fill` values with `currentColor`.
 - [ ] `src/components/brand-logo.tsx` — put the optimised paths into the `WORDMARK` slot; keep the fixed box and the accessible name.
 - [ ] `src/components/brand-logo.test.ts` — the with-wordmark case now runs on the real markup; assert no `<text>` element.
+- [ ] `e2e/site-frame.spec.ts` — assert `header svg[data-wordmark]` on every built page (review 2026-12-05 F1); the logo-link checks already use the accessible name, so they hold for the SVG.
 - [ ] `npm run build && npm run check:brand-budget`; show the owner the product page and `out/404.html` locally.
 
 ## Edge cases
@@ -103,6 +104,7 @@ Internal — no API surface.
 
 - [ ] `npm test` passes the BrandLogo tests on the real wordmark
 - [ ] `npm run check:brand-budget` passes with the logo counted
+- [ ] e2e asserts `header svg[data-wordmark]` on every built page (review 2026-12-05 F1)
 - [ ] the business owner confirms the wordmark on the built product page
 - [ ] every Hard Rule inlined above still holds
 - [ ] `npm run lint` + `npm run typecheck` clean

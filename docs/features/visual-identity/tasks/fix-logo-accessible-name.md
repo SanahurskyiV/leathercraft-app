@@ -9,8 +9,8 @@ files_hint: ["e2e/site-frame.spec.ts","e2e/first-screen.spec.ts","docs/features/
 owner: "developer"
 estimate: "S"
 source: "review-2026-12-05 F1"
-status: "todo"
-step: "—"
+status: "done"
+step: "COMMIT"
 ---
 
 # T14 — Pin the logo by its accessible name, re-date spec §8 OQ 1 and record AC-01–03 as partial
