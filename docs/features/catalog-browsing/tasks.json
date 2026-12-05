@@ -302,7 +302,7 @@
         "e2e/listings.spec.ts"
       ],
       "file": "docs/features/catalog-browsing/tasks/listings-e2e.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T15",
