@@ -1,0 +1,26 @@
+{
+  "slug": "demo-weekender",
+  "title": {
+    "uk": "Демо: дорожня сумка",
+    "en": "Demo: weekender bag"
+  },
+  "description": {
+    "uk": "Демонстраційний товар для прототипу. Смарагдова дорожня сумка на вихідні, шиється під замовлення.",
+    "en": "Demo product for the prototype. An emerald weekender bag, made to order."
+  },
+  "category": "large",
+  "price": 5600,
+  "availability": "made_to_order",
+  "dateAdded": "2026-11-28",
+  "images": [
+    {
+      "src": "/images/products/demo-weekender-1.jpg",
+      "alt": {
+        "uk": "Смарагдова дорожня сумка",
+        "en": "Emerald weekender bag"
+      }
+    }
+  ],
+  "leadTimeDays": 14,
+  "embossing": true
+}

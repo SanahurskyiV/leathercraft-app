@@ -17,8 +17,8 @@ const labels: CardLabels = {
   price: (p) => `${p} грн`,
 };
 const categories: PublishedCategory[] = [
-  { slug: "wallets", title: "Гаманці", photo: { src: "/images/categories/w.jpg", alt: "Гаманці на столі" } },
-  { slug: "card-holders", title: "Картхолдери", photo: { src: "/images/products/c-1.jpg", alt: "Картхолдер" } },
+  { slug: "large", title: "Великі сумки", photo: { src: "/images/categories/w.jpg", alt: "Гаманці на столі" } },
+  { slug: "medium", title: "Середні сумки", photo: { src: "/images/products/c-1.jpg", alt: "Картхолдер" } },
   { slug: "belts", title: "Ремені", photo: { src: "/images/products/b-1.jpg", alt: "Ремінь" } },
 ];
 const product = (slug: string) =>
@@ -34,7 +34,7 @@ describe("CategoryTiles", () => {
   const html = renderToStaticMarkup(createElement(CategoryTiles, { categories, Link: TestLink }));
 
   it("shows a tile per category in the given order, linking to its page, with its photo and name", () => {
-    expect(links(html)).toEqual(["/ua/catalog/wallets/", "/ua/catalog/card-holders/", "/ua/catalog/belts/"]);
+    expect(links(html)).toEqual(["/ua/catalog/large/", "/ua/catalog/medium/", "/ua/catalog/belts/"]);
     expect(imgs(html)).toHaveLength(3);
     expect(imgs(html)[0]).toContain('alt="Гаманці на столі"');
     expect(imgs(html)[1]).toContain('alt="Картхолдер"');
@@ -91,8 +91,8 @@ describe("HomeView", () => {
       "/ua/products/a/",
       "/ua/products/b/",
       "/ua/catalog/",
-      "/ua/catalog/wallets/",
-      "/ua/catalog/card-holders/",
+      "/ua/catalog/large/",
+      "/ua/catalog/medium/",
       "/ua/catalog/belts/",
       "https://ig.me/m/brand",
     ]);
@@ -105,8 +105,8 @@ describe("HomeView", () => {
     expect(links(html)).toEqual([
       "/ua/catalog/",
       "/ua/catalog/",
-      "/ua/catalog/wallets/",
-      "/ua/catalog/card-holders/",
+      "/ua/catalog/large/",
+      "/ua/catalog/medium/",
       "/ua/catalog/belts/",
       "https://ig.me/m/brand",
     ]);

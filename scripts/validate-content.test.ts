@@ -29,7 +29,7 @@ describe("publication gate", () => {
           fixture("unknown-category.json"),
           fixture("hidden-incomplete.json"),
         ],
-        categories: ["wallets"],
+        categories: ["large"],
       },
       summaryPath: summary,
       print: (line) => out.push(line),
@@ -48,7 +48,7 @@ describe("publication gate", () => {
     const summary = summaryFile();
     const out: string[] = [];
     const code = runGate({
-      catalog: { products: [fixture("future-date-visible.json")], categories: ["wallets"] },
+      catalog: { products: [fixture("future-date-visible.json")], categories: ["large"] },
       summaryPath: summary,
       print: (line) => out.push(line),
     });
@@ -61,7 +61,7 @@ describe("publication gate", () => {
   it("prints to stdout only when not in GitHub Actions", () => {
     const out: string[] = [];
     const code = runGate({
-      catalog: { products: [fixture("visible-no-photos.json")], categories: ["wallets"] },
+      catalog: { products: [fixture("visible-no-photos.json")], categories: ["large"] },
       summaryPath: undefined,
       print: (line) => out.push(line),
     });

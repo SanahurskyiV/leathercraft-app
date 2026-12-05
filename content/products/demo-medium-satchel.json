@@ -1,0 +1,24 @@
+{
+  "slug": "demo-medium-satchel",
+  "title": {
+    "uk": "Демо: середня сумка-сетчел",
+    "en": "Demo: medium satchel"
+  },
+  "description": {
+    "uk": "Демонстраційний товар для прототипу. Бордова сумка-сетчел із клапаном і латунною застібкою.",
+    "en": "Demo product for the prototype. An oxblood satchel with a flap and a brass clasp."
+  },
+  "category": "medium",
+  "price": 3900,
+  "availability": "in_stock",
+  "dateAdded": "2026-12-02",
+  "images": [
+    {
+      "src": "/images/products/demo-medium-satchel-1.jpg",
+      "alt": {
+        "uk": "Бордова сумка-сетчел",
+        "en": "Oxblood satchel"
+      }
+    }
+  ]
+}

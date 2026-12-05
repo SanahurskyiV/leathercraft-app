@@ -17,7 +17,7 @@ const product = (slug: string, availability: LocalizedProduct["availability"], e
     slug,
     title: `Товар ${slug}`,
     description: "Опис.",
-    category: "wallets",
+    category: "large",
     price: 1800,
     availability,
     dateAdded: "2026-11-20",

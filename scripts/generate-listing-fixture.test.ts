@@ -22,15 +22,15 @@ const read = (dir: string) =>
     .map((f) => parseRawFile(f, fs.readFileSync(path.join(root, dir, f), "utf8")));
 
 describe("generateListingFixture", () => {
-  it("writes 200 visible products across five categories, valid against the visible schema", () => {
+  it("writes 200 visible products across three categories, valid against the visible schema", () => {
     const products = read("products");
     expect(products).toHaveLength(200);
     expect(result.products).toBe(200);
     const parsed = products.map(({ data }) => productSchema.parse(data));
     expect(parsed.every((p) => p.hidden !== true)).toBe(true);
-    expect(new Set(parsed.map((p) => p.category)).size).toBe(5);
+    expect(new Set(parsed.map((p) => p.category)).size).toBe(3);
     const categories = read("categories").map(({ data }) => categorySchema.parse(data));
-    expect(categories).toHaveLength(5);
+    expect(categories).toHaveLength(3);
     expect(
       siteSettingsSchema.safeParse(JSON.parse(fs.readFileSync(path.join(root, "site.json"), "utf8"))).success,
     ).toBe(true);

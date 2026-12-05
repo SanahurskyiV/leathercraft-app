@@ -1,0 +1,25 @@
+{
+  "slug": "demo-sold-out-briefcase",
+  "title": {
+    "uk": "Демо: сумка-портфель",
+    "en": "Demo: briefcase bag"
+  },
+  "description": {
+    "uk": "Демонстраційний товар для прототипу. Блакитна сумка-портфель для ноутбука, уже продана.",
+    "en": "Demo product for the prototype. A sky-blue briefcase bag for a laptop, already sold."
+  },
+  "category": "large",
+  "price": 6400,
+  "availability": "sold_out",
+  "dateAdded": "2026-12-01",
+  "images": [
+    {
+      "src": "/images/products/demo-sold-out-briefcase-1.jpg",
+      "alt": {
+        "uk": "Блакитна сумка-портфель",
+        "en": "Sky-blue briefcase bag"
+      }
+    }
+  ],
+  "embossing": true
+}

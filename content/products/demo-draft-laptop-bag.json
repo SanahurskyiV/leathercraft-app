@@ -1,0 +1,18 @@
+{
+  "slug": "demo-draft-laptop-bag",
+  "hidden": true,
+  "title": {
+    "uk": "Демо-чернетка: сумка для ноутбука"
+  },
+  "description": {
+    "uk": ""
+  },
+  "category": "large",
+  "availability": "made_to_order",
+  "dateAdded": "2099-01-01",
+  "images": [
+    {
+      "src": "/images/products/demo-draft-laptop-bag-1.jpg"
+    }
+  ]
+}

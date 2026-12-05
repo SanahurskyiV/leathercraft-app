@@ -3,11 +3,11 @@
     "collect": {
       "staticDistDir": "./out",
       "url": [
-        "http://localhost/ua/products/demo-bifold-wallet/",
+        "http://localhost/ua/products/demo-large-tote/",
         "http://localhost/404.html",
         "http://localhost/ua/",
         "http://localhost/ua/catalog/",
-        "http://localhost/ua/catalog/wallets/"
+        "http://localhost/ua/catalog/large/"
       ],
       "numberOfRuns": 3,
       "settings": {
