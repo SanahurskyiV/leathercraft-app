@@ -17,6 +17,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
+    "check:brand-budget": "node --import ./scripts/register-ts.mjs scripts/check-brand-budget.ts",
     "check:freshness": "node --import ./scripts/register-ts.mjs scripts/check-freshness.ts"
   },
   "dependencies": {

@@ -1,0 +1,21 @@
+{
+  "slug": "demo-long-clutch",
+  "title": {
+    "uk": "Демо: довгий гаманець-клатч із рослинно-дубленої шкіри з ґудзиком, м’якою підкладкою та їхнім фірмовим тисненням — є відділення для паспорта",
+    "en": "Demo: long clutch wallet in vegetable-tanned leather with a brass button, a soft lining and the workshop's own embossing — with a passport pocket"
+  },
+  "description": {
+    "uk": "Демонстраційний товар для прототипу з вертикальним фото і довгою назвою.",
+    "en": "Demo product for the prototype with a portrait photo and a long name."
+  },
+  "category": "wallets",
+  "price": 2400,
+  "availability": "in_stock",
+  "images": [
+    {
+      "src": "/images/products/demo-long-clutch-1.jpg",
+      "alt": { "uk": "Довгий гаманець-клатч, вертикальне фото", "en": "Long clutch wallet, portrait photo" }
+    }
+  ],
+  "dimensions": { "uk": "20 × 10 × 2 см", "en": "20 × 10 × 2 cm" }
+}

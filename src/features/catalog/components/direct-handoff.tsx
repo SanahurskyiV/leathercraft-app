@@ -3,6 +3,7 @@
 import { useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { Button, ButtonLink } from "@/components/ui/button";
+import { directUrl, profileUrl } from "@/lib/instagram";
 
 // The Direct handoff — the only client island of the product page (sad §8, feature ADR-0004).
 // The ready message is server-rendered as selectable text beside the brand's profile name, so it
@@ -46,26 +47,26 @@ export function DirectHandoff({ message, handle, soldOut }: DirectHandoffProps) 
   const [state, setState] = useState<CopyState>("idle");
 
   const onCopy = async () => setState((await copy(message)) ? "copied" : "refused");
-  const href = phone ? `https://ig.me/m/${handle}` : `https://www.instagram.com/${handle}/`;
+  const href = phone ? directUrl(handle) : profileUrl(handle);
 
   return (
     <section
       data-testid="direct-handoff"
       aria-labelledby="direct-handoff-heading"
-      className="flex flex-col gap-3 rounded-lg border border-border p-4"
+      className="flex flex-col gap-3 rounded-lg border border-border bg-highlight p-4 text-highlight-foreground"
     >
-      <h2 id="direct-handoff-heading" className="text-sm font-medium">
+      <h2 id="direct-handoff-heading" className="font-serif text-xl font-semibold text-primary">
         {soldOut ? t("headingSoldOut") : t("heading")}
       </h2>
       <p data-testid="profile" className="text-sm text-muted-foreground">
         {t("profile")}{" "}
-        <a className="font-medium text-foreground underline" href={`https://www.instagram.com/${handle}/`}>
+        <a className="font-medium text-primary underline underline-offset-4" href={profileUrl(handle)}>
           @{handle}
         </a>
       </p>
       <p
         data-testid="ready-message"
-        className="rounded-md bg-muted p-3 text-sm whitespace-pre-wrap select-all [overflow-wrap:anywhere]"
+        className="rounded-md border border-border bg-background p-3 text-sm whitespace-pre-wrap select-all [overflow-wrap:anywhere]"
       >
         {message}
       </p>

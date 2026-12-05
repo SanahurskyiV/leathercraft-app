@@ -5,13 +5,13 @@ import { expect, test } from "@playwright/test";
 // Product page states (spec §5 AC-01, AC-05, AC-06, AC-07, AC-13) against the built out/.
 // Demo content: demo-bifold-wallet (in stock, 3 photos, details), demo-card-holder (made to
 // order, 14 days, embossing), demo-sold-out-key-case (sold out, price present in the file),
-// demo-draft-passport-cover (hidden draft).
+// demo-draft-passport-cover (hidden draft), demo-long-clutch (in stock, portrait photo, long name).
 
 const out = path.join(process.cwd(), "out");
 
 test("a page is built for every visible demo product in both locales, none for the hidden draft", () => {
   for (const locale of ["uk", "en"]) {
-    for (const slug of ["demo-bifold-wallet", "demo-card-holder", "demo-sold-out-key-case"]) {
+    for (const slug of ["demo-bifold-wallet", "demo-card-holder", "demo-sold-out-key-case", "demo-long-clutch"]) {
       expect(fs.existsSync(path.join(out, locale, "products", slug, "index.html")), `${locale}/${slug}`).toBe(true);
     }
     expect(fs.existsSync(path.join(out, locale, "products", "demo-draft-passport-cover"))).toBe(false);
@@ -89,7 +89,7 @@ test("AC-05: a hidden product's address is the site's not-found page with no tra
   }
 });
 
-const visible = ["demo-bifold-wallet", "demo-card-holder", "demo-sold-out-key-case"];
+const visible = ["demo-bifold-wallet", "demo-card-holder", "demo-sold-out-key-case", "demo-long-clutch"];
 
 for (const locale of ["uk", "en"] as const) {
   test(`every gallery photo has a non-empty alt and every page has the handoff (${locale})`, async ({ page }) => {

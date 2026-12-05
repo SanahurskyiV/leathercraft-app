@@ -1,0 +1,97 @@
+import { createElement, type ReactNode } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { SiteFooter } from "./site-footer";
+import { SiteHeader } from "./site-header";
+
+// The shared site frame (spec AC-03, AC-07; ADR-0004): presentational server components that
+// take every string, the home link and the Instagram handle as props.
+
+const HANDLE = "test.handle_1";
+const PROFILE = `https://www.instagram.com/${HANDLE}/`;
+const links = (html: string) => [...html.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)].map((m) => m[1]);
+
+describe("SiteHeader", () => {
+  const html = renderToStaticMarkup(
+    createElement(SiteHeader, {
+      brandName: "Pundyk Leathercraft",
+      homeHref: "/uk/",
+      instagramHandle: HANDLE,
+      instagramLabel: "Instagram",
+      profileLabel: "Наш профіль в Instagram:",
+    }),
+  );
+
+  it("is a terracotta bar of fixed height that stays on one line", () => {
+    const header = /<header[^>]*class="([^"]*)"/.exec(html)?.[1].split(" ") ?? [];
+    expect(header).toEqual(expect.arrayContaining(["bg-primary", "text-primary-foreground"]));
+    expect(html).toMatch(/class="[^"]*\bh-16\b[^"]*\bflex-nowrap\b/);
+  });
+
+  it("links the logo to the home page and the brand's single Instagram profile, nothing else", () => {
+    expect(links(html)).toEqual(["/uk/", PROFILE]);
+    expect(html).toMatch(/<a\b[^>]*href="\/uk\/"[^>]*>\s*<span data-brand-logo/);
+    expect(html).toContain("Pundyk Leathercraft");
+  });
+
+  it("gives every link a touch target of at least 44 px", () => {
+    for (const [a] of html.matchAll(/<a\b[^>]*>/g)) expect(a).toMatch(/\bmin-h-11\b/);
+  });
+
+  it("uses a custom link component for the home link when one is passed", () => {
+    const Home = ({ href, children }: { href: string; children?: ReactNode }) =>
+      createElement("a", { href: `/locale-aware${href}`, "data-home": "" }, children);
+    const custom = renderToStaticMarkup(
+      createElement(SiteHeader, {
+        brandName: "B",
+        homeHref: "/",
+        instagramHandle: HANDLE,
+        instagramLabel: "Instagram",
+        profileLabel: "Profile:",
+        HomeLink: Home,
+      }),
+    );
+    expect(links(custom)).toEqual(["/locale-aware/", PROFILE]);
+  });
+});
+
+describe("SiteFooter", () => {
+  const blocks = [
+    { lang: "uk", delivery: "Доставка лише по Україні.", home: { href: "/uk/", label: "На головну" } },
+    {
+      lang: "en",
+      delivery: "We deliver within Ukraine only; no international shipping.",
+      home: { href: "/en/", label: "Back to home" },
+    },
+  ];
+
+  it("shows the brand name, the same single profile and one delivery note per language block", () => {
+    const html = renderToStaticMarkup(
+      createElement(SiteFooter, {
+        brandName: "Pundyk Leathercraft",
+        instagramHandle: HANDLE,
+        profileLabel: "Profile:",
+        blocks,
+      }),
+    );
+    expect(/<footer[^>]*class="([^"]*)"/.exec(html)?.[1]).toMatch(/\bbg-primary\b.*\btext-primary-foreground\b/);
+    expect(html).toContain("Pundyk Leathercraft");
+    expect(html).toContain(`@${HANDLE}`);
+    expect(links(html)).toEqual([PROFILE, "/uk/", "/en/"]);
+    expect(html).toMatch(/<p lang="uk"[^>]*>Доставка лише по Україні\.<\/p>/);
+    expect(html).toMatch(/<p lang="en"[^>]*>We deliver within Ukraine only; no international shipping\.<\/p>/);
+  });
+
+  it("links only to the profile when the blocks carry no home link", () => {
+    const html = renderToStaticMarkup(
+      createElement(SiteFooter, {
+        brandName: "Pundyk Leathercraft",
+        instagramHandle: HANDLE,
+        profileLabel: "Profile:",
+        blocks: [{ lang: "uk", delivery: "Доставка лише по Україні." }],
+      }),
+    );
+    expect(links(html)).toEqual([PROFILE]);
+    expect(html.match(/Доставка/g)).toHaveLength(1);
+  });
+});

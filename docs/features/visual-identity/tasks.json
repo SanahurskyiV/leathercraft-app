@@ -1,0 +1,510 @@
+{
+  "slug": "visual-identity",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Define the brand palette and role tokens, reset Tailwind's default palette, and guard them with contrast and raw-value tests",
+      "layer": "ui",
+      "deps": [],
+      "acs": [
+        "AC-06",
+        "AC-08"
+      ],
+      "dod": "`npm test` passes a contrast test over exactly the spec §6 colour-pair list read from globals.css and a raw-value guard over src/; Tailwind's default palette is reset and `npm run build` passes",
+      "files_hint": [
+        "src/app/globals.css",
+        "src/lib/brand-tokens.test.ts"
+      ],
+      "file": "docs/features/visual-identity/tasks/brand-tokens.md",
+      "status": "done"
+    },
+    {
+      "id": "T2",
+      "title": "Self-host Cormorant Garamond and Montserrat through next/font/local with a font-file check",
+      "layer": "ui",
+      "deps": [
+        "T1",
+        "T3"
+      ],
+      "acs": [
+        "AC-04",
+        "AC-06",
+        "AC-07"
+      ],
+      "dod": "`npm test` passes a font-file check (Cyrillic + Ukrainian glyphs, `lnum` in Cormorant Garamond); `npm run build` emits the self-hosted fonts and `npm run check:brand-budget` passes for the fonts",
+      "files_hint": [
+        "src/app/fonts.ts",
+        "src/app/fonts/",
+        "src/app/globals.css",
+        "src/lib/brand-fonts.test.ts"
+      ],
+      "file": "docs/features/visual-identity/tasks/brand-fonts.md",
+      "status": "done"
+    },
+    {
+      "id": "T3",
+      "title": "Write the fonts-plus-logo budget check over the built product page",
+      "layer": "tests",
+      "deps": [],
+      "acs": [],
+      "dod": "`npm test` passes unit tests for the summing function and `npm run check:brand-budget` fails over 150 KB of fonts plus inline logo on the built product page",
+      "files_hint": [
+        "scripts/check-brand-budget.ts",
+        "scripts/check-brand-budget.test.ts",
+        "package.json"
+      ],
+      "file": "docs/features/visual-identity/tasks/brand-budget-check.md",
+      "status": "done"
+    },
+    {
+      "id": "T4",
+      "title": "Build BrandLogo: a fixed-size logo area with an inline-SVG slot and the brand-name text fallback",
+      "layer": "ui",
+      "deps": [
+        "T1"
+      ],
+      "acs": [
+        "AC-04"
+      ],
+      "dod": "`npm test` passes render tests for BrandLogo with and without the wordmark: same fixed-size box, brand name as accessible name and as the text fallback",
+      "files_hint": [
+        "src/components/brand-logo.tsx",
+        "src/components/brand-logo.test.ts"
+      ],
+      "file": "docs/features/visual-identity/tasks/brand-logo.md",
+      "status": "done"
+    },
+    {
+      "id": "T5",
+      "title": "Add the shared Site message namespace and build the presentational SiteHeader and SiteFooter",
+      "layer": "ui",
+      "deps": [
+        "T1",
+        "T4"
+      ],
+      "acs": [
+        "AC-03",
+        "AC-07"
+      ],
+      "dod": "`npm test` passes render tests for SiteHeader and SiteFooter: logo link home, one Instagram link with the given handle, brand name, a delivery note per language block, no other links",
+      "files_hint": [
+        "messages/uk.json",
+        "messages/en.json",
+        "src/components/site-header.tsx",
+        "src/components/site-footer.tsx",
+        "src/components/site-frame.test.ts",
+        "src/features/catalog/product-page.tsx"
+      ],
+      "file": "docs/features/visual-identity/tasks/site-frame-components.md",
+      "status": "done",
+      "ac_notes": {
+        "AC-03": "partial — the wordmark itself waits for T12 (review F1); met by the AC-04 text fallback only"
+      }
+    },
+    {
+      "id": "T6",
+      "title": "Wire the fonts and the site frame into the locale layout and restyle the home and per-language 404 pages",
+      "layer": "wiring",
+      "deps": [
+        "T2",
+        "T5"
+      ],
+      "acs": [
+        "AC-03",
+        "AC-05",
+        "AC-08"
+      ],
+      "dod": "`npm run build` passes and every built out/{uk,en}/**/index.html contains the site header and footer filled from next-intl and getSiteSettings",
+      "files_hint": [
+        "src/app/[locale]/layout.tsx",
+        "src/app/[locale]/not-found.tsx",
+        "src/app/[locale]/page.tsx"
+      ],
+      "file": "docs/features/visual-identity/tasks/locale-layout-frame.md",
+      "status": "done",
+      "ac_notes": {
+        "AC-03": "partial — the wordmark itself waits for T12 (review F1); met by the AC-04 text fallback only"
+      }
+    },
+    {
+      "id": "T7",
+      "title": "Render the site frame, fonts and both languages' strings in the site-wide 404",
+      "layer": "wiring",
+      "deps": [
+        "T2",
+        "T5"
+      ],
+      "acs": [
+        "AC-05"
+      ],
+      "dod": "`npm run build` passes and out/404.html contains the frame, both delivery notes from the message files, home links to /uk/ and /en/, and the handle from content/site.json",
+      "files_hint": [
+        "src/app/not-found.tsx"
+      ],
+      "file": "docs/features/visual-identity/tasks/global-not-found-frame.md",
+      "status": "done"
+    },
+    {
+      "id": "T8",
+      "title": "Restyle the product page, Button, Badge and the Direct handoff with role tokens and cap the main photo on phones",
+      "layer": "ui",
+      "deps": [
+        "T1"
+      ],
+      "acs": [
+        "AC-01",
+        "AC-02",
+        "AC-06",
+        "AC-07"
+      ],
+      "dod": "`npm test` (contrast + raw-value guard) and every existing product-page and Direct-handoff e2e spec pass with the product page, Button, Badge and Direct handoff on role tokens",
+      "files_hint": [
+        "src/features/catalog/product-page.tsx",
+        "src/features/catalog/components/direct-handoff.tsx",
+        "src/components/ui/button.tsx",
+        "src/components/ui/badge.tsx"
+      ],
+      "file": "docs/features/visual-identity/tasks/product-page-restyle.md",
+      "status": "done",
+      "ac_notes": {
+        "AC-01": "partial — the wordmark itself waits for T12 (review F1); met by the AC-04 text fallback only",
+        "AC-02": "partial — the wordmark itself waits for T12 (review F1); met by the AC-04 text fallback only"
+      }
+    },
+    {
+      "id": "T9",
+      "title": "Add e2e checks for the frame on every built page, the single handle and both 404 views",
+      "layer": "tests",
+      "deps": [
+        "T6",
+        "T7"
+      ],
+      "acs": [
+        "AC-03",
+        "AC-05",
+        "AC-07",
+        "AC-08"
+      ],
+      "dod": "`npm run test:e2e` passes e2e/site-frame.spec.ts: frame on every built page, only existing internal links, one handle equal to content/site.json, both 404 views without any hidden-product trace",
+      "files_hint": [
+        "e2e/site-frame.spec.ts"
+      ],
+      "file": "docs/features/visual-identity/tasks/site-frame-e2e.md",
+      "status": "done",
+      "ac_notes": {
+        "AC-03": "partial — the wordmark itself waits for T12 (review F1); met by the AC-04 text fallback only"
+      }
+    },
+    {
+      "id": "T10",
+      "title": "Add e2e checks for the first screen at both sizes, delayed fonts, and long names",
+      "layer": "tests",
+      "deps": [
+        "T6",
+        "T8"
+      ],
+      "acs": [
+        "AC-01",
+        "AC-02",
+        "AC-04",
+        "AC-07"
+      ],
+      "dod": "`npm run test:e2e` passes e2e/first-screen.spec.ts at 375x667 and 1280x800: logo, whole main photo, name and price above the fold, one-line header, no sideways scroll, CLS <= 0.1 with fonts delayed, long names wrap",
+      "files_hint": [
+        "e2e/first-screen.spec.ts",
+        "content/products/",
+        "public/images/products/"
+      ],
+      "file": "docs/features/visual-identity/tasks/first-screen-e2e.md",
+      "status": "done",
+      "ac_notes": {
+        "AC-01": "partial — the wordmark itself waits for T12 (review F1); met by the AC-04 text fallback only",
+        "AC-02": "partial — the wordmark itself waits for T12 (review F1); met by the AC-04 text fallback only"
+      }
+    },
+    {
+      "id": "T11",
+      "title": "Collect the site-wide 404 in Lighthouse with per-URL assertions and run the brand budget check in CI",
+      "layer": "wiring",
+      "deps": [
+        "T3",
+        "T7"
+      ],
+      "acs": [
+        "AC-04"
+      ],
+      "dod": "`npm test` passes the updated CI workflow test and Lighthouse asserts LCP, weight, CLS and accessibility on the product page and out/404.html, SEO on the product page only",
+      "files_hint": [
+        "lighthouserc.json",
+        ".github/workflows/ci.yml",
+        "scripts/ci-workflow.test.ts"
+      ],
+      "file": "docs/features/visual-identity/tasks/ci-lighthouse-budgets.md",
+      "status": "done"
+    },
+    {
+      "id": "T12",
+      "title": "Insert the owner's outlined wordmark into BrandLogo and get her sign-off",
+      "layer": "ui",
+      "deps": [
+        "T4"
+      ],
+      "acs": [
+        "AC-01",
+        "AC-02",
+        "AC-03"
+      ],
+      "dod": "`npm test` passes BrandLogo tests on the owner's outlined wordmark (no <text>), `npm run check:brand-budget` passes with the logo counted, and the owner confirms it on the built page; e2e asserts `header svg[data-wordmark]` on every built page (review F1)",
+      "files_hint": [
+        "src/components/brand-logo.tsx",
+        "src/components/brand-logo.test.ts",
+        "e2e/site-frame.spec.ts"
+      ],
+      "file": "docs/features/visual-identity/tasks/owner-wordmark.md",
+      "status": "blocked"
+    },
+    {
+      "id": "T13",
+      "title": "Register the brand tokens, SiteHeader, SiteFooter and BrandLogo in the design canon",
+      "layer": "docs",
+      "deps": [
+        "T1",
+        "T5"
+      ],
+      "acs": [
+        "AC-08"
+      ],
+      "dod": "every token name listed in docs/design-system.md exists in src/app/globals.css and SiteHeader, SiteFooter and BrandLogo are listed with their real paths",
+      "files_hint": [
+        "docs/design-system.md"
+      ],
+      "file": "docs/features/visual-identity/tasks/design-canon-update.md",
+      "status": "done"
+    },
+    {
+      "id": "T14",
+      "title": "Pin the logo by its accessible name, re-date spec §8 OQ 1 and record AC-01–03 as partial",
+      "layer": "tests",
+      "deps": [],
+      "acs": [
+        "AC-01",
+        "AC-02",
+        "AC-03"
+      ],
+      "dod": "e2e asserts the logo link's accessible name instead of its text; spec §8 OQ 1 has an owner and a real due date; tasks.json marks AC-01–03 partial; T12's DoD asserts `header svg[data-wordmark]`",
+      "files_hint": [
+        "e2e/site-frame.spec.ts",
+        "e2e/first-screen.spec.ts",
+        "docs/features/visual-identity/spec.md",
+        "docs/features/visual-identity/tasks.json",
+        "docs/features/visual-identity/tasks/owner-wordmark.md"
+      ],
+      "file": "docs/features/visual-identity/tasks/fix-logo-accessible-name.md",
+      "review": "docs/features/visual-identity/_review/review-2026-12-05.md F1",
+      "status": "done"
+    },
+    {
+      "id": "T15",
+      "title": "Measure the product-page LCP without font preloads and settle one LCP budget across both specs",
+      "layer": "wiring",
+      "deps": [],
+      "acs": [
+        "AC-04"
+      ],
+      "dod": "Lighthouse measured with preload off; lighthouserc.json, visual-identity spec §6 and product-page spec/test-plan/SAD state the same product-page LCP budget; stale task/epic figures fixed",
+      "files_hint": [
+        "src/app/fonts.ts",
+        "lighthouserc.json",
+        "docs/features/visual-identity/spec.md",
+        "docs/features/product-page/spec.md",
+        "docs/features/product-page/test-plan.md",
+        "docs/features/product-page/sad.md",
+        "docs/features/visual-identity/tasks/_epic.md",
+        "docs/features/visual-identity/tasks/ci-lighthouse-budgets.md"
+      ],
+      "file": "docs/features/visual-identity/tasks/fix-lcp-budget.md",
+      "review": "docs/features/visual-identity/_review/review-2026-12-05.md F2",
+      "status": "done"
+    },
+    {
+      "id": "T16",
+      "title": "Restore Latin-1 in the font subsets and check every content and message character against both fonts",
+      "layer": "ui",
+      "deps": [],
+      "acs": [
+        "AC-07"
+      ],
+      "dod": "`npm test` fails when any character in content/** or messages/*.json is missing from either woff2 cmap; both subsets carry U+00A0–00FF; `npm run check:brand-budget` passes",
+      "files_hint": [
+        "src/app/fonts/cormorant-garamond-600.woff2",
+        "src/app/fonts/montserrat-300-500.woff2",
+        "src/app/fonts.ts",
+        "src/lib/brand-fonts.test.ts"
+      ],
+      "file": "docs/features/visual-identity/tasks/fix-latin1-glyphs.md",
+      "review": "docs/features/visual-identity/_review/review-2026-12-05.md F3",
+      "status": "done"
+    },
+    {
+      "id": "T17",
+      "title": "Give the site-wide 404 a bilingual title from the message files",
+      "layer": "ui",
+      "deps": [],
+      "acs": [
+        "AC-05"
+      ],
+      "dod": "the built out/404.html has a non-empty <title> built from both message files and robots noindex; e2e asserts it",
+      "files_hint": [
+        "src/app/not-found.tsx",
+        "e2e/site-frame.spec.ts"
+      ],
+      "file": "docs/features/visual-identity/tasks/fix-404-title.md",
+      "review": "docs/features/visual-identity/_review/review-2026-12-05.md F4",
+      "status": "done"
+    },
+    {
+      "id": "T18",
+      "title": "Align AC-05 with ux-flows and test the per-language not-found view inside the frame",
+      "layer": "tests",
+      "deps": [],
+      "acs": [
+        "AC-05"
+      ],
+      "dod": "AC-05 says the per-language view keeps the frame within one language and notes the static export does not reach it; a render test covers [locale]/not-found.tsx",
+      "files_hint": [
+        "docs/features/visual-identity/spec.md",
+        "src/app/[locale]/not-found.tsx",
+        "src/components/site-frame.test.ts"
+      ],
+      "file": "docs/features/visual-identity/tasks/fix-locale-not-found.md",
+      "review": "docs/features/visual-identity/_review/review-2026-12-05.md F5",
+      "status": "done"
+    },
+    {
+      "id": "T19",
+      "title": "Assert the footer brand name and delivery note on every locale page in e2e",
+      "layer": "tests",
+      "deps": [],
+      "acs": [
+        "AC-03"
+      ],
+      "dod": "the PAGES e2e loop asserts footer brandName and the matching locale's Site.delivery",
+      "files_hint": [
+        "e2e/site-frame.spec.ts"
+      ],
+      "file": "docs/features/visual-identity/tasks/fix-footer-e2e.md",
+      "review": "docs/features/visual-identity/_review/review-2026-12-05.md F6",
+      "status": "done"
+    },
+    {
+      "id": "T20",
+      "title": "Catch named colours and arbitrary colour properties in the raw-value guard",
+      "layer": "tests",
+      "deps": [],
+      "acs": [
+        "AC-08"
+      ],
+      "dod": "the guard's self-check flags text-[red], bg-[tomato], border-[navy] and [color:red]; src/ stays clean",
+      "files_hint": [
+        "src/lib/brand-tokens.test.ts"
+      ],
+      "file": "docs/features/visual-identity/tasks/fix-colour-guard.md",
+      "review": "docs/features/visual-identity/_review/review-2026-12-05.md F7",
+      "status": "done"
+    },
+    {
+      "id": "T21",
+      "title": "Replace the fixed sleeps in the delayed-fonts e2e with font and frame readiness",
+      "layer": "tests",
+      "deps": [],
+      "acs": [
+        "AC-04"
+      ],
+      "dod": "first-screen.spec.ts has no waitForTimeout; CLS is read after document.fonts.ready and two animation frames",
+      "files_hint": [
+        "e2e/first-screen.spec.ts"
+      ],
+      "file": "docs/features/visual-identity/tasks/fix-e2e-sleeps.md",
+      "review": "docs/features/visual-identity/_review/review-2026-12-05.md F8",
+      "status": "done"
+    },
+    {
+      "id": "T22",
+      "title": "Build the Instagram profile and Direct URLs in one place",
+      "layer": "ui",
+      "deps": [],
+      "acs": [
+        "AC-07"
+      ],
+      "dod": "SiteHeader and DirectHandoff take the profile/Direct URLs from one module; no other file formats an Instagram URL",
+      "files_hint": [
+        "src/lib/instagram.ts",
+        "src/components/site-header.tsx",
+        "src/features/catalog/components/direct-handoff.tsx"
+      ],
+      "file": "docs/features/visual-identity/tasks/fix-instagram-url.md",
+      "review": "docs/features/visual-identity/_review/review-2026-12-05.md F9",
+      "status": "done"
+    },
+    {
+      "id": "T23",
+      "title": "Serve the unused Latin-1 glyphs from on-demand font files",
+      "layer": "ui",
+      "deps": [
+        "T16"
+      ],
+      "acs": [
+        "AC-04",
+        "AC-07"
+      ],
+      "dod": "npm test checks the main and Latin-1 files split the declared unicode-range exactly and together cover every content/messages character; e2e shows the product page downloads only the main font files and é/ü/½/® load the Latin-1 faces; check:brand-budget and Lighthouse (product page ≤ 2.9 s) pass",
+      "files_hint": [
+        "src/app/fonts/",
+        "src/app/fonts.ts",
+        "src/app/globals.css",
+        "src/lib/brand-fonts.test.ts",
+        "e2e/first-screen.spec.ts"
+      ],
+      "file": "docs/features/visual-identity/tasks/fix-latin1-on-demand.md",
+      "review": "docs/features/visual-identity/_review/review-2026-12-05-2.md N1",
+      "status": "done"
+    },
+    {
+      "id": "T24",
+      "title": "Check the brand faces loaded by exact family name in the first-screen e2e",
+      "layer": "tests",
+      "deps": [
+        "T21"
+      ],
+      "acs": [
+        "AC-01",
+        "AC-04"
+      ],
+      "dod": "The fonts-loaded checks compare whole family names, so the metric-matched fallback faces no longer satisfy them; npm run test:e2e passes",
+      "files_hint": [
+        "e2e/first-screen.spec.ts"
+      ],
+      "file": "docs/features/visual-identity/tasks/tracker.md",
+      "review": "docs/features/visual-identity/_review/review-2026-12-05-2.md N2",
+      "status": "done"
+    },
+    {
+      "id": "T25",
+      "title": "Catch Tailwind 4 colour-variable shorthand and ring-offset in the raw-colour guard",
+      "layer": "tests",
+      "deps": [
+        "T20"
+      ],
+      "acs": [
+        "AC-08"
+      ],
+      "dod": "The guard flags bg-(--x), text-(color:--x), border-t-(--x) and ring-offset-[red|#fff]; ring-offset-[2px] and w-(--x) stay allowed; npm test passes",
+      "files_hint": [
+        "src/lib/brand-tokens.test.ts"
+      ],
+      "file": "docs/features/visual-identity/tasks/tracker.md",
+      "review": "docs/features/visual-identity/_review/review-2026-12-05-2.md N3",
+      "status": "done"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+import fs from "node:fs";
+import path from "node:path";
+import { expect, test, type Page } from "@playwright/test";
+
+// The shared site frame on every built page (visual-identity spec AC-03, AC-05, AC-07, AC-08;
+// ADR-0004), against the built out/.
+
+const out = path.join(process.cwd(), "out");
+const readJson = (p: string) => JSON.parse(fs.readFileSync(path.join(process.cwd(), p), "utf8"));
+const uk = readJson("messages/uk.json");
+const en = readJson("messages/en.json");
+const site = readJson("content/site.json") as { instagramHandle: string };
+const HANDLE = site.instagramHandle;
+const PROFILE = `https://www.instagram.com/${HANDLE}/`;
+const DIRECT = `https://ig.me/m/${HANDLE}`;
+
+function sitePages(dir = out): string[] {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
+    const full = path.join(dir, d.name);
+    if (d.isDirectory()) return d.name === "_next" || d.name === "admin" ? [] : sitePages(full);
+    return d.name.endsWith(".html") ? [full] : [];
+  });
+}
+
+/** The file serving an internal URL path, or undefined. */
+function builtFile(href: string): string | undefined {
+  const clean = href.split(/[?#]/)[0];
+  const candidates = clean.endsWith("/") ? [`${clean}index.html`] : [clean, `${clean}.html`, `${clean}/index.html`];
+  return candidates.map((c) => path.join(out, c)).find((f) => fs.existsSync(f) && fs.statSync(f).isFile());
+}
+
+const PAGES = ["/uk/", "/en/", "/uk/products/demo-bifold-wallet/", "/en/products/demo-bifold-wallet/", "/404.html"];
+
+test("every built page has exactly one header with the logo and one footer", () => {
+  const pages = sitePages();
+  expect(pages.length).toBeGreaterThanOrEqual(10);
+  for (const file of pages) {
+    const html = fs.readFileSync(file, "utf8");
+    const rel = path.relative(out, file);
+    expect(html.match(/<header\b/g), `${rel} header`).toHaveLength(1);
+    expect(html.match(/<footer\b/g), `${rel} footer`).toHaveLength(1);
+    expect(html, `${rel} logo`).toContain("data-brand-logo");
+  }
+});
+
+test("no built page carries a misspelt or second Instagram handle", () => {
+  for (const file of sitePages()) {
+    const html = fs.readFileSync(file, "utf8");
+    const handles = new Set([...html.matchAll(/(?:instagram\.com|ig\.me\/m)\/([\w.]+)/g)].map((m) => m[1]));
+    expect([...handles], path.relative(out, file)).toEqual([HANDLE]);
+    expect(html).not.toMatch(/pundykleathercraft/i);
+  }
+});
+
+async function frameLinks(page: Page, part: "header" | "footer") {
+  return page.locator(`${part} a`).evaluateAll((as) => as.map((a) => a.getAttribute("href") ?? ""));
+}
+
+for (const url of PAGES) {
+  test(`frame links on ${url} lead only to built pages and the single profile`, async ({ page }) => {
+    await page.goto(url);
+    const header = await frameLinks(page, "header");
+    const footer = await frameLinks(page, "footer");
+    expect(header).toHaveLength(2);
+    expect(header[1]).toBe(PROFILE);
+    expect(footer).toContain(PROFILE);
+    for (const href of [...header, ...footer]) {
+      if (href.startsWith("https://")) expect(href).toBe(PROFILE);
+      else expect(builtFile(href), `${url} → ${href}`).toBeDefined();
+    }
+    // every Instagram link on the page, Direct handoff included, uses the one handle
+    const instagram = await page
+      .locator('a[href*="instagram.com"], a[href*="ig.me"]')
+      .evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+    for (const href of instagram) expect([PROFILE, DIRECT]).toContain(href);
+  });
+}
+
+for (const url of PAGES.filter((u) => u !== "/404.html")) {
+  test(`footer on ${url} shows the brand name and that language's delivery note`, async ({ page }) => {
+    const [messages, other] = url.startsWith("/en/") ? [en, uk] : [uk, en];
+    await page.goto(url);
+    const footer = page.locator("footer");
+    await expect(footer).toContainText(uk.Site.brandName);
+    await expect(footer).toContainText(messages.Site.delivery);
+    await expect(footer).not.toContainText(other.Site.delivery);
+  });
+}
+
+test("the logo leads to the home page of the current language", async ({ page }) => {
+  for (const [url, home] of [
+    ["/uk/products/demo-card-holder/", "/uk/"],
+    ["/en/products/demo-card-holder/", "/en/"],
+  ]) {
+    await page.goto(url);
+    await page.locator("header a").first().click();
+    await expect(page).toHaveURL(new RegExp(`${home}$`));
+    await expect(page.locator("header a").first()).toHaveAccessibleName(uk.Site.brandName);
+  }
+});
+
+for (const url of ["/404.html", "/uk/products/demo-draft-passport-cover/", "/uk/products/unknown-slug/"]) {
+  test(`not-found view at ${url} is framed, bilingual and leaves no trace of the hidden product`, async ({ page }) => {
+    await page.goto(url);
+    await expect(page.locator("header")).toHaveCount(1);
+    await expect(page.locator("footer")).toHaveCount(1);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(uk.NotFound.heading);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(en.NotFound.heading);
+    // a page title in both languages (WCAG 2.4.2), and kept out of search results
+    await expect(page).toHaveTitle(`${uk.NotFound.heading} · ${en.NotFound.heading} — ${uk.Site.brandName}`);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    expect(await page.locator("header a").first().getAttribute("href")).toBe("/uk/");
+    const footer = page.locator("footer");
+    await expect(footer.locator('p[lang="uk"]')).toHaveText(uk.Site.delivery);
+    await expect(footer.locator('p[lang="en"]')).toHaveText(en.Site.delivery);
+    expect(await frameLinks(page, "footer")).toEqual([PROFILE, "/uk/", "/en/"]);
+    const body = page.locator("body");
+    await expect(body).not.toContainText("обкладинка");
+    await expect(body).not.toContainText("паспорт");
+    expect(await page.content()).not.toContain("demo-draft");
+  });
+}

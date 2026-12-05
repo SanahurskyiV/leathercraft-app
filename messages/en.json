@@ -3,6 +3,13 @@
     "title": "Pundyk Leathercraft — handmade leather goods",
     "description": "A catalog of handmade leather goods. Purchase via Instagram."
   },
+  "Site": {
+    "brandName": "Pundyk Leathercraft",
+    "instagram": "Instagram",
+    "profile": "Our Instagram profile:",
+    "home": "Back to home",
+    "delivery": "We deliver within Ukraine only; no international shipping."
+  },
   "Home": {
     "heading": "Pundyk Leathercraft",
     "tagline": "Handmade leather goods. The catalog is coming soon."
@@ -27,7 +34,6 @@
       "dimensions": "Dimensions",
       "colors": "Colours"
     },
-    "delivery": "We deliver within Ukraine only; no international shipping.",
     "message": {
       "buy": "Hello! I would like to buy “{title}”.",
       "order": "Hello! I would like to order “{title}”.",
