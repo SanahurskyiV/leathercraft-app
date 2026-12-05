@@ -70,6 +70,10 @@ describe("Lighthouse budgets (spec §6)", () => {
   };
   const PRODUCT = "http://localhost/uk/products/demo-bifold-wallet/";
   const NOT_FOUND = "http://localhost/404.html";
+  const HOME = "http://localhost/uk/";
+  const CATALOG = "http://localhost/uk/catalog/";
+  const CATEGORY = "http://localhost/uk/catalog/wallets/";
+  const LISTINGS = [HOME, CATALOG, CATEGORY];
   /** The assertions that apply to a URL: every matrix entry whose pattern matches it. */
   const forUrl = (url: string): Assertions =>
     Object.assign(
@@ -79,13 +83,13 @@ describe("Lighthouse budgets (spec §6)", () => {
         .map((m) => m.assertions),
     );
 
-  it("measures the three-photo product page and the site-wide 404 from out/ on mobile", () => {
+  it("measures the product page, the 404 and the listing pages from out/ on mobile", () => {
     expect(rc.ci.collect.staticDistDir).toBe("./out");
-    expect(rc.ci.collect.url).toEqual([PRODUCT, NOT_FOUND]);
+    expect(rc.ci.collect.url).toEqual([PRODUCT, NOT_FOUND, ...LISTINGS]);
     expect(rc.ci.collect.settings?.formFactor ?? "mobile").toBe("mobile");
   });
 
-  it.each([PRODUCT, NOT_FOUND])("fails %s below each shared threshold", (url) => {
+  it.each([PRODUCT, NOT_FOUND, ...LISTINGS])("fails %s below each shared threshold", (url) => {
     const a = forUrl(url);
     expect(a["total-byte-weight"]).toEqual(["error", { maxNumericValue: 512000 }]);
     expect(a["cumulative-layout-shift"]).toEqual(["error", { maxNumericValue: 0.1 }]);
@@ -97,13 +101,62 @@ describe("Lighthouse budgets (spec §6)", () => {
   it.each([
     [PRODUCT, 2900],
     [NOT_FOUND, 2500],
+    [HOME, 2900],
+    [CATALOG, 2900],
+    [CATEGORY, 2900],
   ])("holds LCP on %s to %i ms", (url, ms) => {
     expect(forUrl(url)["largest-contentful-paint"]).toEqual(["error", { maxNumericValue: ms }]);
   });
 
-  it("asserts SEO on the product page only, per URL", () => {
+  it("asserts SEO on the product and listing pages, not on the 404", () => {
     expect(rc.ci.assert.assertions).toBeUndefined();
-    expect(forUrl(PRODUCT)["categories:seo"]).toEqual(["error", { minScore: 1 }]);
+    for (const url of [PRODUCT, ...LISTINGS]) expect(forUrl(url)["categories:seo"]).toEqual(["error", { minScore: 1 }]);
     expect(forUrl(NOT_FOUND)["categories:seo"]).toBeUndefined();
+  });
+});
+
+describe("listing budgets on the 200-product fixture (catalog-browsing ADR-0005)", () => {
+  type Job = { needs?: unknown; if?: string; env?: Record<string, string>; steps: Step[] };
+  const jobs = ci.jobs as Record<string, Job>;
+  const job = jobs["listing-budgets"];
+  const runs = () => job.steps.map((s) => s.run ?? "");
+  const at = (pred: (r: string) => boolean) => runs().findIndex(pred);
+
+  it("is its own job, in parallel with the main CI job", () => {
+    expect(job).toBeDefined();
+    expect(job.needs).toBeUndefined();
+  });
+
+  it("generates the fixture, builds with CONTENT_DIR, then runs Lighthouse on its listing pages", () => {
+    const generate = at((r) => r.includes("generate-listing-fixture"));
+    const build = at((r) => r.includes("npm run build"));
+    const lh = at((r) => /lhci/.test(r));
+    expect(generate).toBeGreaterThanOrEqual(0);
+    expect(generate).toBeLessThan(build);
+    expect(build).toBeLessThan(lh);
+    expect(runs()[generate]).toContain("CONTENT_DIR");
+    expect(runs()[lh]).toContain("lighthouserc.listing-budgets.json");
+    expect(job.steps.find((s) => s.uses?.startsWith("actions/checkout"))?.with?.["fetch-depth"]).toBe(0);
+  });
+
+  it("is the only job that sets CONTENT_DIR", () => {
+    for (const [name, other] of Object.entries(jobs)) {
+      if (name === "listing-budgets") continue;
+      expect(JSON.stringify(other), name).not.toContain("CONTENT_DIR");
+    }
+  });
+
+  it("holds the fixture's catalog and one category page to the LCP and transfer-size budgets", () => {
+    const rc = JSON.parse(fs.readFileSync(path.join(root, "lighthouserc.listing-budgets.json"), "utf8")) as {
+      ci: {
+        collect: { staticDistDir: string; url: string[]; settings?: { formFactor?: string } };
+        assert: { assertions: Record<string, [string, Record<string, number>]> };
+      };
+    };
+    expect(rc.ci.collect.staticDistDir).toBe("./out");
+    expect(rc.ci.collect.url).toEqual(["http://localhost/uk/catalog/", "http://localhost/uk/catalog/wallets/"]);
+    expect(rc.ci.collect.settings?.formFactor ?? "mobile").toBe("mobile");
+    expect(rc.ci.assert.assertions["largest-contentful-paint"]).toEqual(["error", { maxNumericValue: 2900 }]);
+    expect(rc.ci.assert.assertions["total-byte-weight"]).toEqual(["error", { maxNumericValue: 512000 }]);
   });
 });

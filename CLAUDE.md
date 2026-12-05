@@ -34,16 +34,16 @@ Node 26 (`.nvmrc`), npm.
 
 ## Layout
 
-| Module       | Path                                                                                | Responsibility                                                                |
-| ------------ | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| routes       | `src/app/[locale]/`                                                                 | Pages per locale; real root layout with `<html lang>`                         |
-| seo          | `src/app/sitemap.ts`, `src/app/robots.ts`, `src/features/seo/`                      | Metadata builders, hreflang, canonical, JSON-LD                               |
-| catalog      | `src/features/catalog/`                                                             | Listings, product card, product detail, Instagram CTA                         |
-| content      | `src/lib/content/`                                                                  | Reads `content/**`, validates with zod, returns typed locale-resolved objects |
-| i18n         | `src/i18n/` (`routing.ts`, `navigation.ts`, `request.ts`) + `messages/{uk,en}.json` | Locales, UI strings, locale-aware `Link`                                      |
-| ui           | `src/components/ui/`, `src/components/`                                             | Primitives and shared layout (header, footer, language switcher)              |
-| cms          | `public/admin/` (`index.html`, `config.yml`)                                        | Sveltia CMS collections mirroring the zod schemas                             |
-| content data | `content/products/`, `content/categories/`, `public/images/products/`               | Demo data now, the owner's catalog later                                      |
+| Module       | Path                                                                                     | Responsibility                                                                                                      |
+| ------------ | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| routes       | `src/app/[locale]/`                                                                      | Pages per locale (home, `catalog/`, `catalog/[category]/`, `products/[slug]/`); real root layout with `<html lang>` |
+| seo          | `src/app/sitemap.ts`, `src/app/robots.ts`, `src/features/seo/`                           | Metadata builders, hreflang, canonical, JSON-LD                                                                     |
+| catalog      | `src/features/catalog/`                                                                  | Listings, product card, product detail, Instagram CTA                                                               |
+| content      | `src/lib/content/`                                                                       | Reads `content/**`, validates with zod, returns typed locale-resolved objects                                       |
+| i18n         | `src/i18n/` (`routing.ts`, `navigation.ts`, `request.ts`) + `messages/{uk,en}.json`      | Locales, UI strings, locale-aware `Link`                                                                            |
+| ui           | `src/components/ui/`, `src/components/`                                                  | Primitives and shared layout (header, footer, language switcher)                                                    |
+| cms          | `public/admin/` (`index.html`, `config.yml`)                                             | Sveltia CMS collections mirroring the zod schemas                                                                   |
+| content data | `content/products/`, `content/categories/`, `public/images/{products,categories,brand}/` | Demo data now, the owner's catalog later                                                                            |
 
 ## Rules
 
@@ -66,3 +66,5 @@ Node 26 (`.nvmrc`), npm.
 - A new page type → `src/app/[locale]/<route>/page.tsx` with `generateStaticParams` + `generateMetadata`, modelled on `src/app/[locale]/page.tsx`.
 - A new content type → a zod schema in `src/lib/content/schema.ts`, files under `content/<type>/`, a collection in `public/admin/config.yml`, access functions in `src/lib/content/index.ts`.
 - A new UI component → composed from `src/components/ui/`, placed in `src/features/<feature>/components/`.
+- A listing → order and visibility from `src/lib/content/listing.ts`; listing links via `ListingLink` (`src/components/listing-link.tsx`).
+- A 200-product check → `scripts/generate-listing-fixture.ts`, then build with `CONTENT_DIR=<fixture root>`. Only the CI `listing-budgets` job sets `CONTENT_DIR`.

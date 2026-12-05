@@ -33,6 +33,9 @@ test("the build ships cache rules: HTML revalidates, hashed assets are immutable
   expect(rules["/images/products/*"]).toContain("! Cache-Control");
   expect(rules["/images/products/*"]).toContain("Cache-Control: public, max-age=600, stale-while-revalidate=86400");
   expect(rules["/images/products/nextImageExportOptimizer/*"]).toBeUndefined();
+  // Category photos (catalog-browsing ADR-0004) get the same short lifetime as product photos.
+  expect(rules["/images/categories/*"]).toContain("! Cache-Control");
+  expect(rules["/images/categories/*"]).toContain("Cache-Control: public, max-age=600, stale-while-revalidate=86400");
 });
 
 for (const locale of ["uk", "en"] as const) {

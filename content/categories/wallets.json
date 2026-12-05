@@ -5,5 +5,9 @@
     "uk": "Демо-категорія: гаманці та картхолдери зі шкіри.",
     "en": "Demo category: leather wallets and card holders."
   },
-  "order": 0
+  "order": 0,
+  "image": {
+    "src": "/images/categories/demo-wallets.jpg",
+    "alt": { "uk": "Гаманці зі шкіри, розкладені на столі", "en": "Leather wallets laid out on a table" }
+  }
 }

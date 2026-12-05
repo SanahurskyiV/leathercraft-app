@@ -111,6 +111,92 @@ describe("blank optional fields and photo alt (AC-13)", () => {
   });
 });
 
+describe("date added (AC-05, AC-07)", () => {
+  const base = fixture("in-stock-no-details.json") as object;
+
+  it("accepts a plain calendar day on any product", () => {
+    expect(productSchema.parse({ ...base, dateAdded: "2026-11-20" }).dateAdded).toBe("2026-11-20");
+    expect(
+      productBaseSchema.parse({ ...(fixture("hidden-incomplete.json") as object), dateAdded: "2024-02-29" }).dateAdded,
+    ).toBe("2024-02-29");
+  });
+
+  it("reads an emptied or missing date added as absent", () => {
+    expect(productSchema.parse({ ...base, dateAdded: "" }).dateAdded).toBeUndefined();
+    expect(productSchema.parse({ ...base, dateAdded: null }).dateAdded).toBeUndefined();
+    expect(productSchema.parse(base).dateAdded).toBeUndefined();
+  });
+
+  it("rejects an impossible day or another format, even on a hidden draft", () => {
+    const result = productBaseSchema.safeParse(fixture("bad-date.json"));
+    expect(result.success).toBe(false);
+    expect(result.error!.issues.map((i) => i.path.join("."))).toContain("dateAdded");
+    for (const bad of ["05.12.2026", "2026-13-01", "2026-12-5", "2026-12-05T00:00:00Z", "2025-02-29"]) {
+      expect(productBaseSchema.safeParse({ slug: "x", hidden: true, dateAdded: bad }).success, bad).toBe(false);
+    }
+  });
+});
+
+describe("category photo (AC-04, AC-09)", () => {
+  it("accepts a category photo with its own localized description", () => {
+    const category = categorySchema.parse(fixture("category-with-image.json"));
+    expect(category.image).toEqual({
+      src: "/images/categories/belts.jpg",
+      alt: { uk: "Ремені на дерев'яному столі", en: "Belts on a wooden table" },
+    });
+  });
+
+  it("accepts a category photo without a description", () => {
+    const category = categorySchema.parse(fixture("category-image-no-alt.json"));
+    expect(category.image).toEqual({ src: "/images/categories/belts.jpg", alt: undefined });
+  });
+
+  it("reads an emptied photo as no photo", () => {
+    expect(categorySchema.parse(fixture("category-empty-image.json")).image).toBeUndefined();
+    expect(categorySchema.parse({ slug: "belts", title: { uk: "Ремені" }, image: null }).image).toBeUndefined();
+  });
+
+  it("rejects a category photo outside the categories photo folder", () => {
+    const data = { slug: "belts", title: { uk: "Ремені" }, image: { src: "/images/products/belts.jpg" } };
+    const result = categorySchema.safeParse(data);
+    expect(result.success).toBe(false);
+    expect(result.error!.issues.map((i) => i.path.join("."))).toContain("image.src");
+  });
+
+  it("keeps categories without a photo valid", () => {
+    expect(categorySchema.parse({ slug: "belts", title: { uk: "Ремені" } }).image).toBeUndefined();
+  });
+});
+
+describe("demo catalog backfill", () => {
+  it("has the categories that prove the own-photo, fallback, empty and hidden-only cases", () => {
+    const bySlug = new Map(loadCategories().map((c) => [c.slug, c]));
+    expect([...bySlug.keys()]).toEqual(["wallets", "card-holders", "shoppers", "mini-bags", "glasses-cases"]);
+    expect(bySlug.get("wallets")!.image?.src).toBe("/images/categories/demo-wallets.jpg");
+    expect(bySlug.get("card-holders")!.image).toBeUndefined();
+    expect(bySlug.get("mini-bags")!.image?.src).toBe("/images/categories/demo-mini-bags.jpg");
+    for (const c of bySlug.values()) {
+      if (c.image) expect(fs.existsSync(path.join(root, "public", c.image.src)), c.image.src).toBe(true);
+    }
+  });
+
+  it("dates the available demo products and leaves one undated", () => {
+    const dates = Object.fromEntries(loadAllProducts().map((p) => [p.slug, p.dateAdded]));
+    expect(dates["demo-bifold-wallet"]).toBe("2026-11-20");
+    expect(dates["demo-card-holder"]).toBe("2026-11-28");
+    expect(dates["demo-sold-out-key-case"]).toBe("2026-12-01");
+    expect(dates["demo-long-clutch"]).toBeUndefined();
+    expect(dates["demo-slim-card-holder"]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(dates["demo-draft-passport-cover"]! > "2030-01-01").toBe(true);
+  });
+
+  it("keeps the mini bags category hidden-only", () => {
+    const miniBags = loadAllProducts().filter((p) => p.category === "mini-bags");
+    expect(miniBags.length).toBeGreaterThan(0);
+    expect(miniBags.every((p) => p.hidden === true)).toBe(true);
+  });
+});
+
 describe("site settings schema", () => {
   it("accepts a valid settings file", () => {
     expect(siteSettingsSchema.safeParse(fixture("site-valid.json")).success).toBe(true);

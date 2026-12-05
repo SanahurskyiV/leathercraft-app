@@ -21,6 +21,8 @@ const FIELD_NAMES: Record<string, string> = {
   instagramHandle: "профіль Instagram",
   giftWrapping: "подарункове пакування",
   order: "порядок",
+  dateAdded: "дата додавання",
+  image: "фото категорії",
 };
 
 export type GateOptions = {

@@ -53,4 +53,45 @@ describe("pruneImages", () => {
     pruneImages({ outDir: dir, keep: ["/images/products/shared.jpg"] });
     expect(list(dir)).toHaveLength(2);
   });
+
+  it("keeps only the photos of published categories and their variants (AC-09, ADR-0004)", () => {
+    const dir = outDir([
+      "images/categories/wallets.jpg",
+      "images/categories/mini-bags.jpg",
+      "images/categories/nextImageExportOptimizer/wallets-opt-640.WEBP",
+      "images/categories/nextImageExportOptimizer/wallets-opt-10.WEBP",
+      "images/categories/nextImageExportOptimizer/mini-bags-opt-640.WEBP",
+      "images/categories/nextImageExportOptimizer/mini-bags-opt-10.WEBP",
+      "images/products/shown-1.jpg",
+      "images/brand/brand.jpg",
+      "images/brand/nextImageExportOptimizer/brand-opt-640.WEBP",
+    ]);
+    const removed = pruneImages({
+      outDir: dir,
+      keep: ["/images/products/shown-1.jpg"],
+      keepCategories: ["/images/categories/wallets.jpg"],
+    });
+    expect(list(dir)).toEqual([
+      "images/brand/brand.jpg",
+      "images/brand/nextImageExportOptimizer/brand-opt-640.WEBP",
+      "images/categories/nextImageExportOptimizer/wallets-opt-10.WEBP",
+      "images/categories/nextImageExportOptimizer/wallets-opt-640.WEBP",
+      "images/categories/wallets.jpg",
+      "images/products/shown-1.jpg",
+    ]);
+    expect(removed).toContain("images/categories/mini-bags.jpg");
+    expect(removed).toContain("images/categories/nextImageExportOptimizer/mini-bags-opt-640.WEBP");
+  });
+
+  it("does not keep a product photo because a category photo has the same name", () => {
+    const dir = outDir(["images/products/same.jpg", "images/categories/same.jpg"]);
+    pruneImages({ outDir: dir, keep: [], keepCategories: ["/images/categories/same.jpg"] });
+    expect(list(dir)).toEqual(["images/categories/same.jpg"]);
+  });
+
+  it("removes every category photo when no category is published", () => {
+    const dir = outDir(["images/categories/a.jpg", "images/categories/nextImageExportOptimizer/a-opt-10.WEBP"]);
+    pruneImages({ outDir: dir, keep: [], keepCategories: [] });
+    expect(list(dir)).toEqual([]);
+  });
 });

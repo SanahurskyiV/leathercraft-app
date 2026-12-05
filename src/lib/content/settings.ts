@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Locale } from "@/i18n/routing";
-import { CONTENT_DIR, resolveLocalized } from "./localize";
+import { contentDir, resolveLocalized } from "./localize";
 import { siteSettingsSchema, type SiteSettings } from "./schema";
 
 // Reads content/site.json — the brand-wide settings singleton. A missing or invalid file fails
@@ -13,7 +13,7 @@ export type LocalizedSiteSettings = { instagramHandle: string; giftWrapping: str
 
 /** Raw JSON of content/site.json, or null when the file is missing (for the publication gate). */
 export function readRawSiteSettings(): { file: string; data: unknown } | null {
-  const full = path.join(CONTENT_DIR, SETTINGS_FILE);
+  const full = path.join(contentDir(), SETTINGS_FILE);
   if (!fs.existsSync(full)) return null;
   try {
     return { file: SETTINGS_FILE, data: JSON.parse(fs.readFileSync(full, "utf8")) as unknown };
@@ -23,7 +23,7 @@ export function readRawSiteSettings(): { file: string; data: unknown } | null {
 }
 
 export function loadSiteSettings(): SiteSettings {
-  const full = path.join(CONTENT_DIR, SETTINGS_FILE);
+  const full = path.join(contentDir(), SETTINGS_FILE);
   if (!fs.existsSync(full)) throw new Error(`content/${SETTINGS_FILE} is missing`);
   const result = siteSettingsSchema.safeParse(JSON.parse(fs.readFileSync(full, "utf8")));
   if (!result.success) {

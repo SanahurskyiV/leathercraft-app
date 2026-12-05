@@ -156,3 +156,19 @@ test("AC-05 / §6.1: the hidden draft's photo and its optimized variants are not
   // Photos of visible products are still there.
   expect(fs.existsSync(path.join(images, "demo-bifold-wallet-1.jpg"))).toBe(true);
 });
+
+// catalog-browsing AC-08: the product page's category name opens that category's page in the
+// same language.
+for (const [locale, name] of [
+  ["uk", "Гаманці"],
+  ["en", "Wallets"],
+] as const) {
+  test(`AC-08 (${locale}): the category name links to its category page in the same language`, async ({ page }) => {
+    await page.goto(`/${locale}/products/demo-bifold-wallet/`);
+    const link = page.locator("main").getByTestId("category").getByRole("link", { name });
+    await expect(link).toHaveAttribute("href", `/${locale}/catalog/wallets/`);
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(`/${locale}/catalog/wallets/$`));
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
+  });
+}
