@@ -130,7 +130,7 @@ look is designed for phones and desktops equally (design canon).
 
 **Given** the business owner has hidden a product, or a visitor types an address that does not exist
 **When** any visitor opens that address
-**Then** the visitor sees the "page not found" view with the same header and footer as every other page — the logo leading to the Ukrainian home page, a way back to the home page in both languages, the brand's Instagram profile and the delivery note in both languages — and nothing names or hints at the hidden product. Both the site-wide view and the per-language view look this way
+**Then** the visitor sees the "page not found" view with the same header and footer as every other page — the logo leading to the Ukrainian home page, a way back to the home page in both languages, the brand's Instagram profile and the delivery note in both languages — and nothing names or hints at the hidden product. The per-language view, shown when a page inside one language reports "not found", keeps the same header and footer within that language and likewise names nothing (ux-flows SCR-03). In the static export every hidden or unknown address reaches the site-wide view; the per-language view is not emitted as a file and is checked by a render test (review 2026-12-05 F5)
 
 ### AC-06 (US-03) — domain invariant
 

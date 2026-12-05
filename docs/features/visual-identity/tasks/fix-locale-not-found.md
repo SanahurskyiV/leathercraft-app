@@ -9,8 +9,8 @@ files_hint: ["docs/features/visual-identity/spec.md","src/app/[locale]/not-found
 owner: "developer"
 estimate: "S"
 source: "review-2026-12-05 F5"
-status: "todo"
-step: "—"
+status: "done"
+step: "COMMIT"
 ---
 
 # T18 — Align AC-05 with ux-flows and test the per-language not-found view inside the frame
