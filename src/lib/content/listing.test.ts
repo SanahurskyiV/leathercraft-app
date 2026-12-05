@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { orderListing, publishedCategories } from "./listing";
+import { loadAllProducts } from "./index";
+import {
+  categoryPhoto,
+  getHomeSelection,
+  getListing,
+  getPublishedCategories,
+  getPublishedCategory,
+  orderListing,
+  publishedCategories,
+  selectHome,
+} from "./listing";
 
 type Item = { slug: string; availability?: "in_stock" | "made_to_order" | "sold_out"; dateAdded?: string };
 
@@ -124,5 +134,128 @@ describe("publishedCategories (AC-09)", () => {
 
   it("publishes nothing when no product is visible", () => {
     expect(publishedCategories(categories, [{ category: "wallets", hidden: true }])).toEqual([]);
+  });
+});
+
+// --- Localized listings over content (T4) ------------------------------------------------------
+
+type Img = { src: string; alt: string };
+const product = (slug: string, availability: "in_stock" | "made_to_order" | "sold_out", dateAdded?: string) => ({
+  slug,
+  availability,
+  dateAdded,
+  images: [{ src: `/images/products/${slug}-1.jpg`, alt: `${slug} photo` }] as Img[],
+});
+
+describe("selectHome (AC-02, AC-13)", () => {
+  it("keeps the first eight available products of the catalog listing", () => {
+    const listing = [
+      ...Array.from({ length: 10 }, (_, i) => product(`p${i}`, i % 2 ? "in_stock" : "made_to_order")),
+      product("sold", "sold_out"),
+    ];
+    expect(slugs(selectHome(listing))).toEqual(["p0", "p1", "p2", "p3", "p4", "p5", "p6", "p7"]);
+  });
+
+  it("is empty when every product is sold out", () => {
+    expect(selectHome([product("a", "sold_out"), product("b", "sold_out")])).toEqual([]);
+  });
+});
+
+describe("categoryPhoto — tile and preview photo (AC-04, AC-14)", () => {
+  const listing = [product("first", "in_stock"), product("second", "in_stock")];
+  const title = { uk: "Гаманці", en: "Wallets" };
+
+  it("uses the category's own photo with its description in the page's language", () => {
+    const image = { src: "/images/categories/w.jpg", alt: { uk: "Гаманці на столі", en: "Wallets on a table" } };
+    expect(categoryPhoto({ title, image }, listing, "en")).toEqual({ src: image.src, alt: "Wallets on a table" });
+    expect(categoryPhoto({ title, image }, listing, "uk")).toEqual({ src: image.src, alt: "Гаманці на столі" });
+  });
+
+  it("falls back to the Ukrainian photo description on an English page", () => {
+    const image = { src: "/images/categories/w.jpg", alt: { uk: "Гаманці на столі", en: "" } };
+    expect(categoryPhoto({ title, image }, listing, "en").alt).toBe("Гаманці на столі");
+  });
+
+  it("falls back to the category name, then the Ukrainian name, without a photo description", () => {
+    const image = { src: "/images/categories/w.jpg" };
+    expect(categoryPhoto({ title, image }, listing, "en").alt).toBe("Wallets");
+    expect(categoryPhoto({ title: { uk: "Гаманці" }, image }, listing, "en").alt).toBe("Гаманці");
+  });
+
+  it("uses the main photo of the first listed product, with its own description, without a category photo", () => {
+    expect(categoryPhoto({ title }, listing, "en")).toEqual(listing[0].images[0]);
+  });
+});
+
+describe("content getters over the demo catalog (AC-02, AC-03, AC-04, AC-09, AC-14)", () => {
+  it("lists every visible product in listing order, the same in both languages", () => {
+    const uk = slugs(getListing("uk"));
+    expect(uk).toEqual([
+      "demo-slim-card-holder",
+      "demo-card-holder",
+      "demo-bifold-wallet",
+      "demo-long-clutch",
+      "demo-sold-out-key-case",
+    ]);
+    expect(slugs(getListing("en"))).toEqual(uk);
+  });
+
+  it("lists only one category's products when asked (AC-03)", () => {
+    const wallets = getListing("uk", "wallets");
+    expect(wallets.length).toBeGreaterThan(0);
+    expect(wallets.every((p) => p.category === "wallets")).toBe(true);
+    expect(wallets.at(-1)!.availability).toBe("sold_out");
+    expect(getListing("uk", "mini-bags")).toEqual([]);
+    expect(getListing("uk", "no-such-category")).toEqual([]);
+  });
+
+  it("publishes only categories with a visible product, each with a resolved photo", () => {
+    const uk = getPublishedCategories("uk");
+    expect(slugs(uk)).toEqual(["wallets", "card-holders"]);
+    expect(uk[0].photo.src).toBe("/images/categories/demo-wallets.jpg");
+    expect(uk[1].photo).toEqual({
+      src: "/images/products/demo-slim-card-holder-1.jpg",
+      alt: "Тонкий картхолдер зі шкіри",
+    });
+    expect(uk[0].description).toBeTruthy();
+    expect(uk[1].description).toBeUndefined();
+  });
+
+  it("shows the Ukrainian category name on English pages when the English one is empty (AC-14)", () => {
+    const en = getPublishedCategories("en");
+    expect(en.map((c) => c.title)).toEqual(["Wallets", "Картхолдери"]);
+    expect(en[0].photo.alt).toBe("Leather wallets laid out on a table");
+  });
+
+  it("finds a published category by address, never an unpublished or unknown one (AC-09)", () => {
+    expect(getPublishedCategory("card-holders", "en")?.title).toBe("Картхолдери");
+    for (const slug of ["mini-bags", "shoppers", "glasses-cases", "no-such-category"]) {
+      expect(getPublishedCategory(slug, "uk")).toBeUndefined();
+    }
+  });
+
+  it("selects the available products for the home page, never a sold-out one", () => {
+    const selection = getHomeSelection("en");
+    expect(selection.length).toBeGreaterThan(0);
+    expect(selection.length).toBeLessThanOrEqual(8);
+    expect(selection.every((p) => p.availability !== "sold_out")).toBe(true);
+    expect(slugs(selection)).toEqual(slugs(getListing("en")).filter((s) => s !== "demo-sold-out-key-case"));
+  });
+
+  it("never returns a hidden product or an unpublished category from any public function", () => {
+    const hidden = loadAllProducts()
+      .filter((p) => p.hidden === true)
+      .map((p) => p.slug);
+    expect(hidden.length).toBeGreaterThan(0);
+    for (const locale of ["uk", "en"] as const) {
+      const seen = [
+        ...getListing(locale),
+        ...getHomeSelection(locale),
+        ...getPublishedCategories(locale).flatMap((c) => getListing(locale, c.slug)),
+      ].map((p) => p.slug);
+      for (const h of hidden) expect(seen).not.toContain(h);
+      const photos = getPublishedCategories(locale).map((c) => c.photo.src);
+      expect(photos).not.toContain("/images/categories/demo-mini-bags.jpg");
+    }
   });
 });

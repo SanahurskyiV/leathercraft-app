@@ -9,8 +9,8 @@ files_hint: ["src/lib/content/listing.ts", "src/lib/content/listing.test.ts", "s
 owner: "developer"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T4 — Expose localized listings, published categories with their photo, and the home selection

@@ -11,7 +11,7 @@
 | T1 | Add dateAdded and the category photo to the content schema, CMS config and demo content | domain | developer | M | — | done | COMMIT |
 | T2 | Implement the pure listing order and published-category functions in the content layer | domain | developer | M | T1 | done | COMMIT |
 | T3 | Stop the publication on a future date added and on a category photo outside its folder | domain | developer | S | T1 | done | COMMIT |
-| T4 | Expose localized listings, published categories with their photo, and the home selection | app | developer | M | T2 | todo | — |
+| T4 | Expose localized listings, published categories with their photo, and the home selection | app | developer | M | T2 | done | COMMIT |
 | T5 | Extend the git address guard to freeze category addresses at first publication | infra | developer | L | T2 | todo | — |
 | T6 | Prune unpublished category photos from the build output and cache category photos briefly | infra | developer | S | T2 | todo | — |
 | T7 | Build the product card and the listing grid with first-row eager photos | ui | developer | M | — | todo | — |
