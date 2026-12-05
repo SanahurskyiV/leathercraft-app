@@ -268,6 +268,269 @@ sequenceDiagram
     end
 ```
 
+### Flows by user story
+
+The `sequences` stage adds one flow per spec §4 user story below the two seed flows. Participants are generic roles mapped to the §5 containers: `ui (site pages)` and `ui (catalog editor)` are the Site pages and Catalog editor containers, `service (build)` is the build with the Publication gate, `data-store (content files)` is the content files in git with their history, and `external-system` is Instagram, a search engine or the hosting. A "persists" note marks what a step writes, for `data-model`. Nothing runs at request time: every `service` step happens during a publication, before the visitor opens a page.
+
+### F1 — US-01: Browse the whole catalog from the bio
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as user (social follower)
+    participant X as external-system (Instagram)
+    participant P as ui (site pages)
+    participant B as service (build)
+    participant D as data-store (content files)
+    Note over U,D: Precondition: the last publication succeeded and the bio holds the catalog link
+    B->>D: reads visible products and published categories
+    D-->>B: products with availability, date added and category
+    B->>B: orders the listing: available newest first, then sold out
+    B->>P: renders the catalog page in uk and en in that order
+    Note over B,P: persists the catalog page of the published site version
+    U->>X: taps the catalog link in the brand's bio
+    X->>P: opens the catalog page in the in-app browser
+    alt at least one visible product
+        P-->>U: category row, available cards with price, then sold-out cards without price
+        U->>P: taps a card
+        P-->>U: that product's page
+    else no visible product at all
+        P-->>U: note that new items are coming, link to the brand's Instagram profile
+    end
+    opt follower opens the English catalog page
+        P-->>U: English interface, Ukrainian names where English ones are empty, same card order
+    end
+    Note over U,P: Postcondition: every visible product is one tap from the catalog page
+```
+
+### F2 — US-02: Understand the brand from the home page
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as user (search visitor)
+    participant X as external-system (search engine)
+    participant P as ui (site pages)
+    participant B as service (build)
+    participant D as data-store (content files)
+    Note over U,D: Precondition: some categories hold visible products, others hold none
+    B->>D: reads visible products and categories in the owner's order
+    D-->>B: products, categories and the introduction texts
+    B->>B: keeps categories with a visible product, takes up to eight available products in listing order
+    B->>P: renders the home page in uk and en
+    Note over B,P: persists the home page of the published site version
+    U->>X: searches and opens the result
+    X->>P: opens the home page
+    P-->>U: workshop introduction and a tile for every category with a visible product, in the owner's order
+    alt at least one available product
+        P-->>U: selection of up to eight available products
+    else every visible product is sold out
+        P-->>U: no selection block, no heading or gap where it would be
+    end
+    P-->>U: link to the whole catalog
+    Note over U,P: Postcondition: no tile for a category without a visible product
+```
+
+### F3 — US-03: Browse one category
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as user (visitor)
+    participant P as ui (site pages)
+    participant B as service (build)
+    participant D as data-store (content files)
+    Note over U,D: Precondition: a category page exists only for a category with a visible product
+    B->>D: reads categories and visible products
+    D-->>B: category name, description and its products
+    B->>P: renders one page per published category and locale, only its visible products in listing order
+    Note over B,P: persists the category pages of the published site version
+    U->>P: opens a category address from a tile, the row, a product page or a shared link
+    alt category holds a visible product
+        P-->>U: category name and the category row with this category marked
+        opt owner wrote a description
+            P-->>U: description under the name
+        end
+        P-->>U: only this category's cards, available newest first, then sold out
+        U->>P: taps a card
+        P-->>U: that product's page
+    else no visible product, or never published
+        P-->>U: page-not-found view with no trace of the category
+    end
+```
+
+### F4 — US-04: Share a listing with a preview
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as user (social follower)
+    participant X as external-system (Instagram Direct)
+    participant P as ui (site pages)
+    participant B as service (build)
+    participant D as data-store (content files)
+    Note over U,D: Precondition: the wallets category has its own photo, card holders has none
+    B->>D: reads category photos and listings
+    D-->>B: category photo and its description, else the first listed product's main photo and its description
+    B->>P: writes each listing's share title with the brand, description and photo
+    Note over B,P: persists the share-preview tags of each listing page
+    U->>X: sends the wallets, card holders and catalog links
+    X->>P: fetches each page's share preview
+    alt category with its own photo
+        P-->>X: category name with the brand and the category photo
+    else category without a photo
+        P-->>X: category name with the brand and the first listed product's main photo
+    else catalog or home page
+        P-->>X: fixed title and description with the brand photo
+    end
+    X-->>U: preview cards in the chat
+    U->>X: taps a preview
+    X->>P: opens the listing at its permanent address
+```
+
+### F5 — US-05: New products come first (publication)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor O as user (business owner)
+    participant E as ui (catalog editor)
+    participant D as data-store (content files)
+    participant X as external-system (hosting)
+    participant B as service (build)
+    participant P as ui (site pages)
+    Note over O,P: Precondition: the live site holds the last complete version
+    O->>E: adds an available product, today in Kyiv time filled in as its date added
+    E->>D: commits the product
+    Note over E,D: persists product with date added, availability and category
+    D->>X: notifies of the new commit
+    X->>B: runs the build and the publication gate
+    B->>D: reads every product
+    B->>B: compares each visible product's date added with today in Kyiv time
+    alt a visible product's date added is later than today
+        B-->>X: stops the publication, names the product, says the date added cannot be in the future
+        X-->>O: live site stays on its last complete version, the reason is ready to show
+    else every date added is valid or empty
+        B->>B: orders each listing, undated products after dated ones in their group, ties by address
+        B->>P: renders home, catalog and category pages
+        Note over B,P: persists the new published site version
+        B->>X: hands over the output
+        X-->>O: new product first among available cards on its category, the catalog and the home selection, no date shown
+    end
+    opt owner later changes a product to sold out
+        Note over B,P: next publication drops it from the home selection and moves it after the available cards, its card says sold out with no price
+    end
+```
+
+### F6 — US-06: Go from a product to its category
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as user (visitor)
+    participant P as ui (site pages)
+    participant B as service (build)
+    participant D as data-store (content files)
+    Note over U,D: Precondition: a published product in the wallets category
+    B->>D: reads the product and its category
+    D-->>B: category address and name in each locale
+    B->>P: renders the category name on the product page as a link to the category page in the same locale
+    U->>P: chooses the category name on the product page
+    alt product page in Ukrainian
+        P-->>U: Ukrainian wallets category page
+    else product page in English
+        P-->>U: English wallets category page
+    end
+```
+
+### F7 — US-07: Prepare products and categories in advance
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor O as user (business owner)
+    actor V as user (visitor)
+    participant X as external-system (Instagram)
+    participant P as ui (site pages)
+    participant B as service (build)
+    participant D as data-store (content files)
+    Note over O,D: Precondition: a hidden product in wallets and a mini bags category whose products are all hidden
+    O->>D: saves hidden products and the mini bags category with its photo through the catalog editor
+    Note over O,D: persists product hidden flag and category with its photo
+    B->>D: reads products and categories
+    B->>B: keeps visible products only, publishes a category only when it holds one
+    B->>P: renders listings, tiles, rows and previews without the hidden product or mini bags, with no counts
+    B->>P: prunes photos of hidden products and of mini bags from the output
+    Note over B,P: persists the published site version with no trace of hidden items
+    V->>P: opens the home, catalog and category pages
+    P-->>V: no card, tile, row entry or count for the hidden product or mini bags
+    V->>X: sends listing links
+    X->>P: fetches the previews
+    P-->>X: preview photos from category, brand or visible product photos only
+    V->>P: opens the mini bags address directly
+    P-->>V: page-not-found view with no trace of the category
+```
+
+### F8 — US-08: Keep shared category links working
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor O as user (business owner)
+    actor F as user (social follower)
+    participant E as ui (catalog editor)
+    participant D as data-store (content files)
+    participant B as service (build)
+    participant P as ui (site pages)
+    Note over O,P: Precondition: a category page is already published and its link is in the bio
+    alt owner renames the category
+        O->>E: changes the category name
+        E->>D: commits the new name, address unchanged
+        Note over E,D: persists category name
+        B->>D: reads categories and the history of first published addresses
+        B->>P: renders the category page under the same address with the new name
+        Note over B,P: persists the new published site version
+        F->>P: opens the shared link
+        P-->>F: category page with the new name
+    else owner changes the address, or a new category with a visible product reuses a published one
+        O->>E: changes the address or creates the new category
+        E->>D: commits the change
+        Note over E,D: persists category under the new address
+        B->>D: reads the history of first published category addresses
+        D-->>B: the address was first published for another category, or this category had another
+        B-->>O: stops the publication, says a category's address never changes after first publication and is never given to another category
+        Note over B,P: live site stays on its last complete version, the follower's link keeps working
+    end
+```
+
+**Coverage of spec §4 and §5:**
+
+| Spec item | Shown in |
+|---|---|
+| US-01 · AC-01 | F1 main branch |
+| US-01 · AC-14 | F1 `opt` English catalog page |
+| US-01 · AC-12 | F5 `opt` product changed to sold out |
+| US-01 · empty catalog (listing rule) | F1 `else` branch |
+| US-02 · AC-02 | F2 main branch |
+| US-02 · AC-13 | F2 `else` branch |
+| US-03 · AC-03 | F3 main branch, description `opt` |
+| US-04 · AC-04 | F4, its three photo branches |
+| US-05 · AC-05 | F5 `else` branch |
+| US-05 · AC-06 | F5 `alt` branch |
+| US-05 · AC-07 | F5 ordering step |
+| US-06 · AC-08 | F6 |
+| US-07 · AC-09 | F7, and F3 `else` branch |
+| US-08 · AC-10 | F8 `else` branch |
+| US-08 · AC-11 | F8 `alt` branch |
+
+Every user story has a flow and every acceptance criterion has a flow or branch; none is marked non-runtime.
+
+**Flagged by `sequences` (no ADR written):**
+
+- Participants map one to one to the §5 containers, so no new building block is needed. The two seed flows above name concrete systems (Instagram, GitHub, Cloudflare Pages) and are left as `design` wrote them.
+- How a stop reason (F5, F8) reaches the business owner is still the product-page spec's open question; the flows only show that the reason is ready to show.
+- What `data-model` should note from the persist steps: product `dateAdded` and the hidden flag, category `image` with its own description, category address lineage read from git history (ADR-0003). There is no database, so these are content-schema fields, not indexes.
+
 ## 7. Deployment view
 
 No new deployment unit. Cloudflare Pages builds every push to the default branch and serves `out/` from its edge network; the publication gate (now with the date rule and the category address guard) runs before rendering and the photo pruning after export, in both the Cloudflare build and CI, exactly as product-page ADR-0001 set up. A failed build keeps the previous deployment live. Listing pages are ordinary prebuilt HTML under `/<locale>/`, `/<locale>/catalog/` and `/<locale>/catalog/<category>/`, so they inherit the HTML cache rule (revalidate on every request); category photos get the short photo lifetime (ADR-0004). CI gains a parallel `listing-budgets` job that builds a generated 200-product catalog and checks the listing budgets on it ([ADR-0005](./adr/0005-check-listing-budgets-on-a-generated-200-product-build-in-ci.md)).
