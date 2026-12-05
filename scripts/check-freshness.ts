@@ -1,13 +1,14 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import { pathToFileURL } from "node:url";
-import { productUrl } from "../src/lib/site";
+import { catalogUrl, productUrl } from "../src/lib/site";
 
 // Freshness check (AC-10, sad §6 flow 6): after a push to main, poll the live product page with
 // caches bypassed until it carries the pushed commit id (the <meta name="commit"> tag, T9).
 // It runs as its own CI job, so polling starts right after the push (review F5); a newer commit
 // that already contains this one also counts as live (review F6). The latency is measured from
-// the commit time. ≤ 10 min → live; 10–15 min → recorded over
+// the commit time. The live catalog page is polled the same way (catalog-browsing QG-5), so every
+// listing is checked to carry the change too. ≤ 10 min → live; 10–15 min → recorded over
 // target but not failed; no match within 15 min → the CI check fails with the measured delay.
 
 const MIN = 60_000;
@@ -108,11 +109,27 @@ export async function checkFreshness({
   }
 }
 
+/** The live pages the check polls: one product page and the catalog page. */
+export function freshnessUrls(slug = process.env.FRESHNESS_SLUG ?? "demo-bifold-wallet"): string[] {
+  return [productUrl("uk", slug), catalogUrl("uk")];
+}
+
+/** Polls every page at once; fails if any page misses the deadline. One summary line per page. */
+export async function checkFreshnessPages({
+  urls,
+  ...options
+}: Omit<FreshnessOptions, "url"> & { urls: string[] }): Promise<Pick<FreshnessResult, "exitCode" | "summary">> {
+  const results = await Promise.all(urls.map((url) => checkFreshness({ ...options, url })));
+  return {
+    exitCode: results.some((r) => r.exitCode !== 0) ? 1 : 0,
+    summary: results.map((r, i) => `${urls[i]}: ${r.summary}`).join("\n"),
+  };
+}
+
 async function main(): Promise<number> {
   const expected = process.env.GITHUB_SHA ?? execFileSync("git", ["rev-parse", "HEAD"]).toString().trim();
   const committedAt = Number(execFileSync("git", ["show", "-s", "--format=%ct", expected]).toString().trim()) * 1000;
-  const url = productUrl("uk", process.env.FRESHNESS_SLUG ?? "demo-bifold-wallet");
-  const result = await checkFreshness({ url, expected, startedAt: committedAt });
+  const result = await checkFreshnessPages({ urls: freshnessUrls(), expected, startedAt: committedAt });
   console.log(result.summary);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${result.summary}\n`);
   return result.exitCode;

@@ -9,8 +9,8 @@ files_hint: ["lighthouserc.json", ".github/workflows/ci.yml", "scripts/ci-workfl
 owner: "developer"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T16 — Add listing pages to Lighthouse, the 200-product budgets job and the freshness check

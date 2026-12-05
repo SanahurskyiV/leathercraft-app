@@ -343,7 +343,7 @@
         "scripts/check-freshness.test.ts"
       ],
       "file": "docs/features/catalog-browsing/tasks/ci-listing-budgets.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T17",
