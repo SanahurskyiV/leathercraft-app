@@ -9,8 +9,8 @@ files_hint: ["src/app/[locale]/page.tsx", "src/features/catalog/components/categ
 owner: "developer"
 estimate: "M"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T11 — Rewrite the home page with the introduction, category tiles, selection and catalog link

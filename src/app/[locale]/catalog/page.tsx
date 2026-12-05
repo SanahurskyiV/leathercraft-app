@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CatalogView, getCardLabels } from "@/features/catalog";
 import { catalogMetadata } from "@/features/seo";
-import { Link } from "@/i18n/navigation";
+import { ListingLink } from "@/components/listing-link";
 import type { Locale } from "@/i18n/routing";
 import { getListing, getPublishedCategories, getSiteSettings } from "@/lib/content";
 
@@ -31,7 +31,7 @@ export default async function CatalogPage({ params }: Params) {
       categoriesLabel={t("categories")}
       products={getListing(locale)}
       labels={await getCardLabels(locale)}
-      Link={Link}
+      Link={ListingLink}
       empty={{ text: t("empty"), linkLabel: t("emptyLink"), instagramHandle }}
     />
   );

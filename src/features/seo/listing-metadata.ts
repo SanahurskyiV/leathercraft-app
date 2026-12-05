@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { PublishedCategory } from "@/lib/content";
+import { routing } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/site";
 
 // Listing page metadata (spec §5 Share preview, sad §8 SEO metadata): title «<page name> —
@@ -15,7 +16,7 @@ export const BRAND_PHOTO = "/images/brand/demo-brand.jpg";
 
 /** A translator for the `Listing.meta` namespace (next-intl's `t`). */
 export type ListingMetaKey =
-  "catalogName" | "catalogDescription" | "homeDescription" | "categoryDescription" | "brandPhotoAlt";
+  "homeName" | "catalogName" | "catalogDescription" | "homeDescription" | "categoryDescription" | "brandPhotoAlt";
 export type ListingMetaTranslator = (key: ListingMetaKey, values?: Record<string, string | number>) => string;
 
 export type ListingMetadataInput = {
@@ -66,4 +67,24 @@ export function categoryMetadata(category: PublishedCategory, locale: string, t:
     path: `/catalog/${category.slug}/`,
     locale,
   });
+}
+/** The home page: fixed name and description, the brand photo, and the language alternates. */
+export function homeMetadata(locale: string, t: ListingMetaTranslator): Metadata {
+  const metadata = buildListingMetadata({
+    pageName: t("homeName"),
+    description: t("homeDescription"),
+    image: { src: BRAND_PHOTO, alt: t("brandPhotoAlt") },
+    path: "/",
+    locale,
+  });
+  return {
+    ...metadata,
+    alternates: {
+      ...metadata.alternates,
+      languages: {
+        ...Object.fromEntries(routing.locales.map((l) => [l, `${SITE_URL}/${l}/`])),
+        "x-default": `${SITE_URL}/${routing.defaultLocale}/`,
+      },
+    },
+  };
 }

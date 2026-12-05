@@ -13,7 +13,11 @@
   },
   "Home": {
     "heading": "Pundyk Leathercraft",
-    "tagline": "Handmade leather goods. The catalog is coming soon."
+    "intro1": "Handmade leather accessories: wallets, card holders and other everyday pieces.",
+    "intro2": "We emboss a name or initials on request and gift-wrap for free. Buy through Instagram Direct.",
+    "categories": "Categories",
+    "selection": "Available to buy or order",
+    "catalogLink": "The whole catalog"
   },
   "NotFound": {
     "heading": "Page not found",
@@ -63,6 +67,7 @@
     "empty": "New pieces are in the workshop and will appear here soon.",
     "emptyLink": "Follow the news on Instagram:",
     "meta": {
+      "homeName": "Handmade leather goods",
       "catalogName": "Catalog",
       "catalogDescription": "Every handmade leather item by Pundyk Leathercraft: wallets, card holders and more. Purchase via Instagram.",
       "homeDescription": "Handmade leather accessories with name embossing and free gift wrapping. Purchase via Instagram.",

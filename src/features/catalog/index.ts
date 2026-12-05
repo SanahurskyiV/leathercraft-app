@@ -7,3 +7,5 @@ export { CatalogView, type CatalogViewProps } from "./components/catalog-view";
 export { CategoryRow, type CategoryRowProps } from "./components/category-row";
 export { EmptyCatalogNote, type EmptyCatalogNoteProps } from "./components/empty-catalog-note";
 export { getCardLabels } from "./card-labels";
+export { CategoryTiles, EAGER_TILES, type CategoryTilesProps } from "./components/category-tiles";
+export { HomeView, type HomeViewProps } from "./components/home-view";

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CatalogView, getCardLabels } from "@/features/catalog";
 import { categoryMetadata } from "@/features/seo";
-import { Link } from "@/i18n/navigation";
+import { ListingLink } from "@/components/listing-link";
 import { routing, type Locale } from "@/i18n/routing";
 import { getListing, getPublishedCategories, getPublishedCategory } from "@/lib/content";
 
@@ -50,7 +50,7 @@ export default async function CategoryPage({ params }: Params) {
       categoriesLabel={t("categories")}
       products={getListing(locale, category.slug)}
       labels={await getCardLabels(locale)}
-      Link={Link}
+      Link={ListingLink}
     />
   );
 }

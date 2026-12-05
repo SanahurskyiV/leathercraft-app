@@ -4,6 +4,7 @@ export {
   buildListingMetadata,
   catalogMetadata,
   categoryMetadata,
+  homeMetadata,
   type ListingMetadataInput,
   type ListingMetaTranslator,
 } from "./listing-metadata";

@@ -14,9 +14,13 @@ export type ProductGridProps = {
   products: ProductCardProps["product"][];
   labels: CardLabels;
   Link: LinkComponent;
+  /** Cards loaded eagerly; 0 when the grid sits below the first screen (home selection). */
+  eagerCount?: number;
+  /** Whether the first photo is the page's priority photo. */
+  priority?: boolean;
 };
 
-export function ProductGrid({ products, labels, Link }: ProductGridProps) {
+export function ProductGrid({ products, labels, Link, eagerCount = EAGER_CARDS, priority = true }: ProductGridProps) {
   return (
     <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4">
       {products.map((product, i) => (
@@ -25,8 +29,8 @@ export function ProductGrid({ products, labels, Link }: ProductGridProps) {
             product={product}
             labels={labels}
             Link={Link}
-            eager={i < EAGER_CARDS}
-            priority={i === 0}
+            eager={i < eagerCount}
+            priority={priority && i === 0}
             sizes={SIZES}
           />
         </li>

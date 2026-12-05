@@ -7,7 +7,7 @@ import uk from "../../../messages/uk.json";
 import type { Locale } from "@/i18n/routing";
 import { getPublishedCategory } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
-import { BRAND_PHOTO, buildListingMetadata, catalogMetadata, categoryMetadata } from "./listing-metadata";
+import { BRAND_PHOTO, buildListingMetadata, catalogMetadata, categoryMetadata, homeMetadata } from "./listing-metadata";
 
 // Listing share previews (spec §5 Share preview, sad §8 SEO metadata; AC-04).
 
@@ -86,4 +86,21 @@ describe("preview photos exist", () => {
   it("the brand photo is a file under public/", () => {
     expect(fs.existsSync(path.join(process.cwd(), "public", BRAND_PHOTO))).toBe(true);
   });
+});
+
+describe("home page preview (AC-04)", () => {
+  for (const locale of ["uk", "en"] as const) {
+    it(`${locale}: brand photo, fixed texts and language alternates incl. x-default`, () => {
+      const m = homeMetadata(locale, t(locale));
+      expect(m.title).toBe(`${messages[locale].Listing.meta.homeName} — Pundyk Leathercraft`);
+      expect(m.description).toBe(messages[locale].Listing.meta.homeDescription);
+      expect(m.alternates?.canonical).toBe(`${SITE_URL}/${locale}/`);
+      expect(m.alternates?.languages).toEqual({
+        uk: `${SITE_URL}/uk/`,
+        en: `${SITE_URL}/en/`,
+        "x-default": `${SITE_URL}/uk/`,
+      });
+      expect(ogImages(m)[0].url).toBe(`${SITE_URL}${BRAND_PHOTO}`);
+    });
+  }
 });
