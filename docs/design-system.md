@@ -71,7 +71,9 @@ Components use **role tokens only**; the palette names exist so the roles can po
   `src/components/ui/button.tsx:9`).
 - **Typography:** `--font-serif` for headings, names and prices — Playfair Display 500
   ("Pundyk Display" inside the subset files); `--font-serif-italic` (with the `italic` utility)
-  for accent lines such as the hero's second line — Playfair Display Italic 400, never preloaded;
+  for the italic lines (the hero's second line, the English line of the site-wide 404) —
+  Playfair Display Italic 400 as a 3.5 KB headline subset of exactly those lines' glyphs, never
+  preloaded; a new italic line means re-subsetting the file (brand-fonts.test.ts guards it);
   `--font-sans` for text — Inter 400, 500 for emphasis. Labels and the header links are 11–12 px
   Inter, uppercase, letter-spaced (`tracking-[0.14em]`–`[0.16em]`). Self-hosted Latin + Cyrillic
   woff2 subsets through `next/font/local` (`src/app/fonts.ts`, `src/app/fonts/`, OFL), with a

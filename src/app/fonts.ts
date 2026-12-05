@@ -14,8 +14,11 @@ import localFont from "next/font/local";
 // 400–600 (opsz pinned to 14) 24.1 KB = 46.4 KB — Basic Latin; Cyrillic U+0400–045F, Ґґ, ʼ; the
 // no-break space, «, », × and the dashes, quotes, •, …, €, №, ™, →, minus in use (₴ in Inter only:
 // Playfair Display has no hryvnia sign, and prices are written «грн»).
-// Playfair Display Italic 400 (21.1 KB) is never preloaded: only the home hero uses it, so other
-// pages never download it.
+// Playfair Display Italic 400 is a headline subset (3.5 KB, never preloaded): only the glyphs of
+// the three italic lines — Home.headingAccent in both languages and the English «Page not found»
+// of the site-wide 404 — so the home page's LCP stays within 2.9 s (warm-sand §6). Italic text is
+// a design element, never owner content; brand-fonts.test.ts fails if a message it renders gets a
+// glyph the subset lacks.
 // Latin-1 files, never preloaded: ≈ 7–10 KB each — the rest of the Latin-1 Supplement (all of it
 // but the no-break space, «, » and ×, which the main files carry), so the owner's é, ü, ½ or ®
 // still render in the brand faces. Their faces carry a unicode-range, so a browser downloads them
@@ -47,7 +50,7 @@ export const pundykDisplayLatin1 = localFont({
 });
 
 export const pundykDisplayItalic = localFont({
-  src: "./fonts/playfair-display-italic-400.woff2",
+  src: "./fonts/playfair-display-italic-400-headline.woff2",
   weight: "400",
   style: "italic",
   display: "swap",
@@ -55,17 +58,6 @@ export const pundykDisplayItalic = localFont({
   adjustFontFallback: "Times New Roman",
   fallback: ["Georgia", "serif"],
   variable: "--font-brand-serif-italic",
-});
-
-export const pundykDisplayItalicLatin1 = localFont({
-  src: "./fonts/playfair-display-italic-400-latin1.woff2",
-  weight: "400",
-  style: "italic",
-  display: "swap",
-  preload: false,
-  adjustFontFallback: false,
-  declarations: [{ prop: "unicode-range", value: "U+00A1-00AA, U+00AC-00BA, U+00BC-00D6, U+00D8-00FF" }],
-  variable: "--font-brand-serif-italic-latin1",
 });
 
 export const inter = localFont({
@@ -91,13 +83,6 @@ export const interLatin1 = localFont({
 });
 
 /** Classes for <html>: they define the font variables the @theme typeface tokens read. */
-export const fontVariables = [
-  pundykDisplay,
-  pundykDisplayLatin1,
-  pundykDisplayItalic,
-  pundykDisplayItalicLatin1,
-  inter,
-  interLatin1,
-]
+export const fontVariables = [pundykDisplay, pundykDisplayLatin1, pundykDisplayItalic, inter, interLatin1]
   .map((font) => font.variable)
   .join(" ");

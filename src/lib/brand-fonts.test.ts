@@ -10,12 +10,11 @@ import { describe, expect, it } from "vitest";
 
 const FONTS = path.resolve(__dirname, "../app/fonts");
 const SERIF = "playfair-display-500.woff2";
-const SERIF_ITALIC = "playfair-display-italic-400.woff2";
+const SERIF_ITALIC = "playfair-display-italic-400-headline.woff2";
 const SANS = "inter-400-600.woff2";
 /** Each main file and the Latin-1 file a unicode-range face serves on demand (fonts.ts). */
 const PAIRS = [
   [SERIF, "playfair-display-500-latin1.woff2"],
-  [SERIF_ITALIC, "playfair-display-italic-400-latin1.woff2"],
   [SANS, "inter-400-600-latin1.woff2"],
 ] as const;
 
@@ -222,10 +221,42 @@ describe.each(PAIRS)("%s + %s", (mainName, latin1Name) => {
   });
 });
 
-describe.each([SERIF, SERIF_ITALIC])("%s (Playfair Display)", (file) => {
+describe("Playfair Display", () => {
   it("keeps the lining-figures feature (lnum) for full-height numbers", () => {
-    const tables = woff2Tables(fs.readFileSync(path.join(FONTS, file)));
+    const tables = woff2Tables(fs.readFileSync(path.join(FONTS, SERIF)));
     expect(gsubFeatures(tables.get("GSUB"))).toContain("lnum");
+  });
+});
+
+// The italic is a headline subset (fonts.ts): it carries exactly the glyphs of the lines the site
+// sets in italic, so a changed message cannot silently fall back to a system italic.
+describe("Playfair Display Italic headline subset", () => {
+  const read = (locale: string) =>
+    JSON.parse(fs.readFileSync(path.resolve(__dirname, `../../messages/${locale}.json`), "utf8"));
+  const [uk, en] = [read("uk"), read("en")];
+  const italicText = [uk.Home.headingAccent, en.Home.headingAccent, en.NotFound.heading].join(" ");
+  const glyphs = codePoints(woff2Tables(fs.readFileSync(path.join(FONTS, SERIF_ITALIC))).get("cmap")!);
+
+  it("covers every character of the italic lines", () => {
+    expect([...new Set(italicText)].filter((ch) => !glyphs.has(cp(ch)))).toEqual([]);
+  });
+
+  it("stays a small headline subset", () => {
+    expect(fs.statSync(path.join(FONTS, SERIF_ITALIC)).size).toBeLessThan(8 * 1024);
+  });
+
+  it("is used only by the two italic lines in the code", () => {
+    const users = ["src/features/catalog/components/home-view.tsx", "src/app/not-found.tsx"];
+    const root = path.resolve(__dirname, "../..");
+    const walk = (dir: string): string[] =>
+      fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+        const p = path.join(dir, e.name);
+        return e.isDirectory() ? walk(p) : /\.tsx$/.test(e.name) ? [p] : [];
+      });
+    const found = walk(path.join(root, "src"))
+      .filter((p) => fs.readFileSync(p, "utf8").includes("font-serif-italic"))
+      .map((p) => path.relative(root, p).split(path.sep).join("/"));
+    expect(found.sort()).toEqual(users.sort());
   });
 });
 

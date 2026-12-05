@@ -49,8 +49,7 @@
     var(--font-brand-sans-latin1), var(--font-brand-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     sans-serif;
   --font-serif: var(--font-brand-serif-latin1), var(--font-brand-serif), ui-serif, Georgia, "Times New Roman", serif;
-  --font-serif-italic:
-    var(--font-brand-serif-italic-latin1), var(--font-brand-serif-italic), ui-serif, Georgia, "Times New Roman", serif;
+  --font-serif-italic: var(--font-brand-serif-italic), ui-serif, Georgia, "Times New Roman", serif;
 }
 
 body {

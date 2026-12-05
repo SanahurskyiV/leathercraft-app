@@ -38,8 +38,13 @@ second line; Cormorant Garamond was shipped at 600 roman only.
    Cyrillic and ₴. Playfair Display has a Reserved Font Name, so the subset files are renamed
    "Pundyk Display" inside (OFL §3); next/font families are named after the constants.
 3. **Weights by measurement:** preloaded main files 22.3 KB (Playfair 500) + 24.1 KB (Inter) =
-   46.4 KB, vs 44.0 KB before; the italic (21.1 KB) is not preloaded, so only the home page,
-   which uses it, downloads it. Latin-1 files stay on-demand unicode-range faces.
+   46.4 KB, vs 44.0 KB before. The italic is a headline subset of only the glyphs of the three
+   italic lines (Home.headingAccent in both languages, the English «Page not found»): 3.5 KB,
+   not preloaded. Amendment 2026-12-05: the full Latin + Cyrillic italic (21.1 KB) pushed the
+   home page's simulated mobile LCP to 2.99–3.0 s (Lighthouse, 3 runs); with the headline subset
+   it is 2.75–2.77 s. `brand-fonts.test.ts` fails if an italic message gets a glyph the subset
+   lacks or a new component starts using the italic. Latin-1 files stay on-demand
+   unicode-range faces for the roman and the text face.
 4. **Playfair has no ₴:** only the text face must carry it (`brand-fonts.test.ts`); prices are
    written «грн», and the content-coverage test fails if ₴ ever reaches the content.
 

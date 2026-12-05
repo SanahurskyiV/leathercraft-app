@@ -50,8 +50,8 @@ owner's outlined wordmark (visual-identity T12, still pending), a CMS field for 
   — `src/lib/brand-tokens.test.ts`. No terracotta, cream or cognac remains in `globals.css`.
 - **AC-02 Typefaces.** Headings: Playfair Display 500 with Playfair Display Italic 400 for the
   accent lines; text: Inter 400–600. Self-hosted Latin + Cyrillic subsets through
-  `next/font/local`, no third-party font host; the italic is not preloaded and only the home page
-  downloads it — `src/lib/brand-fonts.test.ts`, `e2e/first-screen.spec.ts`.
+  `next/font/local`, no third-party font host; the italic is a 3.5 KB headline subset of just the
+  italic lines' glyphs, not preloaded (ADR-0005 amendment: the home LCP) — `src/lib/brand-fonts.test.ts`, `e2e/first-screen.spec.ts`.
 - **AC-03 Frame.** A light 64 px header on the linen page with the brand name in the serif and a
   hairline below, on one line from 375 px; an ink footer with linen text.
 - **AC-04 Home.** A rail (eyebrow, the lead line in the serif, the second intro line, the dark pill
@@ -69,13 +69,18 @@ owner's outlined wordmark (visual-identity T12, still pending), a CMS field for 
   the locale 404 adds a pill back home; the site-wide 404 keeps both languages, the English line in
   the italic, and both home links in the footer.
 - **AC-07 Demo photos.** The demo photos are studio-like renders in the new palette (warm sweep,
-  soft shadow, burnished edges, stitching) at the same paths and sizes; a new 4:3 hero photo
-  `public/images/brand/demo-hero.jpg`.
+  soft shadow, burnished edges, stitching) at the same paths and sizes. The home hero
+  `public/images/brand/demo-hero.jpg` (2000×1116, the bag in the right third, cropped to it on
+  phones) and the brand/Open Graph photo `public/images/brand/demo-brand.jpg` are stock studio
+  photos chosen by the developer on 2026-12-05 — not the owner's products; they are replaced by
+  her own photos before launch (§8).
 
 ## 6. Non-functional requirements
 
 - Fonts + inline logo of the product page ≤ 150 KB (`npm run check:brand-budget`).
-- LCP ≤ 2.9 s on the product and listing pages, ≤ 2.5 s on 404, CLS ≤ 0.1, accessibility ≥ 0.95
+- LCP ≤ 2.9 s on the home, product and listing pages (measured locally 2026-12-05, Lighthouse
+  mobile: home 2.75–2.77 s, catalog 2.61–2.69 s, category 2.62–2.68 s, product 2.60–2.69 s,
+  404 0.76 s), ≤ 2.5 s on 404, CLS ≤ 0.1, accessibility ≥ 0.95
   (`lighthouserc.json`, CI).
 
 ## 8. Open questions
