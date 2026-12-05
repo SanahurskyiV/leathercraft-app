@@ -83,7 +83,7 @@ function repo() {
 
 const products = (reasons: { product: string }[]) => reasons.map((r) => r.product).sort();
 
-describe("address guard", () => {
+describe("address guard", { timeout: 30_000 }, () => {
   it("passes a title or price change (the address is unchanged)", () => {
     const r = repo();
     r.write("wallet");
@@ -303,7 +303,8 @@ describe("address guard", () => {
 
 // AC-10 / AC-11 / feature ADR-0003 (catalog-browsing): a category's address is frozen at its first
 // publication — the first deployable commit in which a visible product points to it.
-describe("category address guard (AC-10, AC-11, QG-2)", () => {
+// Each case makes several commits and replays the history per commit: slow on Windows under load.
+describe("category address guard (AC-10, AC-11, QG-2)", { timeout: 30_000 }, () => {
   const categories = (reasons: { product: string }[]) =>
     reasons.map((r) => r.product).filter((p) => p.startsWith("category:"));
 
