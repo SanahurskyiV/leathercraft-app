@@ -322,7 +322,7 @@
         "e2e/visibility.spec.ts"
       ],
       "file": "docs/features/catalog-browsing/tasks/visibility-and-preview-e2e.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T16",

@@ -9,8 +9,8 @@ files_hint: ["e2e/visibility.spec.ts"]
 owner: "developer"
 estimate: "S"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 ---
 
 # T15 — Prove on the build that hidden items leave no trace and previews use the right photo

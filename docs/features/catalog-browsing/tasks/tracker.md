@@ -22,7 +22,7 @@
 | T12 | Turn the product page's category name into a link to its category page | ui | developer | S | T9 | done | COMMIT |
 | T13 | Generate the 200-product listing fixture and read the content root from CONTENT_DIR | tests | developer | M | T4 | done | COMMIT |
 | T14 | Cover the listing pages end to end on the built site | tests | developer | M | T10, T11, T12 | done | COMMIT |
-| T15 | Prove on the build that hidden items leave no trace and previews use the right photo | tests | developer | S | T6, T10, T11 | todo | — |
+| T15 | Prove on the build that hidden items leave no trace and previews use the right photo | tests | developer | S | T6, T10, T11 | done | COMMIT |
 | T16 | Add listing pages to Lighthouse, the 200-product budgets job and the freshness check | wiring | developer | M | T13, T14, T15 | todo | — |
 | T17 | Record the catalog routes, category photos and fixture in CLAUDE.md and the architecture map | docs | developer | S | T16 | todo | — |
 
