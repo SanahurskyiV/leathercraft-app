@@ -30,8 +30,9 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       # Page speed, weight, layout shift and accessibility budgets on the product page, the
-      # site-wide 404 and the home, catalog and wallets pages; SEO on all but the 404
-      # (lighthouserc.json assertMatrix, spec §6).
+      # site-wide 404 and the home, catalog and large-bags pages; SEO on all but the 404
+      # (lighthouserc.json assertMatrix, spec §6). The is-crawlable audit is skipped: until the real
+      # launch every page carries robots noindex on purpose (NEXT_PUBLIC_SITE_INDEXABLE unset).
       - name: Lighthouse budgets
         run: npx --yes @lhci/cli@0.16.1 autorun
 

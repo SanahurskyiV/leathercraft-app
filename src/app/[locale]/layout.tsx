@@ -9,7 +9,7 @@ import { Link } from "@/i18n/navigation";
 import { LOCALE_SEGMENTS } from "@/i18n/routing";
 import { routeLocale } from "@/i18n/route-locale";
 import { getSiteSettings } from "@/lib/content";
-import { SITE_URL } from "@/lib/site";
+import { SITE_INDEXABLE, SITE_URL } from "@/lib/site";
 import { fontVariables } from "../fonts";
 import "../globals.css";
 
@@ -32,6 +32,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     metadataBase: new URL(SITE_URL),
     title: t("title"),
     description: t("description"),
+    // pages inherit this unless they set robots themselves; none does
+    ...(SITE_INDEXABLE ? {} : { robots: { index: false, follow: false } }),
   };
 }
 

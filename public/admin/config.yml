@@ -2,8 +2,7 @@
 # src/lib/content/schema.test.ts fails if field names drift.
 backend:
   name: github
-  # Set when the GitHub repo exists (roadmap: Live preview / Owner editing steps).
-  repo: OWNER/pundyk-leathercraft-site
+  repo: SanahurskyiV/leathercraft-app
   branch: main
   # base_url: https://<oauth-relay-worker>.workers.dev  # GitHub OAuth relay (Cloudflare Worker)
 

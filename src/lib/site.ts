@@ -7,6 +7,11 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://pundyk-lea
   "",
 );
 
+/** Whether search engines may index the site. Off until the real launch, so the demo catalog on
+ *  the preview address never lands in search results; the launch build sets
+ *  NEXT_PUBLIC_SITE_INDEXABLE=true (roadmap step 10). */
+export const SITE_INDEXABLE = process.env.NEXT_PUBLIC_SITE_INDEXABLE === "true";
+
 /** Absolute address of the catalog page. */
 export function catalogUrl(locale: Locale): string {
   return `${localeRoot(locale)}catalog/`;
