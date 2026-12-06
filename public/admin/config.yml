@@ -9,6 +9,21 @@ backend:
 media_folder: public/images/products
 public_folder: /images/products
 
+# Photos from a phone (review 2026-12-06): every upload is converted in the browser before it is
+# committed. HEIC from an iPhone is accepted and turned into WebP, large photos are scaled down to
+# 2400 px on the long side, and Exif (incl. the GPS location) is stripped. Files get a latin
+# name (date + random id), since a Cyrillic name or a space breaks the srcset on the site.
+# The publication gate (webPhotoPath in src/lib/content/schema.ts) rejects anything else.
+media_libraries:
+  all:
+    filename_template: "{{year}}{{month}}{{day}}-{{uuid_shorter}}"
+    transformations:
+      raster_image:
+        format: webp
+        quality: 85
+        width: 2400
+        height: 2400
+
 collections:
   - name: categories
     label: Категорії

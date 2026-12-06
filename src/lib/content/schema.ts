@@ -56,10 +56,22 @@ export const dateSchema = z
     return date.getUTCFullYear() === y && date.getUTCMonth() === m - 1 && date.getUTCDate() === d;
   }, "date must be a real calendar day");
 
+/**
+ * A photo path the build can serve: a format the image optimizer turns into WebP sizes (JPEG, PNG,
+ * WebP) and a file name of latin letters, digits, dot, dash and underscore. A HEIC photo from a
+ * phone is copied as is and does not show in most browsers, and a space in the name breaks the
+ * srcset, so a phone downloads the largest size. The editor converts and renames uploads
+ * (public/admin/config.yml media_libraries), so this only catches a file added another way.
+ */
+export function webPhotoPath(folder: string) {
+  const name = new RegExp(`^${folder}[A-Za-z0-9][A-Za-z0-9._-]*\\.(jpe?g|png|webp)$`, "i");
+  return z.string().regex(name, "photo must be a JPEG, PNG or WebP with a latin file name and no spaces");
+}
+
 /** A category's own photo (feature ADR-0004): kept in its own folder so unpublished ones can be pruned. */
 export const categoryImageSchema = z.object({
   /** Path under /images/categories/, e.g. "/images/categories/large-bags.jpg". */
-  src: z.string().startsWith("/images/categories/"),
+  src: webPhotoPath("/images/categories/"),
   /** The photo description, separate from the category description. Blank = absent. */
   alt: optionalLocalized,
 });
@@ -127,7 +139,7 @@ export const productSchema = productBaseSchema
     category: slugSchema,
     price: z.number().int().positive(),
     availability: availabilitySchema,
-    images: z.array(productImageSchema).min(1),
+    images: z.array(productImageSchema.extend({ src: webPhotoPath("/images/products/") })).min(1),
   })
   .superRefine((p, ctx) => {
     if (p.availability === "made_to_order" && !(typeof p.leadTimeDays === "number" && p.leadTimeDays >= 1)) {
