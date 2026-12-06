@@ -69,6 +69,7 @@ export function HomeView({
           height={1116}
           priority
           fetchPriority="high"
+          placeholder="empty"
           sizes="100vw"
           className="absolute inset-0 h-full w-full object-cover object-[70%_50%]"
         />
@@ -110,6 +111,7 @@ export function HomeView({
           height={800}
           sizes="100vw"
           loading="lazy"
+          placeholder="empty"
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-foreground/45" />

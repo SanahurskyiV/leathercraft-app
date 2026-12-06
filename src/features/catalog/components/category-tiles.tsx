@@ -39,6 +39,7 @@ export function CategoryTiles({ categories, Link, priority = true }: CategoryTil
                 height={800}
                 sizes={SIZES}
                 loading={priority && i < EAGER_TILES ? "eager" : "lazy"}
+                placeholder="empty"
                 fetchPriority={priority && i === 0 ? "high" : undefined}
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               />
