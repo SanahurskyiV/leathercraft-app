@@ -50,6 +50,9 @@ const MESSAGES: Record<string, string> = {
   dateAdded: "Дата додавання має бути справжнім днем у форматі РРРР-ММ-ДД (наприклад, 2026-12-05).",
 };
 
+const PHOTO_FILE =
+  "Фото має бути у форматі JPG, PNG або WebP, з назвою файлу латиницею без пробілів. Завантажте його знову через поле «Фото» в редакторі каталогу: редактор сам перетворить і перейменує файл.";
+
 const FUTURE_DATE =
   "Дата додавання не може бути в майбутньому: вкажіть сьогоднішній або попередній день (за київським часом).";
 
@@ -69,7 +72,7 @@ const CATEGORY_MESSAGES: Record<string, string> = {
   order: "Порядок має бути цілим числом від 0.",
   slug: MESSAGES.slug,
   image:
-    "Фото категорії має бути завантажене через поле «Фото категорії» в редакторі каталогу (папка /images/categories/).",
+    "Фото категорії має бути завантажене через поле «Фото категорії» в редакторі каталогу (папка /images/categories/), у форматі JPG, PNG або WebP, з назвою файлу латиницею без пробілів.",
 };
 
 function messageFor(field: string): string {
@@ -152,7 +155,10 @@ export function checkCatalog({
 
     const visible = productSchema.safeParse(data);
     if (!visible.success) {
-      for (const issue of visible.error.issues) add(topField(issue.path));
+      for (const issue of visible.error.issues) {
+        const field = topField(issue.path);
+        add(field, field === "images" && issue.path.includes("src") ? PHOTO_FILE : messageFor(field));
+      }
     }
     if (!base.success) continue;
 

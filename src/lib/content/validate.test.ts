@@ -44,6 +44,51 @@ describe("publication rules → reasons", () => {
     expect(reasons[0].message).toMatch(/фото/i);
   });
 
+  it("a visible product's photo must be a web format with a latin name and no spaces", () => {
+    for (const src of [
+      "/images/products/IMG_1234.HEIC",
+      "/images/products/Сумка 1.jpg",
+      "/images/products/bag 1.jpg",
+    ]) {
+      const p = fixture("in-stock-with-lead-time.json");
+      p.data = { ...(p.data as object), images: [{ src }] };
+      const reasons = checkCatalog({ products: [p], categories });
+      expect(fields(reasons), src).toEqual(["in-stock-with-lead-time:images"]);
+      expect(reasons[0].message).toMatch(/JPG, PNG або WebP/);
+    }
+    for (const src of [
+      "/images/products/20261206-4fc0917c.webp",
+      "/images/products/IMG_1234.JPG",
+      "/images/products/a.png",
+    ]) {
+      const p = fixture("in-stock-with-lead-time.json");
+      p.data = { ...(p.data as object), images: [{ src }] };
+      expect(checkCatalog({ products: [p], categories }), src).toEqual([]);
+    }
+  });
+
+  it("a hidden draft may hold any photo until it is published", () => {
+    const p = fixture("in-stock-with-lead-time.json");
+    p.data = { ...(p.data as object), hidden: true, images: [{ src: "/images/products/IMG_1234.HEIC" }] };
+    expect(checkCatalog({ products: [p], categories })).toEqual([]);
+  });
+
+  it("a category photo must be a web format with a latin name", () => {
+    const category = (src: string): RawFile => ({
+      file: "large.json",
+      data: { slug: "large", title: { uk: "Великі сумки" }, image: { src } },
+    });
+    const bad = checkCatalog({ products: [], categories, categoryFiles: [category("/images/categories/Великі.heic")] });
+    expect(fields(bad)).toEqual(["category:large:image"]);
+    expect(bad[0].message).toMatch(/JPG, PNG або WebP/);
+    const good = checkCatalog({
+      products: [],
+      categories,
+      categoryFiles: [category("/images/categories/large-1.jpg")],
+    });
+    expect(good).toEqual([]);
+  });
+
   it("AC-08: a made-to-order product must state how many days it takes", () => {
     const reasons = checkCatalog({ products: [fixture("made-to-order-no-lead-time.json")], categories });
     expect(fields(reasons)).toEqual(["made-to-order-no-lead-time:leadTimeDays"]);
