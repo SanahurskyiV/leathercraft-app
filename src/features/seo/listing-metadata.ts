@@ -23,7 +23,7 @@ export type ListingMetadataInput = {
   pageName: string;
   description: string;
   image: { src: string; alt: string };
-  /** Path after the locale, with the trailing slash, e.g. "/catalog/wallets/". */
+  /** Path after the locale, with the trailing slash, e.g. "/catalog/large/". */
   path: string;
   locale: Locale;
 };

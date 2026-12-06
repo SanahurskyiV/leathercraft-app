@@ -34,8 +34,8 @@ const PAGES = [
   "/en/",
   "/ua/catalog/",
   "/en/catalog/",
-  "/ua/products/demo-bifold-wallet/",
-  "/en/products/demo-bifold-wallet/",
+  "/ua/products/demo-large-tote/",
+  "/en/products/demo-large-tote/",
   "/404.html",
 ];
 
@@ -104,8 +104,8 @@ for (const url of PAGES.filter((u) => u !== "/404.html")) {
 
 test("the logo leads to the home page of the current language", async ({ page }) => {
   for (const [url, home] of [
-    ["/ua/products/demo-card-holder/", "/ua/"],
-    ["/en/products/demo-card-holder/", "/en/"],
+    ["/ua/products/demo-weekender/", "/ua/"],
+    ["/en/products/demo-weekender/", "/en/"],
   ]) {
     await page.goto(url);
     await page.locator("header a").first().click();
@@ -114,7 +114,7 @@ test("the logo leads to the home page of the current language", async ({ page })
   }
 });
 
-for (const url of ["/404.html", "/ua/products/demo-draft-passport-cover/", "/ua/products/unknown-slug/"]) {
+for (const url of ["/404.html", "/ua/products/demo-draft-laptop-bag/", "/ua/products/unknown-slug/"]) {
   test(`not-found view at ${url} is framed, bilingual and leaves no trace of the hidden product`, async ({ page }) => {
     await page.goto(url);
     await expect(page.locator("header")).toHaveCount(1);

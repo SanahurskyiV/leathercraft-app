@@ -20,18 +20,18 @@ const ogImages = (m: ReturnType<typeof buildListingMetadata>) =>
 describe("buildListingMetadata", () => {
   it("titles the page «<page name> — Pundyk Leathercraft» with an absolute canonical and preview photo", () => {
     const m = buildListingMetadata({
-      pageName: "Гаманці",
+      pageName: "Великі сумки",
       description: "Опис.",
-      image: { src: "/images/categories/w.jpg", alt: "Гаманці" },
-      path: "/catalog/wallets/",
+      image: { src: "/images/categories/w.jpg", alt: "Великі сумки" },
+      path: "/catalog/large/",
       locale: "uk",
     });
-    expect(m.title).toBe("Гаманці — Pundyk Leathercraft");
+    expect(m.title).toBe("Великі сумки — Pundyk Leathercraft");
     expect(m.description).toBe("Опис.");
-    expect(m.alternates?.canonical).toBe(`${SITE_URL}/ua/catalog/wallets/`);
-    expect(m.openGraph?.url).toBe(`${SITE_URL}/ua/catalog/wallets/`);
-    expect(m.openGraph?.title).toBe("Гаманці — Pundyk Leathercraft");
-    expect(ogImages(m)).toEqual([{ url: `${SITE_URL}/images/categories/w.jpg`, alt: "Гаманці" }]);
+    expect(m.alternates?.canonical).toBe(`${SITE_URL}/ua/catalog/large/`);
+    expect(m.openGraph?.url).toBe(`${SITE_URL}/ua/catalog/large/`);
+    expect(m.openGraph?.title).toBe("Великі сумки — Pundyk Leathercraft");
+    expect(ogImages(m)).toEqual([{ url: `${SITE_URL}/images/categories/w.jpg`, alt: "Великі сумки" }]);
   });
 
   it("adds no language alternates (roadmap step 6)", () => {
@@ -59,27 +59,27 @@ describe("catalog page preview (AC-04)", () => {
 });
 
 describe("category page preview (AC-04)", () => {
-  it("wallets: the category name with the brand, its own description and its own photo", () => {
-    const m = categoryMetadata(getPublishedCategory("wallets", "en")!, "en", t("en"));
-    expect(m.title).toBe("Wallets — Pundyk Leathercraft");
-    expect(m.description).toBe("Demo category: leather wallets and card holders.");
-    expect(m.alternates?.canonical).toBe(`${SITE_URL}/en/catalog/wallets/`);
+  it("large bags: the category name with the brand, its own description and its own photo", () => {
+    const m = categoryMetadata(getPublishedCategory("large", "en")!, "en", t("en"));
+    expect(m.title).toBe("Large bags — Pundyk Leathercraft");
+    expect(m.description).toBe("Demo category: roomy bags for every day and for travel.");
+    expect(m.alternates?.canonical).toBe(`${SITE_URL}/en/catalog/large/`);
     expect(ogImages(m)[0]).toEqual({
-      url: `${SITE_URL}/images/categories/demo-wallets.jpg`,
-      alt: "Leather wallets laid out on a table",
+      url: `${SITE_URL}/images/categories/demo-large-bags.jpg`,
+      alt: "A large cognac tote bag",
     });
   });
 
-  it("card holders: the first listed product's main photo and a fixed description naming the category", () => {
-    const m = categoryMetadata(getPublishedCategory("card-holders", "uk")!, "uk", t("uk"));
-    expect(m.title).toBe("Картхолдери — Pundyk Leathercraft");
-    expect(String(m.description)).toContain("Картхолдери");
-    expect(ogImages(m)[0].url).toBe(`${SITE_URL}/images/products/demo-slim-card-holder-1.jpg`);
+  it("medium bags: the first listed product's main photo and a fixed description naming the category", () => {
+    const m = categoryMetadata(getPublishedCategory("medium", "uk")!, "uk", t("uk"));
+    expect(m.title).toBe("Середні сумки — Pundyk Leathercraft");
+    expect(String(m.description)).toContain("Середні сумки");
+    expect(ogImages(m)[0].url).toBe(`${SITE_URL}/images/products/demo-medium-satchel-1.jpg`);
   });
 
   it("uses the Ukrainian name on English pages when the English one is empty", () => {
-    const m = categoryMetadata(getPublishedCategory("card-holders", "en")!, "en", t("en"));
-    expect(m.title).toBe("Картхолдери — Pundyk Leathercraft");
+    const m = categoryMetadata(getPublishedCategory("medium", "en")!, "en", t("en"));
+    expect(m.title).toBe("Середні сумки — Pundyk Leathercraft");
   });
 });
 

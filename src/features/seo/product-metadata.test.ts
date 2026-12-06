@@ -20,35 +20,35 @@ const ogImages = (m: ReturnType<typeof buildProductMetadata>) =>
 
 describe("product page metadata (AC-11)", () => {
   for (const [locale, name] of [
-    ["uk", "Демо: гаманець бі-фолд"],
-    ["en", "Demo: bifold wallet"],
+    ["uk", "Демо: велика сумка-тоут"],
+    ["en", "Demo: large tote bag"],
   ] as const) {
     it(`${locale}: title and description name the product and the brand`, () => {
-      const m = meta("demo-bifold-wallet", locale);
+      const m = meta("demo-large-tote", locale);
       expect(m.title).toBe(`${name} — Pundyk Leathercraft`);
       expect(String(m.description)).toContain(name);
       expect(String(m.description)).toContain("Pundyk Leathercraft");
     });
 
     it(`${locale}: canonical and share card use the permanent address and the main photo`, () => {
-      const m = meta("demo-bifold-wallet", locale);
-      const url = `${SITE_URL}/${LOCALE_SEGMENT[locale]}/products/demo-bifold-wallet/`;
+      const m = meta("demo-large-tote", locale);
+      const url = `${SITE_URL}/${LOCALE_SEGMENT[locale]}/products/demo-large-tote/`;
       expect(m.alternates?.canonical).toBe(url);
       expect(m.openGraph?.url).toBe(url);
-      expect(ogImages(m)[0].url).toBe(`${SITE_URL}/images/products/demo-bifold-wallet-1.jpg`);
-      expect(String(m.openGraph?.title)).toMatch(/1[\s,]?800/);
+      expect(ogImages(m)[0].url).toBe(`${SITE_URL}/images/products/demo-large-tote-1.jpg`);
+      expect(String(m.openGraph?.title)).toMatch(/4[\s,]?800/);
     });
   }
 
   it("the canonical depends only on locale and slug, not on name or price", () => {
-    const a = meta("demo-bifold-wallet", "uk");
-    const b = meta("demo-bifold-wallet", "uk", { title: "Нова назва", price: 2500 });
+    const a = meta("demo-large-tote", "uk");
+    const b = meta("demo-large-tote", "uk", { title: "Нова назва", price: 2500 });
     expect(b.alternates?.canonical).toBe(a.alternates?.canonical);
     expect(b.title).toBe("Нова назва — Pundyk Leathercraft");
   });
 
   it("a sold-out product's share card has no price", () => {
-    const m = meta("demo-sold-out-key-case", "uk");
+    const m = meta("demo-sold-out-briefcase", "uk");
     expect(String(m.openGraph?.title)).not.toMatch(/700|грн/);
     expect(String(m.openGraph?.description)).not.toMatch(/700|грн/);
     expect(String(m.openGraph?.title)).toContain("Продано");

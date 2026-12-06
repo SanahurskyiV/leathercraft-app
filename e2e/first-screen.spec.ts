@@ -4,17 +4,17 @@ import { expect, test, type Page } from "@playwright/test";
 
 // The first screen of a product page (visual-identity spec AC-01, AC-02, AC-04, AC-07; §6 phone
 // layout + CLS rows; sad §10 QG-2), against the built out/, at a phone and a desktop size.
-// demo-long-clutch has a portrait main photo and a long name with ї, є, ґ and an apostrophe;
-// demo-bifold-wallet has landscape photos.
+// demo-large-shopper has a portrait main photo and a long name with ї, є, ґ and an apostrophe;
+// demo-large-tote has landscape photos.
 
 const SIZES = [
   { width: 375, height: 667 },
   { width: 1280, height: 800 },
 ];
 const PRODUCTS = [
-  "/ua/products/demo-long-clutch/",
-  "/ua/products/demo-bifold-wallet/",
-  "/en/products/demo-long-clutch/",
+  "/ua/products/demo-large-shopper/",
+  "/ua/products/demo-large-tote/",
+  "/en/products/demo-large-shopper/",
 ];
 const uk = JSON.parse(fs.readFileSync(path.join(process.cwd(), "messages/uk.json"), "utf8"));
 const HEADER_HEIGHT = 64;
@@ -90,18 +90,19 @@ for (const size of SIZES) {
       });
     }
 
-    test("AC-01: light header, linen page, ink heading and oxblood price in the brand typefaces", async ({ page }) => {
-      await page.goto("/ua/products/demo-bifold-wallet/");
+    test("AC-01: white header and page, oxblood heading and price in the brand typefaces", async ({ page }) => {
+      await page.goto("/ua/products/demo-large-tote/");
       await page.evaluate(() => document.fonts.ready);
       const style = (sel: string, prop: string) =>
         page
           .locator(sel)
           .first()
           .evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), prop);
-      expect(await style("header", "background-color")).toBe("rgb(239, 231, 220)");
+      // the white page colour at 95 % behind a blur; Chromium reports it in oklab
+      expect(await style("header", "background-color")).toMatch(/^oklab\(0\.9999\d* [\d.e-]+ [\d.e-]+ \/ 0\.95\)$/);
       expect(await style("header", "color")).toBe("rgb(42, 31, 24)");
-      expect(await style("body", "background-color")).toBe("rgb(239, 231, 220)");
-      expect(await style("main h1", "color")).toBe("rgb(42, 31, 24)");
+      expect(await style("body", "background-color")).toBe("rgb(255, 255, 255)");
+      expect(await style("main h1", "color")).toBe("rgb(107, 30, 26)");
       expect(await style('[data-testid="price"]', "color")).toBe("rgb(107, 30, 26)");
       expect(await style("main h1", "font-family")).toMatch(/^["']?pundykDisplay/i);
       expect(await style("main p", "font-family")).toMatch(/^["']?inter/i);
@@ -119,7 +120,7 @@ for (const size of SIZES) {
         await held;
         await route.continue();
       });
-      await page.goto("/ua/products/demo-long-clutch/", { waitUntil: "domcontentloaded" });
+      await page.goto("/ua/products/demo-large-shopper/", { waitUntil: "domcontentloaded" });
       await expect(page.locator("main h1")).toBeVisible();
       await expect(page.locator("header a").first()).toHaveAccessibleName(uk.Site.brandName);
       expect((await page.locator("header").boundingBox())!.height).toBe(HEADER_HEIGHT);
@@ -136,7 +137,7 @@ for (const size of SIZES) {
     test("AC-04: with the fonts blocked the fallback stays readable and CLS ≤ 0.1", async ({ page }) => {
       await trackLayoutShift(page);
       await page.route(FONTS, (route) => route.abort());
-      await page.goto("/ua/products/demo-long-clutch/");
+      await page.goto("/ua/products/demo-large-shopper/");
       await mainPhotoLoaded(page);
       await expect(page.locator("main h1")).toBeVisible();
       await expect(page.locator('[data-testid="price"]')).toBeVisible();
@@ -145,7 +146,7 @@ for (const size of SIZES) {
     });
 
     test("AC-07: a long name with ї, є, ґ and an apostrophe wraps inside the column", async ({ page }) => {
-      await page.goto("/ua/products/demo-long-clutch/");
+      await page.goto("/ua/products/demo-large-shopper/");
       await page.evaluate(() => document.fonts.ready);
       const h1 = page.locator("main h1");
       await expect(h1).toContainText(/ї.*є|є.*ї/);
@@ -173,7 +174,7 @@ test("AC-07: the Latin-1 font files load only for a page that uses é, ü or ®"
   page.on("request", (r) => {
     if (r.url().endsWith(".woff2")) fonts.push(r.url());
   });
-  await page.goto("/en/products/demo-long-clutch/");
+  await page.goto("/en/products/demo-large-shopper/");
   await page.evaluate(() => document.fonts.ready);
   await mainPhotoLoaded(page);
   expect(fonts.filter((u) => /playfair|inter/.test(u))).toHaveLength(2);

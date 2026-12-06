@@ -2,9 +2,9 @@
   "slug": "future-date-visible",
   "title": { "uk": "Гаманець із майбутньою датою" },
   "description": { "uk": "Опис." },
-  "category": "wallets",
+  "category": "large",
   "price": 1500,
   "availability": "in_stock",
   "dateAdded": "2099-01-01",
-  "images": [{ "src": "/images/products/demo-bifold-wallet-1.jpg" }]
+  "images": [{ "src": "/images/products/demo-large-tote-1.jpg" }]
 }

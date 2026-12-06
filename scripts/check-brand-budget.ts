@@ -8,7 +8,7 @@ import { pathToFileURL } from "node:url";
 // @font-face rules of the stylesheets it links. Each file is counted once.
 
 export const BUDGET_BYTES = 150 * 1024;
-export const PRODUCT_PAGE = "ua/products/demo-bifold-wallet/index.html";
+export const PRODUCT_PAGE = "ua/products/demo-large-tote/index.html";
 
 const FONT_EXT = /\.(?:woff2?|ttf|otf)(?:[?#].*)?$/i;
 

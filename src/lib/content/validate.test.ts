@@ -9,7 +9,7 @@ const fixture = (name: string, file = name): RawFile => ({
   data: JSON.parse(fs.readFileSync(path.join(__dirname, "__fixtures__", name), "utf8")) as unknown,
 });
 
-const categories = ["wallets"];
+const categories = ["large"];
 const fields = (reasons: Reason[]) => reasons.map((r) => `${r.product}:${r.field}`).sort();
 
 describe("publication rules → reasons", () => {

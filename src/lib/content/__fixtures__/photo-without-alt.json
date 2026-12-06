@@ -2,11 +2,11 @@
   "slug": "photo-without-alt",
   "title": { "uk": "Брелок", "en": "Key fob" },
   "description": { "uk": "Шкіряний брелок." },
-  "category": "wallets",
+  "category": "large",
   "price": 300,
   "availability": "in_stock",
   "images": [
-    { "src": "/images/products/demo-bifold-wallet-1.jpg" },
-    { "src": "/images/products/demo-bifold-wallet-2.jpg", "alt": { "uk": "" } }
+    { "src": "/images/products/demo-large-tote-1.jpg" },
+    { "src": "/images/products/demo-large-tote-2.jpg", "alt": { "uk": "" } }
   ]
 }

@@ -2,9 +2,9 @@
   "slug": "in-stock-with-lead-time",
   "title": { "uk": "Картхолдер у наявності" },
   "description": { "uk": "Опис." },
-  "category": "wallets",
+  "category": "large",
   "price": 800,
   "availability": "in_stock",
-  "images": [{ "src": "/images/products/demo-card-holder-1.jpg" }],
+  "images": [{ "src": "/images/products/demo-weekender-1.jpg" }],
   "leadTimeDays": 10
 }

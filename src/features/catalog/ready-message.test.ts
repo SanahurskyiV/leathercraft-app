@@ -11,7 +11,7 @@ const messages = { uk, en };
 const t = (locale: Locale) =>
   createTranslator({ locale, messages: messages[locale], namespace: "ProductPage.message" });
 
-const titles = { uk: "Демо: картхолдер", en: "Demo: card holder" };
+const titles = { uk: "Демо: дорожня сумка", en: "Demo: weekender bag" };
 const states = ["in_stock", "made_to_order", "sold_out"] as const;
 
 describe("ready Direct message", () => {
@@ -20,11 +20,11 @@ describe("ready Direct message", () => {
       for (const embossing of [false, true]) {
         it(`${locale} · ${availability} · embossing ${embossing ? "on" : "off"}`, () => {
           const message = buildReadyMessage(
-            { title: titles[locale], slug: "demo-card-holder", locale, availability, embossing },
+            { title: titles[locale], slug: "demo-weekender", locale, availability, embossing },
             t(locale),
           );
           expect(message).toContain(titles[locale]);
-          expect(message).toContain(`${SITE_URL}/${LOCALE_SEGMENT[locale]}/products/demo-card-holder/`);
+          expect(message).toContain(`${SITE_URL}/${LOCALE_SEGMENT[locale]}/products/demo-weekender/`);
 
           const invitesInitials = embossing && availability !== "sold_out";
           const initials = locale === "uk" ? /ініціал/i : /initials/i;

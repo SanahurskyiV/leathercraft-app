@@ -4,22 +4,27 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import { SEGMENT, type Locale } from "./locales";
 
 // catalog-browsing listings on the built out/ (spec AC-01, AC-02, AC-03, AC-08, AC-14).
-// Demo content: wallets (own photo, description) holds demo-card-holder (made to order),
-// demo-bifold-wallet, demo-long-clutch (undated) and demo-sold-out-key-case; card-holders (no
-// photo, no description, Ukrainian name only) holds demo-slim-card-holder (newest).
+// Demo content: large (own photo, description) holds demo-weekender (made to order),
+// demo-large-tote, demo-large-shopper (undated) and demo-sold-out-briefcase; small (own photo)
+// holds demo-small-crossbody; medium (no
+// photo, no description, Ukrainian name only) holds demo-medium-satchel (newest).
 
 const readJson = (p: string) => JSON.parse(fs.readFileSync(path.join(process.cwd(), p), "utf8"));
 const messages = { uk: readJson("messages/uk.json"), en: readJson("messages/en.json") };
 
 const CATALOG_ORDER = [
-  "demo-slim-card-holder",
-  "demo-card-holder",
-  "demo-bifold-wallet",
-  "demo-long-clutch",
-  "demo-sold-out-key-case",
+  "demo-medium-satchel",
+  "demo-weekender",
+  "demo-small-crossbody",
+  "demo-large-tote",
+  "demo-large-shopper",
+  "demo-sold-out-briefcase",
 ];
-const WALLETS_ORDER = ["demo-card-holder", "demo-bifold-wallet", "demo-long-clutch", "demo-sold-out-key-case"];
-const CATEGORY_NAMES = { uk: ["Гаманці", "Картхолдери"], en: ["Wallets", "Картхолдери"] };
+const LARGE_ORDER = ["demo-weekender", "demo-large-tote", "demo-large-shopper", "demo-sold-out-briefcase"];
+const CATEGORY_NAMES = {
+  uk: ["Великі сумки", "Середні сумки", "Малі сумки"],
+  en: ["Large bags", "Середні сумки", "Small bags"],
+};
 const EAGER_CARDS = 4;
 
 const cardLinks = (scope: Locator) => scope.locator('a[href*="/products/"]');
@@ -43,21 +48,21 @@ for (const locale of ["uk", "en"] as const) {
     await expect(main.getByRole("heading", { level: 1 })).toHaveText(t.Listing.catalogHeading);
     expect(await cardSlugs(main)).toEqual(CATALOG_ORDER);
 
-    const wallet = card(page, locale, "demo-bifold-wallet");
-    await expect(wallet).toContainText(locale === "uk" ? "Демо: гаманець бі-фолд" : "Demo: bifold wallet");
+    const wallet = card(page, locale, "demo-large-tote");
+    await expect(wallet).toContainText(locale === "uk" ? "Демо: велика сумка-тоут" : "Demo: large tote bag");
     await expect(wallet).toContainText(t.ProductPage.availability.in_stock);
-    await expect(wallet).toContainText(locale === "uk" ? /1\s?800\s*грн/ : /1,800/);
+    await expect(wallet).toContainText(locale === "uk" ? /4\s?800\s*грн/ : /4,800/);
     await expect(wallet.locator("img")).toHaveAttribute("alt", /.+/);
 
-    await expect(card(page, locale, "demo-card-holder")).toContainText(t.ProductPage.availability.made_to_order);
+    await expect(card(page, locale, "demo-weekender")).toContainText(t.ProductPage.availability.made_to_order);
 
-    const sold = card(page, locale, "demo-sold-out-key-case");
+    const sold = card(page, locale, "demo-sold-out-briefcase");
     await expect(sold).toContainText(t.ProductPage.availability.sold_out);
     await expect(sold).not.toContainText(locale === "uk" ? "грн" : "UAH");
-    await expect(sold).not.toContainText("700");
+    await expect(sold).not.toContainText(/6[\s,]?400/);
 
     await wallet.click();
-    await expect(page).toHaveURL(new RegExp(`/${SEGMENT[locale]}/products/demo-bifold-wallet/$`));
+    await expect(page).toHaveURL(new RegExp(`/${SEGMENT[locale]}/products/demo-large-tote/$`));
   });
 
   test(`AC-01 (${locale}): the first row of cards loads eagerly, the rest lazily`, async ({ page }) => {
@@ -76,13 +81,14 @@ for (const locale of ["uk", "en"] as const) {
     const main = page.locator("main");
     await expect(main).toContainText(t.Home.intro2);
     const tiles = main.locator('a[href*="/catalog/"]:has(img)');
-    await expect(tiles).toHaveCount(2);
-    await expect(tiles.nth(0)).toHaveAttribute("href", `/${SEGMENT[locale]}/catalog/wallets/`);
-    await expect(tiles.nth(1)).toHaveAttribute("href", `/${SEGMENT[locale]}/catalog/card-holders/`);
-    for (const i of [0, 1]) await expect(tiles.nth(i).locator("img")).toHaveAttribute("alt", /.+/);
+    await expect(tiles).toHaveCount(3);
+    await expect(tiles.nth(0)).toHaveAttribute("href", `/${SEGMENT[locale]}/catalog/large/`);
+    await expect(tiles.nth(1)).toHaveAttribute("href", `/${SEGMENT[locale]}/catalog/medium/`);
+    await expect(tiles.nth(2)).toHaveAttribute("href", `/${SEGMENT[locale]}/catalog/small/`);
+    for (const i of [0, 1, 2]) await expect(tiles.nth(i).locator("img")).toHaveAttribute("alt", /.+/);
     await expect(main.getByRole("heading", { name: t.Home.selection })).toBeVisible();
     const selection = await cardSlugs(main);
-    expect(selection).toEqual(CATALOG_ORDER.filter((s) => s !== "demo-sold-out-key-case"));
+    expect(selection).toEqual(CATALOG_ORDER.filter((s) => s !== "demo-sold-out-briefcase"));
     expect(selection.length).toBeLessThanOrEqual(8);
     await expect(main.getByRole("link", { name: t.Home.catalogLink })).toHaveAttribute(
       "href",
@@ -91,11 +97,11 @@ for (const locale of ["uk", "en"] as const) {
   });
 
   test(`AC-03 (${locale}): a category page shows its name, description and only its cards`, async ({ page }) => {
-    await page.goto(`/${SEGMENT[locale]}/catalog/wallets/`);
+    await page.goto(`/${SEGMENT[locale]}/catalog/large/`);
     const main = page.locator("main");
     await expect(main.getByRole("heading", { level: 1 })).toHaveText(CATEGORY_NAMES[locale][0]);
     await expect(main).toContainText(locale === "uk" ? "Демо-категорія" : "Demo category");
-    expect(await cardSlugs(main)).toEqual(WALLETS_ORDER);
+    expect(await cardSlugs(main)).toEqual(LARGE_ORDER);
     const row = main.getByRole("navigation", { name: t.Listing.categories });
     await expect(row.locator('[aria-current="page"]')).toHaveText(CATEGORY_NAMES[locale][0]);
   });
@@ -107,16 +113,16 @@ for (const locale of ["uk", "en"] as const) {
     const row = page.locator("main").getByRole("navigation", { name: t.Listing.categories });
     await expect(row.getByRole("link")).toHaveText(CATEGORY_NAMES[locale]);
     await expect(row.locator("[aria-current]")).toHaveCount(0);
-    await page.goto(`/${SEGMENT[locale]}/catalog/card-holders/`);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Картхолдери");
+    await page.goto(`/${SEGMENT[locale]}/catalog/medium/`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Середні сумки");
     await expect(page.locator("main")).not.toContainText(locale === "uk" ? "Демо-категорія" : "Demo category");
   });
 
   test(`AC-08 (${locale}): the product page's category name opens that category's page`, async ({ page }) => {
-    await page.goto(`/${SEGMENT[locale]}/products/demo-slim-card-holder/`);
+    await page.goto(`/${SEGMENT[locale]}/products/demo-medium-satchel/`);
     await page.locator("main").getByTestId("category").getByRole("link").click();
-    await expect(page).toHaveURL(new RegExp(`/${SEGMENT[locale]}/catalog/card-holders/$`));
-    expect(await cardSlugs(page.locator("main"))).toEqual(["demo-slim-card-holder"]);
+    await expect(page).toHaveURL(new RegExp(`/${SEGMENT[locale]}/catalog/medium/$`));
+    expect(await cardSlugs(page.locator("main"))).toEqual(["demo-medium-satchel"]);
   });
 }
 

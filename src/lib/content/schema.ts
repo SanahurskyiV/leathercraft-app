@@ -58,7 +58,7 @@ export const dateSchema = z
 
 /** A category's own photo (feature ADR-0004): kept in its own folder so unpublished ones can be pruned. */
 export const categoryImageSchema = z.object({
-  /** Path under /images/categories/, e.g. "/images/categories/wallets.jpg". */
+  /** Path under /images/categories/, e.g. "/images/categories/large-bags.jpg". */
   src: z.string().startsWith("/images/categories/"),
   /** The photo description, separate from the category description. Blank = absent. */
   alt: optionalLocalized,
@@ -84,7 +84,7 @@ export const categorySchema = z.object({
 export type Category = z.infer<typeof categorySchema>;
 
 export const productImageSchema = z.object({
-  /** Path under /images/products/, e.g. "/images/products/wallet-1.jpg". */
+  /** Path under /images/products/, e.g. "/images/products/large-tote-1.jpg". */
   src: z.string().startsWith("/images/products/"),
   /** Optional: an empty description falls back to the product title in the page's locale. */
   alt: optionalLocalized,

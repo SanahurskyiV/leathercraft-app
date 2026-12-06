@@ -41,28 +41,30 @@ Components use **role tokens only**; the palette names exist so the roles can po
 `fonts.ts` and `brand-logo.tsx` fail the same test file.
 
 - **Brand palette** (direction B «Warm sand» with the logo's oxblood; warm-sand ADR-0005):
-  `--color-linen` (#EFE7DC, page), `--color-sand` (#D9C7B0, surfaces and photo plates),
-  `--color-oxblood` (#6B1E1A, accent), `--color-ink` (#2A1F18, text and the dark button).
-- **Helper shades:** `--color-ink-soft` (hover of ink only), `--color-ink-muted` (secondary
+  `--color-white` (#FFFFFF, page), `--color-linen` (#EFE7DC, light surfaces), `--color-sand`
+  (#D9C7B0, photo plates and hairlines), `--color-oxblood` (#6B1E1A, the main colour: headings,
+  buttons, footer), `--color-ink` (#2A1F18, body text). The owner's revision of 2026-12-05 made
+  the page white and the oxblood the main colour, and cut the home rail down to one colour.
+- **Helper shades:** `--color-ink-muted` (secondary
   text), `--color-oxblood-dark` (hover of oxblood only), `--color-line` (outlines, ≥ 3:1 on linen
   and sand).
 - **Role tokens:**
 
   | Role token | Points at | What it is for |
   |---|---|---|
-  | `--color-background` | linen | the page, the header |
-  | `--color-foreground` | ink | text, headings |
-  | `--color-primary` | ink | the dark pill button, the footer, the active category |
-  | `--color-primary-foreground` | linen | text on ink |
+  | `--color-background` | white | the page, the header |
+  | `--color-foreground` | ink | body text (headings use `text-accent`) |
+  | `--color-primary` | oxblood | the pill button, the footer, the active category, the default badge |
+  | `--color-primary-foreground` | white | text on oxblood |
   | `--color-primary-muted-foreground` | sand | secondary text in the footer |
-  | `--color-primary-hover` | ink-soft | hover of ink surfaces only |
-  | `--color-accent` | oxblood | prices, eyebrow and fact labels, the 404 numeral, the Direct strip |
-  | `--color-accent-foreground` | linen | text on the oxblood strip |
+  | `--color-primary-hover` | oxblood-dark | hover of the oxblood button only |
+  | `--color-accent` | oxblood | page headings, the home rail text, prices, the Direct strip |
+  | `--color-accent-foreground` | white | text on the oxblood strip |
   | `--color-accent-hover` | oxblood-dark | hover of the oxblood strip only |
-  | `--color-highlight` | sand | highlighted blocks (the Direct handoff, the empty note) |
+  | `--color-highlight` | linen | highlighted blocks (the Direct handoff, the empty note) |
   | `--color-highlight-foreground` | ink | text on a highlighted block |
   | `--color-muted` | sand | photo plates, the muted badge |
-  | `--color-muted-foreground` | ink-muted | secondary text on linen or sand |
+  | `--color-muted-foreground` | ink-muted | secondary text on white, linen or sand |
   | `--color-border` | line | outlines of buttons, labels and step numbers |
   | `--color-divider` | sand | decorative hairlines (header, section rules) |
 

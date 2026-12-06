@@ -1,0 +1,24 @@
+{
+  "slug": "demo-small-crossbody",
+  "title": {
+    "uk": "Демо: мала сумка через плече",
+    "en": "Demo: small crossbody bag"
+  },
+  "description": {
+    "uk": "Демонстраційний товар для прототипу. Гірчична сумка через плече з довгим ременем.",
+    "en": "Demo product for the prototype. A mustard crossbody bag with a long strap."
+  },
+  "category": "small",
+  "price": 2600,
+  "availability": "in_stock",
+  "dateAdded": "2026-11-25",
+  "images": [
+    {
+      "src": "/images/products/demo-small-crossbody-1.jpg",
+      "alt": {
+        "uk": "Гірчична сумка через плече",
+        "en": "Mustard crossbody bag"
+      }
+    }
+  ]
+}

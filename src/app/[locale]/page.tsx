@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getCardLabels, HomeView } from "@/features/catalog";
-import { homeMetadata } from "@/features/seo";
+import { BRAND_PHOTO, homeMetadata } from "@/features/seo";
 import { ListingLink } from "@/components/listing-link";
 import { routeLocale } from "@/i18n/route-locale";
 import { getHomeSelection, getPublishedCategories, getSiteSettings } from "@/lib/content";
-import { directUrl, profileUrl } from "@/lib/instagram";
+import { directUrl } from "@/lib/instagram";
 
 // The home page (catalog-browsing spec §5 Home page; warm-sand spec §5): the hero (rail + photo),
 // category tiles, how to order, the Direct strip, the selection of up to eight available products
@@ -27,24 +27,17 @@ export default async function HomePage({ params }: Params) {
   const locale = routeLocale((await params).locale);
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "Home" });
-  const ts = await getTranslations({ locale, namespace: "Site" });
+  const tm = await getTranslations({ locale, namespace: "Listing.meta" });
   const { instagramHandle } = getSiteSettings(locale);
 
   return (
     <HomeView
-      eyebrow={t("eyebrow")}
       heading={t("heading")}
       headingAccent={t("headingAccent")}
       intro={[t("intro1"), t("intro2")]}
       ctaLabel={t("heroCta")}
-      meta={[t("meta1"), t("meta2"), t("meta3")]}
       photo={{ src: HERO_PHOTO, alt: t("photoAlt") }}
-      facts={[
-        { label: t("factMaterialLabel"), text: t("factMaterial") },
-        { label: t("factServicesLabel"), text: t("factServices") },
-        { label: t("factDeliveryLabel"), text: ts("delivery") },
-        { label: ts("instagram"), text: `@${instagramHandle}`, href: profileUrl(instagramHandle) },
-      ]}
+      band={{ src: BRAND_PHOTO, alt: tm("brandPhotoAlt") }}
       categoriesHeading={t("categories")}
       categories={getPublishedCategories(locale)}
       steps={{

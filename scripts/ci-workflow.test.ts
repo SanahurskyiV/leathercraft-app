@@ -68,11 +68,11 @@ describe("Lighthouse budgets (spec §6)", () => {
       assert: { assertions?: Assertions; assertMatrix?: { matchingUrlPattern: string; assertions: Assertions }[] };
     };
   };
-  const PRODUCT = "http://localhost/ua/products/demo-bifold-wallet/";
+  const PRODUCT = "http://localhost/ua/products/demo-large-tote/";
   const NOT_FOUND = "http://localhost/404.html";
   const HOME = "http://localhost/ua/";
   const CATALOG = "http://localhost/ua/catalog/";
-  const CATEGORY = "http://localhost/ua/catalog/wallets/";
+  const CATEGORY = "http://localhost/ua/catalog/large/";
   const LISTINGS = [HOME, CATALOG, CATEGORY];
   /** The assertions that apply to a URL: every matrix entry whose pattern matches it. */
   const forUrl = (url: string): Assertions =>
@@ -154,7 +154,7 @@ describe("listing budgets on the 200-product fixture (catalog-browsing ADR-0005)
       };
     };
     expect(rc.ci.collect.staticDistDir).toBe("./out");
-    expect(rc.ci.collect.url).toEqual(["http://localhost/ua/catalog/", "http://localhost/ua/catalog/wallets/"]);
+    expect(rc.ci.collect.url).toEqual(["http://localhost/ua/catalog/", "http://localhost/ua/catalog/large/"]);
     expect(rc.ci.collect.settings?.formFactor ?? "mobile").toBe("mobile");
     expect(rc.ci.assert.assertions["largest-contentful-paint"]).toEqual(["error", { maxNumericValue: 3500 }]);
     expect(rc.ci.assert.assertions["total-byte-weight"]).toEqual(["error", { maxNumericValue: 512000 }]);

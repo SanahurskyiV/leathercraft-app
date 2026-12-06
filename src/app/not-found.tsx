@@ -36,7 +36,7 @@ export default function GlobalNotFound() {
           <p aria-hidden="true" className="font-serif text-7xl text-accent md:text-8xl">
             404
           </p>
-          <h1 className="flex flex-col gap-2 font-serif text-4xl font-medium tracking-tight md:text-5xl">
+          <h1 className="flex flex-col gap-2 font-serif text-4xl font-medium tracking-tight text-accent md:text-5xl">
             <span>{uk.NotFound.heading}</span>{" "}
             <span lang="en" className="font-serif-italic text-3xl font-normal text-muted-foreground italic md:text-4xl">
               {en.NotFound.heading}

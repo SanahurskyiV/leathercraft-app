@@ -1,0 +1,18 @@
+{
+  "slug": "demo-hidden-only",
+  "title": {
+    "uk": "Демо: лише приховані товари",
+    "en": "Demo: hidden products only"
+  },
+  "description": {
+    "uk": "Демо-категорія, поки що тільки з прихованими товарами."
+  },
+  "order": 3,
+  "image": {
+    "src": "/images/categories/demo-mini-bags.jpg",
+    "alt": {
+      "uk": "Міні-сумка зі шкіри",
+      "en": "Leather mini bag"
+    }
+  }
+}

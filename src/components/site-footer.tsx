@@ -3,7 +3,7 @@ import { profileUrl } from "@/lib/instagram";
 // The site footer (ADR-0004): brand name, the single Instagram profile and the delivery note,
 // one block per language. The locale layout passes one block; the bilingual site-wide 404 passes
 // both, each with its home link (spec AC-05). Direction B «Warm sand»: the one dark surface of
-// the page, ink with linen text, closing the warm page like the back cover of a catalogue.
+// the page, oxblood with white text, closing the warm page like the back cover of a catalogue.
 
 export type FooterBlock = { lang: string; delivery: string; home?: { href: string; label: string } };
 

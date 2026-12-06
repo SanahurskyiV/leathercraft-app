@@ -10,9 +10,12 @@ const WORDMARK: ReactNode = null;
 /** The wordmark's own coordinate box; set together with WORDMARK. */
 const WORDMARK_VIEWBOX = "0 0 176 40";
 
-const BOX = "inline-flex h-10 w-44 shrink-0 items-center overflow-hidden";
+const BOX = "inline-flex h-10 w-44 shrink-0 items-center justify-center overflow-hidden";
 
 export function BrandLogoView({ name, wordmark }: { name: string; wordmark?: ReactNode }) {
+  // The text fallback echoes the leather logo: the surname in spaced capitals, the craft below.
+  const [first, ...others] = name.split(" ");
+  const rest = others.join(" ");
   return (
     <span data-brand-logo="" className={BOX}>
       {wordmark ? (
@@ -27,7 +30,13 @@ export function BrandLogoView({ name, wordmark }: { name: string; wordmark?: Rea
           {wordmark}
         </svg>
       ) : (
-        <span className="font-serif text-xl leading-none font-medium tracking-tight whitespace-nowrap">{name}</span>
+        <>
+          <span className="sr-only">{name}</span>
+          <span aria-hidden="true" className="flex w-full flex-col items-center leading-none">
+            <span className="font-serif text-xl font-medium tracking-[0.32em] uppercase">{first}</span>
+            {rest && <span className="mt-1 text-[0.55rem] tracking-[0.42em] uppercase">{rest}</span>}
+          </span>
+        </>
       )}
     </span>
   );

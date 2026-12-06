@@ -6,8 +6,8 @@ import { expect, test } from "@playwright/test";
 const PAIRS = [
   ["/ua/", "/en/"],
   ["/ua/catalog/", "/en/catalog/"],
-  ["/ua/catalog/wallets/", "/en/catalog/wallets/"],
-  ["/ua/products/demo-bifold-wallet/", "/en/products/demo-bifold-wallet/"],
+  ["/ua/catalog/large/", "/en/catalog/large/"],
+  ["/ua/products/demo-large-tote/", "/en/products/demo-large-tote/"],
 ] as const;
 
 for (const [ua, en] of PAIRS) {
@@ -41,7 +41,7 @@ test("no page is built under the old /uk/ address", async ({ request }) => {
 
 test("the switch fits the header on one line at 375 px", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
-  await page.goto("/ua/products/demo-bifold-wallet/");
+  await page.goto("/ua/products/demo-large-tote/");
   const header = await page.locator("header").boundingBox();
   const sw = await page.getByRole("navigation", { name: "Мова сайту" }).boundingBox();
   expect(header!.height).toBe(64);

@@ -12,29 +12,31 @@
   /* Tailwind's default palette is reset: off-brand colour utilities do not exist. */
   --color-*: initial;
 
-  /* Brand palette (direction B «Warm sand» with the logo's oxblood, approved by the owner) */
-  --color-linen: #efe7dc; /* page background */
-  --color-sand: #d9c7b0; /* surfaces and photo plates */
+  /* Brand palette (direction B «Warm sand» with the logo's oxblood, approved by the owner; the
+     owner's revision of 2026-12-05: a white page and the oxblood as the main colour) */
+  --color-white: #ffffff; /* page background, photo plates, cards */
+  --color-linen: #efe7dc; /* light surfaces */
+  --color-sand: #d9c7b0; /* photo plates, hairlines */
   --color-oxblood: #6b1e1a; /* accent: the leather of the logo */
   --color-ink: #2a1f18; /* text and the dark button */
 
   /* Helper shades */
-  --color-ink-soft: #3d2e24; /* hover of ink surfaces only */
-  --color-ink-muted: #5e4b3c; /* secondary text on linen and sand */
+  --color-ink-muted: #5e4b3c; /* secondary text on white, linen and sand */
   --color-oxblood-dark: #561613; /* hover of oxblood surfaces only */
   --color-line: #7d6651; /* outlines of buttons and labels (≥ 3:1 on linen and sand) */
 
   /* Role tokens */
-  --color-background: var(--color-linen);
+  --color-background: var(--color-white);
+  --color-surface: var(--color-white);
   --color-foreground: var(--color-ink);
-  --color-primary: var(--color-ink);
-  --color-primary-foreground: var(--color-linen);
+  --color-primary: var(--color-oxblood);
+  --color-primary-foreground: var(--color-white);
   --color-primary-muted-foreground: var(--color-sand);
-  --color-primary-hover: var(--color-ink-soft);
+  --color-primary-hover: var(--color-oxblood-dark);
   --color-accent: var(--color-oxblood);
-  --color-accent-foreground: var(--color-linen);
+  --color-accent-foreground: var(--color-white);
   --color-accent-hover: var(--color-oxblood-dark);
-  --color-highlight: var(--color-sand);
+  --color-highlight: var(--color-linen);
   --color-highlight-foreground: var(--color-ink);
   --color-muted: var(--color-sand);
   --color-muted-foreground: var(--color-ink-muted);

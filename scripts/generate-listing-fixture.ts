@@ -19,11 +19,9 @@ export const FIXTURE_PHOTO_PREFIX = "fixture-";
 const PRODUCTS = 200;
 const AVAILABILITY = ["in_stock", "made_to_order", "in_stock", "sold_out"] as const;
 const CATEGORIES = [
-  { slug: "wallets", uk: "Гаманці", en: "Wallets" },
-  { slug: "card-holders", uk: "Картхолдери", en: "Card holders" },
-  { slug: "belts", uk: "Ремені", en: "Belts" },
-  { slug: "bags", uk: "Сумки", en: "Bags" },
-  { slug: "key-cases", uk: "Ключниці", en: "Key cases" },
+  { slug: "large", uk: "Великі сумки", en: "Large bags" },
+  { slug: "medium", uk: "Середні сумки", en: "Medium bags" },
+  { slug: "small", uk: "Малі сумки", en: "Small bags" },
 ];
 /** Fixed base day, so the fixture never depends on the clock (and is never in the future). */
 const BASE_DAY = Date.UTC(2026, 0, 1);

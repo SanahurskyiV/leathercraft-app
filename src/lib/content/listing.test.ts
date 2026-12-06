@@ -101,30 +101,30 @@ describe("orderListing (AC-01, AC-05, AC-07, AC-12)", () => {
 
 describe("publishedCategories (AC-09)", () => {
   const categories = [
-    { slug: "shoppers", order: 2 },
-    { slug: "wallets", order: 0 },
-    { slug: "mini-bags", order: 3 },
-    { slug: "card-holders", order: 1 },
+    { slug: "demo-empty", order: 2 },
+    { slug: "large", order: 0 },
+    { slug: "demo-hidden-only", order: 3 },
+    { slug: "medium", order: 1 },
     { slug: "belts", order: 1 },
   ];
   const products = [
-    { category: "wallets" },
-    { category: "wallets", hidden: true },
-    { category: "card-holders", hidden: false },
+    { category: "large" },
+    { category: "large", hidden: true },
+    { category: "medium", hidden: false },
     { category: "belts" },
-    { category: "mini-bags", hidden: true },
+    { category: "demo-hidden-only", hidden: true },
     { category: "no-such-category" },
     { category: undefined },
   ];
 
   it("returns only categories holding a visible product, in owner order, ties by address", () => {
-    expect(slugs(publishedCategories(categories, products))).toEqual(["wallets", "belts", "card-holders"]);
+    expect(slugs(publishedCategories(categories, products))).toEqual(["large", "belts", "medium"]);
   });
 
   it("leaves out a category whose products are all hidden, an empty one and a missing one", () => {
     const published = slugs(publishedCategories(categories, products));
-    expect(published).not.toContain("mini-bags");
-    expect(published).not.toContain("shoppers");
+    expect(published).not.toContain("demo-hidden-only");
+    expect(published).not.toContain("demo-empty");
     expect(published).not.toContain("no-such-category");
   });
 
@@ -137,7 +137,7 @@ describe("publishedCategories (AC-09)", () => {
   });
 
   it("publishes nothing when no product is visible", () => {
-    expect(publishedCategories(categories, [{ category: "wallets", hidden: true }])).toEqual([]);
+    expect(publishedCategories(categories, [{ category: "large", hidden: true }])).toEqual([]);
   });
 });
 
@@ -167,7 +167,7 @@ describe("selectHome (AC-02, AC-13)", () => {
 
 describe("categoryPhoto — tile and preview photo (AC-04, AC-14)", () => {
   const listing = [product("first", "in_stock"), product("second", "in_stock")];
-  const title = { uk: "Гаманці", en: "Wallets" };
+  const title = { uk: "Великі сумки", en: "Large bags" };
 
   it("uses the category's own photo with its description in the page's language", () => {
     const image = { src: "/images/categories/w.jpg", alt: { uk: "Гаманці на столі", en: "Wallets on a table" } };
@@ -182,8 +182,8 @@ describe("categoryPhoto — tile and preview photo (AC-04, AC-14)", () => {
 
   it("falls back to the category name, then the Ukrainian name, without a photo description", () => {
     const image = { src: "/images/categories/w.jpg" };
-    expect(categoryPhoto({ title, image }, listing, "en").alt).toBe("Wallets");
-    expect(categoryPhoto({ title: { uk: "Гаманці" }, image }, listing, "en").alt).toBe("Гаманці");
+    expect(categoryPhoto({ title, image }, listing, "en").alt).toBe("Large bags");
+    expect(categoryPhoto({ title: { uk: "Великі сумки" }, image }, listing, "en").alt).toBe("Великі сумки");
   });
 
   it("uses the main photo of the first listed product, with its own description, without a category photo", () => {
@@ -195,31 +195,32 @@ describe("content getters over the demo catalog (AC-02, AC-03, AC-04, AC-09, AC-
   it("lists every visible product in listing order, the same in both languages", () => {
     const uk = slugs(getListing("uk"));
     expect(uk).toEqual([
-      "demo-slim-card-holder",
-      "demo-card-holder",
-      "demo-bifold-wallet",
-      "demo-long-clutch",
-      "demo-sold-out-key-case",
+      "demo-medium-satchel",
+      "demo-weekender",
+      "demo-small-crossbody",
+      "demo-large-tote",
+      "demo-large-shopper",
+      "demo-sold-out-briefcase",
     ]);
     expect(slugs(getListing("en"))).toEqual(uk);
   });
 
   it("lists only one category's products when asked (AC-03)", () => {
-    const wallets = getListing("uk", "wallets");
-    expect(wallets.length).toBeGreaterThan(0);
-    expect(wallets.every((p) => p.category === "wallets")).toBe(true);
-    expect(wallets.at(-1)!.availability).toBe("sold_out");
-    expect(getListing("uk", "mini-bags")).toEqual([]);
+    const large = getListing("uk", "large");
+    expect(large.length).toBeGreaterThan(0);
+    expect(large.every((p) => p.category === "large")).toBe(true);
+    expect(large.at(-1)!.availability).toBe("sold_out");
+    expect(getListing("uk", "demo-hidden-only")).toEqual([]);
     expect(getListing("uk", "no-such-category")).toEqual([]);
   });
 
   it("publishes only categories with a visible product, each with a resolved photo", () => {
     const uk = getPublishedCategories("uk");
-    expect(slugs(uk)).toEqual(["wallets", "card-holders"]);
-    expect(uk[0].photo.src).toBe("/images/categories/demo-wallets.jpg");
+    expect(slugs(uk)).toEqual(["large", "medium", "small"]);
+    expect(uk[0].photo.src).toBe("/images/categories/demo-large-bags.jpg");
     expect(uk[1].photo).toEqual({
-      src: "/images/products/demo-slim-card-holder-1.jpg",
-      alt: "Тонкий картхолдер зі шкіри",
+      src: "/images/products/demo-medium-satchel-1.jpg",
+      alt: "Бордова сумка-сетчел",
     });
     expect(uk[0].description).toBeTruthy();
     expect(uk[1].description).toBeUndefined();
@@ -227,13 +228,13 @@ describe("content getters over the demo catalog (AC-02, AC-03, AC-04, AC-09, AC-
 
   it("shows the Ukrainian category name on English pages when the English one is empty (AC-14)", () => {
     const en = getPublishedCategories("en");
-    expect(en.map((c) => c.title)).toEqual(["Wallets", "Картхолдери"]);
-    expect(en[0].photo.alt).toBe("Leather wallets laid out on a table");
+    expect(en.map((c) => c.title)).toEqual(["Large bags", "Середні сумки", "Small bags"]);
+    expect(en[0].photo.alt).toBe("A large cognac tote bag");
   });
 
   it("finds a published category by address, never an unpublished or unknown one (AC-09)", () => {
-    expect(getPublishedCategory("card-holders", "en")?.title).toBe("Картхолдери");
-    for (const slug of ["mini-bags", "shoppers", "glasses-cases", "no-such-category"]) {
+    expect(getPublishedCategory("medium", "en")?.title).toBe("Середні сумки");
+    for (const slug of ["demo-hidden-only", "demo-empty", "no-such-category"]) {
       expect(getPublishedCategory(slug, "uk")).toBeUndefined();
     }
   });
@@ -243,7 +244,7 @@ describe("content getters over the demo catalog (AC-02, AC-03, AC-04, AC-09, AC-
     expect(selection.length).toBeGreaterThan(0);
     expect(selection.length).toBeLessThanOrEqual(8);
     expect(selection.every((p) => p.availability !== "sold_out")).toBe(true);
-    expect(slugs(selection)).toEqual(slugs(getListing("en")).filter((s) => s !== "demo-sold-out-key-case"));
+    expect(slugs(selection)).toEqual(slugs(getListing("en")).filter((s) => s !== "demo-sold-out-briefcase"));
   });
 
   it("never returns a hidden product or an unpublished category from any public function", () => {
@@ -297,7 +298,7 @@ describe("order stability (spec §6)", () => {
         process.env.CONTENT_DIR = path.join(tmp, "content");
         const uk = expectStable();
         expect(uk.catalog).toHaveLength(200);
-        expect(uk.categories).toHaveLength(5);
+        expect(uk.categories).toHaveLength(3);
         expect(uk.home).toHaveLength(8);
       } finally {
         if (before === undefined) delete process.env.CONTENT_DIR;

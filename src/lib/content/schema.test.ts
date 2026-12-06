@@ -32,8 +32,8 @@ describe("content files", () => {
   });
 
   it("falls back to Ukrainian when the English text is missing", () => {
-    const uk = getProductBySlug("demo-bifold-wallet", "uk");
-    const en = getProductBySlug("demo-bifold-wallet", "en");
+    const uk = getProductBySlug("demo-large-tote", "uk");
+    const en = getProductBySlug("demo-large-tote", "en");
     expect(uk?.title).toBeTruthy();
     expect(en?.title).toBeTruthy();
     expect(getProductBySlug("no-such-product", "uk")).toBeUndefined();
@@ -171,10 +171,10 @@ describe("category photo (AC-04, AC-09)", () => {
 describe("demo catalog backfill", () => {
   it("has the categories that prove the own-photo, fallback, empty and hidden-only cases", () => {
     const bySlug = new Map(loadCategories().map((c) => [c.slug, c]));
-    expect([...bySlug.keys()]).toEqual(["wallets", "card-holders", "shoppers", "mini-bags", "glasses-cases"]);
-    expect(bySlug.get("wallets")!.image?.src).toBe("/images/categories/demo-wallets.jpg");
-    expect(bySlug.get("card-holders")!.image).toBeUndefined();
-    expect(bySlug.get("mini-bags")!.image?.src).toBe("/images/categories/demo-mini-bags.jpg");
+    expect([...bySlug.keys()]).toEqual(["large", "medium", "small", "demo-hidden-only", "demo-empty"]);
+    expect(bySlug.get("large")!.image?.src).toBe("/images/categories/demo-large-bags.jpg");
+    expect(bySlug.get("medium")!.image).toBeUndefined();
+    expect(bySlug.get("demo-hidden-only")!.image?.src).toBe("/images/categories/demo-mini-bags.jpg");
     for (const c of bySlug.values()) {
       if (c.image) expect(fs.existsSync(path.join(root, "public", c.image.src)), c.image.src).toBe(true);
     }
@@ -182,16 +182,16 @@ describe("demo catalog backfill", () => {
 
   it("dates the available demo products and leaves one undated", () => {
     const dates = Object.fromEntries(loadAllProducts().map((p) => [p.slug, p.dateAdded]));
-    expect(dates["demo-bifold-wallet"]).toBe("2026-11-20");
-    expect(dates["demo-card-holder"]).toBe("2026-11-28");
-    expect(dates["demo-sold-out-key-case"]).toBe("2026-12-01");
-    expect(dates["demo-long-clutch"]).toBeUndefined();
-    expect(dates["demo-slim-card-holder"]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    expect(dates["demo-draft-passport-cover"]! > "2030-01-01").toBe(true);
+    expect(dates["demo-large-tote"]).toBe("2026-11-20");
+    expect(dates["demo-weekender"]).toBe("2026-11-28");
+    expect(dates["demo-sold-out-briefcase"]).toBe("2026-12-01");
+    expect(dates["demo-large-shopper"]).toBeUndefined();
+    expect(dates["demo-medium-satchel"]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(dates["demo-draft-laptop-bag"]! > "2030-01-01").toBe(true);
   });
 
   it("keeps the mini bags category hidden-only", () => {
-    const miniBags = loadAllProducts().filter((p) => p.category === "mini-bags");
+    const miniBags = loadAllProducts().filter((p) => p.category === "demo-hidden-only");
     expect(miniBags.length).toBeGreaterThan(0);
     expect(miniBags.every((p) => p.hidden === true)).toBe(true);
   });
