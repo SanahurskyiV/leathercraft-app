@@ -21,7 +21,7 @@ function harness(liveAfterMs: number | null, sha = "abc1234", liveSha = sha) {
     requests,
     run: () =>
       checkFreshness({
-        url: "https://example.test/ua/products/demo-large-tote/",
+        url: "https://example.test/ua/products/olive-tote/",
         expected: sha,
         startedAt: 0,
         now: () => now,
@@ -90,7 +90,7 @@ describe("freshness pages (catalog-browsing QG-5)", () => {
   it("polls the live catalog page as well as the product page", () => {
     const urls = freshnessUrls();
     expect(urls).toHaveLength(2);
-    expect(urls[0]).toMatch(/\/ua\/products\/demo-large-tote\/$/);
+    expect(urls[0]).toMatch(/\/ua\/products\/olive-tote\/$/);
     expect(urls[1]).toMatch(/\/ua\/catalog\/$/);
   });
 

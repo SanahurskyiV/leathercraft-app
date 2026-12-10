@@ -43,7 +43,7 @@ Node 26 (`.nvmrc`), npm.
 | i18n         | `src/i18n/` (`routing.ts`, `navigation.ts`, `request.ts`) + `messages/{uk,en}.json`      | Locales, UI strings, locale-aware `Link`                                                                            |
 | ui           | `src/components/ui/`, `src/components/`                                                  | Primitives and shared layout (header, footer, language switcher)                                                    |
 | cms          | `public/admin/` (`index.html`, `config.yml`)                                             | Sveltia CMS collections mirroring the zod schemas                                                                   |
-| content data | `content/products/`, `content/categories/`, `public/images/{products,categories,brand}/` | Demo data now, the owner's catalog later                                                                            |
+| content data | `content/products/`, `content/categories/`, `public/images/{products,categories,brand}/` | The owner's catalog (bags); edge cases live in `src/lib/content/__fixtures__/demo-catalog/`                         |
 
 ## Rules
 
@@ -53,7 +53,7 @@ Node 26 (`.nvmrc`), npm.
 - **Localized fields** are `{ uk, en }` objects. `uk` is required, and the `en` → `uk` fallback lives only in `resolveLocalized`.
 - **IDs:** the public identity is the `slug`: lowercase latin kebab-case, the same in every locale, equal to the file name (`content/products/<slug>.json`). No numeric IDs.
 - **Errors are build-time:** invalid content throws in `zod.parse` and fails the build. An unknown slug calls `notFound()`.
-- **Schema changes** (there are no DB migrations) ship in ONE commit with `public/admin/config.yml` and the demo content. `src/lib/content/schema.test.ts` fails on drift.
+- **Schema changes** (there are no DB migrations) ship in ONE commit with `public/admin/config.yml` and the content (real and the `__fixtures__/demo-catalog` fixture). `src/lib/content/schema.test.ts` fails on drift.
 - **i18n:** every user-facing string comes from `messages/{uk,en}.json` or from localized content fields. No hard-coded copy in components. Use `Link` from `@/i18n/navigation`, not `next/link` (the bilingual global 404 is the only exception).
 - **SEO:** every page sets `generateMetadata` with title, description, canonical, `alternates.languages` (incl. `x-default`) and Open Graph. Product pages add JSON-LD `Product` with `offers.availability`. Absolute URLs come from `SITE_URL` in `src/lib/site.ts` (`NEXT_PUBLIC_SITE_URL`).
 - **No international shipping:** EN pages must state the delivery terms honestly.

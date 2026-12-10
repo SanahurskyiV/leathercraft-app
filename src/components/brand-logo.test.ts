@@ -21,7 +21,7 @@ describe("BrandLogo", () => {
   it("without a wordmark shows the brand name as text in a fixed-size box", () => {
     const html = renderToStaticMarkup(createElement(BrandLogoView, { name: NAME }));
     const classes = boxClasses(html);
-    expect(classes).toEqual(expect.arrayContaining(["h-10", "w-44", "overflow-hidden"]));
+    expect(classes).toEqual(expect.arrayContaining(["h-10", "w-36", "sm:w-44", "overflow-hidden"]));
     expect(html).toContain(`>${NAME}</span>`);
     expect(html).toContain("font-serif");
     expect(html).not.toContain("<svg");

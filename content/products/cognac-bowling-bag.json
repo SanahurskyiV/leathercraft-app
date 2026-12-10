@@ -1,0 +1,52 @@
+{
+  "slug": "cognac-bowling-bag",
+  "title": {
+    "uk": "Коньячна сумка-боулінг",
+    "en": "Cognac bowling bag"
+  },
+  "description": {
+    "uk": "Коньячна сумка-боулінг з ручками-вузлами та довгим ременем. Застібається на блискавку.",
+    "en": "A cognac bowling bag with knotted handles and a long strap. Zip closure."
+  },
+  "category": "medium",
+  "price": 3400,
+  "availability": "in_stock",
+  "dateAdded": "2026-11-27",
+  "images": [
+    {
+      "src": "/images/products/cognac-bowling-bag-1.jpg",
+      "alt": {
+        "uk": "Коньячна сумка на дерев’яній лавці",
+        "en": "Cognac bag on a wooden bench"
+      }
+    },
+    {
+      "src": "/images/products/cognac-bowling-bag-2.jpg",
+      "alt": {
+        "uk": "Сумка в руках",
+        "en": "The bag held in both hands"
+      }
+    },
+    {
+      "src": "/images/products/cognac-bowling-bag-3.jpg",
+      "alt": {
+        "uk": "Ручки-вузли крупним планом",
+        "en": "Close-up of the knotted handles"
+      }
+    },
+    {
+      "src": "/images/products/cognac-bowling-bag-4.jpg",
+      "alt": {
+        "uk": "Сумку відкривають",
+        "en": "Opening the bag"
+      }
+    },
+    {
+      "src": "/images/products/cognac-bowling-bag-5.jpg",
+      "alt": {
+        "uk": "Сумка на колінах у кав’ярні",
+        "en": "The bag on a lap in a café"
+      }
+    }
+  ]
+}

@@ -13,6 +13,7 @@ import {
   loadProducts,
   localizeProduct,
 } from "./index";
+import { useDemoCatalog } from "./__fixtures__/demo-catalog";
 
 const root = process.cwd();
 const fixture = (name: string): unknown =>
@@ -32,11 +33,20 @@ describe("content files", () => {
   });
 
   it("falls back to Ukrainian when the English text is missing", () => {
-    const uk = getProductBySlug("demo-large-tote", "uk");
-    const en = getProductBySlug("demo-large-tote", "en");
+    const uk = getProductBySlug("olive-tote", "uk");
+    const en = getProductBySlug("olive-tote", "en");
     expect(uk?.title).toBeTruthy();
     expect(en?.title).toBeTruthy();
     expect(getProductBySlug("no-such-product", "uk")).toBeUndefined();
+  });
+
+  it("every category photo and product photo is in public/", () => {
+    for (const c of loadCategories()) {
+      if (c.image) expect(fs.existsSync(path.join(root, "public", c.image.src)), c.image.src).toBe(true);
+    }
+    for (const p of loadAllProducts()) {
+      for (const img of p.images) expect(fs.existsSync(path.join(root, "public", img.src)), img.src).toBe(true);
+    }
   });
 
   it("reads the site settings for both locales", () => {
@@ -168,16 +178,15 @@ describe("category photo (AC-04, AC-09)", () => {
   });
 });
 
-describe("demo catalog backfill", () => {
+describe("edge-case catalog fixture (the former demo catalog)", () => {
+  useDemoCatalog();
+
   it("has the categories that prove the own-photo, fallback, empty and hidden-only cases", () => {
     const bySlug = new Map(loadCategories().map((c) => [c.slug, c]));
     expect([...bySlug.keys()]).toEqual(["large", "medium", "small", "demo-hidden-only", "demo-empty"]);
     expect(bySlug.get("large")!.image?.src).toBe("/images/categories/demo-large-bags.jpg");
     expect(bySlug.get("medium")!.image).toBeUndefined();
     expect(bySlug.get("demo-hidden-only")!.image?.src).toBe("/images/categories/demo-mini-bags.jpg");
-    for (const c of bySlug.values()) {
-      if (c.image) expect(fs.existsSync(path.join(root, "public", c.image.src)), c.image.src).toBe(true);
-    }
   });
 
   it("dates the available demo products and leaves one undated", () => {

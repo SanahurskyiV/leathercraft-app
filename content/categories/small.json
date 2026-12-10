@@ -6,10 +6,10 @@
   },
   "order": 2,
   "image": {
-    "src": "/images/categories/demo-small-bags.jpg",
+    "src": "/images/categories/small-bags.jpg",
     "alt": {
-      "uk": "Мала гірчична сумка через плече",
-      "en": "A small mustard crossbody bag"
+      "uk": "Біла сумка на плече на дерев’яному підвіконні",
+      "en": "A white shoulder bag on a wooden windowsill"
     }
   }
 }

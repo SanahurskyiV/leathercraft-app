@@ -1,0 +1,54 @@
+{
+  "slug": "python-print-clutch",
+  "title": {
+    "uk": "Клатч з тисненням під пітона",
+    "en": "Python-print clutch"
+  },
+  "description": {
+    "uk": "М’який клатч зі шкіри з тисненням під пітона. Застібається на блискавку, носиться під пахвою.",
+    "en": "A soft python-print leather clutch with a zip, carried under the arm."
+  },
+  "category": "medium",
+  "price": 3800,
+  "availability": "made_to_order",
+  "leadTimeDays": 14,
+  "embossing": true,
+  "dateAdded": "2026-11-23",
+  "images": [
+    {
+      "src": "/images/products/python-print-clutch-1.jpg",
+      "alt": {
+        "uk": "Клатч з тисненням під пітона під пахвою",
+        "en": "Python-print clutch under the arm"
+      }
+    },
+    {
+      "src": "/images/products/python-print-clutch-2.jpg",
+      "alt": {
+        "uk": "Клатч відкритий, видно блискавку",
+        "en": "The clutch open, showing the zip"
+      }
+    },
+    {
+      "src": "/images/products/python-print-clutch-3.jpg",
+      "alt": {
+        "uk": "Клатч у руках, вигляд згори",
+        "en": "The clutch in the hands, from above"
+      }
+    },
+    {
+      "src": "/images/products/python-print-clutch-4.jpg",
+      "alt": {
+        "uk": "Образ із клатчем біля дверей",
+        "en": "An outfit with the clutch by a door"
+      }
+    },
+    {
+      "src": "/images/products/python-print-clutch-5.jpg",
+      "alt": {
+        "uk": "Клатч у руці на тлі різьблених дверей",
+        "en": "The clutch in the hand by a carved door"
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "slug": "yellow-baguette",
+  "title": {
+    "uk": "Жовта сумка-багет",
+    "en": "Yellow baguette bag"
+  },
+  "description": {
+    "uk": "Яскраво-жовта сумка-багет з лакованої шкіри з двома ручками. Носиться на плечі.",
+    "en": "A bright yellow patent leather baguette bag with two handles, worn on the shoulder."
+  },
+  "category": "medium",
+  "price": 3400,
+  "availability": "in_stock",
+  "dateAdded": "2026-11-30",
+  "images": [
+    {
+      "src": "/images/products/yellow-baguette-1.jpg",
+      "alt": {
+        "uk": "Жовта сумка-багет на столику з кавою",
+        "en": "Yellow baguette bag on a table with coffee"
+      }
+    },
+    {
+      "src": "/images/products/yellow-baguette-2.jpg",
+      "alt": {
+        "uk": "Сумка на сходах біля гарбузів",
+        "en": "The bag on steps by pumpkins"
+      }
+    },
+    {
+      "src": "/images/products/yellow-baguette-3.jpg",
+      "alt": {
+        "uk": "Жовта сумка в руці",
+        "en": "The yellow bag carried in the hand"
+      }
+    },
+    {
+      "src": "/images/products/yellow-baguette-4.jpg",
+      "alt": {
+        "uk": "Сумка на плечі",
+        "en": "The bag on the shoulder"
+      }
+    },
+    {
+      "src": "/images/products/yellow-baguette-5.jpg",
+      "alt": {
+        "uk": "Ручки сумки крупним планом",
+        "en": "Close-up of the handles"
+      }
+    }
+  ]
+}

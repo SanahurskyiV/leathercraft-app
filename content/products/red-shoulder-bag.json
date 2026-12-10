@@ -1,0 +1,45 @@
+{
+  "slug": "red-shoulder-bag",
+  "title": {
+    "uk": "Червона сумка на плече",
+    "en": "Red shoulder bag"
+  },
+  "description": {
+    "uk": "Яскраво-червона сумка на плече з м’якої шкіри.",
+    "en": "A bright red shoulder bag in soft leather."
+  },
+  "category": "medium",
+  "price": 3400,
+  "availability": "in_stock",
+  "dateAdded": "2026-11-16",
+  "images": [
+    {
+      "src": "/images/products/red-shoulder-bag-1.jpg",
+      "alt": {
+        "uk": "Червона сумка на плечі з антуріумом",
+        "en": "Red bag on the shoulder with an anthurium"
+      }
+    },
+    {
+      "src": "/images/products/red-shoulder-bag-2.jpg",
+      "alt": {
+        "uk": "Червона сумка на колінах",
+        "en": "The red bag on a lap"
+      }
+    },
+    {
+      "src": "/images/products/red-shoulder-bag-3.jpg",
+      "alt": {
+        "uk": "Сумка під пахвою",
+        "en": "The bag under the arm"
+      }
+    },
+    {
+      "src": "/images/products/red-shoulder-bag-4.jpg",
+      "alt": {
+        "uk": "Сумка в руці, вигляд ззаду",
+        "en": "The bag in the hand, from behind"
+      }
+    }
+  ]
+}

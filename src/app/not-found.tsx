@@ -30,9 +30,9 @@ export default function GlobalNotFound() {
           homeHref="/ua/"
           catalogHref="/ua/catalog/"
           catalogLabel={uk.Site.catalog}
-          instagramHandle={instagramHandle}
-          instagramLabel={uk.Site.instagram}
-          profileLabel={uk.Site.profile}
+          socials={socialProfiles(settings)}
+          socialLabel={uk.Site.social}
+          socialProfileLabel={uk.Site.socialProfile}
         />
         <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-8 px-5 py-24 text-center md:py-36">
           <p aria-hidden="true" className="font-serif text-7xl text-accent md:text-8xl">

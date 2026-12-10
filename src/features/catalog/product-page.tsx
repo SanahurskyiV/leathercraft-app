@@ -70,7 +70,9 @@ export async function ProductPage({ product, locale, category, giftWrapping, ins
         )}
       </section>
       {rest.length > 0 && (
-        <div className="grid grid-cols-2 gap-4 self-start md:col-start-1 md:row-start-2">
+        // The other photos sit below the details on phones: skipped by layout until near the
+        // screen, so they do not compete with the main photo for the first paint (LCP budget).
+        <div className="grid grid-cols-2 gap-4 self-start [contain-intrinsic-size:auto_30rem] [content-visibility:auto] md:col-start-1 md:row-start-2">
           {rest.map((img) => (
             <ExportedImage
               key={img.src}

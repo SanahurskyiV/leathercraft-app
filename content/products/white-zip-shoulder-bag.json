@@ -1,0 +1,52 @@
+{
+  "slug": "white-zip-shoulder-bag",
+  "title": {
+    "uk": "Біла сумка на плече з блискавкою",
+    "en": "White zip shoulder bag"
+  },
+  "description": {
+    "uk": "Невелика біла сумка на плече з м’якої шкіри: застібається на блискавку, ремінь регулюється.",
+    "en": "A small white shoulder bag in soft leather with a zip closure and an adjustable strap."
+  },
+  "category": "small",
+  "price": 3000,
+  "availability": "in_stock",
+  "dateAdded": "2026-12-03",
+  "images": [
+    {
+      "src": "/images/products/white-zip-shoulder-bag-1.jpg",
+      "alt": {
+        "uk": "Біла сумка на дерев’яному підвіконні",
+        "en": "White bag on a wooden windowsill"
+      }
+    },
+    {
+      "src": "/images/products/white-zip-shoulder-bag-2.jpg",
+      "alt": {
+        "uk": "Сумка на плече біля вази з сухоцвітами",
+        "en": "The bag by a vase of dried flowers"
+      }
+    },
+    {
+      "src": "/images/products/white-zip-shoulder-bag-3.jpg",
+      "alt": {
+        "uk": "Сумка лежить, ремінь розкладений",
+        "en": "The bag lying flat with its strap"
+      }
+    },
+    {
+      "src": "/images/products/white-zip-shoulder-bag-4.jpg",
+      "alt": {
+        "uk": "Сумка згори, видно отвори ременя",
+        "en": "The bag from above, showing the strap holes"
+      }
+    },
+    {
+      "src": "/images/products/white-zip-shoulder-bag-5.jpg",
+      "alt": {
+        "uk": "Ремінь сумки крупним планом",
+        "en": "Close-up of the strap"
+      }
+    }
+  ]
+}

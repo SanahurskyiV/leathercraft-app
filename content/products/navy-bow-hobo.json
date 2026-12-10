@@ -1,0 +1,52 @@
+{
+  "slug": "navy-bow-hobo",
+  "title": {
+    "uk": "Синя сумка-хобо з бантом",
+    "en": "Navy hobo bag with a bow"
+  },
+  "description": {
+    "uk": "Велика темно-синя сумка-хобо з м’якої шкіри, зав’язана бантом. Вміщує все на день.",
+    "en": "A large navy hobo in soft leather, tied with a bow. Holds everything for the day."
+  },
+  "category": "large",
+  "price": 4400,
+  "availability": "in_stock",
+  "dateAdded": "2026-11-26",
+  "images": [
+    {
+      "src": "/images/products/navy-bow-hobo-1.jpg",
+      "alt": {
+        "uk": "Синя сумка-хобо на дерев’яному настилі",
+        "en": "Navy hobo bag on a wooden deck"
+      }
+    },
+    {
+      "src": "/images/products/navy-bow-hobo-2.jpg",
+      "alt": {
+        "uk": "Сумку тримають на колінах",
+        "en": "The bag held on a lap"
+      }
+    },
+    {
+      "src": "/images/products/navy-bow-hobo-3.jpg",
+      "alt": {
+        "uk": "Синя сумка на плечі",
+        "en": "The navy bag on the shoulder"
+      }
+    },
+    {
+      "src": "/images/products/navy-bow-hobo-4.jpg",
+      "alt": {
+        "uk": "Сумка на плечі, вигляд збоку",
+        "en": "The bag on the shoulder, side view"
+      }
+    },
+    {
+      "src": "/images/products/navy-bow-hobo-5.jpg",
+      "alt": {
+        "uk": "Бант крупним планом",
+        "en": "Close-up of the bow"
+      }
+    }
+  ]
+}

@@ -1,20 +1,15 @@
 import fs from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
+import { categories, hiddenProducts, ordered, publishedCategories, visibleProducts } from "./catalog";
 import { SEGMENT } from "./locales";
 
 // catalog-browsing AC-09 (hidden items leave no trace in the build) and AC-04 (share previews use
-// the right photo), against the built out/. Demo: the hidden demo-draft-laptop-bag sits in
-// large; demo-hidden-only holds only the hidden demo-draft-mini-bag and has its own photo.
+// the right photo), against the built out/ and the owner's catalog in content/ (e2e/catalog.ts).
+// The hidden-only and empty category cases are unit-tested over the edge-case catalog fixture
+// (src/lib/content/__fixtures__/demo-catalog).
 
 const out = path.join(process.cwd(), "out");
-const readJson = (p: string) => JSON.parse(fs.readFileSync(path.join(process.cwd(), p), "utf8"));
-const uk = readJson("messages/uk.json");
-const en = readJson("messages/en.json");
-const miniBags = readJson("content/categories/demo-hidden-only.json") as {
-  title: { uk: string; en?: string };
-  image: { src: string };
-};
 
 function builtFiles(dir = out): string[] {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
@@ -26,16 +21,17 @@ function builtFiles(dir = out): string[] {
 
 const rel = (f: string) => path.relative(out, f).split(path.sep).join("/");
 const TEXT = /\.(html|txt|json|xml|js|css|webmanifest)$/;
+const stem = (src: string) => path.basename(src, path.extname(src));
 
-test("AC-09: no built file names or carries a hidden product or the hidden-only category", () => {
-  const traces = [
-    "demo-draft-laptop-bag",
-    "demo-draft-mini-bag",
-    "demo-hidden-only",
-    path.basename(miniBags.image.src, path.extname(miniBags.image.src)),
-    miniBags.title.uk,
-    ...(miniBags.title.en ? [miniBags.title.en] : []),
-  ];
+test("AC-09: no built file names or carries a hidden product", () => {
+  expect(hiddenProducts.length).toBeGreaterThan(0);
+  const visibleText = JSON.stringify(visibleProducts);
+  const traces = hiddenProducts.flatMap((p) => [
+    p.slug,
+    ...p.images.map((i) => stem(i.src)),
+    // a hidden product's name, unless a visible product happens to use the same words
+    ...[p.title?.uk, p.title?.en].filter((t): t is string => !!t && !visibleText.includes(t)),
+  ]);
   const files = builtFiles();
   expect(files.length).toBeGreaterThan(20);
   for (const file of files) {
@@ -49,22 +45,20 @@ test("AC-09: no built file names or carries a hidden product or the hidden-only 
 });
 
 test("AC-09: only the published categories' photos are in out/images/categories", () => {
+  const own = publishedCategories.flatMap((c) => (c.image ? [stem(c.image.src)] : []));
   const photos = builtFiles(path.join(out, "images", "categories")).map(rel);
   expect(photos.length).toBeGreaterThan(0);
-  for (const p of photos)
-    expect(p).toMatch(/^images\/categories\/(nextImageExportOptimizer\/)?(demo-large-bags|demo-small-bags)[-.]/);
+  for (const p of photos) {
+    const base = path.posix.basename(p);
+    expect(
+      own.some((o) => base.startsWith(`${o}-opt-`) || base === `${o}.jpg`),
+      p,
+    ).toBe(true);
+  }
+  for (const c of categories.filter((c) => c.image && !publishedCategories.includes(c))) {
+    expect(fs.existsSync(path.join(out, c.image!.src)), c.image!.src).toBe(false);
+  }
 });
-
-for (const locale of ["uk", "en"] as const) {
-  test(`AC-09 (${locale}): the hidden-only category's address is the site's not-found view`, async ({ page }) => {
-    const response = await page.goto(`/${SEGMENT[locale]}/catalog/demo-hidden-only/`);
-    expect(response?.status()).toBe(404);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText(uk.NotFound.heading);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText(en.NotFound.heading);
-    const body = await page.locator("body").innerText();
-    expect(body).not.toContain(miniBags.title.uk);
-  });
-}
 
 async function ogImage(page: import("@playwright/test").Page, url: string): Promise<string> {
   await page.goto(url);
@@ -73,12 +67,12 @@ async function ogImage(page: import("@playwright/test").Page, url: string): Prom
 
 test("AC-04: previews use the category photo, the first product's photo, or the brand photo", async ({ page }) => {
   for (const locale of ["uk", "en"] as const) {
-    expect(await ogImage(page, `/${SEGMENT[locale]}/catalog/large/`)).toMatch(
-      /^https?:\/\/[^/]+\/images\/categories\/demo-large-bags\.jpg$/,
-    );
-    expect(await ogImage(page, `/${SEGMENT[locale]}/catalog/medium/`)).toMatch(
-      /^https?:\/\/[^/]+\/images\/products\/leopard-baguette-1\.jpg$/,
-    );
+    for (const c of publishedCategories) {
+      // its own photo, or the main photo of the first product in its listing
+      const first = ordered(visibleProducts.filter((p) => p.category === c.slug))[0];
+      const photo = c.image?.src ?? visibleProducts.find((p) => p.slug === first)!.images[0].src;
+      expect(new URL(await ogImage(page, `/${SEGMENT[locale]}/catalog/${c.slug}/`)).pathname, c.slug).toBe(photo);
+    }
     for (const url of [`/${SEGMENT[locale]}/catalog/`, `/${SEGMENT[locale]}/`]) {
       expect(await ogImage(page, url)).toMatch(/^https?:\/\/[^/]+\/images\/brand\/demo-brand\.jpg$/);
     }

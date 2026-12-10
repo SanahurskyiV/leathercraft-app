@@ -67,9 +67,9 @@ export default async function LocaleLayout({
             HomeLink={HomeLink}
             catalogHref="/catalog/"
             catalogLabel={t("catalog")}
-            instagramHandle={instagramHandle}
-            instagramLabel={t("instagram")}
-            profileLabel={t("profile")}
+            socials={socialProfiles(settings)}
+            socialLabel={t("social")}
+            socialProfileLabel={t.raw("socialProfile") as string}
             languageSwitcher={
               <LanguageSwitcher
                 label={t("language")}

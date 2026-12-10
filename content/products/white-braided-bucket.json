@@ -1,0 +1,52 @@
+{
+  "slug": "white-braided-bucket",
+  "title": {
+    "uk": "Біла сумка-мішечок з плетеною ручкою",
+    "en": "White bucket bag with a braided handle"
+  },
+  "description": {
+    "uk": "Біла сумка-мішечок на затяжках із плетеною шкіряною ручкою. Носиться в руці або на згині ліктя.",
+    "en": "A white drawstring bucket bag with a braided leather handle. Carry it in the hand or on the crook of the arm."
+  },
+  "category": "medium",
+  "price": 3600,
+  "availability": "in_stock",
+  "dateAdded": "2026-12-07",
+  "images": [
+    {
+      "src": "/images/products/white-braided-bucket-1.jpg",
+      "alt": {
+        "uk": "Біла сумка-мішечок на білому подіумі",
+        "en": "White bucket bag on a white plinth"
+      }
+    },
+    {
+      "src": "/images/products/white-braided-bucket-2.jpg",
+      "alt": {
+        "uk": "Сумка відкрита, видно затяжки",
+        "en": "The bag open, showing the drawstrings"
+      }
+    },
+    {
+      "src": "/images/products/white-braided-bucket-3.jpg",
+      "alt": {
+        "uk": "Плетена ручка над сумкою",
+        "en": "The braided handle above the bag"
+      }
+    },
+    {
+      "src": "/images/products/white-braided-bucket-4.jpg",
+      "alt": {
+        "uk": "Плетена ручка крупним планом",
+        "en": "Close-up of the braided handle"
+      }
+    },
+    {
+      "src": "/images/products/white-braided-bucket-5.jpg",
+      "alt": {
+        "uk": "Біла сумка-мішечок на тлі бежевої стіни",
+        "en": "The white bucket bag against a beige wall"
+      }
+    }
+  ]
+}

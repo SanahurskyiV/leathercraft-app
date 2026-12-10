@@ -1,5 +1,6 @@
 import { profileUrl } from "@/lib/instagram";
-import type { SocialNetwork, SocialProfile } from "@/lib/social";
+import type { SocialProfile } from "@/lib/social";
+import { SocialGlyph } from "./social-glyph";
 
 // The site footer (ADR-0004): brand name, the brand's social profiles as icons, the Instagram
 // profile in words and the delivery note, one block per language. The locale layout passes one
@@ -26,44 +27,6 @@ const LINK =
 
 const ICON_LINK =
   "inline-flex size-11 items-center justify-center rounded-full border border-primary-muted-foreground/60 transition-colors hover:border-primary-foreground hover:bg-primary-foreground hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground";
-
-/** Line glyphs drawn for this site (not the networks' official marks), 24 × 24, in currentColor. */
-function SocialGlyph({ network }: { network: SocialNetwork }) {
-  const common = {
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 1.6,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-    "aria-hidden": true,
-    className: "size-5",
-    "data-social-glyph": network,
-  };
-  if (network === "instagram") {
-    return (
-      <svg {...common}>
-        <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
-        <circle cx="12" cy="12" r="4" />
-        <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
-      </svg>
-    );
-  }
-  if (network === "threads") {
-    return (
-      <svg {...common}>
-        <circle cx="12" cy="12" r="3.5" />
-        <path d="M15.5 12v1.5a2.5 2.5 0 0 0 5 0V12a8.5 8.5 0 1 0-3.4 6.8" />
-      </svg>
-    );
-  }
-  return (
-    <svg {...common}>
-      <path d="M14 3.5v11a3.5 3.5 0 1 1-3.5-3.5" />
-      <path d="M14 3.5c.4 2.6 2.3 4.4 5 4.7" />
-    </svg>
-  );
-}
 
 export function SiteFooter({
   brandName,

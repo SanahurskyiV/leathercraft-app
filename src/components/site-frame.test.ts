@@ -5,11 +5,18 @@ import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
 
 // The shared site frame (spec AC-03, AC-07; ADR-0004): presentational server components that
-// take every string, the home link and the Instagram handle as props.
+// take every string, the home link and the social profiles as props.
 
-const HANDLE = "test.handle_1";
+const HANDLE = "test\.handle_1";
 const PROFILE = `https://www.instagram.com/${HANDLE}/`;
 const links = (html: string) => [...html.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)].map((m) => m[1]);
+
+const SOCIALS = [
+  { network: "instagram", name: "Instagram", handle: HANDLE, href: PROFILE },
+  { network: "threads", name: "Threads", handle: "t", href: "https://www.threads.com/@t" },
+  { network: "tiktok", name: "TikTok", handle: "k.k", href: "https://www.tiktok.com/@k.k" },
+] as const;
+const SOCIAL_LINKS = SOCIALS.map((s) => s.href);
 
 describe("SiteHeader", () => {
   const html = renderToStaticMarkup(
@@ -18,9 +25,9 @@ describe("SiteHeader", () => {
       homeHref: "/ua/",
       catalogHref: "/ua/catalog/",
       catalogLabel: "Каталог",
-      instagramHandle: HANDLE,
-      instagramLabel: "Instagram",
-      profileLabel: "Наш профіль в Instagram:",
+      socials: [...SOCIALS],
+      socialLabel: "Ми в соцмережах",
+      socialProfileLabel: "Наш профіль у {network}",
     }),
   );
 
@@ -32,22 +39,51 @@ describe("SiteHeader", () => {
     expect(html).toMatch(/class="[^"]*\bh-16\b[^"]*\bflex-nowrap\b/);
   });
 
-  it("links the logo to the home page, then the catalog and the brand's single Instagram profile, nothing else", () => {
-    expect(links(html)).toEqual(["/ua/", "/ua/catalog/", PROFILE]);
+  it("links the logo to the home page, then the catalog and every social profile, Instagram first, nothing else", () => {
+    expect(links(html)).toEqual(["/ua/", "/ua/catalog/", ...SOCIAL_LINKS]);
     expect(html).toMatch(/<a\b[^>]*href="\/ua\/catalog\/"[^>]*>Каталог<\/a>/);
     expect(html).toMatch(/<a\b[^>]*href="\/ua\/"[^>]*>\s*<span data-brand-logo/);
     expect(html).toContain("Pundyk Leathercraft");
   });
 
-  it("names the profile link for screen readers and shows the Instagram glyph instead of the word below 640 px", () => {
-    expect(html).toMatch(
-      /<a\b[^>]*aria-label="Наш профіль в Instagram: @test\.handle_1"[^>]*>\s*<span class="hidden sm:inline">Instagram<\/span>/,
-    );
-    expect(html).toMatch(/<svg data-instagram-glyph=""[^>]*aria-hidden="true"[^>]*class="size-5 sm:hidden"/);
+  it("names every profile link for screen readers and shows only its glyph below 1024 px", () => {
+    expect(html).toContain('aria-label="Ми в соцмережах"');
+    for (const [name, handle] of [
+      ["Instagram", "test\\.handle_1"],
+      ["Threads", "t"],
+      ["TikTok", "k\\.k"],
+    ]) {
+      expect(html).toMatch(
+        new RegExp(
+          `<a\\b[^>]*aria-label="Наш профіль у ${name}: @${handle}"[^>]*>\\s*<span class="hidden lg:inline">${name}</span>`,
+        ),
+      );
+    }
+    const glyphs = [...html.matchAll(/<svg\b[^>]*>/g)].map((m) => m[0]).filter((t) => t.includes("data-social-glyph"));
+    expect(glyphs.map((t) => /data-social-glyph="(\w+)"/.exec(t)?.[1])).toEqual(["instagram", "threads", "tiktok"]);
+    for (const t of glyphs) {
+      expect(t).toContain('aria-hidden="true"');
+      expect(t).toContain('class="size-5 lg:hidden"');
+    }
   });
 
-  it("gives every link a touch target of at least 44 px", () => {
+  it("gives every link a touch target at least 44 px high", () => {
     for (const [a] of html.matchAll(/<a\b[^>]*>/g)) expect(a).toMatch(/\bmin-h-11\b/);
+  });
+
+  it("shows only the profiles it is given", () => {
+    const one = renderToStaticMarkup(
+      createElement(SiteHeader, {
+        brandName: "B",
+        homeHref: "/ua/",
+        catalogHref: "/ua/catalog/",
+        catalogLabel: "Каталог",
+        socials: [SOCIALS[0]],
+        socialLabel: "S",
+        socialProfileLabel: "{network}",
+      }),
+    );
+    expect(links(one)).toEqual(["/ua/", "/ua/catalog/", PROFILE]);
   });
 
   it("uses a custom link component for the home link when one is passed", () => {
@@ -59,13 +95,13 @@ describe("SiteHeader", () => {
         homeHref: "/",
         catalogHref: "/catalog/",
         catalogLabel: "Catalog",
-        instagramHandle: HANDLE,
-        instagramLabel: "Instagram",
-        profileLabel: "Profile:",
+        socials: [...SOCIALS],
+        socialLabel: "Social",
+        socialProfileLabel: "Our {network} profile",
         HomeLink: Home,
       }),
     );
-    expect(links(custom)).toEqual(["/locale-aware/", "/locale-aware/catalog/", PROFILE]);
+    expect(links(custom)).toEqual(["/locale-aware/", "/locale-aware/catalog/", ...SOCIAL_LINKS]);
   });
 });
 

@@ -1,0 +1,38 @@
+{
+  "slug": "white-crescent-bag",
+  "title": {
+    "uk": "Біла сумка-півмісяць",
+    "en": "White crescent bag"
+  },
+  "description": {
+    "uk": "Біла сумка м’якої форми півмісяця на широкому ремені. Носиться на плечі.",
+    "en": "A soft white crescent-shaped bag on a wide strap, worn on the shoulder."
+  },
+  "category": "medium",
+  "price": 3400,
+  "availability": "in_stock",
+  "dateAdded": "2026-11-28",
+  "images": [
+    {
+      "src": "/images/products/white-crescent-bag-1.jpg",
+      "alt": {
+        "uk": "Біла сумка-півмісяць на чорному кріслі",
+        "en": "White crescent bag on a black chair"
+      }
+    },
+    {
+      "src": "/images/products/white-crescent-bag-2.jpg",
+      "alt": {
+        "uk": "Сумка й ремінь на чорному тлі",
+        "en": "The bag and its strap against black"
+      }
+    },
+    {
+      "src": "/images/products/white-crescent-bag-3.jpg",
+      "alt": {
+        "uk": "Ремінь сумки крупним планом",
+        "en": "Close-up of the strap"
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "white-drawstring-bucket",
+  "title": {
+    "uk": "Біла сумка-мішечок на ремені",
+    "en": "White drawstring bucket bag"
+  },
+  "description": {
+    "uk": "Біла сумка-мішечок на затяжках з довгим ременем.",
+    "en": "A white drawstring bucket bag with a long strap."
+  },
+  "category": "medium",
+  "price": 3200,
+  "availability": "in_stock",
+  "dateAdded": "2026-11-09",
+  "images": [
+    {
+      "src": "/images/products/white-drawstring-bucket-1.jpg",
+      "alt": {
+        "uk": "Біла сумка-мішечок на табуреті",
+        "en": "White bucket bag on a stool"
+      }
+    },
+    {
+      "src": "/images/products/white-drawstring-bucket-2.jpg",
+      "alt": {
+        "uk": "Сумка в руці в книгарні",
+        "en": "The bag in the hand in a bookshop"
+      }
+    }
+  ]
+}

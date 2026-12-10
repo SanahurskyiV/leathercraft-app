@@ -1,0 +1,62 @@
+{
+  "slug": "olive-tote",
+  "title": {
+    "uk": "Оливкова сумка-тоут",
+    "en": "Olive tote bag"
+  },
+  "description": {
+    "uk": "Велика м’яка сумка-тоут оливкового кольору з двома ручками. Усередині підкладка й кишеня на блискавці, тож місце знайдеться і для ноутбука, і для дрібниць.",
+    "en": "A large soft olive tote with two handles. Lined inside with a zip pocket: room for a laptop and the small things."
+  },
+  "category": "large",
+  "price": 4800,
+  "availability": "in_stock",
+  "materials": {
+    "uk": "Італійська шкіра",
+    "en": "Italian leather"
+  },
+  "colors": [
+    {
+      "uk": "Оливковий",
+      "en": "Olive"
+    }
+  ],
+  "dateAdded": "2026-12-08",
+  "images": [
+    {
+      "src": "/images/products/olive-tote-1.jpg",
+      "alt": {
+        "uk": "Оливкова сумка-тоут у зеленому кріслі",
+        "en": "Olive tote bag in a green armchair"
+      }
+    },
+    {
+      "src": "/images/products/olive-tote-2.jpg",
+      "alt": {
+        "uk": "Оливкова сумка на стільці збоку",
+        "en": "The olive tote on a chair, side view"
+      }
+    },
+    {
+      "src": "/images/products/olive-tote-3.jpg",
+      "alt": {
+        "uk": "Сумка відкрита, видно підкладку",
+        "en": "The tote open, showing the lining"
+      }
+    },
+    {
+      "src": "/images/products/olive-tote-4.jpg",
+      "alt": {
+        "uk": "Ручка сумки крупним планом",
+        "en": "Close-up of the handle"
+      }
+    },
+    {
+      "src": "/images/products/olive-tote-5.jpg",
+      "alt": {
+        "uk": "Кишеня на блискавці всередині",
+        "en": "The zip pocket inside"
+      }
+    }
+  ]
+}

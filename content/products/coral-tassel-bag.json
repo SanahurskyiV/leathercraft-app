@@ -1,0 +1,52 @@
+{
+  "slug": "coral-tassel-bag",
+  "title": {
+    "uk": "Коралова сумка з китицею",
+    "en": "Coral bag with a tassel"
+  },
+  "description": {
+    "uk": "Невелика коралова сумка з ручкою, китицею та довгим ременем.",
+    "en": "A small coral bag with a top handle, a tassel and a long strap."
+  },
+  "category": "small",
+  "price": 3000,
+  "availability": "in_stock",
+  "dateAdded": "2026-11-14",
+  "images": [
+    {
+      "src": "/images/products/coral-tassel-bag-1.jpg",
+      "alt": {
+        "uk": "Коралова сумка з китицею в руці",
+        "en": "Coral bag with a tassel in the hand"
+      }
+    },
+    {
+      "src": "/images/products/coral-tassel-bag-2.jpg",
+      "alt": {
+        "uk": "Образ із кораловою сумкою",
+        "en": "An outfit with the coral bag"
+      }
+    },
+    {
+      "src": "/images/products/coral-tassel-bag-3.jpg",
+      "alt": {
+        "uk": "Сумка в руці біля сірої стіни",
+        "en": "The bag in the hand by a grey wall"
+      }
+    },
+    {
+      "src": "/images/products/coral-tassel-bag-4.jpg",
+      "alt": {
+        "uk": "Образ із сумкою в інтер’єрі",
+        "en": "An outfit with the bag indoors"
+      }
+    },
+    {
+      "src": "/images/products/coral-tassel-bag-5.jpg",
+      "alt": {
+        "uk": "Сумка через плече, вигляд ззаду",
+        "en": "The bag worn crossbody, from behind"
+      }
+    }
+  ]
+}

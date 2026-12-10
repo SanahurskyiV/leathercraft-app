@@ -1,0 +1,52 @@
+{
+  "slug": "black-flap-crossbody",
+  "title": {
+    "uk": "Чорна сумка з клапаном",
+    "en": "Black flap crossbody bag"
+  },
+  "description": {
+    "uk": "Чорна сумка з клапаном на поворотному замку й ременем через плече.",
+    "en": "A black flap bag with a turn lock and a crossbody strap."
+  },
+  "category": "medium",
+  "price": 3400,
+  "availability": "in_stock",
+  "dateAdded": "2026-11-19",
+  "images": [
+    {
+      "src": "/images/products/black-flap-crossbody-1.jpg",
+      "alt": {
+        "uk": "Чорна сумка з клапаном через плече",
+        "en": "Black flap bag worn crossbody"
+      }
+    },
+    {
+      "src": "/images/products/black-flap-crossbody-2.jpg",
+      "alt": {
+        "uk": "Сумку відкривають, видно кишеню",
+        "en": "Opening the bag, showing the pocket"
+      }
+    },
+    {
+      "src": "/images/products/black-flap-crossbody-3.jpg",
+      "alt": {
+        "uk": "Сумка на плетеному кошику",
+        "en": "The bag on a woven basket"
+      }
+    },
+    {
+      "src": "/images/products/black-flap-crossbody-4.jpg",
+      "alt": {
+        "uk": "Сумка відкрита на кошику",
+        "en": "The bag open on the basket"
+      }
+    },
+    {
+      "src": "/images/products/black-flap-crossbody-5.jpg",
+      "alt": {
+        "uk": "Сумка на плечі в кав’ярні",
+        "en": "The bag on the shoulder in a café"
+      }
+    }
+  ]
+}

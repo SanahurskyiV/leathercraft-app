@@ -1,20 +1,23 @@
 import fs from "node:fs";
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
+import { LANDSCAPE, LONGEST_NAME, PORTRAIT, productUrl } from "./catalog";
 
 // The first screen of a product page (visual-identity spec AC-01, AC-02, AC-04, AC-07; §6 phone
 // layout + CLS rows; sad §10 QG-2), against the built out/, at a phone and a desktop size.
-// demo-large-shopper has a portrait main photo and a long name with ї, є, ґ and an apostrophe;
-// demo-large-tote has landscape photos.
+// The products come from the owner's catalog (e2e/catalog.ts): the one with the longest name (it
+// has ї, є, ґ and an apostrophe), one with a landscape main photo and one with a portrait one.
 
 const SIZES = [
   { width: 375, height: 667 },
   { width: 1280, height: 800 },
 ];
+const LONG = productUrl("uk", LONGEST_NAME.slug);
 const PRODUCTS = [
-  "/ua/products/demo-large-shopper/",
-  "/ua/products/demo-large-tote/",
-  "/en/products/demo-large-shopper/",
+  LONG,
+  productUrl("uk", LANDSCAPE!.slug),
+  productUrl("uk", PORTRAIT!.slug),
+  productUrl("en", LONGEST_NAME.slug),
 ];
 const uk = JSON.parse(fs.readFileSync(path.join(process.cwd(), "messages/uk.json"), "utf8"));
 const HEADER_HEIGHT = 64;
@@ -91,7 +94,7 @@ for (const size of SIZES) {
     }
 
     test("AC-01: white header and page, oxblood heading and price in the brand typefaces", async ({ page }) => {
-      await page.goto("/ua/products/demo-large-tote/");
+      await page.goto(productUrl("uk", LANDSCAPE!.slug));
       await page.evaluate(() => document.fonts.ready);
       const style = (sel: string, prop: string) =>
         page
@@ -120,7 +123,7 @@ for (const size of SIZES) {
         await held;
         await route.continue();
       });
-      await page.goto("/ua/products/demo-large-shopper/", { waitUntil: "domcontentloaded" });
+      await page.goto(LONG, { waitUntil: "domcontentloaded" });
       await expect(page.locator("main h1")).toBeVisible();
       await expect(page.locator("header a").first()).toHaveAccessibleName(uk.Site.brandName);
       expect((await page.locator("header").boundingBox())!.height).toBe(HEADER_HEIGHT);
@@ -137,7 +140,7 @@ for (const size of SIZES) {
     test("AC-04: with the fonts blocked the fallback stays readable and CLS ≤ 0.1", async ({ page }) => {
       await trackLayoutShift(page);
       await page.route(FONTS, (route) => route.abort());
-      await page.goto("/ua/products/demo-large-shopper/");
+      await page.goto(LONG);
       await mainPhotoLoaded(page);
       await expect(page.locator("main h1")).toBeVisible();
       await expect(page.locator('[data-testid="price"]')).toBeVisible();
@@ -146,7 +149,7 @@ for (const size of SIZES) {
     });
 
     test("AC-07: a long name with ї, є, ґ and an apostrophe wraps inside the column", async ({ page }) => {
-      await page.goto("/ua/products/demo-large-shopper/");
+      await page.goto(LONG);
       await page.evaluate(() => document.fonts.ready);
       const h1 = page.locator("main h1");
       await expect(h1).toContainText(/ї.*є|є.*ї/);
@@ -174,7 +177,7 @@ test("AC-07: the Latin-1 font files load only for a page that uses é, ü or ®"
   page.on("request", (r) => {
     if (r.url().endsWith(".woff2")) fonts.push(r.url());
   });
-  await page.goto("/en/products/demo-large-shopper/");
+  await page.goto(productUrl("en", LONGEST_NAME.slug));
   await page.evaluate(() => document.fonts.ready);
   await mainPhotoLoaded(page);
   expect(fonts.filter((u) => /playfair|inter/.test(u))).toHaveLength(2);

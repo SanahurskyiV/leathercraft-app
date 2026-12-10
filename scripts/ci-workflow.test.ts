@@ -68,7 +68,7 @@ describe("Lighthouse budgets (spec §6)", () => {
       assert: { assertions?: Assertions; assertMatrix?: { matchingUrlPattern: string; assertions: Assertions }[] };
     };
   };
-  const PRODUCT = "http://localhost/ua/products/demo-large-tote/";
+  const PRODUCT = "http://localhost/ua/products/olive-tote/";
   const NOT_FOUND = "http://localhost/404.html";
   const HOME = "http://localhost/ua/";
   const CATALOG = "http://localhost/ua/catalog/";

@@ -1,0 +1,52 @@
+{
+  "slug": "white-mini-bowling-bag",
+  "title": {
+    "uk": "Біла міні-сумка боулінг",
+    "en": "White mini bowling bag"
+  },
+  "description": {
+    "uk": "Маленька біла сумка-боулінг з ручкою й ременем через плече.",
+    "en": "A small white bowling bag with a top handle and a crossbody strap."
+  },
+  "category": "small",
+  "price": 2900,
+  "availability": "in_stock",
+  "dateAdded": "2026-11-12",
+  "images": [
+    {
+      "src": "/images/products/white-mini-bowling-bag-1.jpg",
+      "alt": {
+        "uk": "Біла міні-сумка на сходах",
+        "en": "White mini bag on steps"
+      }
+    },
+    {
+      "src": "/images/products/white-mini-bowling-bag-2.jpg",
+      "alt": {
+        "uk": "Сумка на сходах поруч із квіткою",
+        "en": "The bag on the steps next to a flower"
+      }
+    },
+    {
+      "src": "/images/products/white-mini-bowling-bag-3.jpg",
+      "alt": {
+        "uk": "Сумка в руці біля дверей",
+        "en": "The bag in the hand by a door"
+      }
+    },
+    {
+      "src": "/images/products/white-mini-bowling-bag-4.jpg",
+      "alt": {
+        "uk": "Сумка через плече",
+        "en": "The bag worn crossbody"
+      }
+    },
+    {
+      "src": "/images/products/white-mini-bowling-bag-5.jpg",
+      "alt": {
+        "uk": "Образ із білою сумкою",
+        "en": "An outfit with the white bag"
+      }
+    }
+  ]
+}

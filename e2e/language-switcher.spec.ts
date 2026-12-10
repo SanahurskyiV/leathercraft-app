@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { IN_STOCK, productUrl } from "./catalog";
 
 // The header's UA / EN switch (roadmap step 5) and the /ua/ address of Ukrainian pages
 // (ADR-0004 amendment 2026-12-05), against the built out/.
@@ -7,7 +8,7 @@ const PAIRS = [
   ["/ua/", "/en/"],
   ["/ua/catalog/", "/en/catalog/"],
   ["/ua/catalog/large/", "/en/catalog/large/"],
-  ["/ua/products/demo-large-tote/", "/en/products/demo-large-tote/"],
+  [productUrl("uk", IN_STOCK!.slug), productUrl("en", IN_STOCK!.slug)],
 ] as const;
 
 for (const [ua, en] of PAIRS) {
@@ -41,7 +42,7 @@ test("no page is built under the old /uk/ address", async ({ request }) => {
 
 test("the switch fits the header on one line at 375 px", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
-  await page.goto("/ua/products/demo-large-tote/");
+  await page.goto(productUrl("uk", IN_STOCK!.slug));
   const header = await page.locator("header").boundingBox();
   const sw = await page.getByRole("navigation", { name: "Мова сайту" }).boundingBox();
   expect(header!.height).toBe(64);

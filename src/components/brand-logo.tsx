@@ -10,7 +10,7 @@ const WORDMARK: ReactNode = null;
 /** The wordmark's own coordinate box; set together with WORDMARK. */
 const WORDMARK_VIEWBOX = "0 0 176 40";
 
-const BOX = "inline-flex h-10 w-44 shrink-0 items-center justify-center overflow-hidden";
+const BOX = "inline-flex h-10 w-36 shrink-0 sm:w-44 items-center justify-center overflow-hidden";
 
 export function BrandLogoView({ name, wordmark }: { name: string; wordmark?: ReactNode }) {
   // The text fallback echoes the leather logo: the surname in spaced capitals, the craft below.
