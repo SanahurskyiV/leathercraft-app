@@ -3,6 +3,7 @@ import ExportedImage from "next-image-export-optimizer";
 import { Badge, type BadgeVariant } from "@/components/ui/badge";
 import type { LocalizedProduct } from "@/lib/content";
 import type { Availability } from "@/lib/content/schema";
+import { photoTint } from "../photo-tint";
 
 // Product card (spec §5 Product card): the main photo (portrait 4:5 on a white plate, the
 // availability label on its corner), the name in small spaced capitals and the price in hryvnias
@@ -44,7 +45,7 @@ export function ProductCard({ product, labels, Link, eager = false, priority = f
       href={`/products/${product.slug}/`}
       className="group flex h-full flex-col bg-surface focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
     >
-      <div className="relative aspect-[4/5] overflow-hidden bg-surface">
+      <div className="relative aspect-[4/5] overflow-hidden bg-photo-tint" style={photoTint(main?.tint)}>
         {main && (
           <ExportedImage
             src={main.src}

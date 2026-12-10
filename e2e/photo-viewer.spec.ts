@@ -192,3 +192,43 @@ test.describe("phone", () => {
     await expect(zoomButton(page)).toHaveAttribute("aria-pressed", "false");
   });
 });
+
+// Decided 2026-12-10: a photo opened with the mouse or a finger gets focus back without the focus
+// ring, even after the arrow keys stepped through the viewer; opened from the keyboard, it keeps
+// the ring, so a keyboard user still sees where they are (WCAG 2.4.7).
+const ringed = (page: Page, n: number) => trigger(page, n).evaluate((b) => b.matches(":focus-visible"));
+
+test("a photo opened with the mouse gets focus back without the ring", async ({ page }) => {
+  await page.goto(productUrl("uk", product.slug));
+  await trigger(page, 3).click();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("Escape");
+  await expect(viewer(page)).toBeHidden();
+  await expect(trigger(page, 3)).toBeFocused();
+  expect(await ringed(page, 3)).toBe(false);
+});
+
+test("a photo opened from the keyboard keeps the ring when the viewer closes", async ({ page }) => {
+  await page.goto(productUrl("uk", product.slug));
+  await trigger(page, 3).focus();
+  await page.keyboard.press("Enter");
+  await expect(viewer(page)).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(viewer(page)).toBeHidden();
+  await expect(trigger(page, 3)).toBeFocused();
+  expect(await ringed(page, 3)).toBe(true);
+});
+
+// Measured before the build (scripts/photo-meta.ts): the main photo carries its real size, and
+// each photo's plate its average colour until the photo arrives.
+test("the product photos carry their measured size and tint", async ({ page }) => {
+  await page.goto(productUrl("uk", product.slug));
+  const main = trigger(page, 1).locator("img");
+  const [w, h] = await main.evaluate((img: HTMLImageElement) => [img.naturalWidth, img.naturalHeight]);
+  expect(Number(await main.getAttribute("width")) / Number(await main.getAttribute("height"))).toBeCloseTo(w / h, 1);
+  const tint = await trigger(page, 2)
+    .locator("img")
+    .evaluate((img) => img.style.getPropertyValue("--photo-tint"));
+  expect(tint).toMatch(/^#[0-9a-f]{6}$/);
+});

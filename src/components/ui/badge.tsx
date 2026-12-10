@@ -7,7 +7,8 @@ export type BadgeVariant = "default" | "secondary" | "muted";
 
 const variants: Record<BadgeVariant, string> = {
   default: "bg-primary text-primary-foreground",
-  secondary: "border border-border text-accent",
+  // Its own white plate: on a product photo an outline alone gets lost.
+  secondary: "border border-border bg-surface text-accent",
   muted: "bg-highlight text-muted-foreground",
 };
 

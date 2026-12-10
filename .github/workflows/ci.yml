@@ -35,10 +35,8 @@ jobs:
       # site-wide 404 and the home, catalog and large-bags pages; SEO on all but the 404
       # (lighthouserc.json assertMatrix, spec §6). The is-crawlable audit is skipped: until the real
       # launch every page carries robots noindex on purpose (NEXT_PUBLIC_SITE_INDEXABLE unset).
-      # Report-only until the launch: the budgets are deferred to the pre-launch pass (decided
-      # 2026-12-10). Remove continue-on-error then.
+      # These budgets fail CI (decided 2026-12-10).
       - name: Lighthouse budgets
-        continue-on-error: true
         run: npx --yes @lhci/cli@0.16.1 autorun
 
   # Listing budgets (catalog-browsing ADR-0005): build a generated 200-product catalog and hold
@@ -59,7 +57,9 @@ jobs:
       - name: Generate the 200-product fixture
         run: echo "CONTENT_DIR=$(node --import ./scripts/register-ts.mjs scripts/generate-listing-fixture.ts "$RUNNER_TEMP/listing-fixture/content")" >> "$GITHUB_ENV"
       - run: npm run build
-      # Report-only until the launch, like the Lighthouse budgets step of the main job.
+      # Report-only (decided 2026-12-10): the catalog sits ~0.5 KB under the weight budget, and
+      # the browser's lazy-loading margin fetches some 8 photos below the first screen (spec §6).
+      # Remove continue-on-error once that is solved.
       - name: Listing budgets (Lighthouse)
         continue-on-error: true
         run: npx --yes @lhci/cli@0.16.1 autorun --config=./lighthouserc.listing-budgets.json

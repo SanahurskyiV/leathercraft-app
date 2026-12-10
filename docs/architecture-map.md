@@ -32,9 +32,9 @@ business owner edits the catalog without the developer.
 - Frameworks: Next.js 16 App Router with `output: 'export'`, so the whole site is prebuilt static HTML (ADR-0001). React (the version Next 16 ships with). next-intl 4 for i18n (ADR-0004). zod for content-schema validation.
 - Content management: Sveltia CMS. Its static admin SPA lives at `public/admin/` (`index.html` + `config.yml`) and commits content files to the GitHub repo. The owner signs in with GitHub through a small, free Cloudflare Worker OAuth relay (ADR-0002).
 - UI: Tailwind CSS 4 and shadcn/ui primitives copied into `src/components/ui/`.
-- Images: `next-image-export-optimizer` generates resized WebP variants at build time. `next/image` optimization cannot run in a static export.
+- Images: `next-image-export-optimizer` generates resized WebP variants at build time. `next/image` optimization cannot run in a static export. Before `next build` and `next dev`, `scripts/photo-meta.ts` (sharp) measures each product photo once, its displayed size (EXIF orientation applied) and its average colour, into `.cache/photo-meta.json` (git-ignored, never published). `src/lib/content/photo-meta.ts` adds them to each photo: the real size drives the product page's `sizes`, and the colour fills the photo's plate until it loads (`bg-photo-tint` in `globals.css`, the one place a content colour bypasses the tokens).
 - Build / test / lint (feeds implement's command detection):
-  - `npm run build`: `next build` (static export to `out/`) followed by the image optimizer.
+  - `npm run build`: `npm run photo-meta` (photo sizes and tints), `next build` (static export to `out/`), the image optimizer, then `scripts/prune-images.ts`.
   - `npm test`: `vitest run` (unit tests plus content-schema tests).
   - `npm run test:e2e`: Playwright against the built `out/` served locally.
   - `npm run lint`: `eslint .`. `npm run typecheck`: `tsc --noEmit`. `npm run format`: Prettier.

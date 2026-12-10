@@ -7,6 +7,7 @@ import type { LocalizedProduct } from "@/lib/content";
 import type { Availability } from "@/lib/content/schema";
 import { DirectHandoff } from "./components/direct-handoff";
 import { PhotoViewer, PhotoViewerTrigger } from "./components/photo-viewer";
+import { photoTint } from "./photo-tint";
 import { buildReadyMessage } from "./ready-message";
 
 // SCR-01 Product page (server component). Everything the owner typed renders as text (sad §8
@@ -18,6 +19,20 @@ const BADGE: Record<Availability, BadgeVariant> = {
   made_to_order: "secondary",
   sold_out: "muted",
 };
+
+/** The main photo's frame: max-h-56 on phones, md:max-h-144 from md (px). */
+const MAIN_PHOTO_HEIGHT = { phone: 224, desktop: 576 };
+
+/**
+ * The main photo's `sizes`: as wide as it shows in its frame, from its measured aspect ratio (4:5
+ * until measured). On phones a portrait photo is ~180 px wide and a landscape one ~330 px, so one
+ * "100vw" would fetch a far larger file than either needs (LCP budget).
+ */
+export function mainPhotoSizes(photo: { width?: number; height?: number }): string {
+  const ratio = photo.width && photo.height ? photo.width / photo.height : 4 / 5;
+  const width = (height: number) => Math.ceil(height * ratio);
+  return `(min-width: 768px) min(50vw, ${width(MAIN_PHOTO_HEIGHT.desktop)}px), min(100vw, ${width(MAIN_PHOTO_HEIGHT.phone)}px)`;
+}
 
 export type ProductPageProps = {
   product: LocalizedProduct;
@@ -64,11 +79,12 @@ export async function ProductPage({ product, locale, category, giftWrapping, ins
               <ExportedImage
                 src={main.src}
                 alt={main.alt}
-                width={1200}
-                height={800}
+                width={main.width ?? 1200}
+                height={main.height ?? 800}
                 priority
                 fetchPriority="high"
-                sizes="(min-width: 768px) 50vw, 100vw"
+                placeholder="empty"
+                sizes={mainPhotoSizes(main)}
                 className="h-auto max-h-56 w-full rounded-sm bg-muted object-contain md:max-h-144"
               />
             </PhotoViewerTrigger>
@@ -87,7 +103,9 @@ export async function ProductPage({ product, locale, category, giftWrapping, ins
                   width={1200}
                   height={800}
                   sizes="(min-width: 768px) 25vw, 50vw"
-                  className="aspect-4/5 h-auto w-full rounded-sm bg-muted object-cover"
+                  placeholder="empty"
+                  style={photoTint(img.tint)}
+                  className="aspect-4/5 h-auto w-full rounded-sm bg-photo-tint object-cover"
                 />
               </PhotoViewerTrigger>
             ))}

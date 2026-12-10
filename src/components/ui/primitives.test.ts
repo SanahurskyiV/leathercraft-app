@@ -33,7 +33,8 @@ describe("Badge", () => {
 
   it("sits on role tokens only", () => {
     expect(render("default")).toMatch(/bg-primary text-primary-foreground/);
-    expect(render("secondary")).toMatch(/border border-border text-accent/);
+    // Its own white plate, so the outline label stays legible on a photo (2026-12-10).
+    expect(render("secondary")).toMatch(/border border-border bg-surface text-accent/);
     expect(render("muted")).toMatch(/bg-highlight text-muted-foreground/);
   });
 });
