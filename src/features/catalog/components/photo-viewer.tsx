@@ -50,7 +50,7 @@ function layoutBox(img: HTMLImageElement) {
 
 export type ViewerPhoto = { src: string; alt: string };
 
-type ViewerContext = { total: number; open: (index: number) => void };
+type ViewerContext = { total: number; open: (index: number, pointer: boolean) => void };
 
 const Context = createContext<ViewerContext | null>(null);
 
@@ -68,9 +68,12 @@ export function PhotoViewer({ photos, children }: { photos: ViewerPhoto[]; child
     [],
   );
   const total = photos.length;
+  // Whether a pointer (mouse, finger) opened the viewer, rather than Enter or Space.
+  const byPointer = useRef(false);
 
   const open = useCallback(
-    (i: number) => {
+    (i: number, pointer: boolean) => {
+      byPointer.current = pointer;
       setZoom(null);
       setIndex(i);
     },
@@ -179,6 +182,14 @@ export function PhotoViewer({ photos, children }: { photos: ViewerPhoto[]; child
         onClose={() => {
           setZoom(null);
           setIndex(null);
+          // The dialog has handed focus back to the photo that opened it. After the arrow keys the
+          // browser would ring it; opened with a pointer, it gets focus back without the ring.
+          // Opened from the keyboard, the ring stays: it shows a keyboard user where they are.
+          const back = document.activeElement;
+          if (byPointer.current && back instanceof HTMLElement && back !== document.body) {
+            back.blur();
+            back.focus({ preventScroll: true, focusVisible: false });
+          }
         }}
         // Esc zooms back out first, and closes the viewer from the whole photo.
         onCancel={(e) => {
@@ -332,7 +343,8 @@ export function PhotoViewerTrigger({ index, children }: { index: number; childre
       type="button"
       aria-haspopup="dialog"
       aria-label={t("open", { n: index + 1, total: viewer.total })}
-      onClick={() => viewer.open(index)}
+      // A click from Enter or Space has detail 0; a mouse click or a tap counts its clicks.
+      onClick={(e) => viewer.open(index, e.detail > 0)}
       className="block w-full cursor-zoom-in rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
       {children}
