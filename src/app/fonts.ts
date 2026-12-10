@@ -33,7 +33,8 @@ export const pundykDisplay = localFont({
   display: "swap",
   preload: true,
   adjustFontFallback: "Times New Roman",
-  fallback: ["Georgia", "serif"],
+  // The clone face (globals.css) carries the same metric overrides where Times New Roman is missing.
+  fallback: ["pundykDisplay Clone Fallback", "Georgia", "serif"],
   variable: "--font-brand-serif",
 });
 
@@ -56,7 +57,7 @@ export const pundykDisplayItalic = localFont({
   display: "swap",
   preload: false,
   adjustFontFallback: "Times New Roman",
-  fallback: ["Georgia", "serif"],
+  fallback: ["pundykDisplayItalic Clone Fallback", "Georgia", "serif"],
   variable: "--font-brand-serif-italic",
 });
 
@@ -67,7 +68,7 @@ export const inter = localFont({
   display: "swap",
   preload: true,
   adjustFontFallback: "Arial",
-  fallback: ["Arial", "sans-serif"],
+  fallback: ["inter Clone Fallback", "Arial", "sans-serif"],
   variable: "--font-brand-sans",
 });
 
