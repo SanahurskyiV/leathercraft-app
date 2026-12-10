@@ -75,8 +75,10 @@ export function HomeView({
           sizes="100vw"
           className="absolute inset-0 h-full w-full object-cover object-[50%_60%] md:object-[50%_100%]"
         />
-        <div className="absolute inset-0 bg-linear-to-t from-foreground/75 via-foreground/20 to-foreground/10" />
-        <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-5 px-5 pb-14 text-center text-primary-foreground md:gap-4 md:pb-10">
+        {/* Phones: the text sits at the top, over the dark curtain, so it never covers the bag in
+            the middle of the photo (owner feedback 2026-12-10). From md it sits at the bottom. */}
+        <div className="absolute inset-0 bg-linear-to-b from-foreground/70 via-foreground/15 to-transparent md:bg-linear-to-t md:from-foreground/75 md:via-foreground/20 md:to-foreground/10" />
+        <div className="absolute inset-x-0 top-0 flex flex-col items-center gap-3 px-5 pt-6 text-center text-primary-foreground md:top-auto md:gap-4 md:bottom-0 md:pt-0 md:pb-10">
           <h1 className="font-serif text-5xl leading-[1.02] font-medium tracking-tight sm:text-6xl lg:text-7xl">
             <span className="block">{heading}</span>{" "}
             <span className="block font-serif-italic font-normal italic">{headingAccent}</span>
