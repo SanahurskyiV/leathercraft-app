@@ -1,0 +1,52 @@
+{
+  "slug": "navy-shoulder-bag",
+  "title": {
+    "uk": "Синя сумка на плече",
+    "en": "Navy shoulder bag"
+  },
+  "description": {
+    "uk": "Темно-синя сумка на плече з гладкої шкіри з довгим ременем.",
+    "en": "A navy shoulder bag in smooth leather with a long strap."
+  },
+  "category": "medium",
+  "price": 3600,
+  "availability": "in_stock",
+  "dateAdded": "2026-11-18",
+  "images": [
+    {
+      "src": "/images/products/navy-shoulder-bag-1.jpg",
+      "alt": {
+        "uk": "Синю сумку відкривають руками",
+        "en": "Hands opening the navy bag"
+      }
+    },
+    {
+      "src": "/images/products/navy-shoulder-bag-2.jpg",
+      "alt": {
+        "uk": "Синя сумка через плече",
+        "en": "The navy bag worn crossbody"
+      }
+    },
+    {
+      "src": "/images/products/navy-shoulder-bag-3.jpg",
+      "alt": {
+        "uk": "Образ із синьою сумкою біля дверей",
+        "en": "An outfit with the navy bag by a door"
+      }
+    },
+    {
+      "src": "/images/products/navy-shoulder-bag-4.jpg",
+      "alt": {
+        "uk": "Сумка відкрита, видно підкладку",
+        "en": "The bag open, showing the lining"
+      }
+    },
+    {
+      "src": "/images/products/navy-shoulder-bag-5.jpg",
+      "alt": {
+        "uk": "Сумка в руці з квітами",
+        "en": "The bag in the hand with flowers"
+      }
+    }
+  ]
+}

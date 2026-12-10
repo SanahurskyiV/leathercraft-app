@@ -1,0 +1,52 @@
+{
+  "slug": "burgundy-patent-mini",
+  "title": {
+    "uk": "Бордова лакована міні-сумка",
+    "en": "Burgundy patent mini bag"
+  },
+  "description": {
+    "uk": "Маленька бордова сумка з лакованої шкіри з ручкою й ременем через плече.",
+    "en": "A small burgundy patent leather bag with a top handle and a crossbody strap."
+  },
+  "category": "small",
+  "price": 3000,
+  "availability": "in_stock",
+  "dateAdded": "2026-11-29",
+  "images": [
+    {
+      "src": "/images/products/burgundy-patent-mini-1.jpg",
+      "alt": {
+        "uk": "Бордова лакована міні-сумка на шкіряному дивані",
+        "en": "Burgundy patent mini bag on a leather sofa"
+      }
+    },
+    {
+      "src": "/images/products/burgundy-patent-mini-2.jpg",
+      "alt": {
+        "uk": "Сумка на кріслі поруч із кавою",
+        "en": "The bag on an armchair next to a coffee"
+      }
+    },
+    {
+      "src": "/images/products/burgundy-patent-mini-3.jpg",
+      "alt": {
+        "uk": "Сумка на кріслі біля теракотової стіни",
+        "en": "The bag on an armchair by a terracotta wall"
+      }
+    },
+    {
+      "src": "/images/products/burgundy-patent-mini-4.jpg",
+      "alt": {
+        "uk": "Лакований бік сумки крупним планом",
+        "en": "Close-up of the patent side"
+      }
+    },
+    {
+      "src": "/images/products/burgundy-patent-mini-5.jpg",
+      "alt": {
+        "uk": "Сумка відкрита, всередині рукавички",
+        "en": "The bag open with gloves inside"
+      }
+    }
+  ]
+}

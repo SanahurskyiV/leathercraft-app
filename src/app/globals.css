@@ -54,6 +54,38 @@
   --font-serif-italic: var(--font-brand-serif-italic), ui-serif, Georgia, "Times New Roman", serif;
 }
 
+/* Metric fallbacks where Times New Roman and Arial are missing (Linux, ChromeOS, the CI runner).
+   The fallback faces next/font generates ("pundykDisplay Fallback", "inter Fallback") name only
+   local("Times New Roman") / local("Arial"), and local() matches a font by its own name, never by
+   an alias. Liberation and Tinos / Arimo are metric clones of those two, so the same overrides fit
+   them. The values are copied from the generated faces in the built CSS under out/_next/static:
+   update them together when a brand font file changes. Without them the swap from a wider
+   fallback shifts the page (visual-identity AC-04, CLS 0.1 at most). */
+@font-face {
+  font-family: "pundykDisplay Clone Fallback";
+  src: local("Liberation Serif"), local("Tinos");
+  ascent-override: 96.58%;
+  descent-override: 22.4%;
+  line-gap-override: 0%;
+  size-adjust: 112.03%;
+}
+@font-face {
+  font-family: "pundykDisplayItalic Clone Fallback";
+  src: local("Liberation Serif Italic"), local("Tinos Italic"), local("Liberation Serif"), local("Tinos");
+  ascent-override: 108.2%;
+  descent-override: 25.1%;
+  line-gap-override: 0%;
+  size-adjust: 100%;
+}
+@font-face {
+  font-family: "inter Clone Fallback";
+  src: local("Liberation Sans"), local("Arimo");
+  ascent-override: 89.79%;
+  descent-override: 22.36%;
+  line-gap-override: 0%;
+  size-adjust: 107.89%;
+}
+
 body {
   background: var(--color-background);
   color: var(--color-foreground);

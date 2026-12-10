@@ -1,0 +1,52 @@
+{
+  "slug": "chocolate-bucket-bag",
+  "title": {
+    "uk": "Шоколадна сумка-відро",
+    "en": "Chocolate bucket bag"
+  },
+  "description": {
+    "uk": "Шоколадна сумка-відро з гладкої шкіри з довгим ременем на плече.",
+    "en": "A chocolate bucket bag in smooth leather with a long shoulder strap."
+  },
+  "category": "medium",
+  "price": 3600,
+  "availability": "in_stock",
+  "dateAdded": "2026-11-13",
+  "images": [
+    {
+      "src": "/images/products/chocolate-bucket-bag-1.jpg",
+      "alt": {
+        "uk": "Шоколадна сумка-відро в руці на сходах",
+        "en": "Chocolate bucket bag in the hand on steps"
+      }
+    },
+    {
+      "src": "/images/products/chocolate-bucket-bag-2.jpg",
+      "alt": {
+        "uk": "Сумка на колінах",
+        "en": "The bag on a lap"
+      }
+    },
+    {
+      "src": "/images/products/chocolate-bucket-bag-3.jpg",
+      "alt": {
+        "uk": "Сумка під пахвою біля дверей",
+        "en": "The bag under the arm by a door"
+      }
+    },
+    {
+      "src": "/images/products/chocolate-bucket-bag-4.jpg",
+      "alt": {
+        "uk": "Сумка під пахвою",
+        "en": "The bag under the arm"
+      }
+    },
+    {
+      "src": "/images/products/chocolate-bucket-bag-5.jpg",
+      "alt": {
+        "uk": "Образ із сумкою біля дверей",
+        "en": "An outfit with the bag by a door"
+      }
+    }
+  ]
+}

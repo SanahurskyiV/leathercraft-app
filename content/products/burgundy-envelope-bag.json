@@ -1,0 +1,45 @@
+{
+  "slug": "burgundy-envelope-bag",
+  "title": {
+    "uk": "Велика бордова сумка-конверт",
+    "en": "Large burgundy envelope bag"
+  },
+  "description": {
+    "uk": "Велика плоска бордова сумка-конверт з м’якої шкіри. Носиться під пахвою.",
+    "en": "A large flat burgundy envelope bag in soft leather, carried under the arm."
+  },
+  "category": "large",
+  "price": 4200,
+  "availability": "in_stock",
+  "dateAdded": "2026-11-21",
+  "images": [
+    {
+      "src": "/images/products/burgundy-envelope-bag-1.jpg",
+      "alt": {
+        "uk": "Бордова сумка-конверт під пахвою на тлі плюща",
+        "en": "Burgundy envelope bag under the arm against ivy"
+      }
+    },
+    {
+      "src": "/images/products/burgundy-envelope-bag-2.jpg",
+      "alt": {
+        "uk": "Сумка в руках біля старих дверей",
+        "en": "The bag held by an old door"
+      }
+    },
+    {
+      "src": "/images/products/burgundy-envelope-bag-3.jpg",
+      "alt": {
+        "uk": "Образ із сумкою біля дверей",
+        "en": "An outfit with the bag by a door"
+      }
+    },
+    {
+      "src": "/images/products/burgundy-envelope-bag-4.jpg",
+      "alt": {
+        "uk": "Бордова сумка на тлі плюща",
+        "en": "The burgundy bag against ivy"
+      }
+    }
+  ]
+}

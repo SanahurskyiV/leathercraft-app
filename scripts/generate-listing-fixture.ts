@@ -6,7 +6,7 @@ import { categorySchema, productSchema, siteSettingsSchema } from "../src/lib/co
 
 // The listing-budgets fixture (catalog-browsing ADR-0005): 200 visible products across five
 // categories, mixed availability and dates, each with its own distinctly named photo (copies of
-// the demo photos, so browser caching cannot understate the page weight). Written through the
+// the catalog's main photos, so browser caching cannot understate the page weight). Written through the
 // current schema shape into a temporary content root that the build reads via CONTENT_DIR.
 // Never committed; only the listing-budgets CI job runs it. Deterministic.
 //
@@ -31,7 +31,7 @@ export type FixtureOptions = {
   root: string;
   /** The site's public folder, where the photo copies go. */
   publicDir?: string;
-  /** Demo photos to copy; defaults to the committed product photos. */
+  /** Photos to copy; defaults to the committed products' main photos (`<slug>-1.jpg`). */
   photoSources?: string[];
 };
 
@@ -52,10 +52,10 @@ export function generateListingFixture({
     photoSources ??
     fs
       .readdirSync(sourceDir)
-      .filter((f) => /^demo-.*\.jpe?g$/i.test(f))
+      .filter((f) => !f.startsWith(FIXTURE_PHOTO_PREFIX) && /-1\.jpe?g$/i.test(f))
       .sort()
       .map((f) => path.join(sourceDir, f));
-  if (sources.length === 0) throw new Error("No demo photos to copy for the listing fixture");
+  if (sources.length === 0) throw new Error("No product photos to copy for the listing fixture");
 
   fs.rmSync(root, { recursive: true, force: true });
   const photoDir = path.join(publicDir, "images/products");

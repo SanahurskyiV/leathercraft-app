@@ -1,0 +1,52 @@
+{
+  "slug": "burgundy-hobo",
+  "title": {
+    "uk": "Бордова сумка-хобо",
+    "en": "Burgundy hobo bag"
+  },
+  "description": {
+    "uk": "Бордова сумка-хобо з гладкої шкіри на регульованому ремені.",
+    "en": "A burgundy hobo in smooth leather on an adjustable strap."
+  },
+  "category": "medium",
+  "price": 3600,
+  "availability": "in_stock",
+  "dateAdded": "2026-11-24",
+  "images": [
+    {
+      "src": "/images/products/burgundy-hobo-1.jpg",
+      "alt": {
+        "uk": "Бордова сумка-хобо в руці біля цегляної стіни",
+        "en": "Burgundy hobo held by a brick wall"
+      }
+    },
+    {
+      "src": "/images/products/burgundy-hobo-2.jpg",
+      "alt": {
+        "uk": "Сумку тримають за ремінь",
+        "en": "The bag held by its strap"
+      }
+    },
+    {
+      "src": "/images/products/burgundy-hobo-3.jpg",
+      "alt": {
+        "uk": "Сумка в руці, вигляд знизу",
+        "en": "The bag in the hand, from below"
+      }
+    },
+    {
+      "src": "/images/products/burgundy-hobo-4.jpg",
+      "alt": {
+        "uk": "Сумка в руці на тлі цегли",
+        "en": "The bag in the hand against brick"
+      }
+    },
+    {
+      "src": "/images/products/burgundy-hobo-5.jpg",
+      "alt": {
+        "uk": "Ремінь і пряжка крупним планом",
+        "en": "Close-up of the strap and buckle"
+      }
+    }
+  ]
+}

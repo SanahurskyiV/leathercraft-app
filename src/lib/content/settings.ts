@@ -9,7 +9,12 @@ import { siteSettingsSchema, type SiteSettings } from "./schema";
 
 const SETTINGS_FILE = "site.json";
 
-export type LocalizedSiteSettings = { instagramHandle: string; giftWrapping: string };
+export type LocalizedSiteSettings = {
+  instagramHandle: string;
+  giftWrapping: string;
+  threadsHandle?: string;
+  tiktokHandle?: string;
+};
 
 /** Raw JSON of content/site.json, or null when the file is missing (for the publication gate). */
 export function readRawSiteSettings(): { file: string; data: unknown } | null {
@@ -35,5 +40,10 @@ export function loadSiteSettings(): SiteSettings {
 
 export function getSiteSettings(locale: Locale): LocalizedSiteSettings {
   const s = loadSiteSettings();
-  return { instagramHandle: s.instagramHandle, giftWrapping: resolveLocalized(s.giftWrapping, locale) };
+  return {
+    instagramHandle: s.instagramHandle,
+    giftWrapping: resolveLocalized(s.giftWrapping, locale),
+    threadsHandle: s.threadsHandle,
+    tiktokHandle: s.tiktokHandle,
+  };
 }

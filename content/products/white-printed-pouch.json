@@ -1,0 +1,31 @@
+{
+  "slug": "white-printed-pouch",
+  "title": {
+    "uk": "Біла сумочка з принтом",
+    "en": "White printed pouch"
+  },
+  "description": {
+    "uk": "Маленька біла сумочка з чорним принтом і ручкою.",
+    "en": "A small white pouch with a black print and a top handle."
+  },
+  "category": "small",
+  "price": 3000,
+  "availability": "sold_out",
+  "dateAdded": "2026-11-08",
+  "images": [
+    {
+      "src": "/images/products/white-printed-pouch-1.jpg",
+      "alt": {
+        "uk": "Біла сумочка з принтом у руках",
+        "en": "White printed pouch in the hands"
+      }
+    },
+    {
+      "src": "/images/products/white-printed-pouch-2.jpg",
+      "alt": {
+        "uk": "Сумочка в руках, вигляд згори",
+        "en": "The pouch in the hands, from above"
+      }
+    }
+  ]
+}

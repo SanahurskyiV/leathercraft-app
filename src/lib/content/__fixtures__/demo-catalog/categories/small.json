@@ -1,0 +1,15 @@
+{
+  "slug": "small",
+  "title": {
+    "uk": "Малі сумки",
+    "en": "Small bags"
+  },
+  "order": 2,
+  "image": {
+    "src": "/images/categories/demo-small-bags.jpg",
+    "alt": {
+      "uk": "Мала гірчична сумка через плече",
+      "en": "A small mustard crossbody bag"
+    }
+  }
+}

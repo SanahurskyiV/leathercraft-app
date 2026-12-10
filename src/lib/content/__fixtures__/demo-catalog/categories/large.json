@@ -1,0 +1,15 @@
+{
+  "slug": "large",
+  "title": {
+    "uk": "Великі сумки",
+    "en": "Large bags"
+  },
+  "order": 0,
+  "image": {
+    "src": "/images/categories/demo-large-bags.jpg",
+    "alt": {
+      "uk": "Велика коньячна сумка-тоут",
+      "en": "A large cognac tote bag"
+    }
+  }
+}

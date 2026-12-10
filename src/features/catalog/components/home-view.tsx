@@ -7,7 +7,8 @@ import { ProductGrid, type ProductGridProps } from "./product-grid";
 // The home page body (catalog-browsing spec §5 Home page; warm-sand spec §5), in the gallery-shop
 // layout the owner chose on 2026-12-05: a full-width photo with the headline, the introduction and
 // the catalog link centred over it; then up to eight available products on white plates, a
-// full-width brand photo carrying the second line of the introduction, a tile per published
+// row of four short films from the workshop (2 × 2 on phones, as in the reference shop) with the
+// second line of the introduction under it, a tile per published
 // category, how ordering works in three numbered steps and the oxblood Direct strip. When no
 // product is available the selection — heading included — is left out (AC-13). The hero photo is
 // the page's priority photo (the LCP element); everything below loads lazily.
@@ -19,8 +20,9 @@ export type HomeViewProps = {
   intro: string[];
   ctaLabel: string;
   photo: { src: string; alt: string };
-  /** The full-width brand photo between the selection and the categories. */
-  band: { src: string; alt: string };
+  /** Four short films between the selection and the categories: a muted looping video over its
+   *  poster frame. Until the owner sends the videos only the posters are shown. */
+  films: { poster: { src: string; alt: string }; video?: string }[];
   categoriesHeading: string;
   categories: CategoryTilesProps["categories"];
   steps: { heading: string; items: { title: string; text: string }[] };
@@ -47,7 +49,7 @@ export function HomeView({
   intro,
   ctaLabel,
   photo,
-  band,
+  films,
   categoriesHeading,
   categories,
   steps,
@@ -66,16 +68,16 @@ export function HomeView({
           src={photo.src}
           alt={photo.alt}
           width={2000}
-          height={1116}
+          height={1333}
           priority
           fetchPriority="high"
           placeholder="empty"
           sizes="100vw"
-          className="absolute inset-0 h-full w-full object-cover object-[70%_50%]"
+          className="absolute inset-0 h-full w-full object-cover object-[50%_60%] md:object-[50%_100%]"
         />
         <div className="absolute inset-0 bg-linear-to-t from-foreground/75 via-foreground/20 to-foreground/10" />
-        <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-5 px-5 pb-14 text-center text-primary-foreground md:pb-20">
-          <h1 className="font-serif text-5xl leading-[1.02] font-medium tracking-tight sm:text-6xl lg:text-8xl">
+        <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-5 px-5 pb-14 text-center text-primary-foreground md:gap-4 md:pb-10">
+          <h1 className="font-serif text-5xl leading-[1.02] font-medium tracking-tight sm:text-6xl lg:text-7xl">
             <span className="block">{heading}</span>{" "}
             <span className="block font-serif-italic font-normal italic">{headingAccent}</span>
           </h1>
@@ -103,23 +105,40 @@ export function HomeView({
         </Link>
       </p>
 
-      <section className="relative flex min-h-[26rem] items-center justify-center overflow-hidden bg-muted md:min-h-[36rem]">
-        <ExportedImage
-          src={band.src}
-          alt={band.alt}
-          width={1200}
-          height={800}
-          sizes="100vw"
-          loading="lazy"
-          placeholder="empty"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-foreground/45" />
+      <section data-testid="home-films" className="flex flex-col items-center gap-10 md:gap-14">
+        {/* Far below the hero: the browser skips the frames (and their lazy photos) until the
+            visitor scrolls near, so they do not compete with the hero photo (LCP budget). */}
+        <ul className="grid w-full grid-cols-2 [contain-intrinsic-size:auto_50rem] [content-visibility:auto] md:grid-cols-4">
+          {films.map((film) => (
+            <li key={film.poster.src} className="relative aspect-[4/5] overflow-hidden bg-muted">
+              <ExportedImage
+                src={film.poster.src}
+                alt={film.poster.alt}
+                width={1000}
+                height={1250}
+                sizes="(min-width: 768px) 25vw, 50vw"
+                loading="lazy"
+                placeholder="empty"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              {film.video && (
+                // Decorative motion over the poster: muted, looping, no sound to control.
+                <video
+                  src={film.video}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="none"
+                  aria-hidden="true"
+                  className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
+                />
+              )}
+            </li>
+          ))}
+        </ul>
         {rest.map((line) => (
-          <p
-            key={line}
-            className="relative max-w-3xl px-6 text-center font-serif text-2xl leading-snug text-primary-foreground md:text-4xl"
-          >
+          <p key={line} className="max-w-3xl px-6 text-center font-serif text-2xl leading-snug text-accent md:text-4xl">
             {line}
           </p>
         ))}

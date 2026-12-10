@@ -6,6 +6,7 @@ import en from "../../../messages/en.json";
 import uk from "../../../messages/uk.json";
 import type { Locale } from "@/i18n/routing";
 import { getPublishedCategory } from "@/lib/content";
+import { useDemoCatalog } from "@/lib/content/__fixtures__/demo-catalog";
 import { SITE_URL } from "@/lib/site";
 import { BRAND_PHOTO, buildListingMetadata, catalogMetadata, categoryMetadata, homeMetadata } from "./listing-metadata";
 import { LOCALE_SEGMENT } from "@/i18n/routing";
@@ -59,14 +60,14 @@ describe("catalog page preview (AC-04)", () => {
 });
 
 describe("category page preview (AC-04)", () => {
-  it("large bags: the category name with the brand, its own description and its own photo", () => {
+  it("large bags: the category name with the brand, a fixed description naming it (no own one for now) and its own photo", () => {
     const m = categoryMetadata(getPublishedCategory("large", "en")!, "en", t("en"));
     expect(m.title).toBe("Large bags — Pundyk Leathercraft");
-    expect(m.description).toBe("Demo category: roomy bags for every day and for travel.");
+    expect(m.description).toBe("Large bags, handmade by Pundyk Leathercraft. Purchase via Instagram.");
     expect(m.alternates?.canonical).toBe(`${SITE_URL}/en/catalog/large/`);
     expect(ogImages(m)[0]).toEqual({
-      url: `${SITE_URL}/images/categories/demo-large-bags.jpg`,
-      alt: "A large cognac tote bag",
+      url: `${SITE_URL}/images/categories/large-bags.jpg`,
+      alt: "A chocolate tote bag on orange velvet",
     });
   });
 
@@ -74,8 +75,12 @@ describe("category page preview (AC-04)", () => {
     const m = categoryMetadata(getPublishedCategory("medium", "uk")!, "uk", t("uk"));
     expect(m.title).toBe("Середні сумки — Pundyk Leathercraft");
     expect(String(m.description)).toContain("Середні сумки");
-    expect(ogImages(m)[0].url).toBe(`${SITE_URL}/images/products/demo-medium-satchel-1.jpg`);
+    expect(ogImages(m)[0].url).toBe(`${SITE_URL}/images/products/leopard-baguette-1.jpg`);
   });
+});
+
+describe("category page preview over the edge-case catalog (AC-14)", () => {
+  useDemoCatalog();
 
   it("uses the Ukrainian name on English pages when the English one is empty", () => {
     const m = categoryMetadata(getPublishedCategory("medium", "en")!, "en", t("en"));

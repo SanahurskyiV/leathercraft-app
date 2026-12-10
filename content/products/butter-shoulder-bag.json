@@ -1,0 +1,52 @@
+{
+  "slug": "butter-shoulder-bag",
+  "title": {
+    "uk": "Вершкова сумка на плече",
+    "en": "Butter shoulder bag"
+  },
+  "description": {
+    "uk": "Сумка на плече вершкового кольору з м’якої шкіри, ремінь регулюється.",
+    "en": "A butter-coloured shoulder bag in soft leather with an adjustable strap."
+  },
+  "category": "medium",
+  "price": 3400,
+  "availability": "in_stock",
+  "dateAdded": "2026-11-17",
+  "images": [
+    {
+      "src": "/images/products/butter-shoulder-bag-1.jpg",
+      "alt": {
+        "uk": "Вершкова сумка на кам’яному бортику",
+        "en": "Butter bag on a stone ledge"
+      }
+    },
+    {
+      "src": "/images/products/butter-shoulder-bag-2.jpg",
+      "alt": {
+        "uk": "Сумка в руці на тлі квітів",
+        "en": "The bag in the hand with flowers behind"
+      }
+    },
+    {
+      "src": "/images/products/butter-shoulder-bag-3.jpg",
+      "alt": {
+        "uk": "Сумка в руці з букетом",
+        "en": "The bag in the hand with a bouquet"
+      }
+    },
+    {
+      "src": "/images/products/butter-shoulder-bag-4.jpg",
+      "alt": {
+        "uk": "Сумка на плечі, вигляд ззаду",
+        "en": "The bag on the shoulder, from behind"
+      }
+    },
+    {
+      "src": "/images/products/butter-shoulder-bag-5.jpg",
+      "alt": {
+        "uk": "Сумка на плечі з букетом",
+        "en": "The bag on the shoulder with a bouquet"
+      }
+    }
+  ]
+}

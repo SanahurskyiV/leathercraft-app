@@ -1,0 +1,52 @@
+{
+  "slug": "chocolate-tote",
+  "title": {
+    "uk": "Шоколадна сумка-тоут",
+    "en": "Chocolate tote bag"
+  },
+  "description": {
+    "uk": "Велика сумка-тоут шоколадного кольору з двома ручками й підкладкою. Тримає форму і вміщує все на день.",
+    "en": "A large chocolate-brown tote with two handles and a lining. It keeps its shape and holds everything for the day."
+  },
+  "category": "large",
+  "price": 4600,
+  "availability": "in_stock",
+  "dateAdded": "2026-12-06",
+  "images": [
+    {
+      "src": "/images/products/chocolate-tote-1.jpg",
+      "alt": {
+        "uk": "Шоколадна сумка-тоут на помаранчевому оксамиті",
+        "en": "Chocolate tote on orange velvet"
+      }
+    },
+    {
+      "src": "/images/products/chocolate-tote-2.jpg",
+      "alt": {
+        "uk": "Сумка збоку, ручки складені",
+        "en": "The tote from the side, handles folded"
+      }
+    },
+    {
+      "src": "/images/products/chocolate-tote-3.jpg",
+      "alt": {
+        "uk": "Кут сумки й шви крупним планом",
+        "en": "Close-up of a corner and the seams"
+      }
+    },
+    {
+      "src": "/images/products/chocolate-tote-4.jpg",
+      "alt": {
+        "uk": "Хлястик із кнопкою всередині",
+        "en": "The snap tab inside"
+      }
+    },
+    {
+      "src": "/images/products/chocolate-tote-5.jpg",
+      "alt": {
+        "uk": "Шоколадна сумка біля дерев’яних дверей",
+        "en": "The chocolate tote by a wooden door"
+      }
+    }
+  ]
+}

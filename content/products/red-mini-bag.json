@@ -1,0 +1,52 @@
+{
+  "slug": "red-mini-bag",
+  "title": {
+    "uk": "Червона міні-сумка",
+    "en": "Red mini bag"
+  },
+  "description": {
+    "uk": "Маленька червона сумка з ручкою й довгим ременем, зав’язаним вузлом.",
+    "en": "A small red bag with a top handle and a long knotted strap."
+  },
+  "category": "small",
+  "price": 2900,
+  "availability": "in_stock",
+  "dateAdded": "2026-11-15",
+  "images": [
+    {
+      "src": "/images/products/red-mini-bag-1.jpg",
+      "alt": {
+        "uk": "Червона міні-сумка в руці біля цегляної стіни",
+        "en": "Red mini bag in the hand by a brick wall"
+      }
+    },
+    {
+      "src": "/images/products/red-mini-bag-2.jpg",
+      "alt": {
+        "uk": "Образ із червоною сумкою",
+        "en": "An outfit with the red bag"
+      }
+    },
+    {
+      "src": "/images/products/red-mini-bag-3.jpg",
+      "alt": {
+        "uk": "Сумка в руці на тлі цегли",
+        "en": "The bag in the hand against brick"
+      }
+    },
+    {
+      "src": "/images/products/red-mini-bag-4.jpg",
+      "alt": {
+        "uk": "Сумка через плече",
+        "en": "The bag worn crossbody"
+      }
+    },
+    {
+      "src": "/images/products/red-mini-bag-5.jpg",
+      "alt": {
+        "uk": "Сумка в руці крупніше",
+        "en": "The bag in the hand, closer"
+      }
+    }
+  ]
+}

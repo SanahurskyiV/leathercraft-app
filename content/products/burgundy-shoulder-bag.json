@@ -1,0 +1,52 @@
+{
+  "slug": "burgundy-shoulder-bag",
+  "title": {
+    "uk": "Бордова сумка на плече",
+    "en": "Burgundy shoulder bag"
+  },
+  "description": {
+    "uk": "Бордова сумка на плече з гладкої шкіри: коротка ручка й ремінь, щоб носити через плече.",
+    "en": "A burgundy shoulder bag in smooth leather with a short handle and a strap for wearing crossbody."
+  },
+  "category": "medium",
+  "price": 3600,
+  "availability": "in_stock",
+  "dateAdded": "2026-12-02",
+  "images": [
+    {
+      "src": "/images/products/burgundy-shoulder-bag-1.jpg",
+      "alt": {
+        "uk": "Бордова сумка на столику в кав’ярні",
+        "en": "Burgundy bag on a café table"
+      }
+    },
+    {
+      "src": "/images/products/burgundy-shoulder-bag-2.jpg",
+      "alt": {
+        "uk": "Сумка лежить на журналі поруч із кавою",
+        "en": "The bag on a magazine next to a coffee"
+      }
+    },
+    {
+      "src": "/images/products/burgundy-shoulder-bag-3.jpg",
+      "alt": {
+        "uk": "Сумка збоку, видно ремінь",
+        "en": "The bag from the side, strap visible"
+      }
+    },
+    {
+      "src": "/images/products/burgundy-shoulder-bag-4.jpg",
+      "alt": {
+        "uk": "Сумка з ременем на журналі",
+        "en": "The bag with its strap on a magazine"
+      }
+    },
+    {
+      "src": "/images/products/burgundy-shoulder-bag-5.jpg",
+      "alt": {
+        "uk": "Бордова сумка на столі біля вікна",
+        "en": "The burgundy bag on a table by the window"
+      }
+    }
+  ]
+}

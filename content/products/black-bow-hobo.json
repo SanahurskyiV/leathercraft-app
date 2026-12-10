@@ -1,0 +1,52 @@
+{
+  "slug": "black-bow-hobo",
+  "title": {
+    "uk": "Чорна сумка-хобо з бантом",
+    "en": "Black hobo bag with a bow"
+  },
+  "description": {
+    "uk": "Велика чорна сумка-хобо з м’якої шкіри, зав’язана бантом. Носиться на плечі або в руці.",
+    "en": "A large black hobo in soft leather, tied with a bow. Worn on the shoulder or in the hand."
+  },
+  "category": "large",
+  "price": 4400,
+  "availability": "in_stock",
+  "dateAdded": "2026-11-25",
+  "images": [
+    {
+      "src": "/images/products/black-bow-hobo-1.jpg",
+      "alt": {
+        "uk": "Чорна сумка-хобо на дерев’яних дверях",
+        "en": "Black hobo bag hanging on a wooden door"
+      }
+    },
+    {
+      "src": "/images/products/black-bow-hobo-2.jpg",
+      "alt": {
+        "uk": "Чорну сумку тримають у руці",
+        "en": "The black bag carried in the hand"
+      }
+    },
+    {
+      "src": "/images/products/black-bow-hobo-3.jpg",
+      "alt": {
+        "uk": "Сумка на плечі біля дверей",
+        "en": "The bag on the shoulder by a door"
+      }
+    },
+    {
+      "src": "/images/products/black-bow-hobo-4.jpg",
+      "alt": {
+        "uk": "Сумка на плечі, вигляд збоку",
+        "en": "The bag on the shoulder, side view"
+      }
+    },
+    {
+      "src": "/images/products/black-bow-hobo-5.jpg",
+      "alt": {
+        "uk": "Сумка в руці біля дверей",
+        "en": "The bag in the hand by a door"
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "slug": "black-pebbled-hobo",
+  "title": {
+    "uk": "Чорна сумка-хобо із зернистої шкіри",
+    "en": "Black pebbled leather hobo bag"
+  },
+  "description": {
+    "uk": "Чорна сумка-хобо із зернистої шкіри на блискавці із золотистою фурнітурою. Ремінь регулюється.",
+    "en": "A black pebbled leather hobo with a zip and gold-tone hardware. The strap is adjustable."
+  },
+  "category": "medium",
+  "price": 3800,
+  "availability": "in_stock",
+  "dateAdded": "2026-12-04",
+  "images": [
+    {
+      "src": "/images/products/black-pebbled-hobo-1.jpg",
+      "alt": {
+        "uk": "Чорна сумка-хобо на кріслі",
+        "en": "Black hobo bag on an armchair"
+      }
+    },
+    {
+      "src": "/images/products/black-pebbled-hobo-2.jpg",
+      "alt": {
+        "uk": "Сумка лежить на кріслі, видно ремінь",
+        "en": "The bag lying on the armchair, strap visible"
+      }
+    },
+    {
+      "src": "/images/products/black-pebbled-hobo-3.jpg",
+      "alt": {
+        "uk": "Ремінь і кнопки крупним планом",
+        "en": "Close-up of the strap and studs"
+      }
+    },
+    {
+      "src": "/images/products/black-pebbled-hobo-4.jpg",
+      "alt": {
+        "uk": "Золотиста блискавка крупним планом",
+        "en": "Close-up of the gold-tone zip"
+      }
+    },
+    {
+      "src": "/images/products/black-pebbled-hobo-5.jpg",
+      "alt": {
+        "uk": "Кут сумки, видно фактуру шкіри",
+        "en": "A corner of the bag showing the grain"
+      }
+    }
+  ]
+}

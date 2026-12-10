@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getCardLabels, HomeView } from "@/features/catalog";
-import { BRAND_PHOTO, homeMetadata } from "@/features/seo";
+import { homeMetadata } from "@/features/seo";
 import { ListingLink } from "@/components/listing-link";
 import { routeLocale } from "@/i18n/route-locale";
 import { getHomeSelection, getPublishedCategories, getSiteSettings } from "@/lib/content";
@@ -21,13 +21,19 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 /** The home hero photo: a demo studio shot until the owner's photo replaces it (warm-sand §8). */
-const HERO_PHOTO = "/images/brand/demo-hero.jpg";
+const HERO_PHOTO = "/images/brand/hero.jpg";
+// Poster frames of the four workshop films; the videos themselves come later from the owner.
+const FILMS = [
+  "/images/brand/film-1.jpg",
+  "/images/brand/film-2.jpg",
+  "/images/brand/film-3.jpg",
+  "/images/brand/film-4.jpg",
+];
 
 export default async function HomePage({ params }: Params) {
   const locale = routeLocale((await params).locale);
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "Home" });
-  const tm = await getTranslations({ locale, namespace: "Listing.meta" });
   const { instagramHandle } = getSiteSettings(locale);
 
   return (
@@ -37,7 +43,7 @@ export default async function HomePage({ params }: Params) {
       intro={[t("intro1"), t("intro2")]}
       ctaLabel={t("heroCta")}
       photo={{ src: HERO_PHOTO, alt: t("photoAlt") }}
-      band={{ src: BRAND_PHOTO, alt: tm("brandPhotoAlt") }}
+      films={FILMS.map((src, i) => ({ poster: { src, alt: t(`filmAlt${i + 1}`) } }))}
       categoriesHeading={t("categories")}
       categories={getPublishedCategories(locale)}
       steps={{

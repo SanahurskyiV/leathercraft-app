@@ -110,7 +110,7 @@ export async function checkFreshness({
 }
 
 /** The live pages the check polls: one product page and the catalog page. */
-export function freshnessUrls(slug = process.env.FRESHNESS_SLUG ?? "demo-large-tote"): string[] {
+export function freshnessUrls(slug = process.env.FRESHNESS_SLUG ?? "olive-tote"): string[] {
   return [productUrl("uk", slug), catalogUrl("uk")];
 }
 

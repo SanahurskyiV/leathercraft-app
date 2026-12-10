@@ -4,6 +4,7 @@ import uk from "../../messages/uk.json";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getSiteSettings } from "@/lib/content";
+import { socialProfiles } from "@/lib/social";
 import { fontVariables } from "./fonts";
 import "./globals.css";
 
@@ -19,7 +20,8 @@ export const metadata: Metadata = {
 };
 
 export default function GlobalNotFound() {
-  const { instagramHandle } = getSiteSettings("uk");
+  const settings = getSiteSettings("uk");
+  const { instagramHandle } = settings;
   return (
     <html lang="uk" className={fontVariables}>
       <body className="flex min-h-screen flex-col antialiased">
@@ -28,9 +30,9 @@ export default function GlobalNotFound() {
           homeHref="/ua/"
           catalogHref="/ua/catalog/"
           catalogLabel={uk.Site.catalog}
-          instagramHandle={instagramHandle}
-          instagramLabel={uk.Site.instagram}
-          profileLabel={uk.Site.profile}
+          socials={socialProfiles(settings)}
+          socialLabel={uk.Site.social}
+          socialProfileLabel={uk.Site.socialProfile}
         />
         <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-8 px-5 py-24 text-center md:py-36">
           <p aria-hidden="true" className="font-serif text-7xl text-accent md:text-8xl">
@@ -47,6 +49,9 @@ export default function GlobalNotFound() {
           brandName={uk.Site.brandName}
           instagramHandle={instagramHandle}
           profileLabel={uk.Site.profile}
+          socials={socialProfiles(settings)}
+          socialLabel={uk.Site.social}
+          socialProfileLabel={uk.Site.socialProfile}
           blocks={[
             { lang: "uk", delivery: uk.Site.delivery, home: { href: "/ua/", label: uk.NotFound.back } },
             { lang: "en", delivery: en.Site.delivery, home: { href: "/en/", label: en.NotFound.back } },

@@ -1,0 +1,52 @@
+{
+  "slug": "leopard-baguette",
+  "title": {
+    "uk": "Сумка-багет з леопардовим принтом",
+    "en": "Leopard-print baguette bag"
+  },
+  "description": {
+    "uk": "Сумка-багет на плече з леопардовим принтом, з чорним шкіряним ременем, що регулюється, і чорним дном. Усередині червона підкладка й кишеня. Застібається на блискавку.",
+    "en": "A leopard-print shoulder baguette with an adjustable black leather strap and a black base. Red lining with an inner pocket; zip closure."
+  },
+  "category": "medium",
+  "price": 3500,
+  "availability": "in_stock",
+  "dateAdded": "2026-12-09",
+  "images": [
+    {
+      "src": "/images/products/leopard-baguette-1.jpg",
+      "alt": {
+        "uk": "Леопардова сумка-багет на білому ліжку",
+        "en": "Leopard baguette bag on a white bed"
+      }
+    },
+    {
+      "src": "/images/products/leopard-baguette-2.jpg",
+      "alt": {
+        "uk": "Сумка-багет збоку, видно чорний ремінь",
+        "en": "The baguette from the side with its black strap"
+      }
+    },
+    {
+      "src": "/images/products/leopard-baguette-3.jpg",
+      "alt": {
+        "uk": "Відкрита сумка з червоною підкладкою",
+        "en": "The open bag with its red lining"
+      }
+    },
+    {
+      "src": "/images/products/leopard-baguette-4.jpg",
+      "alt": {
+        "uk": "Ремінь із пряжкою крупним планом",
+        "en": "Close-up of the strap and buckle"
+      }
+    },
+    {
+      "src": "/images/products/leopard-baguette-5.jpg",
+      "alt": {
+        "uk": "Чорне шкіряне дно з ніжками",
+        "en": "The black leather base with feet"
+      }
+    }
+  ]
+}

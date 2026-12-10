@@ -1,0 +1,45 @@
+{
+  "slug": "black-soft-clutch",
+  "title": {
+    "uk": "Чорний м’який клатч",
+    "en": "Black soft clutch"
+  },
+  "description": {
+    "uk": "М’який чорний клатч, що носиться під пахвою.",
+    "en": "A soft black clutch, carried under the arm."
+  },
+  "category": "medium",
+  "price": 3000,
+  "availability": "in_stock",
+  "dateAdded": "2026-11-10",
+  "images": [
+    {
+      "src": "/images/products/black-soft-clutch-1.jpg",
+      "alt": {
+        "uk": "Чорний клатч у руках разом із букетом",
+        "en": "Black clutch held with a bouquet"
+      }
+    },
+    {
+      "src": "/images/products/black-soft-clutch-2.jpg",
+      "alt": {
+        "uk": "Клатч під пахвою біля дверей",
+        "en": "The clutch under the arm by a door"
+      }
+    },
+    {
+      "src": "/images/products/black-soft-clutch-3.jpg",
+      "alt": {
+        "uk": "Клатч під пахвою з букетом",
+        "en": "The clutch under the arm with a bouquet"
+      }
+    },
+    {
+      "src": "/images/products/black-soft-clutch-4.jpg",
+      "alt": {
+        "uk": "Образ із чорним клатчем",
+        "en": "An outfit with the black clutch"
+      }
+    }
+  ]
+}

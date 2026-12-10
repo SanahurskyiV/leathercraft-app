@@ -1,0 +1,45 @@
+{
+  "slug": "brown-patent-bag",
+  "title": {
+    "uk": "Коричнева лакована сумка",
+    "en": "Brown patent bag"
+  },
+  "description": {
+    "uk": "Коричнева сумка з лакованої шкіри з довгим ременем, зав’язаним вузлом.",
+    "en": "A brown patent leather bag with a long strap tied in a knot."
+  },
+  "category": "medium",
+  "price": 3800,
+  "availability": "in_stock",
+  "dateAdded": "2026-11-22",
+  "images": [
+    {
+      "src": "/images/products/brown-patent-bag-1.jpg",
+      "alt": {
+        "uk": "Коричнева лакована сумка на пікніку",
+        "en": "Brown patent bag at a picnic"
+      }
+    },
+    {
+      "src": "/images/products/brown-patent-bag-2.jpg",
+      "alt": {
+        "uk": "Сумка на покривалі поруч із туфлями",
+        "en": "The bag on a blanket next to shoes"
+      }
+    },
+    {
+      "src": "/images/products/brown-patent-bag-3.jpg",
+      "alt": {
+        "uk": "Сумка відкрита, видно ремінь",
+        "en": "The bag open, strap visible"
+      }
+    },
+    {
+      "src": "/images/products/brown-patent-bag-4.jpg",
+      "alt": {
+        "uk": "Лакований кут сумки крупним планом",
+        "en": "Close-up of a patent corner"
+      }
+    }
+  ]
+}

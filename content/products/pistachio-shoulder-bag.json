@@ -1,0 +1,52 @@
+{
+  "slug": "pistachio-shoulder-bag",
+  "title": {
+    "uk": "Фісташкова сумка на плече",
+    "en": "Pistachio shoulder bag"
+  },
+  "description": {
+    "uk": "Невелика фісташкова сумка на плече з м’якої шкіри.",
+    "en": "A small pistachio shoulder bag in soft leather."
+  },
+  "category": "small",
+  "price": 3000,
+  "availability": "in_stock",
+  "dateAdded": "2026-11-11",
+  "images": [
+    {
+      "src": "/images/products/pistachio-shoulder-bag-1.jpg",
+      "alt": {
+        "uk": "Фісташкова сумка в руці",
+        "en": "Pistachio bag in the hand"
+      }
+    },
+    {
+      "src": "/images/products/pistachio-shoulder-bag-2.jpg",
+      "alt": {
+        "uk": "Образ із фісташковою сумкою",
+        "en": "An outfit with the pistachio bag"
+      }
+    },
+    {
+      "src": "/images/products/pistachio-shoulder-bag-3.jpg",
+      "alt": {
+        "uk": "Сумка на плечі біля плюща",
+        "en": "The bag on the shoulder by ivy"
+      }
+    },
+    {
+      "src": "/images/products/pistachio-shoulder-bag-4.jpg",
+      "alt": {
+        "uk": "Сумка на плечі, вигляд збоку",
+        "en": "The bag on the shoulder, side view"
+      }
+    },
+    {
+      "src": "/images/products/pistachio-shoulder-bag-5.jpg",
+      "alt": {
+        "uk": "Сумка на плечі, вигляд ззаду",
+        "en": "The bag on the shoulder, from behind"
+      }
+    }
+  ]
+}

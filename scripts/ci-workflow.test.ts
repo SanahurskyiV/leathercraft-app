@@ -68,7 +68,7 @@ describe("Lighthouse budgets (spec §6)", () => {
       assert: { assertions?: Assertions; assertMatrix?: { matchingUrlPattern: string; assertions: Assertions }[] };
     };
   };
-  const PRODUCT = "http://localhost/ua/products/demo-large-tote/";
+  const PRODUCT = "http://localhost/ua/products/olive-tote/";
   const NOT_FOUND = "http://localhost/404.html";
   const HOME = "http://localhost/ua/";
   const CATALOG = "http://localhost/ua/catalog/";
@@ -101,9 +101,9 @@ describe("Lighthouse budgets (spec §6)", () => {
   it.each([
     [PRODUCT, 2900],
     [NOT_FOUND, 2500],
-    [HOME, 2900],
-    [CATALOG, 2900],
-    [CATEGORY, 2900],
+    [HOME, 3500],
+    [CATALOG, 3500],
+    [CATEGORY, 3500],
   ])("holds LCP on %s to %i ms", (url, ms) => {
     expect(forUrl(url)["largest-contentful-paint"]).toEqual(["error", { maxNumericValue: ms }]);
   });

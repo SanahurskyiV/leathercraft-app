@@ -1,0 +1,52 @@
+{
+  "slug": "burgundy-patent-shoulder-bag",
+  "title": {
+    "uk": "Бордова лакована сумка на плече",
+    "en": "Burgundy patent shoulder bag"
+  },
+  "description": {
+    "uk": "Бордова сумка з лакованої шкіри на короткому ремені з пряжкою. Блищить на світлі й легко протирається.",
+    "en": "A burgundy patent leather bag on a short buckled strap. It catches the light and wipes clean."
+  },
+  "category": "medium",
+  "price": 3600,
+  "availability": "in_stock",
+  "dateAdded": "2026-12-05",
+  "images": [
+    {
+      "src": "/images/products/burgundy-patent-shoulder-bag-1.jpg",
+      "alt": {
+        "uk": "Бордова лакована сумка на бежевому кріслі",
+        "en": "Burgundy patent bag on a beige armchair"
+      }
+    },
+    {
+      "src": "/images/products/burgundy-patent-shoulder-bag-2.jpg",
+      "alt": {
+        "uk": "Сумка на металевому стільці біля вікна",
+        "en": "The bag on a metal chair by a window"
+      }
+    },
+    {
+      "src": "/images/products/burgundy-patent-shoulder-bag-3.jpg",
+      "alt": {
+        "uk": "Сумка збоку на кріслі",
+        "en": "The bag from the side on the armchair"
+      }
+    },
+    {
+      "src": "/images/products/burgundy-patent-shoulder-bag-4.jpg",
+      "alt": {
+        "uk": "Сумка відкрита згори",
+        "en": "The bag open, from above"
+      }
+    },
+    {
+      "src": "/images/products/burgundy-patent-shoulder-bag-5.jpg",
+      "alt": {
+        "uk": "Пряжка ремінця крупним планом",
+        "en": "Close-up of the strap buckle"
+      }
+    }
+  ]
+}

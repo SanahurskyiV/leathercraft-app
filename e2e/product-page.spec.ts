@@ -1,79 +1,103 @@
 import fs from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
+import {
+  categories,
+  HIDDEN,
+  hiddenProducts,
+  IN_STOCK,
+  MADE_TO_ORDER,
+  priceText,
+  productUrl,
+  SOLD_OUT,
+  text,
+  visibleProducts,
+} from "./catalog";
 import { SEGMENT } from "./locales";
 
-// Product page states (spec §5 AC-01, AC-05, AC-06, AC-07, AC-13) against the built out/.
-// Demo content: demo-large-tote (in stock, 3 photos, details), demo-weekender (made to
-// order, 14 days, embossing), demo-sold-out-briefcase (sold out, price present in the file),
-// demo-draft-laptop-bag (hidden draft), demo-large-shopper (in stock, portrait photo, long name).
+// Product page states (spec §5 AC-01, AC-05, AC-06, AC-07, AC-13) against the built out/, on
+// whichever products of the owner's catalog have each state (e2e/catalog.ts).
 
 const out = path.join(process.cwd(), "out");
+const uk = JSON.parse(fs.readFileSync(path.join(process.cwd(), "messages/uk.json"), "utf8"));
+const en = JSON.parse(fs.readFileSync(path.join(process.cwd(), "messages/en.json"), "utf8"));
+const inStock = IN_STOCK!;
+const madeToOrder = MADE_TO_ORDER!;
+const soldOut = SOLD_OUT!;
+const hidden = HIDDEN!;
 
-test("a page is built for every visible demo product in both locales, none for the hidden draft", () => {
+test("the catalog has a product for every state the page shows, and a hidden draft", () => {
+  for (const [name, p] of Object.entries({ IN_STOCK, MADE_TO_ORDER, SOLD_OUT, HIDDEN })) expect(p, name).toBeDefined();
+});
+
+test("a page is built for every visible product in both locales, none for the hidden draft", () => {
   for (const locale of ["uk", "en"] as const) {
-    for (const slug of ["demo-large-tote", "demo-weekender", "demo-sold-out-briefcase", "demo-large-shopper"]) {
+    for (const { slug } of visibleProducts) {
       expect(fs.existsSync(path.join(out, SEGMENT[locale], "products", slug, "index.html")), `${locale}/${slug}`).toBe(
         true,
       );
     }
-    expect(fs.existsSync(path.join(out, SEGMENT[locale], "products", "demo-draft-laptop-bag"))).toBe(false);
+    for (const { slug } of hiddenProducts) {
+      expect(fs.existsSync(path.join(out, SEGMENT[locale], "products", slug))).toBe(false);
+    }
   }
 });
 
 test("AC-01: in-stock product shows name, photos, price, label, details, gift wrapping", async ({ page }) => {
-  await page.goto("/ua/products/demo-large-tote/");
+  await page.goto(productUrl("uk", inStock.slug));
   const main = page.locator("main");
-  await expect(main.getByRole("heading", { level: 1 })).toHaveText("Демо: велика сумка-тоут");
-  await expect(main.locator("img[alt]")).toHaveCount(3);
-  await expect(main.getByTestId("price")).toHaveText(/4\s?800\s*грн/);
-  await expect(main.getByTestId("availability")).toHaveText("В наявності");
-  await expect(main).toContainText("італійської шкіри");
-  await expect(main.getByTestId("detail-materials")).toContainText("Італійська шкіра");
-  await expect(main.getByTestId("detail-dimensions")).toContainText("38 × 32 × 14 см");
-  await expect(main.getByTestId("detail-colors")).toContainText("Коньячний");
-  await expect(main.getByTestId("detail-colors")).toContainText("Чорний");
+  await expect(main.getByRole("heading", { level: 1 })).toHaveText(text(inStock.title, "uk"));
+  await expect(main.locator("img[alt]")).toHaveCount(inStock.images.length);
+  await expect(main.getByTestId("price")).toHaveText(priceText(inStock.price!, "uk"));
+  await expect(main.getByTestId("price")).toContainText("грн");
+  await expect(main.getByTestId("availability")).toHaveText(uk.ProductPage.availability.in_stock);
+  await expect(main).toContainText(text(inStock.description, "uk"));
+  await expect(main.getByTestId("detail-materials")).toContainText(text(inStock.materials, "uk"));
+  for (const c of inStock.colors ?? []) await expect(main.getByTestId("detail-colors")).toContainText(c.uk);
   await expect(main.getByTestId("gift-wrapping")).toContainText("подарункове пакування");
-  await expect(main.getByTestId("category")).toContainText("Великі сумки");
+  const category = categories.find((c) => c.slug === inStock.category)!;
+  await expect(main.getByTestId("category")).toContainText(text(category.title, "uk"));
   await expect(main.getByTestId("lead-time")).toHaveCount(0);
 });
 
 test("AC-01 (en): English interface and English fields", async ({ page }) => {
-  await page.goto("/en/products/demo-large-tote/");
+  await page.goto(productUrl("en", inStock.slug));
   const main = page.locator("main");
-  await expect(main.getByRole("heading", { level: 1 })).toHaveText("Demo: large tote bag");
-  await expect(main.getByTestId("availability")).toHaveText("In stock");
-  await expect(main.getByTestId("price")).toContainText("4,800");
-  await expect(main.getByTestId("detail-colors")).toContainText("Cognac");
+  await expect(main.getByRole("heading", { level: 1 })).toHaveText(text(inStock.title, "en"));
+  await expect(main.getByTestId("availability")).toHaveText(en.ProductPage.availability.in_stock);
+  await expect(main.getByTestId("price")).toContainText(priceText(inStock.price!, "en"));
+  for (const c of inStock.colors ?? []) await expect(main.getByTestId("detail-colors")).toContainText(text(c, "en"));
   await expect(main.getByTestId("delivery")).toContainText(/Ukraine/);
 });
 
 test("AC-07: made-to-order product shows the label, the lead time and the embossing note", async ({ page }) => {
-  await page.goto("/ua/products/demo-weekender/");
+  await page.goto(productUrl("uk", madeToOrder.slug));
   const main = page.locator("main");
-  await expect(main.getByTestId("availability")).toHaveText("Під замовлення");
-  await expect(main.getByTestId("lead-time")).toContainText("14 днів");
+  await expect(main.getByTestId("availability")).toHaveText(uk.ProductPage.availability.made_to_order);
+  await expect(main.getByTestId("lead-time")).toContainText(`${madeToOrder.leadTimeDays} днів`);
   await expect(main.getByTestId("embossing")).toBeVisible();
   await expect(main.getByTestId("price")).toBeVisible();
 
-  await page.goto("/en/products/demo-weekender/");
-  await expect(page.locator("main").getByTestId("lead-time")).toHaveText(/ready in about 14 days/i);
+  await page.goto(productUrl("en", madeToOrder.slug));
+  await expect(page.locator("main").getByTestId("lead-time")).toHaveText(
+    new RegExp(`ready in about ${madeToOrder.leadTimeDays} days`, "i"),
+  );
 });
 
 test("AC-06: sold-out product keeps photos and description, drops price and notes", async ({ page }) => {
-  await page.goto("/ua/products/demo-sold-out-briefcase/");
+  await page.goto(productUrl("uk", soldOut.slug));
   const main = page.locator("main");
-  await expect(main.getByTestId("availability")).toHaveText("Продано");
-  await expect(main.locator("img[alt]")).toHaveCount(1);
-  await expect(main).toContainText("сумка-портфель для ноутбука");
+  await expect(main.getByTestId("availability")).toHaveText(uk.ProductPage.availability.sold_out);
+  await expect(main.locator("img[alt]")).toHaveCount(soldOut.images.length);
+  await expect(main).toContainText(text(soldOut.description, "uk"));
   for (const id of ["price", "lead-time", "embossing", "gift-wrapping"]) {
     await expect(main.getByTestId(id), id).toHaveCount(0);
   }
-  await expect(main).not.toContainText(/6[\s,]?400/);
+  await expect(main).not.toContainText(priceText(soldOut.price!, "uk"));
 });
 
 test("AC-13: no row, label or placeholder for empty details", async ({ page }) => {
-  await page.goto("/ua/products/demo-weekender/");
+  await page.goto(productUrl("uk", madeToOrder.slug));
   const main = page.locator("main");
   for (const id of ["detail-materials", "detail-dimensions", "detail-colors"]) {
     await expect(main.getByTestId(id), id).toHaveCount(0);
@@ -85,19 +109,20 @@ test("AC-13: no row, label or placeholder for empty details", async ({ page }) =
 
 test("AC-05: a hidden product's address is the site's not-found page with no trace of it", async ({ page }) => {
   for (const locale of ["uk", "en"] as const) {
-    const response = await page.goto(`/${SEGMENT[locale]}/products/demo-draft-laptop-bag/`);
+    const response = await page.goto(productUrl(locale, hidden.slug));
     expect(response?.status()).toBe(404);
-    await expect(page.locator("body")).not.toContainText("паспорт");
-    await expect(page.locator("body")).not.toContainText("demo-draft");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(uk.NotFound.heading);
+    const body = page.locator("body");
+    await expect(body).not.toContainText(text(hidden.title, "uk"));
+    if (hidden.title?.en) await expect(body).not.toContainText(hidden.title.en);
+    expect(await page.content()).not.toContain(hidden.slug);
   }
 });
 
-const visible = ["demo-large-tote", "demo-weekender", "demo-sold-out-briefcase", "demo-large-shopper"];
-
 for (const locale of ["uk", "en"] as const) {
   test(`every gallery photo has a non-empty alt and every page has the handoff (${locale})`, async ({ page }) => {
-    for (const slug of visible) {
-      await page.goto(`/${SEGMENT[locale]}/products/${slug}/`);
+    for (const { slug } of visibleProducts) {
+      await page.goto(productUrl(locale, slug));
       const imgs = page.locator("main img");
       const count = await imgs.count();
       expect(count, slug).toBeGreaterThan(0);
@@ -111,27 +136,21 @@ for (const locale of ["uk", "en"] as const) {
 }
 
 test("AC-07 (en): English interface on a made-to-order page", async ({ page }) => {
-  await page.goto("/en/products/demo-weekender/");
+  await page.goto(productUrl("en", madeToOrder.slug));
   const main = page.locator("main");
-  await expect(main.getByTestId("availability")).toHaveText("Made to order");
+  await expect(main.getByTestId("availability")).toHaveText(en.ProductPage.availability.made_to_order);
   await expect(main.getByTestId("embossing")).toContainText(/embossing/i);
-  await expect(main.getByTestId("ready-message")).toContainText("order “Demo: weekender bag”");
+  await expect(main.getByTestId("ready-message")).toContainText(`order “${text(madeToOrder.title, "en")}”`);
   await expect(main.getByTestId("ready-message")).toContainText("Initials for embossing");
   await expect(main.getByRole("button", { name: "Copy message" })).toBeVisible();
 });
 
 test("AC-06 (en): sold-out action asks about a similar item", async ({ page }) => {
-  await page.goto("/en/products/demo-sold-out-briefcase/");
+  await page.goto(productUrl("en", soldOut.slug));
   const main = page.locator("main");
-  await expect(main.getByTestId("availability")).toHaveText("Sold out");
+  await expect(main.getByTestId("availability")).toHaveText(en.ProductPage.availability.sold_out);
   await expect(main.getByRole("link", { name: "Ask about a similar item" })).toBeVisible();
   await expect(main.getByTestId("price")).toHaveCount(0);
-});
-
-test("AC-05: the hidden address shows the not-found view", async ({ page }) => {
-  await page.goto("/ua/products/demo-draft-laptop-bag/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Сторінку не знайдено");
-  await expect(page.locator("body")).not.toContainText("обкладинка");
 });
 
 test("the hidden draft is not linked or mentioned from any built page", () => {
@@ -142,36 +161,48 @@ test("the hidden draft is not linked or mentioned from any built page", () => {
     });
   for (const file of walk(out)) {
     const text = fs.readFileSync(file, "utf8");
-    expect(text.includes("demo-draft-laptop-bag"), file).toBe(false);
+    for (const { slug } of hiddenProducts) expect(text.includes(slug), `${slug} in ${file}`).toBe(false);
   }
 });
 
 test("AC-05 / §6.1: the hidden draft's photo and its optimized variants are not published", async ({ request }) => {
   const images = path.join(out, "images", "products");
-  const leaked = fs
-    .readdirSync(images, { recursive: true })
-    .map(String)
-    .filter((f) => f.includes("demo-draft-laptop-bag"));
-  expect(leaked).toEqual([]);
+  const published = fs.readdirSync(images, { recursive: true }).map(String);
+  for (const { slug } of hiddenProducts) expect(published.filter((f) => f.includes(slug))).toEqual([]);
   expect(fs.existsSync(path.join(out, "images", "next-image-export-optimizer-hashes.json"))).toBe(false);
-  const response = await request.get("/images/products/demo-draft-laptop-bag-1.jpg");
+  const response = await request.get(hidden.images[0].src);
   expect(response.status()).toBe(404);
   // Photos of visible products are still there.
-  expect(fs.existsSync(path.join(images, "demo-large-tote-1.jpg"))).toBe(true);
+  expect(fs.existsSync(path.join(out, inStock.images[0].src))).toBe(true);
 });
 
 // catalog-browsing AC-08: the product page's category name opens that category's page in the
 // same language.
-for (const [locale, name] of [
-  ["uk", "Великі сумки"],
-  ["en", "Large bags"],
-] as const) {
+for (const locale of ["uk", "en"] as const) {
   test(`AC-08 (${locale}): the category name links to its category page in the same language`, async ({ page }) => {
-    await page.goto(`/${SEGMENT[locale]}/products/demo-large-tote/`);
+    const category = categories.find((c) => c.slug === inStock.category)!;
+    const name = text(category.title, locale);
+    await page.goto(productUrl(locale, inStock.slug));
     const link = page.locator("main").getByTestId("category").getByRole("link", { name });
-    await expect(link).toHaveAttribute("href", `/${SEGMENT[locale]}/catalog/large/`);
+    await expect(link).toHaveAttribute("href", `/${SEGMENT[locale]}/catalog/${category.slug}/`);
     await link.click();
-    await expect(page).toHaveURL(new RegExp(`/${SEGMENT[locale]}/catalog/large/$`));
+    await expect(page).toHaveURL(new RegExp(`/${SEGMENT[locale]}/catalog/${category.slug}/$`));
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
   });
 }
+
+// The photos after the main one share one 4:5 frame, so the gallery grid stays even whatever the
+// shape of each photo (owner, 2026-12-10).
+test("the other photos of a product are all the same size", async ({ page }) => {
+  const product = visibleProducts.find((p) => p.images.length >= 4)!;
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(productUrl("uk", product.slug));
+  const photos = page.locator("main img").filter({ hasNot: page.locator("xpath=self::*[@fetchpriority]") });
+  await expect(photos).toHaveCount(product.images.length - 1);
+  const boxes = await photos.evaluateAll((imgs) => imgs.map((i) => i.getBoundingClientRect()));
+  for (const b of boxes) {
+    expect(Math.round(b.width)).toBe(Math.round(boxes[0].width));
+    expect(Math.round(b.height)).toBe(Math.round(boxes[0].height));
+    expect(b.height / b.width).toBeCloseTo(5 / 4, 1);
+  }
+});

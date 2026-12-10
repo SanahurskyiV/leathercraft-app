@@ -1,0 +1,52 @@
+{
+  "slug": "brown-belted-bucket",
+  "title": {
+    "uk": "Об’ємна шоколадна сумка-відро з пряжкою і ґудзиком: її місткість поєднується з легкістю",
+    "en": "Roomy chocolate bucket bag with a buckle and a stud"
+  },
+  "description": {
+    "uk": "Велика сумка-відро шоколадного кольору з поясом на пряжці й кнопкою. Довга ручка на плече.",
+    "en": "A large chocolate bucket bag with a buckled belt and a snap. A long shoulder handle."
+  },
+  "category": "large",
+  "price": 4400,
+  "availability": "in_stock",
+  "dateAdded": "2026-11-20",
+  "images": [
+    {
+      "src": "/images/products/brown-belted-bucket-1.jpg",
+      "alt": {
+        "uk": "Шоколадна сумка-відро на засніженій лавці",
+        "en": "Chocolate bucket bag on a snowy bench"
+      }
+    },
+    {
+      "src": "/images/products/brown-belted-bucket-2.jpg",
+      "alt": {
+        "uk": "Сумка на лавці поруч із рукавичками",
+        "en": "The bag on the bench next to gloves"
+      }
+    },
+    {
+      "src": "/images/products/brown-belted-bucket-3.jpg",
+      "alt": {
+        "uk": "Ручка сумки крупним планом",
+        "en": "Close-up of the handle"
+      }
+    },
+    {
+      "src": "/images/products/brown-belted-bucket-4.jpg",
+      "alt": {
+        "uk": "Пряжка на поясі сумки",
+        "en": "The buckle on the bag’s belt"
+      }
+    },
+    {
+      "src": "/images/products/brown-belted-bucket-5.jpg",
+      "alt": {
+        "uk": "Кнопка всередині сумки",
+        "en": "The snap inside the bag"
+      }
+    }
+  ]
+}

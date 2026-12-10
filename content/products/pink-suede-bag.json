@@ -1,0 +1,52 @@
+{
+  "slug": "pink-suede-bag",
+  "title": {
+    "uk": "Рожева замшева сумка",
+    "en": "Pink suede bag"
+  },
+  "description": {
+    "uk": "Невелика рожева сумка із замші з довгим ременем через плече.",
+    "en": "A small pink suede bag with a long crossbody strap."
+  },
+  "category": "small",
+  "price": 3200,
+  "availability": "in_stock",
+  "dateAdded": "2026-12-01",
+  "images": [
+    {
+      "src": "/images/products/pink-suede-bag-1.jpg",
+      "alt": {
+        "uk": "Рожева замшева сумка на шаховій дошці",
+        "en": "Pink suede bag on a chessboard"
+      }
+    },
+    {
+      "src": "/images/products/pink-suede-bag-2.jpg",
+      "alt": {
+        "uk": "Сумка з ременем поруч із капучино",
+        "en": "The bag and its strap next to a cappuccino"
+      }
+    },
+    {
+      "src": "/images/products/pink-suede-bag-3.jpg",
+      "alt": {
+        "uk": "Карабін ременя крупним планом",
+        "en": "Close-up of the strap clasp"
+      }
+    },
+    {
+      "src": "/images/products/pink-suede-bag-4.jpg",
+      "alt": {
+        "uk": "Сумку відкривають руками",
+        "en": "Hands opening the bag"
+      }
+    },
+    {
+      "src": "/images/products/pink-suede-bag-5.jpg",
+      "alt": {
+        "uk": "Рожева сумка на шкіряному кріслі",
+        "en": "The pink bag on a leather chair"
+      }
+    }
+  ]
+}
