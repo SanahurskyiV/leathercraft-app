@@ -6,7 +6,14 @@ import { describe, expect, it } from "vitest";
 // The CI check (sad §7): full history for the address guard, the publication gate before the
 // build (reasons in the job summary), the brand budget, Lighthouse budgets per URL (spec §6).
 
-type Step = { name?: string; uses?: string; run?: string; with?: Record<string, unknown>; if?: string };
+type Step = {
+  name?: string;
+  uses?: string;
+  run?: string;
+  with?: Record<string, unknown>;
+  if?: string;
+  "continue-on-error"?: boolean;
+};
 const root = process.cwd();
 const ci = loadYaml(fs.readFileSync(path.join(root, ".github/workflows/ci.yml"), "utf8")) as {
   jobs: Record<string, { steps: Step[] }>;
@@ -38,6 +45,14 @@ describe("CI workflow", () => {
     const build = indexOf((s) => s.run?.includes("npm run build") ?? false);
     const lh = indexOf((s) => /lhci/.test(s.run ?? ""));
     expect(lh).toBeGreaterThan(build);
+  });
+
+  // Decided 2026-12-10: the main job's budgets now fail CI; the 200-product listing budgets stay
+  // report-only (about 0.5 KB under the weight budget) until the below-the-fold photos are solved.
+  it("fails CI on the main Lighthouse budgets; the listing budgets only report", () => {
+    const lhci = (job: string) => ci.jobs[job].steps.find((s) => /lhci/.test(s.run ?? ""));
+    expect(lhci("ci")?.["continue-on-error"]).toBeUndefined();
+    expect(lhci("listing-budgets")?.["continue-on-error"]).toBe(true);
   });
 });
 
