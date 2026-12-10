@@ -86,6 +86,10 @@ export const LONGEST_NAME = [...visibleProducts].sort(
   (a, b) => (b.title?.uk.length ?? 0) - (a.title?.uk.length ?? 0),
 )[0];
 export const HIDDEN = hiddenProducts[0];
+/** The product with the most photos (at least three), for the photo viewer. */
+export const GALLERY = [...visibleProducts]
+  .filter((p) => p.images.length >= 3)
+  .sort((a, b) => b.images.length - a.images.length || (a.slug < b.slug ? -1 : 1))[0];
 
 export const productUrl = (locale: Locale, slug: string) => `/${SEGMENT[locale]}/products/${slug}/`;
 
