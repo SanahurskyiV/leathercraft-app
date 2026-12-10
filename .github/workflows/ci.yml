@@ -6,7 +6,9 @@ on:
 
 jobs:
   ci:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest moved to 26.04, where `playwright install --with-deps` cannot find
+    # its font packages yet. Move on once Playwright supports 26.04.
+    runs-on: ubuntu-24.04
     steps:
       # Full history: the address guard reads every published address from git (ADR-0003).
       - uses: actions/checkout@v4
@@ -43,7 +45,7 @@ jobs:
   # its catalog and one category page to the LCP and transfer-size budgets (spec §6). In
   # parallel with the main job; the only place CONTENT_DIR is ever set (never on Cloudflare).
   listing-budgets:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       # Full history: the publication gate's address guard runs before the build.
       - uses: actions/checkout@v4
@@ -67,7 +69,7 @@ jobs:
   # and only once the live preview exists (repository variable FRESHNESS_CHECK=on).
   freshness:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.FRESHNESS_CHECK == 'on'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       # Full history: commit time and ancestry (a newer deploy may already include this commit).
       - uses: actions/checkout@v4
