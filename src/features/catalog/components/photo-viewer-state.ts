@@ -47,3 +47,58 @@ export function swipeStep(dx: number, dy: number): -1 | 0 | 1 {
   if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) < Math.abs(dy)) return 0;
   return dx > 0 ? -1 : 1;
 }
+
+/** How much closer a tap on the photo brings it (to look at the leather and the stitching). */
+export const ZOOM = 2.5;
+
+/** The point of the photo the zoom is centred on, in percent of its width and height. */
+export type Origin = { x: number; y: number };
+
+export const CENTRE: Origin = { x: 50, y: 50 };
+
+/** A step of the arrow keys while zoomed in, in percent of the photo. */
+export const PAN_STEP = 10;
+
+const clamp = (v: number) => Math.min(100, Math.max(0, v));
+
+/** The point under the pointer, in percent of the photo's (unscaled) box. */
+export function originAt(
+  clientX: number,
+  clientY: number,
+  box: { left: number; top: number; width: number; height: number },
+): Origin {
+  if (box.width <= 0 || box.height <= 0) return CENTRE;
+  return { x: clamp(((clientX - box.left) / box.width) * 100), y: clamp(((clientY - box.top) / box.height) * 100) };
+}
+
+/**
+ * The origin after a finger dragged the zoomed photo by (dx, dy) CSS pixels: the photo follows
+ * the finger, so the origin moves the other way, and never past the photo's edges.
+ */
+export function pan(
+  origin: Origin,
+  dx: number,
+  dy: number,
+  size: { width: number; height: number },
+  scale = ZOOM,
+): Origin {
+  const span = (scale - 1) / 100;
+  if (span <= 0 || size.width <= 0 || size.height <= 0) return origin;
+  return { x: clamp(origin.x - dx / (span * size.width)), y: clamp(origin.y - dy / (span * size.height)) };
+}
+
+/** The origin after an arrow key while zoomed in (look left, right, up or down), else undefined. */
+export function panKey(origin: Origin, key: string): Origin | undefined {
+  switch (key) {
+    case "ArrowLeft":
+      return { ...origin, x: clamp(origin.x - PAN_STEP) };
+    case "ArrowRight":
+      return { ...origin, x: clamp(origin.x + PAN_STEP) };
+    case "ArrowUp":
+      return { ...origin, y: clamp(origin.y - PAN_STEP) };
+    case "ArrowDown":
+      return { ...origin, y: clamp(origin.y + PAN_STEP) };
+    default:
+      return undefined;
+  }
+}

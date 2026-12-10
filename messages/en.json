@@ -91,7 +91,10 @@
       "position": "{n} of {total}",
       "close": "Close the viewer",
       "previous": "Previous photo",
-      "next": "Next photo"
+      "next": "Next photo",
+      "zoom": "Zoom in",
+      "zoomHint": "Tap the photo to look closer",
+      "zoomedHint": "Move across the photo; tap again to zoom out"
     }
   },
   "Listing": {
