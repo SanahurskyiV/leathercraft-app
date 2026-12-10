@@ -192,3 +192,16 @@ test.describe("phone", () => {
     await expect(zoomButton(page)).toHaveAttribute("aria-pressed", "false");
   });
 });
+
+// Measured before the build (scripts/photo-meta.ts): the main photo carries its real size, and
+// each photo's plate its average colour until the photo arrives.
+test("the product photos carry their measured size and tint", async ({ page }) => {
+  await page.goto(productUrl("uk", product.slug));
+  const main = trigger(page, 1).locator("img");
+  const [w, h] = await main.evaluate((img: HTMLImageElement) => [img.naturalWidth, img.naturalHeight]);
+  expect(Number(await main.getAttribute("width")) / Number(await main.getAttribute("height"))).toBeCloseTo(w / h, 1);
+  const tint = await trigger(page, 2)
+    .locator("img")
+    .evaluate((img) => img.style.getPropertyValue("--photo-tint"));
+  expect(tint).toMatch(/^#[0-9a-f]{6}$/);
+});

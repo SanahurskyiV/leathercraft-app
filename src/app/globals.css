@@ -92,3 +92,10 @@ body {
   font-family: var(--font-sans);
   font-variant-numeric: lining-nums;
 }
+
+/* A photo's plate in the photo's own average colour until it arrives: the colour is content data
+   (measured before the build, src/lib/content/photo-meta.ts), not a design token, so it comes in
+   through --photo-tint on the element; an unmeasured photo keeps the white plate. */
+@utility bg-photo-tint {
+  background-color: var(--photo-tint, var(--color-surface));
+}

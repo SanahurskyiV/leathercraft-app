@@ -32,3 +32,6 @@ lighthouse-report-listing-budgets/
 
 # Listing-budgets fixture photos (ADR-0005): generated in CI, never committed.
 public/images/products/fixture-*
+
+# Photo sizes and tints measured before the build (scripts/photo-meta.ts)
+.cache/

@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Locale } from "@/i18n/routing";
 import { contentDir, resolveLocalized } from "./localize";
+import { withPhotoMeta, type PhotoMeta } from "./photo-meta";
 import {
   categorySchema,
   productBaseSchema,
@@ -115,7 +116,8 @@ export type LocalizedProduct = Omit<
 > & {
   title: string;
   description: string;
-  images: { src: string; alt: string }[];
+  /** With the measured size and tint (./photo-meta) when the photo has been measured. */
+  images: ({ src: string; alt: string } & Partial<PhotoMeta>)[];
   materials?: string;
   dimensions?: string;
   colors: string[];
@@ -137,7 +139,9 @@ export function localizeProduct(p: Product, locale: Locale): LocalizedProduct {
     ...p,
     title,
     description: resolveLocalized(p.description, locale),
-    images: p.images.map((img) => ({ src: img.src, alt: img.alt ? resolveLocalized(img.alt, locale) : title })),
+    images: p.images.map((img) =>
+      withPhotoMeta({ src: img.src, alt: img.alt ? resolveLocalized(img.alt, locale) : title }),
+    ),
     materials: p.materials ? resolveLocalized(p.materials, locale) : undefined,
     dimensions: p.dimensions ? resolveLocalized(p.dimensions, locale) : undefined,
     colors: p.colors.map((c) => resolveLocalized(c, locale)),

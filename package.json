@@ -10,10 +10,10 @@
     "node": ">=26"
   },
   "scripts": {
-    "dev": "next dev",
+    "dev": "npm run photo-meta && next dev",
     "validate": "node --import ./scripts/register-ts.mjs scripts/validate-content.ts",
     "prebuild": "npm run validate",
-    "build": "next build && next-image-export-optimizer && node --import ./scripts/register-ts.mjs scripts/prune-images.ts",
+    "build": "npm run photo-meta && next build && next-image-export-optimizer && node --import ./scripts/register-ts.mjs scripts/prune-images.ts",
     "start": "serve out -l 3000",
     "test": "vitest run",
     "test:e2e": "playwright test",
@@ -21,6 +21,7 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "check:brand-budget": "node --import ./scripts/register-ts.mjs scripts/check-brand-budget.ts",
+    "photo-meta": "node --import ./scripts/register-ts.mjs scripts/photo-meta.ts",
     "check:freshness": "node --import ./scripts/register-ts.mjs scripts/check-freshness.ts"
   },
   "dependencies": {
@@ -43,6 +44,7 @@
     "js-yaml": "^5.5.0",
     "prettier": "^3.10.2",
     "serve": "^14.2.8",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
