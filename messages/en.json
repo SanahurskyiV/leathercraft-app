@@ -84,6 +84,17 @@
       "title": "{title} — Pundyk Leathercraft",
       "description": "{title} — handmade leather goods by Pundyk Leathercraft. {description}",
       "shareTitle": "{title} — {state}"
+    },
+    "viewer": {
+      "open": "Enlarge photo {n} of {total}",
+      "dialog": "Photo viewer",
+      "position": "{n} of {total}",
+      "close": "Close the viewer",
+      "previous": "Previous photo",
+      "next": "Next photo",
+      "zoom": "Zoom in",
+      "zoomHint": "Tap the photo to look closer",
+      "zoomedHint": "Move across the photo; tap again to zoom out"
     }
   },
   "Listing": {
