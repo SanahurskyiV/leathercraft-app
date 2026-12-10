@@ -11,14 +11,14 @@ disagree, the map wins: update this file.
 
 ## Commands
 
-| What                                                 | Command                                                 |
-| ---------------------------------------------------- | ------------------------------------------------------- |
-| Dev server                                           | `npm run dev`                                           |
-| Build (static export to `out/` + image optimization) | `npm run build`                                         |
-| Serve the build                                      | `npm start`                                             |
-| Unit + content-schema tests (Vitest)                 | `npm test`                                              |
-| e2e (Playwright against `out/`; build first)         | `npm run test:e2e`                                      |
-| Lint / typecheck / format                            | `npm run lint` · `npm run typecheck` · `npm run format` |
+| What                                                | Command                                                 |
+| --------------------------------------------------- | ------------------------------------------------------- |
+| Dev server                                          | `npm run dev`                                           |
+| Build (photo meta, static export to `out/`, images) | `npm run build`                                         |
+| Serve the build                                     | `npm start`                                             |
+| Unit + content-schema tests (Vitest)                | `npm test`                                              |
+| e2e (Playwright against `out/`; build first)        | `npm run test:e2e`                                      |
+| Lint / typecheck / format                           | `npm run lint` · `npm run typecheck` · `npm run format` |
 
 CI (`.github/workflows/ci.yml`) runs lint → typecheck → test → build → e2e on every push and PR.
 Node 26 (`.nvmrc`), npm.
@@ -29,7 +29,7 @@ Node 26 (`.nvmrc`), npm.
 - next-intl 4, locales `uk` (default) and `en`, always locale-prefixed URLs (ADR-0004). Ukrainian's URL segment is `/ua/`; its locale code (`lang`, `hreflang`, content fields) stays `uk`.
 - Content is JSON in git, validated by zod; the owner edits it with Sveltia CMS at `/admin` (ADR-0002).
 - Tailwind CSS 4 with tokens in `src/app/globals.css`; shadcn/ui primitives go in `src/components/ui/`.
-- Images: `next-image-export-optimizer` (WebP variants at build time). `next/image` optimization does not work in a static export.
+- Images: `next-image-export-optimizer` (WebP variants at build time). `next/image` optimization does not work in a static export. `npm run photo-meta` (run by `build` and `dev`) measures each product photo's size and average colour into `.cache/photo-meta.json`; the content layer adds them to the photos. Pages never read photos themselves.
 - Hosting: Cloudflare Pages free plan, rebuilds on push (ADR-0003). `public/_redirects` sends `/` to `/ua/` and old `/uk/*` to `/ua/*`.
 
 ## Layout
