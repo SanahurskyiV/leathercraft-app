@@ -102,6 +102,7 @@ These rules lean towards care over speed; for a one-line fix, use judgment.
 
 **5. Ship carefully.**
 
-- One task, one branch from `main`, one PR into `main`. Do not push or open a PR without the user's OK.
-- Do not base a PR on another PR's branch. If that is unavoidable, retarget it to `main` before it is merged: PR #12 was merged into PR #11's branch after #11 had landed, and never reached `main`.
+- All work goes to `dev`, the working branch: commit there, or on a short-lived branch merged into `dev`. Every push to `dev` runs CI and gets a Cloudflare Pages preview.
+- `main` is the live site. It changes only through a release PR `dev` → `main`, opened and merged with the user's OK. Never push to `main` directly.
+- Do not stack PRs on each other's branches: PR #12 was merged into PR #11's branch after #11 had landed, and never reached `main`.
 - Report what was checked and what was not. A CI failure in an environment you cannot reproduce gets a reproduction (or a simulation) before the fix.
