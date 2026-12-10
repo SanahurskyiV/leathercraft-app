@@ -37,8 +37,7 @@ const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visi
 const LINK =
   "inline-flex min-h-11 shrink-0 items-center rounded-sm px-1.5 text-xs font-medium tracking-[0.06em] whitespace-nowrap uppercase underline-offset-8 hover:text-accent hover:underline sm:px-3 sm:tracking-[0.14em]";
 
-/** A profile link: a 28 px glyph target on phones (three of them fit next to the language switch
- * at 375 px), the network's name from 1024 px. */
+/** A profile link: the network's glyph from 640 px, its name from 1024 px. */
 const SOCIAL_LINK =
   "inline-flex min-h-11 min-w-7 shrink-0 items-center justify-center rounded-sm px-1 text-xs font-medium tracking-[0.14em] whitespace-nowrap uppercase underline-offset-8 hover:text-accent hover:underline sm:min-w-11 sm:px-3";
 
@@ -66,9 +65,10 @@ export function SiteHeader({
         {catalogLabel}
       </Home>
       <nav className="order-3 flex shrink-0 flex-nowrap items-center justify-self-end">
-        {/* Below 1024 px the header has no room for the words next to the language switch: each
-            profile link shows its glyph there, with the same accessible name. */}
-        <ul aria-label={socialLabel} className="flex flex-nowrap items-center">
+        {/* Phones (below 640 px) show no profiles here: the footer lists them all (owner,
+            2026-12-10). From 640 px each link shows its glyph, from 1024 px the network's name,
+            with the same accessible name. */}
+        <ul aria-label={socialLabel} className="hidden flex-nowrap items-center sm:flex">
           {socials.map((s) => (
             <li key={s.network}>
               <a

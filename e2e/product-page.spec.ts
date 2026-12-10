@@ -190,3 +190,19 @@ for (const locale of ["uk", "en"] as const) {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
   });
 }
+
+// The photos after the main one share one 4:5 frame, so the gallery grid stays even whatever the
+// shape of each photo (owner, 2026-12-10).
+test("the other photos of a product are all the same size", async ({ page }) => {
+  const product = visibleProducts.find((p) => p.images.length >= 4)!;
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(productUrl("uk", product.slug));
+  const photos = page.locator("main img").filter({ hasNot: page.locator("xpath=self::*[@fetchpriority]") });
+  await expect(photos).toHaveCount(product.images.length - 1);
+  const boxes = await photos.evaluateAll((imgs) => imgs.map((i) => i.getBoundingClientRect()));
+  for (const b of boxes) {
+    expect(Math.round(b.width)).toBe(Math.round(boxes[0].width));
+    expect(Math.round(b.height)).toBe(Math.round(boxes[0].height));
+    expect(b.height / b.width).toBeCloseTo(5 / 4, 1);
+  }
+});

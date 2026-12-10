@@ -46,8 +46,8 @@ describe("SiteHeader", () => {
     expect(html).toContain("Pundyk Leathercraft");
   });
 
-  it("names every profile link for screen readers and shows only its glyph below 1024 px", () => {
-    expect(html).toContain('aria-label="Ми в соцмережах"');
+  it("hides the profiles on phones, shows glyphs from 640 px and names from 1024 px", () => {
+    expect(html).toMatch(/<ul aria-label="Ми в соцмережах" class="hidden [^"]*\bsm:flex\b/);
     for (const [name, handle] of [
       ["Instagram", "test\\.handle_1"],
       ["Threads", "t"],

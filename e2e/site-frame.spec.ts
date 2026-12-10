@@ -147,32 +147,36 @@ for (const url of ["/404.html", productUrl("uk", HIDDEN!.slug), "/ua/products/un
   });
 }
 
-// The header's social profiles: one line from 375 px with glyphs only on phones, the networks'
-// names next to the language switch from 1024 px.
-for (const [width, words] of [
-  [375, false],
-  [768, false],
-  [1280, true],
+// The header's social profiles: none on phones (the footer lists them), glyphs from 640 px,
+// the networks' names from 1024 px; the header stays on one line at every width.
+for (const [width, show] of [
+  [375, "none"],
+  [768, "glyphs"],
+  [1280, "names"],
 ] as const) {
-  test(`the header shows every social profile on one line at ${width} px`, async ({ page }) => {
+  test(`the header shows the social profiles as ${show} on one line at ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/ua/catalog/");
     const header = page.locator("header");
     const box = (await header.boundingBox())!;
     expect(box.height).toBe(64);
-    const socials = header.getByRole("list", { name: uk.Site.social }).getByRole("link");
+    const list = header.getByRole("list", { name: uk.Site.social, includeHidden: true });
+    const socials = list.getByRole("link", { includeHidden: true });
     await expect(socials).toHaveCount(1 + OTHER_SOCIALS.length);
-    for (const link of await header.locator("a").all()) {
+    if (show === "none") await expect(list).toBeHidden();
+    for (const link of await header.locator("a:visible").all()) {
       const b = (await link.boundingBox())!;
       expect(b.y).toBeGreaterThanOrEqual(box.y);
       expect(b.y + b.height).toBeLessThanOrEqual(box.y + box.height);
       expect(b.x).toBeGreaterThanOrEqual(0);
       expect(b.x + b.width).toBeLessThanOrEqual(width);
     }
-    for (const link of await socials.all()) {
-      await expect(link).toHaveAccessibleName(/@/);
-      await expect(link.locator("svg[data-social-glyph]")).toBeVisible({ visible: !words });
-      await expect(link.locator("span")).toBeVisible({ visible: words });
+    if (show !== "none") {
+      for (const link of await socials.all()) {
+        await expect(link).toHaveAccessibleName(/@/);
+        await expect(link.locator("svg[data-social-glyph]")).toBeVisible({ visible: show === "glyphs" });
+        await expect(link.locator("span")).toBeVisible({ visible: show === "names" });
+      }
     }
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

@@ -70,7 +70,8 @@ export async function ProductPage({ product, locale, category, giftWrapping, ins
         )}
       </section>
       {rest.length > 0 && (
-        // The other photos sit below the details on phones: skipped by layout until near the
+        // The other photos, all in one 4:5 frame (cropped to the centre) so the grid stays even.
+        // They sit below the details on phones: skipped by layout until near the
         // screen, so they do not compete with the main photo for the first paint (LCP budget).
         <div className="grid grid-cols-2 gap-4 self-start [contain-intrinsic-size:auto_30rem] [content-visibility:auto] md:col-start-1 md:row-start-2">
           {rest.map((img) => (
@@ -81,7 +82,7 @@ export async function ProductPage({ product, locale, category, giftWrapping, ins
               width={1200}
               height={800}
               sizes="(min-width: 768px) 25vw, 50vw"
-              className="h-auto w-full rounded-sm bg-muted"
+              className="aspect-4/5 h-auto w-full rounded-sm bg-muted object-cover"
             />
           ))}
         </div>
