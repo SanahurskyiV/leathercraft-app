@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
-import { NextIntlClientProvider } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { NextIntlClientProvider, type AbstractIntlMessages } from "next-intl";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteFooter } from "@/components/site-footer";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { SiteHeader } from "@/components/site-header";
@@ -48,8 +48,15 @@ export default async function LocaleLayout({
   const locale = routeLocale((await params).locale);
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "Site" });
+  // The header and footer fill {network} in per profile; messages are precompiled, so the
+  // template is formatted with the placeholder kept rather than read raw.
+  const socialProfileLabel = t("socialProfile", { network: "{network}" });
   const settings = getSiteSettings(locale);
   const { instagramHandle } = settings;
+  // Only what the client components translate in the browser (the photo viewer and the Direct
+  // handoff) goes into every page's payload, not the whole message file (page-weight budget).
+  const { ProductPage } = (await getMessages({ locale })) as { ProductPage: AbstractIntlMessages };
+  const clientMessages = { ProductPage: { handoff: ProductPage.handoff, viewer: ProductPage.viewer } };
 
   // Every page renders inside the shared frame (ADR-0004), filled from next-intl and the site
   // settings: the single Instagram handle comes from content/site.json only (spec AC-07).
@@ -60,7 +67,7 @@ export default async function LocaleLayout({
         <meta name="commit" content={process.env.NEXT_PUBLIC_COMMIT_ID ?? "unknown"} />
       </head>
       <body className="flex min-h-screen flex-col antialiased">
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={clientMessages}>
           <SiteHeader
             brandName={t("brandName")}
             homeHref="/"
@@ -69,7 +76,7 @@ export default async function LocaleLayout({
             catalogLabel={t("catalog")}
             socials={socialProfiles(settings)}
             socialLabel={t("social")}
-            socialProfileLabel={t.raw("socialProfile") as string}
+            socialProfileLabel={socialProfileLabel}
             languageSwitcher={
               <LanguageSwitcher
                 label={t("language")}
@@ -86,7 +93,7 @@ export default async function LocaleLayout({
             blocks={[{ lang: locale, delivery: t("delivery") }]}
             socials={socialProfiles(settings)}
             socialLabel={t("social")}
-            socialProfileLabel={t.raw("socialProfile") as string}
+            socialProfileLabel={socialProfileLabel}
           />
         </NextIntlClientProvider>
       </body>

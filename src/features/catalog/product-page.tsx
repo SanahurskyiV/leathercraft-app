@@ -68,7 +68,10 @@ export async function ProductPage({ product, locale, category, giftWrapping, ins
                 height={800}
                 priority
                 fetchPriority="high"
-                sizes="(min-width: 768px) 50vw, 100vw"
+                placeholder="empty"
+                // Phones: the photo is at most 224 px tall (max-h-56), so a 4:5 photo is ~180 px wide;
+                // 100vw would fetch a 750 px file for it (LCP budget).
+                sizes="(min-width: 768px) 50vw, 180px"
                 className="h-auto max-h-56 w-full rounded-sm bg-muted object-contain md:max-h-144"
               />
             </PhotoViewerTrigger>
@@ -87,6 +90,7 @@ export async function ProductPage({ product, locale, category, giftWrapping, ins
                   width={1200}
                   height={800}
                   sizes="(min-width: 768px) 25vw, 50vw"
+                  placeholder="empty"
                   className="aspect-4/5 h-auto w-full rounded-sm bg-muted object-cover"
                 />
               </PhotoViewerTrigger>

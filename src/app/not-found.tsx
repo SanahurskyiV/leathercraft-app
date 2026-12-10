@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { createTranslator } from "next-intl";
 import en from "../../messages/en.json";
 import uk from "../../messages/uk.json";
 import { SiteFooter } from "@/components/site-footer";
@@ -22,6 +23,10 @@ export const metadata: Metadata = {
 export default function GlobalNotFound() {
   const settings = getSiteSettings("uk");
   const { instagramHandle } = settings;
+  // Precompiled at build time: a message with an argument is formatted, never read raw.
+  const socialProfileLabel = createTranslator({ locale: "uk", messages: uk })("Site.socialProfile", {
+    network: "{network}",
+  });
   return (
     <html lang="uk" className={fontVariables}>
       <body className="flex min-h-screen flex-col antialiased">
@@ -32,7 +37,7 @@ export default function GlobalNotFound() {
           catalogLabel={uk.Site.catalog}
           socials={socialProfiles(settings)}
           socialLabel={uk.Site.social}
-          socialProfileLabel={uk.Site.socialProfile}
+          socialProfileLabel={socialProfileLabel}
         />
         <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-8 px-5 py-24 text-center md:py-36">
           <p aria-hidden="true" className="font-serif text-7xl text-accent md:text-8xl">
@@ -51,7 +56,7 @@ export default function GlobalNotFound() {
           profileLabel={uk.Site.profile}
           socials={socialProfiles(settings)}
           socialLabel={uk.Site.social}
-          socialProfileLabel={uk.Site.socialProfile}
+          socialProfileLabel={socialProfileLabel}
           blocks={[
             { lang: "uk", delivery: uk.Site.delivery, home: { href: "/ua/", label: uk.NotFound.back } },
             { lang: "en", delivery: en.Site.delivery, home: { href: "/en/", label: en.NotFound.back } },

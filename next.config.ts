@@ -2,7 +2,12 @@ import { execSync } from "node:child_process";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
-const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
+// Messages are precompiled at build time, so the ICU message parser is not shipped to the
+// browser (~17 KB on every page; page-weight and LCP budgets).
+const withNextIntl = createNextIntlPlugin({
+  requestConfig: "./src/i18n/request.ts",
+  experimental: { messages: { path: "./messages", format: "json", locales: "infer", precompile: true } },
+});
 
 /** The commit this build is made from, stamped into every page (freshness check, AC-10). */
 function commitId(): string {
