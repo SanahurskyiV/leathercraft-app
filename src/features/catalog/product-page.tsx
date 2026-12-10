@@ -6,6 +6,7 @@ import type { Locale } from "@/i18n/routing";
 import type { LocalizedProduct } from "@/lib/content";
 import type { Availability } from "@/lib/content/schema";
 import { DirectHandoff } from "./components/direct-handoff";
+import { PhotoViewer, PhotoViewerTrigger } from "./components/photo-viewer";
 import { buildReadyMessage } from "./ready-message";
 
 // SCR-01 Product page (server component). Everything the owner typed renders as text (sad §8
@@ -53,100 +54,106 @@ export async function ProductPage({ product, locale, category, giftWrapping, ins
 
   return (
     <main className="mx-auto grid max-w-6xl gap-4 px-4 py-4 sm:px-5 md:grid-cols-2 md:gap-x-16 md:gap-y-4 md:px-8 md:py-16">
-      {/* Phones: main photo, then name and price (first screen, AC-02), then the other photos.
+      {/* Every photo opens the zoom viewer (a small client island; the photos stay server-rendered). */}
+      <PhotoViewer photos={product.images}>
+        {/* Phones: main photo, then name and price (first screen, AC-02), then the other photos.
           Desktop: photos in the left column, details in the right. */}
-      <section aria-label={t("photos")} className="md:col-start-1 md:row-start-1">
-        {main && (
-          <ExportedImage
-            src={main.src}
-            alt={main.alt}
-            width={1200}
-            height={800}
-            priority
-            fetchPriority="high"
-            sizes="(min-width: 768px) 50vw, 100vw"
-            className="h-auto max-h-56 w-full rounded-sm bg-muted object-contain md:max-h-144"
-          />
+        <section aria-label={t("photos")} className="md:col-start-1 md:row-start-1">
+          {main && (
+            <PhotoViewerTrigger index={0}>
+              <ExportedImage
+                src={main.src}
+                alt={main.alt}
+                width={1200}
+                height={800}
+                priority
+                fetchPriority="high"
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="h-auto max-h-56 w-full rounded-sm bg-muted object-contain md:max-h-144"
+              />
+            </PhotoViewerTrigger>
+          )}
+        </section>
+        {rest.length > 0 && (
+          // The other photos, all in one 4:5 frame (cropped to the centre) so the grid stays even.
+          // They sit below the details on phones: skipped by layout until near the
+          // screen, so they do not compete with the main photo for the first paint (LCP budget).
+          <div className="grid grid-cols-2 gap-4 self-start [contain-intrinsic-size:auto_30rem] [content-visibility:auto] md:col-start-1 md:row-start-2">
+            {rest.map((img, i) => (
+              <PhotoViewerTrigger key={img.src} index={i + 1}>
+                <ExportedImage
+                  src={img.src}
+                  alt={img.alt}
+                  width={1200}
+                  height={800}
+                  sizes="(min-width: 768px) 25vw, 50vw"
+                  className="aspect-4/5 h-auto w-full rounded-sm bg-muted object-cover"
+                />
+              </PhotoViewerTrigger>
+            ))}
+          </div>
         )}
-      </section>
-      {rest.length > 0 && (
-        // The other photos, all in one 4:5 frame (cropped to the centre) so the grid stays even.
-        // They sit below the details on phones: skipped by layout until near the
-        // screen, so they do not compete with the main photo for the first paint (LCP budget).
-        <div className="grid grid-cols-2 gap-4 self-start [contain-intrinsic-size:auto_30rem] [content-visibility:auto] md:col-start-1 md:row-start-2">
-          {rest.map((img) => (
-            <ExportedImage
-              key={img.src}
-              src={img.src}
-              alt={img.alt}
-              width={1200}
-              height={800}
-              sizes="(min-width: 768px) 25vw, 50vw"
-              className="aspect-4/5 h-auto w-full rounded-sm bg-muted object-cover"
-            />
-          ))}
-        </div>
-      )}
 
-      <section className="row-start-2 flex min-w-0 flex-col gap-4 md:col-start-2 md:row-span-2 md:row-start-1">
-        {category && (
-          <p data-testid="category" className="text-[0.6875rem] font-medium tracking-[0.16em] text-accent uppercase">
-            <span className="sr-only">{t("category")}: </span>
-            <ListingLink
-              href={`/catalog/${category.slug}/`}
-              className="-my-3 inline-block py-3 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >
-              {category.title}
-            </ListingLink>
-          </p>
-        )}
-        <h1 className="font-serif text-2xl leading-tight font-medium tracking-tight text-accent break-words md:text-4xl lg:text-5xl">
-          {product.title}
-        </h1>
-
-        <div className="flex flex-wrap items-center gap-3">
-          <Badge data-testid="availability" variant={BADGE[product.availability]}>
-            {t(`availability.${product.availability}`)}
-          </Badge>
-          {!soldOut && (
-            <p data-testid="price" className="font-serif text-2xl font-medium text-accent md:text-3xl">
-              {t("price", { price: product.price })}
+        <section className="row-start-2 flex min-w-0 flex-col gap-4 md:col-start-2 md:row-span-2 md:row-start-1">
+          {category && (
+            <p data-testid="category" className="text-[0.6875rem] font-medium tracking-[0.16em] text-accent uppercase">
+              <span className="sr-only">{t("category")}: </span>
+              <ListingLink
+                href={`/catalog/${category.slug}/`}
+                className="-my-3 inline-block py-3 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                {category.title}
+              </ListingLink>
             </p>
           )}
-        </div>
+          <h1 className="font-serif text-2xl leading-tight font-medium tracking-tight text-accent break-words md:text-4xl lg:text-5xl">
+            {product.title}
+          </h1>
 
-        {product.availability === "made_to_order" && product.leadTimeDays !== undefined && (
-          <p data-testid="lead-time">{t("leadTime", { days: product.leadTimeDays })}</p>
-        )}
+          <div className="flex flex-wrap items-center gap-3">
+            <Badge data-testid="availability" variant={BADGE[product.availability]}>
+              {t(`availability.${product.availability}`)}
+            </Badge>
+            {!soldOut && (
+              <p data-testid="price" className="font-serif text-2xl font-medium text-accent md:text-3xl">
+                {t("price", { price: product.price })}
+              </p>
+            )}
+          </div>
 
-        <p className="leading-relaxed whitespace-pre-line">{product.description}</p>
+          {product.availability === "made_to_order" && product.leadTimeDays !== undefined && (
+            <p data-testid="lead-time">{t("leadTime", { days: product.leadTimeDays })}</p>
+          )}
 
-        {details.length > 0 && (
-          <dl className="grid grid-cols-[auto_1fr] gap-x-8 gap-y-3 border-t border-divider pt-5 text-sm">
-            {details.map((d) => (
-              <div key={d.id} data-testid={`detail-${d.id}`} className="contents">
-                <dt className="text-[0.6875rem] font-medium tracking-[0.16em] text-muted-foreground uppercase">
-                  {d.label}
-                </dt>
-                <dd>{d.value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
+          <p className="leading-relaxed whitespace-pre-line">{product.description}</p>
 
-        {!soldOut && (product.embossing || giftWrapping) && (
-          <ul className="flex flex-col gap-1 text-sm">
-            {product.embossing && <li data-testid="embossing">{t("embossing")}</li>}
-            <li data-testid="gift-wrapping">{giftWrapping}</li>
-          </ul>
-        )}
+          {details.length > 0 && (
+            <dl className="grid grid-cols-[auto_1fr] gap-x-8 gap-y-3 border-t border-divider pt-5 text-sm">
+              {details.map((d) => (
+                <div key={d.id} data-testid={`detail-${d.id}`} className="contents">
+                  <dt className="text-[0.6875rem] font-medium tracking-[0.16em] text-muted-foreground uppercase">
+                    {d.label}
+                  </dt>
+                  <dd>{d.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
 
-        <DirectHandoff message={message} handle={instagramHandle} soldOut={soldOut} />
+          {!soldOut && (product.embossing || giftWrapping) && (
+            <ul className="flex flex-col gap-1 text-sm">
+              {product.embossing && <li data-testid="embossing">{t("embossing")}</li>}
+              <li data-testid="gift-wrapping">{giftWrapping}</li>
+            </ul>
+          )}
 
-        <p data-testid="delivery" className="text-sm text-muted-foreground">
-          {ts("delivery")}
-        </p>
-      </section>
+          <DirectHandoff message={message} handle={instagramHandle} soldOut={soldOut} />
+
+          <p data-testid="delivery" className="text-sm text-muted-foreground">
+            {ts("delivery")}
+          </p>
+        </section>
+      </PhotoViewer>
     </main>
   );
 }

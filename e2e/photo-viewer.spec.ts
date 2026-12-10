@@ -1,0 +1,108 @@
+import { devices, expect, test, type Page } from "@playwright/test";
+import { GALLERY, productUrl } from "./catalog";
+
+// The product page's photo zoom on the built site: any photo opens it large in a labelled modal
+// dialog, ← / → and the buttons step through the photos (wrapping round), Tab stays inside, and
+// Esc, the close button or a tap outside the photo close it, giving focus back to the photo.
+
+const product = GALLERY!;
+const total = product.images.length;
+
+const viewer = (page: Page) => page.getByRole("dialog", { name: "Перегляд фото" });
+const position = (page: Page) => page.getByTestId("photo-viewer-position");
+const trigger = (page: Page, n: number) => page.getByRole("button", { name: `Збільшити фото ${n} з ${total}` });
+
+test("the catalog has a product with three or more photos", () => {
+  expect(GALLERY).toBeDefined();
+});
+
+test("no large photo is in the page until the viewer opens", async ({ page }) => {
+  await page.goto(productUrl("uk", product.slug));
+  await expect(page.getByTestId("photo-viewer")).toBeHidden();
+  await expect(page.getByTestId("photo-viewer").locator("img")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /^Збільшити фото/ })).toHaveCount(total);
+});
+
+test("opens on the tapped photo, steps through and closes with Esc", async ({ page }) => {
+  await page.goto(productUrl("uk", product.slug));
+  await trigger(page, 2).click();
+
+  const dialog = viewer(page);
+  await expect(dialog).toBeVisible();
+  await expect(position(page)).toHaveText(`2 з ${total}`);
+  await expect(dialog.getByRole("button", { name: "Закрити перегляд" })).toBeFocused();
+  const photo = dialog.getByRole("img");
+  await expect(photo).toHaveAttribute("alt", /.+/);
+  await expect
+    .poll(() => photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth))
+    .toBeGreaterThan(0);
+
+  await page.keyboard.press("ArrowRight");
+  await expect(position(page)).toHaveText(`3 з ${total}`);
+  await dialog.getByRole("button", { name: "Попереднє фото" }).click();
+  await expect(position(page)).toHaveText(`2 з ${total}`);
+  await dialog.getByRole("button", { name: "Наступне фото" }).click();
+  await expect(position(page)).toHaveText(`3 з ${total}`);
+  await page.keyboard.press("End");
+  await expect(position(page)).toHaveText(`${total} з ${total}`);
+  await page.keyboard.press("ArrowRight");
+  await expect(position(page)).toHaveText(`1 з ${total}`);
+  await page.keyboard.press("ArrowLeft");
+  await expect(position(page)).toHaveText(`${total} з ${total}`);
+
+  // Tab and Shift+Tab never leave the viewer.
+  for (const key of ["Tab", "Tab", "Tab", "Tab", "Shift+Tab", "Shift+Tab", "Shift+Tab"]) {
+    await page.keyboard.press(key);
+    expect(await dialog.evaluate((d) => d.contains(document.activeElement))).toBe(true);
+  }
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(trigger(page, 2)).toBeFocused();
+});
+
+test("closes with the close button and with a click outside the photo", async ({ page }) => {
+  await page.goto(productUrl("uk", product.slug));
+  await trigger(page, 1).click();
+  await expect(position(page)).toHaveText(`1 з ${total}`);
+  await viewer(page).getByRole("button", { name: "Закрити перегляд" }).click();
+  await expect(viewer(page)).toBeHidden();
+
+  await trigger(page, 1).click();
+  await expect(viewer(page)).toBeVisible();
+  const size = page.viewportSize()!;
+  await page.mouse.click(size.width / 2, size.height - 4);
+  await expect(viewer(page)).toBeHidden();
+  await expect(page.locator("html")).not.toHaveAttribute("style", /overflow:\s*hidden/);
+});
+
+test("the English page names the viewer in English", async ({ page }) => {
+  await page.goto(productUrl("en", product.slug));
+  await page.getByRole("button", { name: `Enlarge photo 1 of ${total}` }).click();
+  const dialog = page.getByRole("dialog", { name: "Photo viewer" });
+  await expect(dialog).toBeVisible();
+  await expect(position(page)).toHaveText(`1 of ${total}`);
+  await dialog.getByRole("button", { name: "Next photo" }).click();
+  await expect(position(page)).toHaveText(`2 of ${total}`);
+  await dialog.getByRole("button", { name: "Close the viewer" }).click();
+  await expect(dialog).toBeHidden();
+});
+
+test.describe("phone", () => {
+  const { viewport, userAgent, deviceScaleFactor, isMobile, hasTouch } = devices["Pixel 7"];
+  test.use({ viewport, userAgent, deviceScaleFactor, isMobile, hasTouch });
+
+  test("a swipe steps to the next photo and a tap outside closes", async ({ page }) => {
+    await page.goto(productUrl("uk", product.slug));
+    await trigger(page, 1).tap();
+    const dialog = viewer(page);
+    await expect(dialog).toBeVisible();
+    const box = (await dialog.boundingBox())!;
+    const y = box.height / 2;
+    await dialog.dispatchEvent("touchstart", { touches: [{ identifier: 1, clientX: box.width - 40, clientY: y }] });
+    await dialog.dispatchEvent("touchend", { changedTouches: [{ identifier: 1, clientX: 40, clientY: y }] });
+    await expect(position(page)).toHaveText(`2 з ${total}`);
+    await page.touchscreen.tap(box.width / 2, box.height - 4);
+    await expect(dialog).toBeHidden();
+  });
+});
