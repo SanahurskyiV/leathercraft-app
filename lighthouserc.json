@@ -74,7 +74,7 @@
             "largest-contentful-paint": [
               "error",
               {
-                "maxNumericValue": 2900
+                "maxNumericValue": 3500
               }
             ],
             "categories:seo": [

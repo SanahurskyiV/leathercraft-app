@@ -1,0 +1,52 @@
+{
+  "slug": "pink-box-bag",
+  "title": {
+    "uk": "Рожева сумка з ручкою та довгим ременем",
+    "en": "Pink top-handle bag with a long strap"
+  },
+  "description": {
+    "uk": "Невелика рожева сумка з гладкої шкіри: коротка ручка і довгий ремінь, щоб носити через плече. Застібається на блискавку.",
+    "en": "A small pink bag in smooth leather with a short top handle and a long strap for wearing crossbody. Zip closure."
+  },
+  "category": "small",
+  "price": 3200,
+  "availability": "in_stock",
+  "dateAdded": "2026-12-09",
+  "images": [
+    {
+      "src": "/images/products/pink-box-bag-1.jpg",
+      "alt": {
+        "uk": "Рожева сумка на капелюшних коробках біля стіни",
+        "en": "Pink bag on stacked hatboxes by a wall"
+      }
+    },
+    {
+      "src": "/images/products/pink-box-bag-2.jpg",
+      "alt": {
+        "uk": "Рожева сумка з довгим ременем серед подарунків",
+        "en": "The pink bag with its long strap among gifts"
+      }
+    },
+    {
+      "src": "/images/products/pink-box-bag-3.jpg",
+      "alt": {
+        "uk": "Сумка збоку, видно ручку й фурнітуру",
+        "en": "The bag from the side with handle and hardware"
+      }
+    },
+    {
+      "src": "/images/products/pink-box-bag-4.jpg",
+      "alt": {
+        "uk": "Рожева сумка на коробках, ремінь звисає",
+        "en": "The bag on stacked boxes, strap hanging down"
+      }
+    },
+    {
+      "src": "/images/products/pink-box-bag-5.jpg",
+      "alt": {
+        "uk": "Блискавка й ручка крупним планом",
+        "en": "Close-up of the zip and handle"
+      }
+    }
+  ]
+}

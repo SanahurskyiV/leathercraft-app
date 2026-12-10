@@ -59,7 +59,7 @@ describe("HomeView", () => {
     intro: ["Шкіряні аксесуари ручної роботи.", "Тиснення імені й безкоштовне подарункове пакування."],
     ctaLabel: "Каталог",
     photo: { src: "/images/brand/hero.jpg", alt: "Сумка й гаманець" },
-    band: { src: "/images/brand/brand.jpg", alt: "Майстерня" },
+    films: [1, 2, 3, 4].map((i) => ({ poster: { src: `/images/brand/film-${i}.jpg`, alt: `Кадр ${i}` } })),
     categoriesHeading: "Категорії",
     categories,
     steps: {
@@ -110,6 +110,23 @@ describe("HomeView", () => {
       "/ua/catalog/belts/",
       "https://ig.me/m/brand",
     ]);
+  });
+
+  it("shows four film frames in a 2 × 2 grid on phones and a row of four from 768 px, a video only once there is one", () => {
+    const html = renderToStaticMarkup(createElement(HomeView, props([])));
+    const block = /<section data-testid="home-films"[\s\S]*?<\/section>/.exec(html)![0];
+    expect(block).toMatch(/<ul class="grid w-full grid-cols-2 [^"]*md:grid-cols-4">/);
+    expect(imgs(block).map((i) => /alt="([^"]*)"/.exec(i)![1])).toEqual(["Кадр 1", "Кадр 2", "Кадр 3", "Кадр 4"]);
+    expect(block).not.toContain("<video");
+    expect(block).toContain("Тиснення імені й безкоштовне подарункове пакування.");
+
+    const withVideo = props([]);
+    withVideo.films[0] = { ...withVideo.films[0], video: "/videos/film-1.mp4" };
+    const v = renderToStaticMarkup(createElement(HomeView, withVideo));
+    const video = /<video [^>]*>/.exec(v)?.[0] ?? "";
+    for (const attr of ['src="/videos/film-1.mp4"', "autoPlay", "muted", "loop", "playsInline", 'aria-hidden="true"']) {
+      expect(video, attr).toContain(attr);
+    }
   });
 
   it("gives the hero photo the high fetch priority and loads the tiles and cards below lazily", () => {

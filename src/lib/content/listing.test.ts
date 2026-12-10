@@ -195,6 +195,8 @@ describe("content getters over the demo catalog (AC-02, AC-03, AC-04, AC-09, AC-
   it("lists every visible product in listing order, the same in both languages", () => {
     const uk = slugs(getListing("uk"));
     expect(uk).toEqual([
+      "leopard-baguette",
+      "pink-box-bag",
       "demo-medium-satchel",
       "demo-weekender",
       "demo-small-crossbody",
@@ -219,11 +221,11 @@ describe("content getters over the demo catalog (AC-02, AC-03, AC-04, AC-09, AC-
     expect(slugs(uk)).toEqual(["large", "medium", "small"]);
     expect(uk[0].photo.src).toBe("/images/categories/demo-large-bags.jpg");
     expect(uk[1].photo).toEqual({
-      src: "/images/products/demo-medium-satchel-1.jpg",
-      alt: "Бордова сумка-сетчел",
+      src: "/images/products/leopard-baguette-1.jpg",
+      alt: "Леопардова сумка-багет на білому ліжку",
     });
-    expect(uk[0].description).toBeTruthy();
-    expect(uk[1].description).toBeUndefined();
+    // no published category carries a description for now (owner, 2026-12-10)
+    expect(uk.map((c) => c.description)).toEqual([undefined, undefined, undefined]);
   });
 
   it("shows the Ukrainian category name on English pages when the English one is empty (AC-14)", () => {

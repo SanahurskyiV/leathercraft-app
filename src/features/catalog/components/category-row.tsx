@@ -14,7 +14,7 @@ export type CategoryRowProps = {
 };
 
 const BASE =
-  "inline-flex min-h-11 items-center rounded-full border px-5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+  "inline-flex min-h-11 items-center rounded-full border px-5 text-sm lowercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 export function CategoryRow({ categories, current, Link, label }: CategoryRowProps) {
   return (

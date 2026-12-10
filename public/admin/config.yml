@@ -131,9 +131,10 @@ collections:
           - { label: "Під замовлення", value: made_to_order }
           - { label: "Продано", value: sold_out }
       - name: images
-        label: "Фото (перше — головне)"
+        label: "Фото (перше — головне, до 5)"
         widget: list
         required: false
+        max: 5
         fields:
           - { name: src, label: Фото, widget: image }
           - name: alt
@@ -200,6 +201,20 @@ collections:
               label: "Instagram (ім'я профілю без @)",
               widget: string,
               pattern: ["^[A-Za-z0-9._]{1,30}$", "Тільки латиниця, цифри, крапка і підкреслення"],
+            }
+          - {
+              name: threadsHandle,
+              label: "Threads (ім'я профілю без @; порожньо — без посилання)",
+              widget: string,
+              required: false,
+              pattern: ["^[A-Za-z0-9._]{1,30}$", "Тільки латиниця, цифри, крапка і підкреслення"],
+            }
+          - {
+              name: tiktokHandle,
+              label: "TikTok (ім'я профілю без @; порожньо — без посилання)",
+              widget: string,
+              required: false,
+              pattern: ["^[A-Za-z0-9._]{2,24}$", "Тільки латиниця, цифри, крапка і підкреслення"],
             }
           - name: giftWrapping
             label: "Подарункове пакування"

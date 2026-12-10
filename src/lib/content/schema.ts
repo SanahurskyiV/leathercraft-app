@@ -131,6 +131,9 @@ export const productBaseSchema = z.object({
 });
 export type ProductBase = z.infer<typeof productBaseSchema>;
 
+/** Photos per product: the main one plus four more (decided with the owner, 2026-12-09). */
+export const MAX_PRODUCT_PHOTOS = 5;
+
 /** Visible layer: the publication rules (spec §5) every product that is not hidden must meet. */
 export const productSchema = productBaseSchema
   .extend({
@@ -139,7 +142,10 @@ export const productSchema = productBaseSchema
     category: slugSchema,
     price: z.number().int().positive(),
     availability: availabilitySchema,
-    images: z.array(productImageSchema.extend({ src: webPhotoPath("/images/products/") })).min(1),
+    images: z
+      .array(productImageSchema.extend({ src: webPhotoPath("/images/products/") }))
+      .min(1)
+      .max(MAX_PRODUCT_PHOTOS),
   })
   .superRefine((p, ctx) => {
     if (p.availability === "made_to_order" && !(typeof p.leadTimeDays === "number" && p.leadTimeDays >= 1)) {
@@ -152,5 +158,11 @@ export type Product = z.infer<typeof productSchema>;
 export const siteSettingsSchema = z.object({
   instagramHandle: z.string().regex(/^[A-Za-z0-9._]{1,30}$/, "instagramHandle must be an Instagram username"),
   giftWrapping: localizedSchema,
+  /** The brand's Threads profile (same username rules as Instagram). Blank = no Threads link. */
+  threadsHandle: blankToUndefined(
+    z.string().regex(/^[A-Za-z0-9._]{1,30}$/, "threadsHandle must be a Threads username"),
+  ),
+  /** The brand's TikTok profile. Blank = no TikTok link. */
+  tiktokHandle: blankToUndefined(z.string().regex(/^[A-Za-z0-9._]{2,24}$/, "tiktokHandle must be a TikTok username")),
 });
 export type SiteSettings = z.infer<typeof siteSettingsSchema>;

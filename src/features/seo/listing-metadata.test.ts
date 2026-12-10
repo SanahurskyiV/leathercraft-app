@@ -59,10 +59,10 @@ describe("catalog page preview (AC-04)", () => {
 });
 
 describe("category page preview (AC-04)", () => {
-  it("large bags: the category name with the brand, its own description and its own photo", () => {
+  it("large bags: the category name with the brand, a fixed description naming it (no own one for now) and its own photo", () => {
     const m = categoryMetadata(getPublishedCategory("large", "en")!, "en", t("en"));
     expect(m.title).toBe("Large bags — Pundyk Leathercraft");
-    expect(m.description).toBe("Demo category: roomy bags for every day and for travel.");
+    expect(m.description).toBe("Large bags, handmade by Pundyk Leathercraft. Purchase via Instagram.");
     expect(m.alternates?.canonical).toBe(`${SITE_URL}/en/catalog/large/`);
     expect(ogImages(m)[0]).toEqual({
       url: `${SITE_URL}/images/categories/demo-large-bags.jpg`,
@@ -74,7 +74,7 @@ describe("category page preview (AC-04)", () => {
     const m = categoryMetadata(getPublishedCategory("medium", "uk")!, "uk", t("uk"));
     expect(m.title).toBe("Середні сумки — Pundyk Leathercraft");
     expect(String(m.description)).toContain("Середні сумки");
-    expect(ogImages(m)[0].url).toBe(`${SITE_URL}/images/products/demo-medium-satchel-1.jpg`);
+    expect(ogImages(m)[0].url).toBe(`${SITE_URL}/images/products/leopard-baguette-1.jpg`);
   });
 
   it("uses the Ukrainian name on English pages when the English one is empty", () => {

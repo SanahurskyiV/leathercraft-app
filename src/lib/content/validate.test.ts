@@ -67,6 +67,17 @@ describe("publication rules → reasons", () => {
     }
   });
 
+  it("a visible product holds at most five photos", () => {
+    const p = fixture("in-stock-with-lead-time.json");
+    const photo = (i: number) => ({ src: `/images/products/bag-${i}.jpg` });
+    p.data = { ...(p.data as object), images: [1, 2, 3, 4, 5].map(photo) };
+    expect(checkCatalog({ products: [p], categories })).toEqual([]);
+    p.data = { ...(p.data as object), images: [1, 2, 3, 4, 5, 6].map(photo) };
+    const reasons = checkCatalog({ products: [p], categories });
+    expect(fields(reasons)).toEqual(["in-stock-with-lead-time:images"]);
+    expect(reasons[0].message).toMatch(/не більше 5 фото/);
+  });
+
   it("a hidden draft may hold any photo until it is published", () => {
     const p = fixture("in-stock-with-lead-time.json");
     p.data = { ...(p.data as object), hidden: true, images: [{ src: "/images/products/IMG_1234.HEIC" }] };

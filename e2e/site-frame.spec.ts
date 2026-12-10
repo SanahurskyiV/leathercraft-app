@@ -9,10 +9,19 @@ const out = path.join(process.cwd(), "out");
 const readJson = (p: string) => JSON.parse(fs.readFileSync(path.join(process.cwd(), p), "utf8"));
 const uk = readJson("messages/uk.json");
 const en = readJson("messages/en.json");
-const site = readJson("content/site.json") as { instagramHandle: string };
+const site = readJson("content/site.json") as {
+  instagramHandle: string;
+  threadsHandle?: string;
+  tiktokHandle?: string;
+};
 const HANDLE = site.instagramHandle;
 const PROFILE = `https://www.instagram.com/${HANDLE}/`;
 const DIRECT = `https://ig.me/m/${HANDLE}`;
+// The footer's other social profiles (Threads, TikTok), in its order, when the settings name them.
+const OTHER_SOCIALS = [
+  ...(site.threadsHandle ? [`https://www.threads.com/@${site.threadsHandle}`] : []),
+  ...(site.tiktokHandle ? [`https://www.tiktok.com/@${site.tiktokHandle}`] : []),
+];
 
 function sitePages(dir = out): string[] {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
@@ -80,7 +89,7 @@ for (const url of PAGES) {
       expect(header[3]).toBe(url.startsWith("/en/") ? url.replace(/^\/en\//, "/ua/") : url.replace(/^\/ua\//, "/en/"));
     expect(footer).toContain(PROFILE);
     for (const href of [...header, ...footer]) {
-      if (href.startsWith("https://")) expect(href).toBe(PROFILE);
+      if (href.startsWith("https://")) expect([PROFILE, ...OTHER_SOCIALS]).toContain(href);
       else expect(builtFile(href), `${url} → ${href}`).toBeDefined();
     }
     // every Instagram link on the page, Direct handoff included, uses the one handle
@@ -128,7 +137,7 @@ for (const url of ["/404.html", "/ua/products/demo-draft-laptop-bag/", "/ua/prod
     const footer = page.locator("footer");
     await expect(footer.locator('p[lang="uk"]')).toHaveText(uk.Site.delivery);
     await expect(footer.locator('p[lang="en"]')).toHaveText(en.Site.delivery);
-    expect(await frameLinks(page, "footer")).toEqual([PROFILE, "/ua/", "/en/"]);
+    expect(await frameLinks(page, "footer")).toEqual([PROFILE, ...OTHER_SOCIALS, PROFILE, "/ua/", "/en/"]);
     const body = page.locator("body");
     await expect(body).not.toContainText("обкладинка");
     await expect(body).not.toContainText("паспорт");

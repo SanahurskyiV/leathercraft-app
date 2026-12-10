@@ -1,5 +1,5 @@
 import { isVisible, readRawCollection, type RawFile } from "./index";
-import { categorySchema, productBaseSchema, productSchema, siteSettingsSchema } from "./schema";
+import { MAX_PRODUCT_PHOTOS, categorySchema, productBaseSchema, productSchema, siteSettingsSchema } from "./schema";
 import { readRawSiteSettings } from "./settings";
 
 // Publication rules → plain-Ukrainian reasons, one per product × field (spec §5, sad §8).
@@ -53,6 +53,8 @@ const MESSAGES: Record<string, string> = {
 const PHOTO_FILE =
   "Фото має бути у форматі JPG, PNG або WebP, з назвою файлу латиницею без пробілів. Завантажте його знову через поле «Фото» в редакторі каталогу: редактор сам перетворить і перейменує файл.";
 
+const TOO_MANY_PHOTOS = `У товару може бути не більше ${MAX_PRODUCT_PHOTOS} фото: головне й ще ${MAX_PRODUCT_PHOTOS - 1}. Приберіть зайві в полі «Фото».`;
+
 const FUTURE_DATE =
   "Дата додавання не може бути в майбутньому: вкажіть сьогоднішній або попередній день (за київським часом).";
 
@@ -60,6 +62,10 @@ const SITE_MESSAGES: Record<string, string> = {
   instagramHandle:
     "Ім'я профілю Instagram має бути без @: лише латинські літери, цифри, крапка і підкреслення, до 30 символів.",
   giftWrapping: "Потрібен текст про подарункове пакування українською.",
+  threadsHandle:
+    "Ім'я профілю Threads має бути без @: лише латинські літери, цифри, крапка і підкреслення, до 30 символів.",
+  tiktokHandle:
+    "Ім'я профілю TikTok має бути без @: лише латинські літери, цифри, крапка і підкреслення, від 2 до 24 символів.",
   файл: "Файл налаштувань сайту content/site.json відсутній або пошкоджений.",
 };
 
@@ -157,7 +163,8 @@ export function checkCatalog({
     if (!visible.success) {
       for (const issue of visible.error.issues) {
         const field = topField(issue.path);
-        add(field, field === "images" && issue.path.includes("src") ? PHOTO_FILE : messageFor(field));
+        const photos = field === "images" && issue.code === "too_big" ? TOO_MANY_PHOTOS : messageFor(field);
+        add(field, field === "images" && issue.path.includes("src") ? PHOTO_FILE : photos);
       }
     }
     if (!base.success) continue;

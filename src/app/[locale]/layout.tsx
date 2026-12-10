@@ -10,6 +10,7 @@ import { LOCALE_SEGMENTS } from "@/i18n/routing";
 import { routeLocale } from "@/i18n/route-locale";
 import { getSiteSettings } from "@/lib/content";
 import { SITE_INDEXABLE, SITE_URL } from "@/lib/site";
+import { socialProfiles } from "@/lib/social";
 import { fontVariables } from "../fonts";
 import "../globals.css";
 
@@ -47,7 +48,8 @@ export default async function LocaleLayout({
   const locale = routeLocale((await params).locale);
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "Site" });
-  const { instagramHandle } = getSiteSettings(locale);
+  const settings = getSiteSettings(locale);
+  const { instagramHandle } = settings;
 
   // Every page renders inside the shared frame (ADR-0004), filled from next-intl and the site
   // settings: the single Instagram handle comes from content/site.json only (spec AC-07).
@@ -82,6 +84,9 @@ export default async function LocaleLayout({
             instagramHandle={instagramHandle}
             profileLabel={t("profile")}
             blocks={[{ lang: locale, delivery: t("delivery") }]}
+            socials={socialProfiles(settings)}
+            socialLabel={t("social")}
+            socialProfileLabel={t.raw("socialProfile") as string}
           />
         </NextIntlClientProvider>
       </body>

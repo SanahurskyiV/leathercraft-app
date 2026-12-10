@@ -96,6 +96,30 @@ describe("SiteFooter", () => {
     expect(html).toMatch(/<p lang="en"[^>]*>We deliver within Ukraine only; no international shipping\.<\/p>/);
   });
 
+  it("shows every social profile as a named icon link, Instagram first", () => {
+    const html = renderToStaticMarkup(
+      createElement(SiteFooter, {
+        brandName: "Pundyk Leathercraft",
+        instagramHandle: HANDLE,
+        profileLabel: "Profile:",
+        blocks: [{ lang: "uk", delivery: "Доставка лише по Україні." }],
+        socials: [
+          { network: "instagram", name: "Instagram", handle: HANDLE, href: PROFILE },
+          { network: "threads", name: "Threads", handle: "t", href: "https://www.threads.com/@t" },
+          { network: "tiktok", name: "TikTok", handle: "k.k", href: "https://www.tiktok.com/@k.k" },
+        ],
+        socialLabel: "Ми в соцмережах",
+        socialProfileLabel: "Наш профіль у {network}",
+      }),
+    );
+    expect(links(html)).toEqual([PROFILE, "https://www.threads.com/@t", "https://www.tiktok.com/@k.k", PROFILE]);
+    expect(html).toContain('aria-label="Ми в соцмережах"');
+    expect(html).toContain('aria-label="Наш профіль у Threads: @t"');
+    expect(html).toContain('aria-label="Наш профіль у TikTok: @k.k"');
+    expect(html.match(/data-social-glyph="(\w+)"/g)).toHaveLength(3);
+    for (const [a] of html.matchAll(/<a [^>]*aria-label="Наш профіль[^>]*>/g)) expect(a).toMatch(/\bsize-11\b/);
+  });
+
   it("links only to the profile when the blocks carry no home link", () => {
     const html = renderToStaticMarkup(
       createElement(SiteFooter, {

@@ -18,7 +18,9 @@
     "languageName": {
       "uk": "Українська",
       "en": "English"
-    }
+    },
+    "social": "Follow us",
+    "socialProfile": "Our profile on {network}"
   },
   "Home": {
     "heading": "One piece.",
@@ -37,7 +39,11 @@
     "step3Title": "Receive your parcel",
     "step3Text": "We ship within Ukraine only, gift-wrapped; no international shipping.",
     "directStrip": "Write in Instagram Direct",
-    "photoAlt": "A cognac leather tote and wallet on a slate board, with brass hardware beside them"
+    "photoAlt": "A leopard-print baguette bag on a white bed, seen through a half-open door",
+    "filmAlt1": "Leopard bag on a parquet floor beside black shoes",
+    "filmAlt2": "Pink bag from above among fir branches",
+    "filmAlt3": "Leopard bag on a white bed",
+    "filmAlt4": "Pink bag on a box beside gifts"
   },
   "NotFound": {
     "heading": "Page not found",

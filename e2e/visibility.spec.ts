@@ -77,7 +77,7 @@ test("AC-04: previews use the category photo, the first product's photo, or the 
       /^https?:\/\/[^/]+\/images\/categories\/demo-large-bags\.jpg$/,
     );
     expect(await ogImage(page, `/${SEGMENT[locale]}/catalog/medium/`)).toMatch(
-      /^https?:\/\/[^/]+\/images\/products\/demo-medium-satchel-1\.jpg$/,
+      /^https?:\/\/[^/]+\/images\/products\/leopard-baguette-1\.jpg$/,
     );
     for (const url of [`/${SEGMENT[locale]}/catalog/`, `/${SEGMENT[locale]}/`]) {
       expect(await ogImage(page, url)).toMatch(/^https?:\/\/[^/]+\/images\/brand\/demo-brand\.jpg$/);

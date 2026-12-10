@@ -4,7 +4,8 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import { SEGMENT, type Locale } from "./locales";
 
 // catalog-browsing listings on the built out/ (spec AC-01, AC-02, AC-03, AC-08, AC-14).
-// Demo content: large (own photo, description) holds demo-weekender (made to order),
+// The owner's first two bags, leopard-baguette (medium) and pink-box-bag (small), are the newest.
+// Demo content: large (own photo, no description for now) holds demo-weekender (made to order),
 // demo-large-tote, demo-large-shopper (undated) and demo-sold-out-briefcase; small (own photo)
 // holds demo-small-crossbody; medium (no
 // photo, no description, Ukrainian name only) holds demo-medium-satchel (newest).
@@ -13,6 +14,8 @@ const readJson = (p: string) => JSON.parse(fs.readFileSync(path.join(process.cwd
 const messages = { uk: readJson("messages/uk.json"), en: readJson("messages/en.json") };
 
 const CATALOG_ORDER = [
+  "leopard-baguette",
+  "pink-box-bag",
   "demo-medium-satchel",
   "demo-weekender",
   "demo-small-crossbody",
@@ -96,11 +99,13 @@ for (const locale of ["uk", "en"] as const) {
     );
   });
 
-  test(`AC-03 (${locale}): a category page shows its name, description and only its cards`, async ({ page }) => {
+  test(`AC-03 (${locale}): a category page shows its name and only its cards, no description for now`, async ({
+    page,
+  }) => {
     await page.goto(`/${SEGMENT[locale]}/catalog/large/`);
     const main = page.locator("main");
     await expect(main.getByRole("heading", { level: 1 })).toHaveText(CATEGORY_NAMES[locale][0]);
-    await expect(main).toContainText(locale === "uk" ? "Демо-категорія" : "Demo category");
+    await expect(main).not.toContainText(locale === "uk" ? "Демо-категорія" : "Demo category");
     expect(await cardSlugs(main)).toEqual(LARGE_ORDER);
     const row = main.getByRole("navigation", { name: t.Listing.categories });
     await expect(row.locator('[aria-current="page"]')).toHaveText(CATEGORY_NAMES[locale][0]);
@@ -122,7 +127,7 @@ for (const locale of ["uk", "en"] as const) {
     await page.goto(`/${SEGMENT[locale]}/products/demo-medium-satchel/`);
     await page.locator("main").getByTestId("category").getByRole("link").click();
     await expect(page).toHaveURL(new RegExp(`/${SEGMENT[locale]}/catalog/medium/$`));
-    expect(await cardSlugs(page.locator("main"))).toEqual(["demo-medium-satchel"]);
+    expect(await cardSlugs(page.locator("main"))).toEqual(["leopard-baguette", "demo-medium-satchel"]);
   });
 }
 

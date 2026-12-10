@@ -4,6 +4,7 @@ import uk from "../../messages/uk.json";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getSiteSettings } from "@/lib/content";
+import { socialProfiles } from "@/lib/social";
 import { fontVariables } from "./fonts";
 import "./globals.css";
 
@@ -19,7 +20,8 @@ export const metadata: Metadata = {
 };
 
 export default function GlobalNotFound() {
-  const { instagramHandle } = getSiteSettings("uk");
+  const settings = getSiteSettings("uk");
+  const { instagramHandle } = settings;
   return (
     <html lang="uk" className={fontVariables}>
       <body className="flex min-h-screen flex-col antialiased">
@@ -47,6 +49,9 @@ export default function GlobalNotFound() {
           brandName={uk.Site.brandName}
           instagramHandle={instagramHandle}
           profileLabel={uk.Site.profile}
+          socials={socialProfiles(settings)}
+          socialLabel={uk.Site.social}
+          socialProfileLabel={uk.Site.socialProfile}
           blocks={[
             { lang: "uk", delivery: uk.Site.delivery, home: { href: "/ua/", label: uk.NotFound.back } },
             { lang: "en", delivery: en.Site.delivery, home: { href: "/en/", label: en.NotFound.back } },
