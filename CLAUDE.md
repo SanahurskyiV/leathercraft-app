@@ -68,3 +68,40 @@ Node 26 (`.nvmrc`), npm.
 - A new UI component → composed from `src/components/ui/`, placed in `src/features/<feature>/components/`.
 - A listing → order and visibility from `src/lib/content/listing.ts`; listing links via `ListingLink` (`src/components/listing-link.tsx`).
 - A 200-product check → `scripts/generate-listing-fixture.ts`, then build with `CONTENT_DIR=<fixture root>`. Only the CI `listing-budgets` job sets `CONTENT_DIR`.
+
+## How to work
+
+These rules lean towards care over speed; for a one-line fix, use judgment.
+
+**1. Think before coding.**
+
+- Say what you assume. If the request can be read two ways, name both and ask; do not pick one silently.
+- Product questions (copy, prices, layout the owner sees) are the owner's: ask, do not guess. Guesses that ship anyway are listed in the PR under "Needs the owner's confirmation".
+- Before deciding anything the docs already decide, read `docs/architecture-map.md` and the ADRs. To change such a decision, propose an ADR; do not work round it.
+- If there is a simpler way than the one asked for, say so before building the longer one.
+
+**2. Keep it simple.**
+
+- Write the least code that does what was asked: no options, abstractions or "for later" hooks nobody asked for.
+- Content is validated once, at build time, by zod. Do not re-check it downstream or handle cases the schema rules out.
+- A client component is the exception (see Rules). Prefer a server component and plain CSS (Tailwind) over JavaScript.
+
+**3. Make surgical changes.**
+
+- Every changed line traces back to the request. Do not reformat, rename or "improve" code next to it.
+- Match the style around you, even where you would write it differently.
+- Remove what your own change made unused. Leave dead code you found alone and mention it as a follow-up.
+
+**4. Work towards a check you can run.**
+
+- Turn the task into something verifiable first: a bug gets a failing Vitest or Playwright test before the fix; a refactor keeps the tests green before and after.
+- For several steps, write a short plan with the check for each step.
+- Done means the whole gate passes: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, `npm run test:e2e`.
+- Visible changes are checked on the built site at phone widths (360 to 412 px: most visitors come from Instagram on a phone) and on desktop, with a screenshot.
+- Do not add weight to the first screen: large images and scripts load only when the visitor asks for them.
+
+**5. Ship carefully.**
+
+- One task, one branch from `main`, one PR into `main`. Do not push or open a PR without the user's OK.
+- Do not base a PR on another PR's branch. If that is unavoidable, retarget it to `main` before it is merged: PR #12 was merged into PR #11's branch after #11 had landed, and never reached `main`.
+- Report what was checked and what was not. A CI failure in an environment you cannot reproduce gets a reproduction (or a simulation) before the fix.
