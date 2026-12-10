@@ -84,6 +84,14 @@
       "title": "{title} — Pundyk Leathercraft",
       "description": "{title} — шкіряний виріб ручної роботи від Pundyk Leathercraft. {description}",
       "shareTitle": "{title} — {state}"
+    },
+    "viewer": {
+      "open": "Збільшити фото {n} з {total}",
+      "dialog": "Перегляд фото",
+      "position": "{n} з {total}",
+      "close": "Закрити перегляд",
+      "previous": "Попереднє фото",
+      "next": "Наступне фото"
     }
   },
   "Listing": {
