@@ -8,7 +8,7 @@ import { getHomeSelection, getPublishedCategories, getSiteSettings } from "@/lib
 import { directUrl } from "@/lib/instagram";
 
 // The home page (catalog-browsing spec §5 Home page; warm-sand spec §5): the hero (rail + photo),
-// category tiles, how to order, the Direct strip, the selection of up to eight available products
+// category tiles, how to order, the Direct strip, the selection of up to four available products
 // and a link to the whole catalog. Keeps the language alternates incl.
 // x-default (the only listing page with them in this step; sad §8 SEO metadata).
 

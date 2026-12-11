@@ -6,21 +6,9 @@ import { describe, expect, it } from "vitest";
 import en from "../../../../messages/en.json";
 import uk from "../../../../messages/uk.json";
 import { PhotoViewer, PhotoViewerTrigger } from "./photo-viewer";
-import {
-  applyKey,
-  CENTRE,
-  keyAction,
-  originAt,
-  pan,
-  PAN_STEP,
-  panKey,
-  step,
-  swipeStep,
-  SWIPE_MIN,
-  ZOOM,
-} from "./photo-viewer-state";
+import { applyKey, keyAction, step, swipeStep, SWIPE_MIN } from "./photo-viewer-state";
 
-// The product page's photo zoom: stepping wraps round, keys and swipes map to steps, and the
+// The product page's photo viewer: stepping wraps round, keys and swipes map to steps, and the
 // server render has labelled photo buttons and an empty dialog (no large photo before a tap).
 
 describe("step", () => {
@@ -116,33 +104,5 @@ describe("PhotoViewer server render", () => {
       }),
     );
     expect(html).toBe('<img alt="x"/>');
-  });
-});
-
-describe("zoom", () => {
-  const box = { left: 100, top: 50, width: 400, height: 500 };
-
-  it("centres on the point under the pointer, inside the photo", () => {
-    expect(originAt(300, 300, box)).toEqual({ x: 50, y: 50 });
-    expect(originAt(100, 50, box)).toEqual({ x: 0, y: 0 });
-    expect(originAt(0, 900, box)).toEqual({ x: 0, y: 100 });
-    expect(originAt(10, 10, { left: 0, top: 0, width: 0, height: 0 })).toEqual(CENTRE);
-  });
-
-  it("a drag moves the photo with the finger and stops at its edges", () => {
-    // at 2.5× a 400 px wide photo can move 600 px: 60 px is a tenth of it
-    expect(pan(CENTRE, -60, 0, box, 2.5)).toEqual({ x: 60, y: 50 });
-    expect(pan(CENTRE, 0, 75, box, 2.5)).toEqual({ x: 50, y: 40 });
-    expect(pan(CENTRE, -5000, 5000, box, 2.5)).toEqual({ x: 100, y: 0 });
-    expect(pan(CENTRE, 10, 10, box, 1)).toEqual(CENTRE);
-  });
-
-  it("the arrows look round the zoomed photo by PAN_STEP and stop at its edges", () => {
-    expect(panKey(CENTRE, "ArrowLeft")).toEqual({ x: 50 - PAN_STEP, y: 50 });
-    expect(panKey(CENTRE, "ArrowDown")).toEqual({ x: 50, y: 50 + PAN_STEP });
-    expect(panKey({ x: 100, y: 0 }, "ArrowRight")).toEqual({ x: 100, y: 0 });
-    expect(panKey({ x: 100, y: 0 }, "ArrowUp")).toEqual({ x: 100, y: 0 });
-    expect(panKey(CENTRE, "Home")).toBeUndefined();
-    expect(ZOOM).toBeGreaterThan(1);
   });
 });

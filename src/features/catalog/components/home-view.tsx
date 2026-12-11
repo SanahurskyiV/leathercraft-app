@@ -7,7 +7,7 @@ import { ProductGrid, type ProductGridProps } from "./product-grid";
 
 // The home page body (catalog-browsing spec §5 Home page; warm-sand spec §5), in the gallery-shop
 // layout the owner chose on 2026-12-05: a full-width photo with the headline, the introduction and
-// the catalog link centred over it; then up to eight available products on white plates, a
+// the catalog link centred over it; then one row of up to four available products on white plates, a
 // row of four short films from the workshop (2 × 2 on phones, as in the reference shop) with the
 // second line of the introduction under it, a tile per published
 // category, how ordering works in three numbered steps and the oxblood Direct strip. When no
@@ -42,9 +42,18 @@ const SECTION = "mx-auto flex w-full max-w-[120rem] flex-col gap-10 px-3 md:gap-
 
 // The hero photo (3:2) covers its section, so it shows wider than the screen whenever the
 // section is taller than 2:3: on phones its height is 118 % of 100svh - 4rem, its width 1.5 times
-// that (~3.5 screen widths at 390 × 844). "100vw" fetched the 828 px file; now phones get the
-// largest one (1920 px, deviceSizes), made from the owner's original photo.
-const HERO_SIZES = "(max-width: 767px) max(100vw, calc(177vh - 113px)), max(100vw, calc(150vh - 96px))";
+// that (~3.5 screen widths at 390 × 844), and at least 318 % of the screen (below). "100vw"
+// fetched the 828 px file; now phones get the largest one (1920 px, deviceSizes), made from the
+// owner's original photo.
+const HERO_SIZES = "(max-width: 767px) max(318vw, calc(177vh - 113px)), max(100vw, calc(150vh - 96px))";
+
+// Phones show a narrow strip of the photo, which must fall between its two doors: the half-open
+// door on the left ends at ~29.5 % of its width, the door edge on the right starts at ~62 %
+// (owner feedback 2026-12-11; e2e/home-hero.spec.ts). The photo's right edge is pushed 38.5 % of
+// its own width past the screen's, so the strip ends at 61.5 %; and the photo is at least 318 %
+// of the screen wide (a short phone would show more of it), so the strip starts after 30 %.
+// These numbers belong to this photo: a new hero photo needs them measured again.
+const HERO_PHONE = "right-0 w-auto max-w-none min-w-[318%] translate-x-[38.5%] object-[100%_0%]";
 
 function Arrow() {
   return <span aria-hidden="true">→</span>;
@@ -80,7 +89,7 @@ export function HomeView({
           fetchPriority="high"
           placeholder="empty"
           sizes={HERO_SIZES}
-          className="absolute inset-x-0 top-0 h-[118%] w-full object-cover object-[50%_0%] md:inset-0 md:h-full md:object-[50%_100%]"
+          className={`absolute top-0 h-[118%] object-cover ${HERO_PHONE} md:inset-0 md:h-full md:w-full md:min-w-0 md:translate-x-0 md:object-[50%_100%]`}
         />
         {/* Phones: the text sits at the top, over the dark curtain, so it never covers the bag in
             the middle of the photo, and the photo is 118 % of the section's height, top-aligned:
@@ -104,7 +113,8 @@ export function HomeView({
       </section>
 
       {selection.length > 0 && (
-        <section aria-labelledby="home-selection" className={SECTION}>
+        // One row of four from md (the grid's own md step is three columns); two by two on phones.
+        <section aria-labelledby="home-selection" className={`${SECTION} md:[&>ul]:grid-cols-4`}>
           <h2 id="home-selection" className={H2}>
             {selectionHeading}
           </h2>
