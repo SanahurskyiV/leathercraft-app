@@ -5,7 +5,7 @@ goods. Every product has its own indexable page with a "buy via Instagram" call 
 is no checkout, and the business owner edits the catalog through `/admin` without the developer.
 
 Source of truth for decisions: [`docs/architecture-map.md`](docs/architecture-map.md) (foundation,
-conventions), [`docs/adr/`](docs/adr/) (ADR-0001…0004), [`docs/idea-brief.md`](docs/idea-brief.md)
+conventions), [`docs/adr/`](docs/adr/) (ADR-0001…0005), [`docs/idea-brief.md`](docs/idea-brief.md)
 (product intent), [`docs/roadmap.md`](docs/roadmap.md) (steps and order). If this file and the map
 disagree, the map wins: update this file.
 
@@ -58,7 +58,7 @@ Node 26 (`.nvmrc`), npm.
 - **SEO:** every page sets `generateMetadata` with title, description, canonical, `alternates.languages` (incl. `x-default`) and Open Graph. Product pages add JSON-LD `Product` with `offers.availability`. Absolute URLs come from `SITE_URL` in `src/lib/site.ts` (`NEXT_PUBLIC_SITE_URL`).
 - **No international shipping:** EN pages must state the delivery terms honestly.
 - **Styling:** Tailwind utilities and shadcn/ui only. No CSS-in-JS, no CSS modules. Tokens are CSS variables in the `@theme` block of `src/app/globals.css`.
-- **Client components** only for small interactivity (language switcher, gallery). Everything else is a server component rendered at build time.
+- **Client components** only for small interactivity (language switcher, gallery) and for loading media on demand (home page films, ADR-0005). Everything else is a server component rendered at build time.
 - **Tests:** Vitest `*.test.ts` next to the code. Playwright specs in `e2e/` run against the built `out/`: smoke and SEO checks.
 
 ## Where new things go

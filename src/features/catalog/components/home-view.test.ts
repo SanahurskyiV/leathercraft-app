@@ -124,9 +124,11 @@ describe("HomeView", () => {
     withVideo.films[0] = { ...withVideo.films[0], video: "/videos/film-1.mp4" };
     const v = renderToStaticMarkup(createElement(HomeView, withVideo));
     const video = /<video [^>]*>/.exec(v)?.[0] ?? "";
-    for (const attr of ['src="/videos/film-1.mp4"', "autoPlay", "muted", "loop", "playsInline", 'aria-hidden="true"']) {
+    for (const attr of ["muted", "loop", "playsInline", 'preload="none"', 'aria-hidden="true"']) {
       expect(video, attr).toContain(attr);
     }
+    // No source and no autoplay in the HTML: the film loads only near the viewport (ADR-0005).
+    expect(video).not.toMatch(/\bsrc=|autoPlay/i);
   });
 
   it("gives the hero photo the high fetch priority and loads the tiles and cards below lazily", () => {

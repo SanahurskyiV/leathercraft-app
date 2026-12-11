@@ -112,7 +112,7 @@ Decided conventions. Citations point at the files `scaffold` will create.
 - **Design tokens:** CSS variables for color, radius and fonts in a Tailwind 4 `@theme` block. See `src/app/globals.css`. The visual identity is set later by `/sdd:design-system`.
 - **Styling approach:** Tailwind CSS 4 utility classes. No CSS-in-JS and no CSS modules. See `src/app/globals.css`, `postcss.config.mjs`.
 - **Shared primitives:** Button, Card, Badge (availability), Sheet (mobile nav); layout components Header, Footer, LanguageSwitcher. See `src/components/`.
-- **State / data-fetching:** none on the client. Everything is server components rendered at build time. Client components only for small interactivity (language switcher, image gallery).
+- **State / data-fetching:** none on the client. Everything is server components rendered at build time. Client components only for small interactivity (language switcher, image gallery) and for loading media on demand (the home page films, ADR-0005).
 - **Closest UI precedent:** the scaffolded home page `src/app/[locale]/page.tsx` is the first precedent. Feature screens copy its pattern.
 
 ## Where things live / closest precedents
