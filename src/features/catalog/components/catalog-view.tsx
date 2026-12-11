@@ -20,11 +20,6 @@ export type CatalogViewProps = {
   empty?: EmptyCatalogNoteProps;
 };
 
-// A category page's heading in lower case, like the category row: a trial the owner asked to see
-// (2026-12-10). The name keeps its capital in the markup and in the page title; delete the class
-// to bring the capital back on screen.
-const CATEGORY_HEADING_CASE = "lowercase";
-
 export function CatalogView({
   heading,
   description,
@@ -38,16 +33,14 @@ export function CatalogView({
 }: CatalogViewProps) {
   return (
     <main className="mx-auto flex w-full max-w-[120rem] flex-col gap-8 px-3 py-12 md:gap-12 md:px-6 md:py-20 lg:px-10">
-      <div className="flex flex-col items-center gap-4 px-2 text-center">
-        <h1
-          className={`font-serif text-4xl font-medium tracking-tight break-words text-accent md:text-6xl ${currentCategory ? CATEGORY_HEADING_CASE : ""}`}
-        >
-          {heading}
-        </h1>
-        {description && (
-          <p className="max-w-2xl leading-relaxed whitespace-pre-line text-muted-foreground">{description}</p>
-        )}
-      </div>
+      {/* Hidden on screen: the category row names the page (owner, 2026-12-11). It stays the
+          page's h1 for search engines and screen readers. */}
+      <h1 className="sr-only">{heading}</h1>
+      {description && (
+        <p className="mx-auto max-w-2xl px-2 text-center leading-relaxed whitespace-pre-line text-muted-foreground">
+          {description}
+        </p>
+      )}
       {categories.length > 0 && (
         <div className="flex justify-center px-2">
           <CategoryRow categories={categories} current={currentCategory} Link={Link} label={categoriesLabel} />

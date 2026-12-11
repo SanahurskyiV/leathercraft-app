@@ -83,7 +83,6 @@ describe("CatalogView", () => {
   it("shows the heading, the category row and every product card in the given order (AC-01)", () => {
     const html = view([product("b"), product("a")]);
     expect(html).toMatch(/<h1\b[^>]*>Catalog<\/h1>/);
-    expect(/<h1\b[^>]*class="([^"]*)"/.exec(html)?.[1].split(/\s+/)).not.toContain("lowercase");
     expect(links(html)).toEqual([
       "/en/catalog/wallets/",
       "/en/catalog/card-holders/",
@@ -124,8 +123,8 @@ describe("CatalogView on a category page (AC-03)", () => {
     expect(html).toMatch(/href="\/en\/catalog\/wallets\/"[^>]*aria-current="page"/);
   });
 
-  it("shows the category name in lower case, like the category row, keeping its capital in the text", () => {
-    expect(/<h1\b[^>]*class="([^"]*)"/.exec(render())?.[1].split(/\s+/)).toContain("lowercase");
+  it("keeps the h1 for search engines and screen readers but hides it on screen: the row names the page", () => {
+    expect(render()).toMatch(/<h1 class="sr-only">Wallets<\/h1>/);
   });
 
   it("leaves no description element when the owner wrote none", () => {

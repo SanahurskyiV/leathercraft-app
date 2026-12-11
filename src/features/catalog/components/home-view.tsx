@@ -40,6 +40,12 @@ const LABEL = "text-[0.6875rem] font-medium tracking-[0.16em] uppercase";
 // Wide: the photo grids run almost edge to edge, as in the reference shop.
 const SECTION = "mx-auto flex w-full max-w-[120rem] flex-col gap-10 px-3 md:gap-14 md:px-6 lg:px-10";
 
+// The hero photo (3:2) covers its section, so it shows wider than the screen whenever the
+// section is taller than 2:3: on phones its height is 118 % of 100svh - 4rem, its width 1.5 times
+// that (~3.5 screen widths at 390 × 844). "100vw" fetched the 828 px file; now phones get the
+// largest one (1920 px, deviceSizes), made from the owner's original photo.
+const HERO_SIZES = "(max-width: 767px) max(100vw, calc(177vh - 113px)), max(100vw, calc(150vh - 96px))";
+
 function Arrow() {
   return <span aria-hidden="true">→</span>;
 }
@@ -68,12 +74,12 @@ export function HomeView({
         <ExportedImage
           src={photo.src}
           alt={photo.alt}
-          width={2000}
-          height={1333}
+          width={2560}
+          height={1706}
           priority
           fetchPriority="high"
           placeholder="empty"
-          sizes="100vw"
+          sizes={HERO_SIZES}
           className="absolute inset-x-0 top-0 h-[118%] w-full object-cover object-[50%_0%] md:inset-0 md:h-full md:object-[50%_100%]"
         />
         {/* Phones: the text sits at the top, over the dark curtain, so it never covers the bag in
@@ -86,7 +92,8 @@ export function HomeView({
             <span className="block">{heading}</span>{" "}
             <span className="block font-serif-italic font-normal italic">{headingAccent}</span>
           </h1>
-          <p className={`max-w-md ${LABEL}`}>{lead}</p>
+          {/* One line from sm (~500 px wide); on phones it cannot fit, so it breaks into two even lines. */}
+          <p className={`text-balance sm:whitespace-nowrap ${LABEL}`}>{lead}</p>
           <Link
             href="/catalog/"
             className="inline-flex min-h-11 items-center gap-2 text-xs font-medium tracking-[0.16em] uppercase underline underline-offset-8 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"

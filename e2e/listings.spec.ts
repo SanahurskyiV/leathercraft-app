@@ -105,8 +105,8 @@ for (const locale of ["uk", "en"] as const) {
       await page.goto(`/${SEGMENT[locale]}/catalog/${category.slug}/`);
       const main = page.locator("main");
       await expect(main.getByRole("heading", { level: 1 })).toHaveText(name);
-      // The heading shows in lower case like the category row (owner's trial, 2026-12-10).
-      await expect(main.getByRole("heading", { level: 1 })).toHaveCSS("text-transform", "lowercase");
+      // The h1 is hidden on screen: the category row names the page (owner, 2026-12-11).
+      await expect(main.locator("h1")).toHaveClass("sr-only");
       expect(await cardSlugs(main)).toEqual(ordered(inCategory(category.slug)));
       const row = main.getByRole("navigation", { name: t.Listing.categories });
       await expect(row.locator('[aria-current="page"]')).toHaveText(name);

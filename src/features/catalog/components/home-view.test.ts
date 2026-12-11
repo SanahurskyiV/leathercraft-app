@@ -136,6 +136,8 @@ describe("HomeView", () => {
     const photos = imgs(html);
     expect(photos[0]).toContain('alt="Сумка й гаманець"');
     expect(photos[0]).toMatch(/fetchpriority="high"/i);
+    // It covers a portrait phone screen by height, so it asks for a file as wide as it shows.
+    expect(photos[0]).toContain('sizes="(max-width: 767px) max(100vw, calc(177vh - 113px))');
     expect(photos.slice(1).some((i) => /fetchpriority="high"/i.test(i))).toBe(false);
     for (const img of photos.slice(1)) expect(img).toContain('loading="lazy"');
   });

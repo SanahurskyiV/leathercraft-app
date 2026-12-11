@@ -24,7 +24,7 @@
   "Home": {
     "heading": "One piece.",
     "headingAccent": "One pair of hands.",
-    "intro1": "Handmade leather bags in natural Italian leather.",
+    "intro1": "Handmade leather bags in natural Italian leather",
     "intro2": "We emboss a name or initials on request and gift-wrap for free. Buy through Instagram Direct.",
     "categories": "Categories",
     "selection": "Available to buy or order",
@@ -39,9 +39,9 @@
     "step3Text": "We ship within Ukraine only, gift-wrapped; no international shipping.",
     "directStrip": "Write in Instagram Direct",
     "photoAlt": "A leopard-print baguette bag on a white bed, seen through a half-open door",
-    "filmAlt1": "A bobbin of thread on the sewing machine",
+    "filmAlt1": "The maker at the sewing machine with a leather piece",
     "filmAlt2": "The machine foot stitching pink leather",
-    "filmAlt3": "The maker at the sewing machine with a leather piece",
+    "filmAlt3": "A bobbin of thread on the sewing machine",
     "filmAlt4": "Hands guiding leather under the machine needle"
   },
   "NotFound": {
