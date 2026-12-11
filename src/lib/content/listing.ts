@@ -53,13 +53,13 @@ export function publishedCategories<C extends CategoryLike>(
 // The getters below apply the pure rules above to content/**, through the loaders in ./index.
 // Public functions never return a hidden product or a category without a visible product.
 
-/** How many available products the home page's selection shows (spec §5 Home page). */
-export const HOME_SELECTION_SIZE = 8;
+/** How many available products the home page's selection shows: one row of four (owner, 2026-12-11). */
+export const HOME_SELECTION_SIZE = 4;
 
 export type ListingPhoto = { src: string; alt: string };
 export type PublishedCategory = LocalizedCategory & { photo: ListingPhoto };
 
-/** The home selection: the first eight available products of the catalog listing. */
+/** The home selection: the first four available products of the catalog listing. */
 export function selectHome<T extends { availability?: string }>(listing: readonly T[]): T[] {
   return listing.filter((p) => p.availability !== "sold_out").slice(0, HOME_SELECTION_SIZE);
 }
@@ -87,7 +87,7 @@ export function getListing(locale: Locale, categorySlug?: string): LocalizedProd
   return orderListing(products).map((p) => localizeProduct(p, locale));
 }
 
-/** The home page's selection: up to eight available products; empty when all are sold out. */
+/** The home page's selection: up to four available products; empty when all are sold out. */
 export function getHomeSelection(locale: Locale): LocalizedProduct[] {
   return selectHome(getListing(locale));
 }

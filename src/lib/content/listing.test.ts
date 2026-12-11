@@ -11,6 +11,7 @@ import {
   getListing,
   getPublishedCategories,
   getPublishedCategory,
+  HOME_SELECTION_SIZE,
   orderListing,
   publishedCategories,
   selectHome,
@@ -153,12 +154,12 @@ const product = (slug: string, availability: "in_stock" | "made_to_order" | "sol
 });
 
 describe("selectHome (AC-02, AC-13)", () => {
-  it("keeps the first eight available products of the catalog listing", () => {
+  it("keeps the first four available products of the catalog listing: one row", () => {
     const listing = [
       ...Array.from({ length: 10 }, (_, i) => product(`p${i}`, i % 2 ? "in_stock" : "made_to_order")),
       product("sold", "sold_out"),
     ];
-    expect(slugs(selectHome(listing))).toEqual(["p0", "p1", "p2", "p3", "p4", "p5", "p6", "p7"]);
+    expect(slugs(selectHome(listing))).toEqual(["p0", "p1", "p2", "p3"]);
   });
 
   it("is empty when every product is sold out", () => {
@@ -271,9 +272,13 @@ describe("content getters over the edge-case catalog (AC-02, AC-03, AC-04, AC-09
   it("selects the available products for the home page, never a sold-out one", () => {
     const selection = getHomeSelection("en");
     expect(selection.length).toBeGreaterThan(0);
-    expect(selection.length).toBeLessThanOrEqual(8);
+    expect(selection.length).toBeLessThanOrEqual(HOME_SELECTION_SIZE);
     expect(selection.every((p) => p.availability !== "sold_out")).toBe(true);
-    expect(slugs(selection)).toEqual(slugs(getListing("en")).filter((s) => s !== "demo-sold-out-briefcase"));
+    expect(slugs(selection)).toEqual(
+      slugs(getListing("en"))
+        .filter((s) => s !== "demo-sold-out-briefcase")
+        .slice(0, HOME_SELECTION_SIZE),
+    );
   });
 
   it("never returns a hidden product or an unpublished category from any public function", () => {
@@ -328,7 +333,7 @@ describe("order stability (spec §6)", () => {
         const uk = expectStable();
         expect(uk.catalog).toHaveLength(200);
         expect(uk.categories).toHaveLength(3);
-        expect(uk.home).toHaveLength(8);
+        expect(uk.home).toHaveLength(HOME_SELECTION_SIZE);
       } finally {
         if (before === undefined) delete process.env.CONTENT_DIR;
         else process.env.CONTENT_DIR = before;

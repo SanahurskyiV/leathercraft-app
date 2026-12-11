@@ -89,8 +89,9 @@ for (const locale of ["uk", "en"] as const) {
     await expect(main.getByRole("heading", { name: t.Home.selection })).toBeVisible();
     const selection = await cardSlugs(main);
     const available = new Set(visibleProducts.filter((p) => p.availability !== "sold_out").map((p) => p.slug));
-    expect(selection).toEqual(CATALOG_ORDER.filter((s) => available.has(s)).slice(0, 8));
-    expect(selection.length).toBeLessThanOrEqual(8);
+    // One row of four (owner, 2026-12-11).
+    expect(selection).toEqual(CATALOG_ORDER.filter((s) => available.has(s)).slice(0, 4));
+    expect(selection.length).toBeLessThanOrEqual(4);
     await expect(main.getByRole("link", { name: t.Home.catalogLink })).toHaveAttribute(
       "href",
       `/${SEGMENT[locale]}/catalog/`,

@@ -71,7 +71,7 @@ export async function ProductPage({ product, locale, category, giftWrapping, ins
 
   return (
     <main className="mx-auto grid max-w-6xl gap-4 px-4 py-4 sm:px-5 md:grid-cols-2 md:gap-x-16 md:gap-y-4 md:px-8 md:py-16">
-      {/* Every photo opens the zoom viewer (a small client island; the photos stay server-rendered). */}
+      {/* Every photo opens the photo viewer (a small client island; the photos stay server-rendered). */}
       <PhotoViewer photos={product.images}>
         {/* Phones: main photo, then name and price (first screen, AC-02), then the other photos.
           Desktop: photos in the left column, details in the right. */}
