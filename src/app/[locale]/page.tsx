@@ -22,13 +22,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 /** The home hero photo: a demo studio shot until the owner's photo replaces it (warm-sand §8). */
 const HERO_PHOTO = "/images/brand/hero.jpg";
-// Poster frames of the four workshop films; the videos themselves come later from the owner.
-const FILMS = [
-  "/images/brand/film-1.jpg",
-  "/images/brand/film-2.jpg",
-  "/images/brand/film-3.jpg",
-  "/images/brand/film-4.jpg",
-];
+// The four workshop films (4:5, muted, no audio track) and their first frames as posters.
+const FILMS = [1, 2, 3, 4].map((n) => ({ poster: `/images/brand/film-${n}.jpg`, video: `/videos/film-${n}.mp4` }));
 
 export default async function HomePage({ params }: Params) {
   const locale = routeLocale((await params).locale);
@@ -43,7 +38,7 @@ export default async function HomePage({ params }: Params) {
       intro={[t("intro1"), t("intro2")]}
       ctaLabel={t("heroCta")}
       photo={{ src: HERO_PHOTO, alt: t("photoAlt") }}
-      films={FILMS.map((src, i) => ({ poster: { src, alt: t(`filmAlt${i + 1}`) } }))}
+      films={FILMS.map(({ poster, video }, i) => ({ poster: { src: poster, alt: t(`filmAlt${i + 1}`) }, video }))}
       categoriesHeading={t("categories")}
       categories={getPublishedCategories(locale)}
       steps={{

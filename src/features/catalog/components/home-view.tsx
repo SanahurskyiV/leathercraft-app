@@ -1,6 +1,7 @@
 import ExportedImage from "next-image-export-optimizer";
 import { buttonClasses } from "@/components/ui/button";
 import { CategoryTiles, type CategoryTilesProps } from "./category-tiles";
+import { LoopingVideo } from "./looping-video";
 import type { CardLabels, LinkComponent } from "./product-card";
 import { ProductGrid, type ProductGridProps } from "./product-grid";
 
@@ -21,7 +22,7 @@ export type HomeViewProps = {
   ctaLabel: string;
   photo: { src: string; alt: string };
   /** Four short films between the selection and the categories: a muted looping video over its
-   *  poster frame. Until the owner sends the videos only the posters are shown. */
+   *  poster frame, loaded only near the viewport (ADR-0005). Without a video only the poster shows. */
   films: { poster: { src: string; alt: string }; video?: string }[];
   categoriesHeading: string;
   categories: CategoryTilesProps["categories"];
@@ -126,15 +127,8 @@ export function HomeView({
                 className="absolute inset-0 h-full w-full object-cover"
               />
               {film.video && (
-                // Decorative motion over the poster: muted, looping, no sound to control.
-                <video
+                <LoopingVideo
                   src={film.video}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="none"
-                  aria-hidden="true"
                   className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
                 />
               )}
