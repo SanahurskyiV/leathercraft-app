@@ -56,7 +56,7 @@ Node 26 (`.nvmrc`), npm.
 - **Schema changes** (there are no DB migrations) ship in ONE commit with `public/admin/config.yml` and the content (real and the `__fixtures__/demo-catalog` fixture). `src/lib/content/schema.test.ts` fails on drift.
 - **i18n:** every user-facing string comes from `messages/{uk,en}.json` or from localized content fields. No hard-coded copy in components. Use `Link` from `@/i18n/navigation`, not `next/link` (the bilingual global 404 is the only exception).
 - **SEO:** every page sets `generateMetadata` with title, description, canonical, `alternates.languages` (incl. `x-default`) and Open Graph. Product pages add JSON-LD `Product` with `offers.availability`. Absolute URLs come from `SITE_URL` in `src/lib/site.ts` (`NEXT_PUBLIC_SITE_URL`).
-- **No international shipping:** EN pages must state the delivery terms honestly.
+- **Delivery terms:** Nova Post, across Ukraine and abroad wherever Nova Post delivers (owner, 2026-12-11). EN pages state them honestly; the full terms live on the editable «Доставка та оплата» page.
 - **Styling:** Tailwind utilities and shadcn/ui only. No CSS-in-JS, no CSS modules. Tokens are CSS variables in the `@theme` block of `src/app/globals.css`.
 - **Client components** only for small interactivity (language switcher, gallery) and for loading media on demand (home page films, ADR-0005). Everything else is a server component rendered at build time.
 - **Tests:** Vitest `*.test.ts` next to the code. Playwright specs in `e2e/` run against the built `out/`: smoke and SEO checks.

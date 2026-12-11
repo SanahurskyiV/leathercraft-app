@@ -88,3 +88,31 @@ export function homeMetadata(locale: Locale, t: ListingMetaTranslator): Metadata
     },
   };
 }
+
+/** A text page from the footer: its own title and description, the brand photo, and the
+ *  language alternates (the same slug in every locale). */
+export function textPageMetadata(
+  page: { slug: string; title: string; description: string },
+  locale: Locale,
+  t: ListingMetaTranslator,
+): Metadata {
+  const path = `/${page.slug}/`;
+  const metadata = buildListingMetadata({
+    pageName: page.title,
+    description: page.description,
+    image: { src: BRAND_PHOTO, alt: t("brandPhotoAlt") },
+    path,
+    locale,
+  });
+  const url = (l: Locale) => `${localeRoot(l)}${page.slug}/`;
+  return {
+    ...metadata,
+    alternates: {
+      ...metadata.alternates,
+      languages: {
+        ...Object.fromEntries(routing.locales.map((l) => [l, url(l)])),
+        "x-default": url(routing.defaultLocale),
+      },
+    },
+  };
+}

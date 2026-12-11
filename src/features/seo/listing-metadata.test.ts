@@ -8,7 +8,14 @@ import type { Locale } from "@/i18n/routing";
 import { getPublishedCategory } from "@/lib/content";
 import { useDemoCatalog } from "@/lib/content/__fixtures__/demo-catalog";
 import { SITE_URL } from "@/lib/site";
-import { BRAND_PHOTO, buildListingMetadata, catalogMetadata, categoryMetadata, homeMetadata } from "./listing-metadata";
+import {
+  BRAND_PHOTO,
+  buildListingMetadata,
+  catalogMetadata,
+  categoryMetadata,
+  homeMetadata,
+  textPageMetadata,
+} from "./listing-metadata";
 import { LOCALE_SEGMENT } from "@/i18n/routing";
 
 // Listing share previews (spec §5 Share preview, sad §8 SEO metadata; AC-04).
@@ -109,4 +116,19 @@ describe("home page preview (AC-04)", () => {
       expect(ogImages(m)[0].url).toBe(`${SITE_URL}${BRAND_PHOTO}`);
     });
   }
+});
+
+describe("textPageMetadata", () => {
+  it("gives a footer page its own title and description, a canonical and the language alternates", () => {
+    const m = textPageMetadata({ slug: "delivery", title: "Доставка та оплата", description: "Умови." }, "uk", t("uk"));
+    expect(m.title).toBe("Доставка та оплата — Pundyk Leathercraft");
+    expect(m.description).toBe("Умови.");
+    expect(m.alternates?.canonical).toBe(`${SITE_URL}/ua/delivery/`);
+    expect(m.alternates?.languages).toEqual({
+      uk: `${SITE_URL}/ua/delivery/`,
+      en: `${SITE_URL}/en/delivery/`,
+      "x-default": `${SITE_URL}/ua/delivery/`,
+    });
+    expect(ogImages(m)[0].url).toBe(`${SITE_URL}${BRAND_PHOTO}`);
+  });
 });

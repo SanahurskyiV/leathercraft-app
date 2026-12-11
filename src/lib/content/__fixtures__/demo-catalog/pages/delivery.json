@@ -1,0 +1,13 @@
+{
+  "title": {
+    "uk": "Доставка та оплата",
+    "en": "Delivery and payment"
+  },
+  "description": {
+    "uk": "Умови доставки й оплати.",
+    "en": "Delivery and payment terms."
+  },
+  "body": {
+    "uk": "## Доставка\n\n- **Служба:** пошта.\n  - Вкладений пункт.\n\nАбзац із [посиланням](https://example.com) і *курсивом*.\n"
+  }
+}

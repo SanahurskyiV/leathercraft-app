@@ -2,7 +2,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { categorySchema, productSchema, siteSettingsSchema } from "../src/lib/content/schema";
+import { PAGE_SLUGS } from "../src/lib/content/pages";
+import { categorySchema, pageSchema, productSchema, siteSettingsSchema } from "../src/lib/content/schema";
 
 // The listing-budgets fixture (catalog-browsing ADR-0005): 200 visible products across five
 // categories, mixed availability and dates, each with its own distinctly named photo (copies of
@@ -27,7 +28,7 @@ const CATEGORIES = [
 const BASE_DAY = Date.UTC(2026, 0, 1);
 
 export type FixtureOptions = {
-  /** Content root to write (categories/, products/, site.json). */
+  /** Content root to write (categories/, products/, pages/, site.json). */
   root: string;
   /** The site's public folder, where the photo copies go. */
   publicDir?: string;
@@ -68,6 +69,14 @@ export function generateListingFixture({
       giftWrapping: { uk: "Безкоштовне подарункове пакування.", en: "Free gift wrapping." },
     }),
   );
+
+  // The footer pages: every build renders them.
+  for (const slug of PAGE_SLUGS) {
+    write(
+      path.join(root, "pages", `${slug}.json`),
+      pageSchema.parse({ title: { uk: slug }, description: { uk: slug }, body: { uk: slug } }),
+    );
+  }
 
   CATEGORIES.forEach((c, order) => {
     write(

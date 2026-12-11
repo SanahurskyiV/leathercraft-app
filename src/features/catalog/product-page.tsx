@@ -20,18 +20,20 @@ const BADGE: Record<Availability, BadgeVariant> = {
   sold_out: "muted",
 };
 
-/** The main photo's frame: max-h-56 on phones, md:max-h-144 from md (px). */
-const MAIN_PHOTO_HEIGHT = { phone: 224, desktop: 576 };
+/** The main photo's frame: max-h-56 on phones (px); from md the column, at most 512 px wide. */
+const MAIN_PHOTO_HEIGHT_PHONE = 224;
+const COLUMN_MAX_WIDTH = 512;
 
 /**
- * The main photo's `sizes`: as wide as it shows in its frame, from its measured aspect ratio (4:5
- * until measured). On phones a portrait photo is ~180 px wide and a landscape one ~330 px, so one
- * "100vw" would fetch a far larger file than either needs (LCP budget).
+ * The main photo's `sizes`: as wide as it shows in its frame. On phones the photo fits a 224 px
+ * tall frame, so its width follows its measured aspect ratio (4:5 until measured): a portrait
+ * photo is ~180 px wide and a landscape one ~330 px, and one "100vw" would fetch a far larger file
+ * than either needs (LCP budget). From md it fills the column's width, a portrait photo cropped
+ * top and bottom.
  */
 export function mainPhotoSizes(photo: { width?: number; height?: number }): string {
   const ratio = photo.width && photo.height ? photo.width / photo.height : 4 / 5;
-  const width = (height: number) => Math.ceil(height * ratio);
-  return `(min-width: 768px) min(50vw, ${width(MAIN_PHOTO_HEIGHT.desktop)}px), min(100vw, ${width(MAIN_PHOTO_HEIGHT.phone)}px)`;
+  return `(min-width: 768px) min(50vw, ${COLUMN_MAX_WIDTH}px), min(100vw, ${Math.ceil(MAIN_PHOTO_HEIGHT_PHONE * ratio)}px)`;
 }
 
 export type ProductPageProps = {
@@ -85,7 +87,7 @@ export async function ProductPage({ product, locale, category, giftWrapping, ins
                 fetchPriority="high"
                 placeholder="empty"
                 sizes={mainPhotoSizes(main)}
-                className="h-auto max-h-56 w-full rounded-sm bg-muted object-contain md:max-h-144"
+                className="h-auto max-h-56 w-full rounded-sm bg-muted object-contain md:max-h-144 md:object-cover"
               />
             </PhotoViewerTrigger>
           )}

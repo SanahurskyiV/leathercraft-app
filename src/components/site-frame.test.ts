@@ -107,10 +107,14 @@ describe("SiteHeader", () => {
 
 describe("SiteFooter", () => {
   const blocks = [
-    { lang: "uk", delivery: "Доставка лише по Україні.", home: { href: "/ua/", label: "На головну" } },
+    {
+      lang: "uk",
+      delivery: "Доставка «Новою поштою» по Україні та за кордон.",
+      home: { href: "/ua/", label: "На головну" },
+    },
     {
       lang: "en",
-      delivery: "We deliver within Ukraine only; no international shipping.",
+      delivery: "Delivery by Nova Post across Ukraine and abroad.",
       home: { href: "/en/", label: "Back to home" },
     },
   ];
@@ -128,8 +132,8 @@ describe("SiteFooter", () => {
     expect(html).toContain("Pundyk Leathercraft");
     expect(html).toContain(`@${HANDLE}`);
     expect(links(html)).toEqual([PROFILE, "/ua/", "/en/"]);
-    expect(html).toMatch(/<p lang="uk"[^>]*>Доставка лише по Україні\.<\/p>/);
-    expect(html).toMatch(/<p lang="en"[^>]*>We deliver within Ukraine only; no international shipping\.<\/p>/);
+    expect(html).toMatch(/<p lang="uk"[^>]*>Доставка «Новою поштою» по Україні та за кордон\.<\/p>/);
+    expect(html).toMatch(/<p lang="en"[^>]*>Delivery by Nova Post across Ukraine and abroad\.<\/p>/);
   });
 
   it("shows every social profile as a named icon link, Instagram first", () => {
@@ -138,7 +142,7 @@ describe("SiteFooter", () => {
         brandName: "Pundyk Leathercraft",
         instagramHandle: HANDLE,
         profileLabel: "Profile:",
-        blocks: [{ lang: "uk", delivery: "Доставка лише по Україні." }],
+        blocks: [{ lang: "uk", delivery: "Доставка «Новою поштою» по Україні та за кордон." }],
         socials: [
           { network: "instagram", name: "Instagram", handle: HANDLE, href: PROFILE },
           { network: "threads", name: "Threads", handle: "t", href: "https://www.threads.com/@t" },
@@ -156,13 +160,39 @@ describe("SiteFooter", () => {
     for (const [a] of html.matchAll(/<a [^>]*aria-label="Наш профіль[^>]*>/g)) expect(a).toMatch(/\bsize-11\b/);
   });
 
+  it("links to the text pages of each language block in a named list", () => {
+    const html = renderToStaticMarkup(
+      createElement(SiteFooter, {
+        brandName: "Pundyk Leathercraft",
+        instagramHandle: HANDLE,
+        profileLabel: "Profile:",
+        blocks: [
+          {
+            lang: "uk",
+            delivery: "Доставка.",
+            pages: {
+              label: "Інформація",
+              links: [
+                { href: "/ua/delivery/", label: "Доставка та оплата" },
+                { href: "/ua/about/", label: "Про мене" },
+              ],
+            },
+          },
+        ],
+      }),
+    );
+    expect(links(html)).toEqual([PROFILE, "/ua/delivery/", "/ua/about/"]);
+    expect(html).toMatch(/<nav lang="uk" aria-label="Інформація">/);
+    expect(html).toContain(">Доставка та оплата</a>");
+  });
+
   it("links only to the profile when the blocks carry no home link", () => {
     const html = renderToStaticMarkup(
       createElement(SiteFooter, {
         brandName: "Pundyk Leathercraft",
         instagramHandle: HANDLE,
         profileLabel: "Profile:",
-        blocks: [{ lang: "uk", delivery: "Доставка лише по Україні." }],
+        blocks: [{ lang: "uk", delivery: "Доставка «Новою поштою» по Україні та за кордон." }],
       }),
     );
     expect(links(html)).toEqual([PROFILE]);

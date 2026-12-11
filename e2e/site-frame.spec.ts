@@ -141,7 +141,13 @@ for (const url of ["/404.html", productUrl("uk", HIDDEN!.slug), "/ua/products/un
     const footer = page.locator("footer");
     await expect(footer.locator('p[lang="uk"]')).toHaveText(uk.Site.delivery);
     await expect(footer.locator('p[lang="en"]')).toHaveText(en.Site.delivery);
-    expect(await frameLinks(page, "footer")).toEqual([PROFILE, ...OTHER_SOCIALS, PROFILE, "/ua/", "/en/"]);
+    expect(await frameLinks(page, "footer")).toEqual([
+      PROFILE,
+      ...OTHER_SOCIALS,
+      PROFILE,
+      ...["/ua/delivery/", "/ua/about/", "/ua/"],
+      ...["/en/delivery/", "/en/about/", "/en/"],
+    ]);
     await expect(page.locator("body")).not.toContainText(HIDDEN!.title!.uk);
     expect(await page.content()).not.toContain(HIDDEN!.slug);
   });

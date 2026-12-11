@@ -3,11 +3,20 @@ import type { SocialProfile } from "@/lib/social";
 import { SocialGlyph } from "./social-glyph";
 
 // The site footer (ADR-0004): brand name, the brand's social profiles as icons, the Instagram
-// profile in words and the delivery note, one block per language. The locale layout passes one
+// profile in words, the links to the text pages (delivery and payment, about me) and the delivery
+// note, one block per language. The locale layout passes one
 // block; the bilingual site-wide 404 passes both, each with its home link (spec AC-05). Direction
 // B «Warm sand»: the one dark surface of the page, oxblood with white text.
 
-export type FooterBlock = { lang: string; delivery: string; home?: { href: string; label: string } };
+type FooterLink = { href: string; label: string };
+
+export type FooterBlock = {
+  lang: string;
+  delivery: string;
+  home?: FooterLink;
+  /** The text pages, with their accessible group name (e.g. "Інформація"). */
+  pages?: { label: string; links: FooterLink[] };
+};
 
 export type SiteFooterProps = {
   brandName: string;
@@ -67,6 +76,19 @@ export function SiteFooter({
           </p>
           {blocks.map((block) => (
             <div key={block.lang} className="flex flex-col gap-1">
+              {block.pages && (
+                <nav lang={block.lang} aria-label={block.pages.label}>
+                  <ul className="flex flex-wrap gap-x-6">
+                    {block.pages.links.map((link) => (
+                      <li key={link.href}>
+                        <a className={LINK} href={link.href}>
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              )}
               <p lang={block.lang} className="text-primary-muted-foreground">
                 {block.delivery}
               </p>
