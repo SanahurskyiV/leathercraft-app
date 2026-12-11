@@ -130,7 +130,7 @@ Decided conventions. Citations point at the files `scaffold` will create.
 - **Content changes go live only after a rebuild** (about 1–3 minutes). Cloudflare Pages free plan: 500 builds/month.
 - **The owner needs a GitHub account** to use the admin UI. That is an onboarding step when the prototype is shown.
 - **Images in git** keep the repo growing. That is acceptable for this catalog size. Revisit (e.g. Cloudflare R2) if the image folder passes about 1 GB.
-- **No international shipping** (idea brief §6): EN pages must state the delivery terms honestly. This is a content requirement for `specify`.
+- **Delivery terms** (idea brief §6, changed by the owner 2026-12-11): Nova Post, across Ukraine and abroad wherever Nova Post delivers. EN pages must state the delivery terms honestly; the full terms are on the editable delivery page (`content/pages/delivery.json`).
 - **The hosting/domain budget is not yet decided** by the business owner. Cloudflare Pages is the free default, and switching to another static host is cheap (ADR-0003).
 
 ## Reconciliation with the authored architecture doc

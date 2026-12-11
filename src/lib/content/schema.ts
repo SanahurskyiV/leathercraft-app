@@ -166,3 +166,13 @@ export const siteSettingsSchema = z.object({
   tiktokHandle: blankToUndefined(z.string().regex(/^[A-Za-z0-9._]{2,24}$/, "tiktokHandle must be a TikTok username")),
 });
 export type SiteSettings = z.infer<typeof siteSettingsSchema>;
+
+/** content/pages/<slug>.json: a text page the owner edits (delivery and payment, about me). */
+export const pageSchema = z.object({
+  title: localizedSchema,
+  /** The search and share preview text. */
+  description: localizedSchema,
+  /** The page text in Markdown: headings, lists, paragraphs, bold, italic and links. */
+  body: localizedSchema,
+});
+export type Page = z.infer<typeof pageSchema>;

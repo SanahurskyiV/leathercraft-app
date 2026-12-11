@@ -7,6 +7,7 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import { SiteHeader } from "@/components/site-header";
 import { Link } from "@/i18n/navigation";
 import { LOCALE_SEGMENTS } from "@/i18n/routing";
+import { footerPages } from "@/components/footer-pages";
 import { routeLocale } from "@/i18n/route-locale";
 import { getSiteSettings } from "@/lib/content";
 import { SITE_INDEXABLE, SITE_URL } from "@/lib/site";
@@ -90,7 +91,7 @@ export default async function LocaleLayout({
             brandName={t("brandName")}
             instagramHandle={instagramHandle}
             profileLabel={t("profile")}
-            blocks={[{ lang: locale, delivery: t("delivery") }]}
+            blocks={[{ lang: locale, delivery: t("delivery"), pages: footerPages(locale, t("pages"), t) }]}
             socials={socialProfiles(settings)}
             socialLabel={t("social")}
             socialProfileLabel={socialProfileLabel}

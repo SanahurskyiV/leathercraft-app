@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { createTranslator } from "next-intl";
 import en from "../../messages/en.json";
 import uk from "../../messages/uk.json";
+import { footerPages } from "@/components/footer-pages";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getSiteSettings } from "@/lib/content";
@@ -58,8 +59,18 @@ export default function GlobalNotFound() {
           socialLabel={uk.Site.social}
           socialProfileLabel={socialProfileLabel}
           blocks={[
-            { lang: "uk", delivery: uk.Site.delivery, home: { href: "/ua/", label: uk.NotFound.back } },
-            { lang: "en", delivery: en.Site.delivery, home: { href: "/en/", label: en.NotFound.back } },
+            {
+              lang: "uk",
+              delivery: uk.Site.delivery,
+              home: { href: "/ua/", label: uk.NotFound.back },
+              pages: footerPages("uk", uk.Site.pages, (key) => uk.Site[key]),
+            },
+            {
+              lang: "en",
+              delivery: en.Site.delivery,
+              home: { href: "/en/", label: en.NotFound.back },
+              pages: footerPages("en", en.Site.pages, (key) => en.Site[key]),
+            },
           ]}
         />
       </body>

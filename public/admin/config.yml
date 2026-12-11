@@ -222,3 +222,56 @@ collections:
             fields:
               - { name: uk, label: Українська, widget: string }
               - { name: en, label: English, widget: string, required: false }
+
+  # Text pages linked from the footer (content/pages/<slug>.json, src/lib/content/pages.ts).
+  # The text is Markdown: headings, lists, paragraphs, bold, italic and links show on the site.
+  - name: pages
+    label: Сторінки
+    editor: { preview: false }
+    files:
+      - name: delivery
+        label: Доставка та оплата
+        file: content/pages/delivery.json
+        format: json
+        fields:
+          - name: title
+            label: "Заголовок"
+            widget: object
+            fields:
+              - { name: uk, label: Українська, widget: string }
+              - { name: en, label: English, widget: string, required: false }
+          - name: description
+            label: "Короткий опис для Google і прев'ю посилання"
+            widget: object
+            fields:
+              - { name: uk, label: Українська, widget: text }
+              - { name: en, label: English, widget: text, required: false }
+          - name: body
+            label: "Текст сторінки"
+            widget: object
+            fields:
+              - { name: uk, label: Українська, widget: markdown }
+              - { name: en, label: English, widget: markdown, required: false }
+      - name: about
+        label: Про мене
+        file: content/pages/about.json
+        format: json
+        fields:
+          - name: title
+            label: "Заголовок"
+            widget: object
+            fields:
+              - { name: uk, label: Українська, widget: string }
+              - { name: en, label: English, widget: string, required: false }
+          - name: description
+            label: "Короткий опис для Google і прев'ю посилання"
+            widget: object
+            fields:
+              - { name: uk, label: Українська, widget: text }
+              - { name: en, label: English, widget: text, required: false }
+          - name: body
+            label: "Текст сторінки"
+            widget: object
+            fields:
+              - { name: uk, label: Українська, widget: markdown }
+              - { name: en, label: English, widget: markdown, required: false }

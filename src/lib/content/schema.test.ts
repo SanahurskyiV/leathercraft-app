@@ -3,9 +3,11 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { load as loadYaml } from "js-yaml";
 import { z } from "zod";
-import { categorySchema, productBaseSchema, productSchema, siteSettingsSchema } from "./schema";
+import { categorySchema, pageSchema, productBaseSchema, productSchema, siteSettingsSchema } from "./schema";
 import {
+  getPage,
   getProductBySlug,
+  PAGE_SLUGS,
   getProducts,
   getSiteSettings,
   loadAllProducts,
@@ -55,6 +57,29 @@ describe("content files", () => {
     expect(uk.instagramHandle).toMatch(/^[A-Za-z0-9._]{1,30}$/);
     expect(uk.giftWrapping).toBeTruthy();
     expect(en.giftWrapping).toBeTruthy();
+  });
+});
+
+describe("text pages", () => {
+  it("reads every footer page for both locales, its text in Markdown", () => {
+    for (const slug of PAGE_SLUGS) {
+      for (const locale of ["uk", "en"] as const) {
+        const page = getPage(slug, locale);
+        expect(page.title, `${slug} ${locale}`).toBeTruthy();
+        expect(page.description, `${slug} ${locale}`).toBeTruthy();
+        expect(page.body, `${slug} ${locale}`).toBeTruthy();
+      }
+    }
+  });
+
+  it("rejects a page without a Ukrainian text, naming the field", () => {
+    const result = pageSchema.safeParse({
+      title: { uk: "Про мене" },
+      description: { uk: "Опис" },
+      body: { en: "Text" },
+    });
+    expect(result.success).toBe(false);
+    expect(result.error!.issues.map((i) => i.path.join("."))).toContain("body.uk");
   });
 });
 
@@ -265,5 +290,12 @@ describe("CMS config drift", () => {
     const file = collection!.files!.find((f) => f.file === "content/site.json");
     expect(file, "content/site.json missing in the settings collection").toBeDefined();
     expect(cmsTree(file!.fields)).toEqual(zodTree(siteSettingsSchema));
+  });
+
+  it(`file collection "pages" has every text page and mirrors the page schema`, () => {
+    const collection = config.collections.find((c) => c.name === "pages");
+    expect(collection, "collection pages missing in config.yml").toBeDefined();
+    expect(collection!.files!.map((f) => f.file)).toEqual(PAGE_SLUGS.map((slug) => `content/pages/${slug}.json`));
+    for (const file of collection!.files!) expect(cmsTree(file.fields), file.file).toEqual(zodTree(pageSchema));
   });
 });

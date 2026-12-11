@@ -22,6 +22,7 @@ import {
 
 export { resolveLocalized } from "./localize";
 export { getSiteSettings, type LocalizedSiteSettings } from "./settings";
+export { getPage, PAGE_SLUGS, type LocalizedPage, type PageSlug } from "./pages";
 export {
   getHomeSelection,
   getListing,
