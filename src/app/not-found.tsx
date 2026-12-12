@@ -23,7 +23,6 @@ export const metadata: Metadata = {
 
 export default function GlobalNotFound() {
   const settings = getSiteSettings("uk");
-  const { instagramHandle } = settings;
   // Precompiled at build time: a message with an argument is formatted, never read raw.
   const socialProfileLabel = createTranslator({ locale: "uk", messages: uk })("Site.socialProfile", {
     network: "{network}",
@@ -53,21 +52,17 @@ export default function GlobalNotFound() {
         </main>
         <SiteFooter
           brandName={uk.Site.brandName}
-          instagramHandle={instagramHandle}
-          profileLabel={uk.Site.profile}
           socials={socialProfiles(settings)}
           socialLabel={uk.Site.social}
           socialProfileLabel={socialProfileLabel}
           blocks={[
             {
               lang: "uk",
-              delivery: uk.Site.delivery,
               home: { href: "/ua/", label: uk.NotFound.back },
               pages: footerPages("uk", uk.Site.pages, (key) => uk.Site[key]),
             },
             {
               lang: "en",
-              delivery: en.Site.delivery,
               home: { href: "/en/", label: en.NotFound.back },
               pages: footerPages("en", en.Site.pages, (key) => en.Site[key]),
             },
