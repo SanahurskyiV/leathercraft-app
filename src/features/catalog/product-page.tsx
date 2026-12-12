@@ -5,6 +5,7 @@ import { Badge, type BadgeVariant } from "@/components/ui/badge";
 import type { Locale } from "@/i18n/routing";
 import type { LocalizedProduct } from "@/lib/content";
 import type { Availability } from "@/lib/content/schema";
+import { AfterLoad } from "./components/after-load";
 import { DirectHandoff } from "./components/direct-handoff";
 import { PhotoViewer, PhotoViewerTrigger } from "./components/photo-viewer";
 import { photoTint } from "./photo-tint";
@@ -20,21 +21,18 @@ const BADGE: Record<Availability, BadgeVariant> = {
   sold_out: "muted",
 };
 
-/** The main photo's frame: max-h-56 on phones (px); from md the column, at most 512 px wide. */
-const MAIN_PHOTO_HEIGHT_PHONE = 224;
-const COLUMN_MAX_WIDTH = 512;
-
-/**
- * The main photo's `sizes`: as wide as it shows in its frame. On phones the photo fits a 224 px
- * tall frame, so its width follows its measured aspect ratio (4:5 until measured): a portrait
- * photo is ~180 px wide and a landscape one ~330 px, and one "100vw" would fetch a far larger file
- * than either needs (LCP budget). From md it fills the column's width, a portrait photo cropped
- * top and bottom.
- */
-export function mainPhotoSizes(photo: { width?: number; height?: number }): string {
-  const ratio = photo.width && photo.height ? photo.width / photo.height : 4 / 5;
-  return `(min-width: 768px) min(50vw, ${COLUMN_MAX_WIDTH}px), min(100vw, ${Math.ceil(MAIN_PHOTO_HEIGHT_PHONE * ratio)}px)`;
-}
+// The photos on phones (owner, 2026-12-12): one strip that scrolls sideways, every photo in a 4:5
+// frame that snaps into place, the next one peeking in at the right edge (as in the reference
+// shop). A photo is 82 % of the screen wide, but at most 40 % of its height tall-wise (4:5), so
+// on a short phone the name and price still fit the first screen (AC-02). From md the main photo
+// fills the left column and the others sit in a two-column grid below it. Only the main photo is
+// in the first load: the others come once the page has loaded (AfterLoad, ADR-0005), showing their
+// frame in the photo's average colour until then.
+const PHONE_PHOTO = "w-[min(82%,40svh)] shrink-0 snap-start md:w-auto";
+const PHONE_PHOTO_SIZES = "min(82vw, 40vh)";
+const MAIN_PHOTO_SIZES = `(min-width: 768px) min(50vw, 512px), ${PHONE_PHOTO_SIZES}`;
+const OTHER_PHOTO_SIZES = `(min-width: 768px) 25vw, ${PHONE_PHOTO_SIZES}`;
+const OTHER_PHOTO_FRAME = "aspect-4/5 h-auto w-full rounded-sm bg-photo-tint object-cover";
 
 export type ProductPageProps = {
   product: LocalizedProduct;
@@ -73,48 +71,51 @@ export async function ProductPage({ product, locale, category, giftWrapping, ins
     <main className="mx-auto grid max-w-6xl gap-4 px-4 py-4 sm:px-5 md:grid-cols-2 md:gap-x-16 md:gap-y-4 md:px-8 md:py-16">
       {/* Every photo opens the photo viewer (a small client island; the photos stay server-rendered). */}
       <PhotoViewer photos={product.images}>
-        {/* Phones: main photo, then name and price (first screen, AC-02), then the other photos.
-          Desktop: photos in the left column, details in the right. */}
-        <section aria-label={t("photos")} className="md:col-start-1 md:row-start-1">
+        {/* Phones: the photo strip, then name and price (first screen, AC-02). Desktop: photos in
+          the left column, details in the right. The strip runs to the right edge of the screen. */}
+        <section
+          aria-label={t("photos")}
+          className="-mr-4 flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain pr-4 [scrollbar-width:none] sm:-mr-5 sm:pr-5 md:col-start-1 md:row-start-1 md:mr-0 md:grid md:snap-none md:grid-cols-2 md:gap-4 md:self-start md:overflow-visible md:pr-0"
+        >
           {main && (
-            <PhotoViewerTrigger index={0}>
-              <ExportedImage
-                src={main.src}
-                alt={main.alt}
-                width={main.width ?? 1200}
-                height={main.height ?? 800}
-                priority
-                fetchPriority="high"
-                placeholder="empty"
-                sizes={mainPhotoSizes(main)}
-                className="h-auto max-h-56 w-full rounded-sm bg-muted object-contain md:max-h-144 md:object-cover"
-              />
-            </PhotoViewerTrigger>
-          )}
-        </section>
-        {rest.length > 0 && (
-          // The other photos, all in one 4:5 frame (cropped to the centre) so the grid stays even.
-          // They sit below the details on phones: skipped by layout until near the
-          // screen, so they do not compete with the main photo for the first paint (LCP budget).
-          <div className="grid grid-cols-2 gap-4 self-start [contain-intrinsic-size:auto_30rem] [content-visibility:auto] md:col-start-1 md:row-start-2">
-            {rest.map((img, i) => (
-              <PhotoViewerTrigger key={img.src} index={i + 1}>
+            <div className={`${PHONE_PHOTO} md:col-span-2`}>
+              <PhotoViewerTrigger index={0}>
                 <ExportedImage
-                  src={img.src}
-                  alt={img.alt}
-                  width={1200}
-                  height={800}
-                  sizes="(min-width: 768px) 25vw, 50vw"
+                  src={main.src}
+                  alt={main.alt}
+                  width={main.width ?? 1200}
+                  height={main.height ?? 800}
+                  priority
+                  fetchPriority="high"
                   placeholder="empty"
-                  style={photoTint(img.tint)}
-                  className="aspect-4/5 h-auto w-full rounded-sm bg-photo-tint object-cover"
+                  sizes={MAIN_PHOTO_SIZES}
+                  style={photoTint(main.tint)}
+                  className="aspect-4/5 h-auto w-full rounded-sm bg-photo-tint object-cover md:aspect-auto md:max-h-144"
                 />
               </PhotoViewerTrigger>
-            ))}
-          </div>
-        )}
+            </div>
+          )}
+          {rest.map((img, i) => (
+            <div key={img.src} className={PHONE_PHOTO}>
+              <PhotoViewerTrigger index={i + 1}>
+                <AfterLoad fallback={<span style={photoTint(img.tint)} className={`block ${OTHER_PHOTO_FRAME}`} />}>
+                  <ExportedImage
+                    src={img.src}
+                    alt={img.alt}
+                    width={1200}
+                    height={800}
+                    sizes={OTHER_PHOTO_SIZES}
+                    placeholder="empty"
+                    style={photoTint(img.tint)}
+                    className={OTHER_PHOTO_FRAME}
+                  />
+                </AfterLoad>
+              </PhotoViewerTrigger>
+            </div>
+          ))}
+        </section>
 
-        <section className="row-start-2 flex min-w-0 flex-col gap-4 md:col-start-2 md:row-span-2 md:row-start-1">
+        <section className="row-start-2 flex min-w-0 flex-col gap-4 md:col-start-2 md:row-start-1">
           {category && (
             <p data-testid="category" className="text-[0.6875rem] font-medium tracking-[0.16em] text-accent uppercase">
               <span className="sr-only">{t("category")}: </span>

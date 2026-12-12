@@ -63,6 +63,17 @@ poster and nothing is downloaded.
 - Client components are now allowed for small interactivity and for loading media on demand.
   The architecture map says so.
 
+## Addendum (2026-12-12): the product photo strip
+
+On phones the product photos became one strip that scrolls sideways (owner, 2026-12-12). The
+browser fetched every photo in it at once: lazy loading counts the whole strip as near the screen.
+They took bandwidth from the main photo, and the product page's Lighthouse LCP rose to ~3 050 ms
+against its 2 900 ms budget. The same rule applies: only the main photo is in the first load. A
+small client component (`src/features/catalog/components/after-load.tsx`) renders the other
+photos once the page has loaded, the hydrated page is painted and the browser is idle; until then
+each shows its frame in the photo's average colour. Measured locally: LCP 2 690–2 860 ms over six
+runs. Without JavaScript only the main photo shows.
+
 ## Links
 
 - Architecture map: [[../architecture-map.md]] §Frontend / UI foundation
