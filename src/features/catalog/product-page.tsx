@@ -5,6 +5,7 @@ import { Badge, type BadgeVariant } from "@/components/ui/badge";
 import type { Locale } from "@/i18n/routing";
 import type { LocalizedProduct } from "@/lib/content";
 import type { Availability } from "@/lib/content/schema";
+import { AfterLoad } from "./components/after-load";
 import { DirectHandoff } from "./components/direct-handoff";
 import { PhotoViewer, PhotoViewerTrigger } from "./components/photo-viewer";
 import { photoTint } from "./photo-tint";
@@ -24,11 +25,14 @@ const BADGE: Record<Availability, BadgeVariant> = {
 // frame that snaps into place, the next one peeking in at the right edge (as in the reference
 // shop). A photo is 82 % of the screen wide, but at most 40 % of its height tall-wise (4:5), so
 // on a short phone the name and price still fit the first screen (AC-02). From md the main photo
-// fills the left column and the others sit in a two-column grid below it.
+// fills the left column and the others sit in a two-column grid below it. Only the main photo is
+// in the first load: the others come once the page has loaded (AfterLoad, ADR-0005), showing their
+// frame in the photo's average colour until then.
 const PHONE_PHOTO = "w-[min(82%,40svh)] shrink-0 snap-start md:w-auto";
 const PHONE_PHOTO_SIZES = "min(82vw, 40vh)";
 const MAIN_PHOTO_SIZES = `(min-width: 768px) min(50vw, 512px), ${PHONE_PHOTO_SIZES}`;
 const OTHER_PHOTO_SIZES = `(min-width: 768px) 25vw, ${PHONE_PHOTO_SIZES}`;
+const OTHER_PHOTO_FRAME = "aspect-4/5 h-auto w-full rounded-sm bg-photo-tint object-cover";
 
 export type ProductPageProps = {
   product: LocalizedProduct;
@@ -94,16 +98,18 @@ export async function ProductPage({ product, locale, category, giftWrapping, ins
           {rest.map((img, i) => (
             <div key={img.src} className={PHONE_PHOTO}>
               <PhotoViewerTrigger index={i + 1}>
-                <ExportedImage
-                  src={img.src}
-                  alt={img.alt}
-                  width={1200}
-                  height={800}
-                  sizes={OTHER_PHOTO_SIZES}
-                  placeholder="empty"
-                  style={photoTint(img.tint)}
-                  className="aspect-4/5 h-auto w-full rounded-sm bg-photo-tint object-cover"
-                />
+                <AfterLoad fallback={<span style={photoTint(img.tint)} className={`block ${OTHER_PHOTO_FRAME}`} />}>
+                  <ExportedImage
+                    src={img.src}
+                    alt={img.alt}
+                    width={1200}
+                    height={800}
+                    sizes={OTHER_PHOTO_SIZES}
+                    placeholder="empty"
+                    style={photoTint(img.tint)}
+                    className={OTHER_PHOTO_FRAME}
+                  />
+                </AfterLoad>
               </PhotoViewerTrigger>
             </div>
           ))}

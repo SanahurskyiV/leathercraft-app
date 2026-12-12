@@ -58,7 +58,7 @@ Node 26 (`.nvmrc`), npm.
 - **SEO:** every page sets `generateMetadata` with title, description, canonical, `alternates.languages` (incl. `x-default`) and Open Graph. Product pages add JSON-LD `Product` with `offers.availability`. Absolute URLs come from `SITE_URL` in `src/lib/site.ts` (`NEXT_PUBLIC_SITE_URL`).
 - **Delivery terms:** Nova Post, across Ukraine and abroad wherever Nova Post delivers (owner, 2026-12-11). EN pages state them honestly; the full terms live on the editable «Доставка та оплата» page.
 - **Styling:** Tailwind utilities and shadcn/ui only. No CSS-in-JS, no CSS modules. Tokens are CSS variables in the `@theme` block of `src/app/globals.css`.
-- **Client components** only for small interactivity (language switcher, gallery) and for loading media on demand (home page films, ADR-0005). Everything else is a server component rendered at build time.
+- **Client components** only for small interactivity (language switcher, gallery) and for loading media on demand (home page films, product photos after the main one, ADR-0005). Everything else is a server component rendered at build time.
 - **Tests:** Vitest `*.test.ts` next to the code. Playwright specs in `e2e/` run against the built `out/`: smoke and SEO checks.
 
 ## Where new things go
