@@ -18,11 +18,14 @@ describe("category page route", () => {
   });
 
   it("lists only that category's products, available first (AC-03)", () => {
-    const small = getListing("uk", "small");
-    expect(small.every((p) => p.category === "small")).toBe(true);
-    const firstSold = small.findIndex((p) => p.availability === "sold_out");
+    // The category that holds a sold-out product (the owner moves products between categories).
+    const sold = getListing("uk").find((p) => p.availability === "sold_out");
+    expect(sold).toBeDefined();
+    const listing = getListing("uk", sold!.category);
+    expect(listing.every((p) => p.category === sold!.category)).toBe(true);
+    const firstSold = listing.findIndex((p) => p.availability === "sold_out");
     expect(firstSold).toBeGreaterThan(0);
-    expect(small.slice(firstSold).every((p) => p.availability === "sold_out")).toBe(true);
+    expect(listing.slice(firstSold).every((p) => p.availability === "sold_out")).toBe(true);
   });
 });
 
