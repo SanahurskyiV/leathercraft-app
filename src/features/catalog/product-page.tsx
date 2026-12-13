@@ -9,13 +9,14 @@ import { getCardLabels } from "./card-labels";
 import { AfterLoad } from "./components/after-load";
 import { DirectHandoff } from "./components/direct-handoff";
 import { PhotoViewer, PhotoViewerTrigger } from "./components/photo-viewer";
-import { ProductGrid } from "./components/product-grid";
+import { ProductCard } from "./components/product-card";
 import { photoTint } from "./photo-tint";
 import { buildReadyMessage } from "./ready-message";
 
 // SCR-01 Product page (server component). Everything the owner typed renders as text (sad §8
-// Output encoding). Empty details are left out entirely (AC-13). A sold-out page keeps photos,
-// description and details but drops price, lead time, embossing and gift wrapping (AC-06).
+// Output encoding). Empty details are left out entirely (AC-13). A sold-out page keeps photos
+// and details but drops price, lead time, embossing and gift wrapping (AC-06). The description is
+// not shown on the page (owner, 2026-12-13); it stays in the meta description and share card.
 
 const BADGE: Record<Availability, BadgeVariant> = {
   in_stock: "default",
@@ -34,6 +35,9 @@ const PHONE_PHOTO = "w-[min(82%,40svh)] shrink-0 snap-start md:w-auto";
 const PHONE_PHOTO_SIZES = "min(82vw, 40vh)";
 const MAIN_PHOTO_SIZES = `(min-width: 768px) min(50vw, 512px), ${PHONE_PHOTO_SIZES}`;
 const OTHER_PHOTO_SIZES = `(min-width: 768px) 25vw, ${PHONE_PHOTO_SIZES}`;
+// A related card is 42 % of a phone screen wide (two and a bit in view), a quarter of the row from md.
+const RELATED_CARD = "w-[42%] shrink-0 snap-start md:w-[calc((100%-2.25rem)/4)]";
+const RELATED_SIZES = "(min-width: 768px) 25vw, 42vw";
 const OTHER_PHOTO_FRAME = "aspect-4/5 h-auto w-full rounded-sm bg-photo-tint object-cover";
 
 export type ProductPageProps = {
@@ -70,6 +74,7 @@ export async function ProductPage({
     (key, values) => tm(key, values),
   );
   const soldOut = product.availability === "sold_out";
+  const labels = await getCardLabels(locale);
   const [main, ...rest] = product.images;
 
   const details = [
@@ -157,10 +162,8 @@ export async function ProductPage({
             <p data-testid="lead-time">{t("leadTime", { days: product.leadTimeDays })}</p>
           )}
 
-          <p className="leading-relaxed whitespace-pre-line">{product.description}</p>
-
           {details.length > 0 && (
-            <dl className="grid grid-cols-[auto_1fr] gap-x-8 gap-y-3 border-t border-divider pt-5 text-sm">
+            <dl className="grid grid-cols-[auto_1fr] items-baseline gap-x-8 gap-y-3 border-t border-divider pt-5 text-sm">
               {details.map((d) => (
                 <div key={d.id} data-testid={`detail-${d.id}`} className="contents">
                   <dt className="text-[0.6875rem] font-medium tracking-[0.16em] text-muted-foreground uppercase">
@@ -183,22 +186,25 @@ export async function ProductPage({
             </ul>
           )}
 
-          <DirectHandoff message={message} handle={instagramHandle} soldOut={soldOut} />
-
+          {/* Delivery stands above the Direct block (owner, 2026-12-13). */}
           <p data-testid="delivery" className="text-sm text-muted-foreground">
             {ts("delivery")}
           </p>
+
+          <DirectHandoff message={message} handle={instagramHandle} soldOut={soldOut} />
         </section>
       </PhotoViewer>
 
       {/* Below the product: the same model in its other colours, then the rest of its category, as
-        catalog cards (owner, 2026-12-13). Like the other photos it comes once the page has loaded
-        (AfterLoad, ADR-0005): its photos started with the main one and pushed it past the LCP budget. */}
+        catalog cards (owner, 2026-12-13) in one row that scrolls sideways and snaps, the next card
+        peeking in at the right edge like the photo strip; on desktop all four fit. Like the other
+        photos it comes once the page has loaded (AfterLoad, ADR-0005): its photos started with the
+        main one and pushed it past the LCP budget. */}
       {related.length > 0 && (
         <AfterLoad fallback={null}>
           <section
             aria-labelledby="related-heading"
-            className="row-start-3 mt-12 flex flex-col gap-6 md:col-span-2 md:row-start-2 md:mt-16 md:gap-10 md:[&>ul]:grid-cols-4"
+            className="row-start-3 mt-12 flex min-w-0 flex-col gap-6 md:col-span-2 md:row-start-2 md:mt-16 md:gap-10"
           >
             <h2
               id="related-heading"
@@ -206,13 +212,13 @@ export async function ProductPage({
             >
               {t("related")}
             </h2>
-            <ProductGrid
-              products={related}
-              labels={await getCardLabels(locale)}
-              Link={ListingLink}
-              eagerCount={0}
-              priority={false}
-            />
+            <ul className="-mr-4 flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain pr-4 [scrollbar-width:none] sm:-mr-5 sm:pr-5 md:mr-0 md:gap-3 md:pr-0">
+              {related.map((p) => (
+                <li key={p.slug} className={RELATED_CARD}>
+                  <ProductCard product={p} labels={labels} Link={ListingLink} sizes={RELATED_SIZES} />
+                </li>
+              ))}
+            </ul>
           </section>
         </AfterLoad>
       )}

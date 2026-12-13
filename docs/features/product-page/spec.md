@@ -119,18 +119,19 @@ The developer role from the glossary has no story here on purpose: the developer
 - **Empty optional details** are left out of the page: no empty row, no placeholder.
 - **Dimensions** are a short free-text line written by the owner (for example «20 × 10 × 2 см»). **Colours** are a list of colour names, shown for information only.
 - **Lead time** is a whole number of days, at least 1, shown as «ready in about N days», and only on made-to-order products. A lead time on any other product is ignored.
+- **Description:** not shown on the page (owner, 2026-12-13); it feeds the page's search description and share preview.
 - **Photos:** the owner sets the order, and the first photo is the main one (used on the page first and in the share preview). When the owner leaves a photo description empty, the product name is used as its description.
 - **Category:** the product page shows its category's name as plain text. It becomes a link once category pages exist (roadmap step 3).
 - **Page address:** the owner sets it when creating the product and may correct it until the product is first published; from then on it never changes, it comes back unchanged if the product is hidden and shown again, and it is never given to another product.
 - **Language:** the product page exists in Ukrainian and English. On the English page the interface is English, and any empty English field shows the Ukrainian text instead.
 - **Ready Direct message:** written in the page's language and always names the product and links to its page. In stock: a request to buy. Made to order: an order request. Sold out: a question about a similar item. Whenever name embossing is offered and the product is not sold out, the message invites the visitor to add the initials they want.
-- **Sold-out page:** keeps the photos, description, materials, dimensions and colours, and leaves out the price, lead time, name-embossing note and gift-wrapping note.
+- **Sold-out page:** keeps the photos, materials, dimensions and colours, and leaves out the price, lead time, name-embossing note and gift-wrapping note.
 
 ### AC-01 (US-01) — happy path
 
 **Given** a published product in stock with three photos, a price, materials, dimensions and two colours
 **When** a search visitor opens its product page
-**Then** the visitor sees the product name, all three photos, the price in hryvnias, the label «in stock», the description, materials, dimensions, the two colours, the free gift wrapping note and the Direct handoff
+**Then** the visitor sees the product name, all three photos, the price in hryvnias, the label «in stock», materials, dimensions, the two colours, the free gift wrapping note and the Direct handoff
 
 ### AC-02 (US-02) — happy path
 
@@ -160,7 +161,7 @@ The developer role from the glossary has no story here on purpose: the developer
 
 **Given** a published product whose availability is sold out
 **When** a visitor opens its product page
-**Then** the page still shows the product's photos, description and details with the label «sold out» and without a price, the buy action is replaced by «ask about a similar item», and that action opens Direct with a ready message naming the sold-out product
+**Then** the page still shows the product's photos and details with the label «sold out» and without a price, the buy action is replaced by «ask about a similar item», and that action opens Direct with a ready message naming the sold-out product
 
 ### AC-07 (US-06) — happy path
 

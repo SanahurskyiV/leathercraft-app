@@ -54,7 +54,8 @@ test("AC-01: in-stock product shows name, photos, price, label, details, gift wr
   await expect(main.getByTestId("price")).toHaveText(priceText(inStock.price!, "uk"));
   await expect(main.getByTestId("price")).toContainText("грн");
   await expect(main.getByTestId("availability")).toHaveText(uk.ProductPage.availability.in_stock);
-  await expect(main).toContainText(text(inStock.description, "uk"));
+  // Owner, 2026-12-13: the description is not on the page (it stays in the meta description).
+  await expect(main).not.toContainText(text(inStock.description, "uk"));
   await expect(main.getByTestId("detail-materials")).toContainText(text(inStock.materials, "uk"));
   for (const c of inStock.colors ?? []) await expect(main.getByTestId("detail-colors")).toContainText(c.uk);
   await expect(main.getByTestId("gift-wrapping")).toContainText("подарункове пакування");
@@ -71,6 +72,10 @@ test("AC-01 (en): English interface and English fields", async ({ page }) => {
   await expect(main.getByTestId("price")).toContainText(priceText(inStock.price!, "en"));
   for (const c of inStock.colors ?? []) await expect(main.getByTestId("detail-colors")).toContainText(text(c, "en"));
   await expect(main.getByTestId("delivery")).toContainText(/Ukraine/);
+  // Owner, 2026-12-13: the delivery line stands above the Direct block.
+  const deliveryBox = await main.getByTestId("delivery").boundingBox();
+  const directBox = await main.getByTestId("direct-handoff").boundingBox();
+  expect(deliveryBox!.y).toBeLessThan(directBox!.y);
 });
 
 test("AC-07: made-to-order product shows the label, the lead time and the embossing note", async ({ page }) => {
@@ -87,14 +92,13 @@ test("AC-07: made-to-order product shows the label, the lead time and the emboss
   );
 });
 
-test("AC-06: sold-out product keeps photos and description, drops price and notes", async ({ page }) => {
+test("AC-06: sold-out product keeps photos, drops price and notes", async ({ page }) => {
   await page.goto(productUrl("uk", soldOut.slug));
   const main = page.locator("main");
   await expect(main.getByTestId("availability")).toHaveText(uk.ProductPage.availability.sold_out);
   await expect(main.getByRole("region", { name: uk.ProductPage.photos }).locator("img[alt]")).toHaveCount(
     soldOut.images.length,
   );
-  await expect(main).toContainText(text(soldOut.description, "uk"));
   for (const id of ["price", "lead-time", "embossing", "gift-wrapping"]) {
     await expect(main.getByTestId(id), id).toHaveCount(0);
   }
@@ -236,3 +240,40 @@ for (const locale of ["uk", "en"] as const) {
     expect(links).not.toContain(productUrl(locale, inStock.slug));
   });
 }
+
+// The related bags scroll sideways (owner, 2026-12-13): one row of cards on a phone, wider than the
+// screen once there are three or more, so the visitor swipes rather than scrolls down.
+test("the related bags stand in one row that scrolls sideways on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(productUrl("uk", inStock.slug));
+  const list = page.getByRole("region", { name: uk.ProductPage.related }).locator("ul");
+  await expect(list.locator("li").first()).toBeVisible();
+  const tops = await list.locator("li").evaluateAll((lis) => lis.map((li) => li.getBoundingClientRect().top));
+  expect(new Set(tops).size).toBe(1);
+  if (tops.length >= 3) {
+    const overflow = await list.evaluate((ul) => ul.scrollWidth > ul.clientWidth);
+    expect(overflow).toBe(true);
+  }
+});
+
+// A detail's small-caps label and its value share one text baseline (owner's screenshot,
+// 2026-12-13: the labels sat about 3 px higher than the values).
+test("the details' labels and values stand on one baseline", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(productUrl("uk", inStock.slug));
+  const rows = await page.locator("main dl > div").evaluateAll((divs) =>
+    divs.map((div) =>
+      [...div.children].map((cell) => {
+        // An empty inline-block sits on its line's baseline.
+        const probe = document.createElement("span");
+        probe.style.display = "inline-block";
+        cell.append(probe);
+        const y = probe.getBoundingClientRect().bottom;
+        probe.remove();
+        return y;
+      }),
+    ),
+  );
+  expect(rows.length).toBeGreaterThan(0);
+  for (const [label, value] of rows) expect(Math.abs(label! - value!)).toBeLessThanOrEqual(0.5);
+});
