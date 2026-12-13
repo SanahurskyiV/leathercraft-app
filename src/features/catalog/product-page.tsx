@@ -163,7 +163,7 @@ export async function ProductPage({
           )}
 
           {details.length > 0 && (
-            <dl className="grid grid-cols-[auto_1fr] gap-x-8 gap-y-3 border-t border-divider pt-5 text-sm">
+            <dl className="grid grid-cols-[auto_1fr] items-baseline gap-x-8 gap-y-3 border-t border-divider pt-5 text-sm">
               {details.map((d) => (
                 <div key={d.id} data-testid={`detail-${d.id}`} className="contents">
                   <dt className="text-[0.6875rem] font-medium tracking-[0.16em] text-muted-foreground uppercase">

@@ -255,3 +255,25 @@ test("the related bags stand in one row that scrolls sideways on a phone", async
     expect(overflow).toBe(true);
   }
 });
+
+// A detail's small-caps label and its value share one text baseline (owner's screenshot,
+// 2026-12-13: the labels sat about 3 px higher than the values).
+test("the details' labels and values stand on one baseline", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(productUrl("uk", inStock.slug));
+  const rows = await page.locator("main dl > div").evaluateAll((divs) =>
+    divs.map((div) =>
+      [...div.children].map((cell) => {
+        // An empty inline-block sits on its line's baseline.
+        const probe = document.createElement("span");
+        probe.style.display = "inline-block";
+        cell.append(probe);
+        const y = probe.getBoundingClientRect().bottom;
+        probe.remove();
+        return y;
+      }),
+    ),
+  );
+  expect(rows.length).toBeGreaterThan(0);
+  for (const [label, value] of rows) expect(Math.abs(label! - value!)).toBeLessThanOrEqual(0.5);
+});
