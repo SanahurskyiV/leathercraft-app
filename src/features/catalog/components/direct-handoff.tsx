@@ -54,12 +54,12 @@ export function DirectHandoff({ message, handle, soldOut }: DirectHandoffProps) 
       aria-labelledby="direct-handoff-heading"
       className="flex flex-col gap-4 rounded-sm bg-highlight p-5 text-highlight-foreground md:p-6"
     >
-      <h2 id="direct-handoff-heading" className="text-[0.6875rem] font-medium tracking-[0.16em] text-accent uppercase">
+      <h2 id="direct-handoff-heading" className="font-serif text-2xl font-medium tracking-tight text-accent">
         {soldOut ? t("headingSoldOut") : t("heading")}
       </h2>
       <p
         data-testid="ready-message"
-        className="rounded-sm bg-background p-4 whitespace-pre-wrap select-all [overflow-wrap:anywhere]"
+        className="rounded-sm bg-background p-4 text-sm whitespace-pre-wrap select-all [overflow-wrap:anywhere]"
       >
         {message}
       </p>
@@ -76,7 +76,7 @@ export function DirectHandoff({ message, handle, soldOut }: DirectHandoffProps) 
           {t("copy")}
         </Button>
       </div>
-      <p role="status" aria-live="polite" className="min-h-5">
+      <p role="status" aria-live="polite" className="min-h-5 text-sm text-muted-foreground">
         {state === "copied" ? t("copied") : state === "refused" ? t("refused") : ""}
       </p>
     </section>

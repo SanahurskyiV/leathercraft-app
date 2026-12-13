@@ -30,11 +30,6 @@ const BADGE: Record<Availability, BadgeVariant> = {
 // fills the left column and the others sit in a two-column grid below it. Only the main photo is
 // in the first load: the others come once the page has loaded (AfterLoad, ADR-0005), showing their
 // frame in the photo's average colour until then.
-
-// The text beside the photos (owner, 2026-12-13: fewer fonts, sizes and colours): the serif only
-// for the name and the price, one body size in the ink colour for everything else, and the small
-// oxblood capitals for labels (category, detail names, the Direct heading).
-const LABEL = "text-[0.6875rem] font-medium tracking-[0.16em] text-accent uppercase";
 const PHONE_PHOTO = "w-[min(82%,40svh)] shrink-0 snap-start md:w-auto";
 const PHONE_PHOTO_SIZES = "min(82vw, 40vh)";
 const MAIN_PHOTO_SIZES = `(min-width: 768px) min(50vw, 512px), ${PHONE_PHOTO_SIZES}`;
@@ -131,9 +126,9 @@ export async function ProductPage({
           ))}
         </section>
 
-        <section className="row-start-2 flex min-w-0 flex-col gap-4 text-[0.9375rem] leading-relaxed md:col-start-2 md:row-start-1">
+        <section className="row-start-2 flex min-w-0 flex-col gap-4 md:col-start-2 md:row-start-1">
           {category && (
-            <p data-testid="category" className={LABEL}>
+            <p data-testid="category" className="text-[0.6875rem] font-medium tracking-[0.16em] text-accent uppercase">
               <span className="sr-only">{t("category")}: </span>
               <ListingLink
                 href={`/catalog/${category.slug}/`}
@@ -162,23 +157,27 @@ export async function ProductPage({
             <p data-testid="lead-time">{t("leadTime", { days: product.leadTimeDays })}</p>
           )}
 
-          <p className="whitespace-pre-line">{product.description}</p>
+          <p className="leading-relaxed whitespace-pre-line">{product.description}</p>
 
           {details.length > 0 && (
-            <dl className="grid grid-cols-[auto_1fr] gap-x-8 gap-y-3 border-t border-divider pt-5">
+            <dl className="grid grid-cols-[auto_1fr] gap-x-8 gap-y-3 border-t border-divider pt-5 text-sm">
               {details.map((d) => (
                 <div key={d.id} data-testid={`detail-${d.id}`} className="contents">
-                  <dt className={`${LABEL} pt-1`}>{d.label}</dt>
+                  <dt className="text-[0.6875rem] font-medium tracking-[0.16em] text-muted-foreground uppercase">
+                    {d.label}
+                  </dt>
                   <dd>{d.value}</dd>
                 </div>
               ))}
             </dl>
           )}
           {/* Other colours (owner, 2026-12-13): every bag can be made in a colour not on the site. */}
-          <p data-testid="other-colors">{t("otherColors")}</p>
+          <p data-testid="other-colors" className="-mt-1 text-sm text-muted-foreground">
+            {t("otherColors")}
+          </p>
 
           {!soldOut && (product.embossing || giftWrapping) && (
-            <ul className="flex flex-col gap-1">
+            <ul className="flex flex-col gap-1 text-sm">
               {product.embossing && <li data-testid="embossing">{t("embossing")}</li>}
               <li data-testid="gift-wrapping">{giftWrapping}</li>
             </ul>
@@ -186,7 +185,9 @@ export async function ProductPage({
 
           <DirectHandoff message={message} handle={instagramHandle} soldOut={soldOut} />
 
-          <p data-testid="delivery">{ts("delivery")}</p>
+          <p data-testid="delivery" className="text-sm text-muted-foreground">
+            {ts("delivery")}
+          </p>
         </section>
       </PhotoViewer>
 
