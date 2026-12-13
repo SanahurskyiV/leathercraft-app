@@ -53,7 +53,6 @@ export default async function LocaleLayout({
   // template is formatted with the placeholder kept rather than read raw.
   const socialProfileLabel = t("socialProfile", { network: "{network}" });
   const settings = getSiteSettings(locale);
-  const { instagramHandle } = settings;
   // Only what the client components translate in the browser (the photo viewer and the Direct
   // handoff) goes into every page's payload, not the whole message file (page-weight budget).
   const { ProductPage } = (await getMessages({ locale })) as { ProductPage: AbstractIntlMessages };
@@ -89,9 +88,7 @@ export default async function LocaleLayout({
           <div className="flex-1">{children}</div>
           <SiteFooter
             brandName={t("brandName")}
-            instagramHandle={instagramHandle}
-            profileLabel={t("profile")}
-            blocks={[{ lang: locale, delivery: t("delivery"), pages: footerPages(locale, t("pages"), t) }]}
+            blocks={[{ lang: locale, pages: footerPages(locale, t("pages"), t) }]}
             socials={socialProfiles(settings)}
             socialLabel={t("social")}
             socialProfileLabel={socialProfileLabel}

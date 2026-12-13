@@ -105,13 +105,20 @@ for (const url of PAGES) {
 }
 
 for (const url of PAGES.filter((u) => u !== "/404.html")) {
-  test(`footer on ${url} shows the brand name and that language's delivery note`, async ({ page }) => {
-    const [messages, other] = url.startsWith("/en/") ? [en, uk] : [uk, en];
+  test(`footer on ${url} shows the brand name and its pages in a column, no handle in words`, async ({ page }) => {
+    const messages = url.startsWith("/en/") ? en : uk;
     await page.goto(url);
     const footer = page.locator("footer");
     await expect(footer).toContainText(uk.Site.brandName);
-    await expect(footer).toContainText(messages.Site.delivery);
-    await expect(footer).not.toContainText(other.Site.delivery);
+    await expect(footer).not.toContainText(`@${HANDLE}`);
+    await expect(footer).not.toContainText(messages.Site.delivery);
+    const [first, second] = await Promise.all(
+      [messages.Site.deliveryLink, messages.Site.aboutLink].map((name) =>
+        footer.getByRole("link", { name }).boundingBox(),
+      ),
+    );
+    expect(second!.y).toBeGreaterThanOrEqual(first!.y + first!.height);
+    expect(second!.x).toBe(first!.x);
   });
 }
 
@@ -139,12 +146,10 @@ for (const url of ["/404.html", productUrl("uk", HIDDEN!.slug), "/ua/products/un
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
     expect(await page.locator("header a").first().getAttribute("href")).toBe("/ua/");
     const footer = page.locator("footer");
-    await expect(footer.locator('p[lang="uk"]')).toHaveText(uk.Site.delivery);
-    await expect(footer.locator('p[lang="en"]')).toHaveText(en.Site.delivery);
+    await expect(footer.locator("p[lang]")).toHaveCount(0);
     expect(await frameLinks(page, "footer")).toEqual([
       PROFILE,
       ...OTHER_SOCIALS,
-      PROFILE,
       ...["/ua/delivery/", "/ua/about/", "/ua/"],
       ...["/en/delivery/", "/en/about/", "/en/"],
     ]);
