@@ -54,7 +54,8 @@ test("AC-01: in-stock product shows name, photos, price, label, details, gift wr
   await expect(main.getByTestId("price")).toHaveText(priceText(inStock.price!, "uk"));
   await expect(main.getByTestId("price")).toContainText("грн");
   await expect(main.getByTestId("availability")).toHaveText(uk.ProductPage.availability.in_stock);
-  await expect(main).toContainText(text(inStock.description, "uk"));
+  // Owner, 2026-12-13: the description is not on the page (it stays in the meta description).
+  await expect(main).not.toContainText(text(inStock.description, "uk"));
   await expect(main.getByTestId("detail-materials")).toContainText(text(inStock.materials, "uk"));
   for (const c of inStock.colors ?? []) await expect(main.getByTestId("detail-colors")).toContainText(c.uk);
   await expect(main.getByTestId("gift-wrapping")).toContainText("подарункове пакування");
@@ -91,14 +92,13 @@ test("AC-07: made-to-order product shows the label, the lead time and the emboss
   );
 });
 
-test("AC-06: sold-out product keeps photos and description, drops price and notes", async ({ page }) => {
+test("AC-06: sold-out product keeps photos, drops price and notes", async ({ page }) => {
   await page.goto(productUrl("uk", soldOut.slug));
   const main = page.locator("main");
   await expect(main.getByTestId("availability")).toHaveText(uk.ProductPage.availability.sold_out);
   await expect(main.getByRole("region", { name: uk.ProductPage.photos }).locator("img[alt]")).toHaveCount(
     soldOut.images.length,
   );
-  await expect(main).toContainText(text(soldOut.description, "uk"));
   for (const id of ["price", "lead-time", "embossing", "gift-wrapping"]) {
     await expect(main.getByTestId(id), id).toHaveCount(0);
   }

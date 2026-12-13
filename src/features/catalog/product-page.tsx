@@ -14,8 +14,9 @@ import { photoTint } from "./photo-tint";
 import { buildReadyMessage } from "./ready-message";
 
 // SCR-01 Product page (server component). Everything the owner typed renders as text (sad §8
-// Output encoding). Empty details are left out entirely (AC-13). A sold-out page keeps photos,
-// description and details but drops price, lead time, embossing and gift wrapping (AC-06).
+// Output encoding). Empty details are left out entirely (AC-13). A sold-out page keeps photos
+// and details but drops price, lead time, embossing and gift wrapping (AC-06). The description is
+// not shown on the page (owner, 2026-12-13); it stays in the meta description and share card.
 
 const BADGE: Record<Availability, BadgeVariant> = {
   in_stock: "default",
@@ -160,8 +161,6 @@ export async function ProductPage({
           {product.availability === "made_to_order" && product.leadTimeDays !== undefined && (
             <p data-testid="lead-time">{t("leadTime", { days: product.leadTimeDays })}</p>
           )}
-
-          <p className="leading-relaxed whitespace-pre-line">{product.description}</p>
 
           {details.length > 0 && (
             <dl className="grid grid-cols-[auto_1fr] gap-x-8 gap-y-3 border-t border-divider pt-5 text-sm">
