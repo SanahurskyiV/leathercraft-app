@@ -71,6 +71,10 @@ test("AC-01 (en): English interface and English fields", async ({ page }) => {
   await expect(main.getByTestId("price")).toContainText(priceText(inStock.price!, "en"));
   for (const c of inStock.colors ?? []) await expect(main.getByTestId("detail-colors")).toContainText(text(c, "en"));
   await expect(main.getByTestId("delivery")).toContainText(/Ukraine/);
+  // Owner, 2026-12-13: the delivery line stands above the Direct block.
+  const deliveryBox = await main.getByTestId("delivery").boundingBox();
+  const directBox = await main.getByTestId("direct-handoff").boundingBox();
+  expect(deliveryBox!.y).toBeLessThan(directBox!.y);
 });
 
 test("AC-07: made-to-order product shows the label, the lead time and the embossing note", async ({ page }) => {
@@ -236,3 +240,18 @@ for (const locale of ["uk", "en"] as const) {
     expect(links).not.toContain(productUrl(locale, inStock.slug));
   });
 }
+
+// The related bags scroll sideways (owner, 2026-12-13): one row of cards on a phone, wider than the
+// screen once there are three or more, so the visitor swipes rather than scrolls down.
+test("the related bags stand in one row that scrolls sideways on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(productUrl("uk", inStock.slug));
+  const list = page.getByRole("region", { name: uk.ProductPage.related }).locator("ul");
+  await expect(list.locator("li").first()).toBeVisible();
+  const tops = await list.locator("li").evaluateAll((lis) => lis.map((li) => li.getBoundingClientRect().top));
+  expect(new Set(tops).size).toBe(1);
+  if (tops.length >= 3) {
+    const overflow = await list.evaluate((ul) => ul.scrollWidth > ul.clientWidth);
+    expect(overflow).toBe(true);
+  }
+});
