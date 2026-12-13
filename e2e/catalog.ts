@@ -22,6 +22,7 @@ export type ContentProduct = {
   materials?: Text;
   dimensions?: Text;
   colors?: Text[];
+  model?: string;
   dateAdded?: string;
   images: { src: string; alt?: Text }[];
 };

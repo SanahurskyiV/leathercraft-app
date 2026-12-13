@@ -2,7 +2,7 @@ import { devices, expect, test } from "@playwright/test";
 import { IN_STOCK, MADE_TO_ORDER, productUrl, SOLD_OUT, text } from "./catalog";
 
 // Direct handoff (AC-02, AC-06, AC-07, AC-12; feature ADR-0004): the ready message is always
-// visible as text next to the brand's profile name, «Copy message» copies it in one action,
+// visible as text (the profile name in words is gone, owner 2026-12-13), «Copy message» copies it in one action,
 // and «Write in Direct» opens ig.me/m/<handle> on phones (the profile on desktop).
 
 const HANDLE = "pundyk_leathercraft";
@@ -11,10 +11,12 @@ const SITE = /https?:\/\/[^/]+/;
 test.describe("desktop", () => {
   test.use({ permissions: ["clipboard-read", "clipboard-write"] });
 
-  test("AC-02 / AC-12: shows the profile and the message, and copies it in one action", async ({ page }) => {
+  test("AC-02 / AC-12: shows the message without the profile in words, and copies it in one action", async ({
+    page,
+  }) => {
     await page.goto(productUrl("uk", IN_STOCK!.slug));
     const handoff = page.getByTestId("direct-handoff");
-    await expect(handoff.getByTestId("profile")).toContainText(`@${HANDLE}`);
+    await expect(handoff).not.toContainText(`@${HANDLE}`);
     const message = handoff.getByTestId("ready-message");
     await expect(message).toContainText(text(IN_STOCK!.title, "uk"));
     await expect(message).toContainText("купити");
@@ -79,11 +81,10 @@ test.describe("phone", () => {
   });
 });
 
-test("without JavaScript the message and profile name are still on the page", async ({ browser }) => {
+test("without JavaScript the message is still on the page", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto(productUrl("uk", IN_STOCK!.slug));
   await expect(page.getByTestId("ready-message")).toContainText(text(IN_STOCK!.title, "uk"));
-  await expect(page.getByTestId("profile")).toContainText(`@${HANDLE}`);
   await context.close();
 });

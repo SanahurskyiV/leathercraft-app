@@ -122,6 +122,9 @@ export const productBaseSchema = z.object({
   dimensions: optionalLocalized,
   /** For information only — never a selectable variant. */
   colors: colorsSchema,
+  /** The model name the owner gives every colour of one bag; never shown. Products with the same
+   *  model, case aside, lead «You may also like» on each other's pages (owner, 2026-12-13). */
+  model: blankToUndefined(z.string().trim()),
   /** Days to make a made-to-order item; ignored for other availabilities. */
   leadTimeDays: blankToUndefined(z.number().int()),
   /** Name embossing offered. */

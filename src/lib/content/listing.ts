@@ -64,6 +64,26 @@ export function selectHome<T extends { availability?: string }>(listing: readonl
   return listing.filter((p) => p.availability !== "sold_out").slice(0, HOME_SELECTION_SIZE);
 }
 
+/** How many products «You may also like» shows under a product: one row of four. */
+export const RELATED_SIZE = 4;
+
+/**
+ * «You may also like» under a product (owner, 2026-12-13): the same model in its other colours
+ * first, then the rest of its category, each in listing order; never the product itself.
+ */
+export function selectRelated<T extends { slug: string; category?: string; model?: string }>(
+  product: T,
+  listing: readonly T[],
+): T[] {
+  const model = product.model?.toLowerCase();
+  const sameModel = (p: T) => model !== undefined && p.model?.toLowerCase() === model;
+  const others = listing.filter((p) => p.slug !== product.slug);
+  return [...others.filter(sameModel), ...others.filter((p) => !sameModel(p) && p.category === product.category)].slice(
+    0,
+    RELATED_SIZE,
+  );
+}
+
 /**
  * A category's tile and share-preview photo (spec §5 Category photo): its own photo, described by
  * the photo description → the Ukrainian one → the category name → the Ukrainian name; without
@@ -90,6 +110,13 @@ export function getListing(locale: Locale, categorySlug?: string): LocalizedProd
 /** The home page's selection: up to four available products; empty when all are sold out. */
 export function getHomeSelection(locale: Locale): LocalizedProduct[] {
   return selectHome(getListing(locale));
+}
+
+/** «You may also like» for a visible product; empty for an unknown one. */
+export function getRelated(slug: string, locale: Locale): LocalizedProduct[] {
+  const listing = getListing(locale);
+  const product = listing.find((p) => p.slug === slug);
+  return product ? selectRelated(product, listing) : [];
 }
 
 /** Categories with a visible product, in the owner's order, each with its resolved photo. */

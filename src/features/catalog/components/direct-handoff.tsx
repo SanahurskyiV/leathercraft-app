@@ -6,8 +6,7 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import { directUrl, profileUrl } from "@/lib/instagram";
 
 // The Direct handoff — the only client island of the product page (sad §8, feature ADR-0004).
-// The ready message is server-rendered as selectable text beside the brand's profile name, so it
-// works without JavaScript and when the clipboard is refused. «Copy message» copies it and keeps
+// The ready message is server-rendered as selectable text, so it works without JavaScript and when the clipboard is refused. «Copy message» copies it and keeps
 // the visitor on the page; «Write in Direct» tries to copy in the same tap and opens
 // ig.me/m/<handle> on phones, the brand profile on desktop.
 
@@ -58,12 +57,6 @@ export function DirectHandoff({ message, handle, soldOut }: DirectHandoffProps) 
       <h2 id="direct-handoff-heading" className="font-serif text-2xl font-medium tracking-tight text-accent">
         {soldOut ? t("headingSoldOut") : t("heading")}
       </h2>
-      <p data-testid="profile" className="text-sm text-muted-foreground">
-        {t("profile")}{" "}
-        <a className="font-medium text-accent underline underline-offset-4" href={profileUrl(handle)}>
-          @{handle}
-        </a>
-      </p>
       <p
         data-testid="ready-message"
         className="rounded-sm bg-background p-4 text-sm whitespace-pre-wrap select-all [overflow-wrap:anywhere]"

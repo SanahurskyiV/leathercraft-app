@@ -26,11 +26,14 @@ export { getPage, PAGE_SLUGS, type LocalizedPage, type PageSlug } from "./pages"
 export {
   getHomeSelection,
   getListing,
+  getRelated,
   getPublishedCategories,
   getPublishedCategory,
   HOME_SELECTION_SIZE,
   orderListing,
   publishedCategories,
+  RELATED_SIZE,
+  selectRelated,
   type ListingPhoto,
   type PublishedCategory,
 } from "./listing";
