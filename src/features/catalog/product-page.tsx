@@ -5,9 +5,11 @@ import { Badge, type BadgeVariant } from "@/components/ui/badge";
 import type { Locale } from "@/i18n/routing";
 import type { LocalizedProduct } from "@/lib/content";
 import type { Availability } from "@/lib/content/schema";
+import { getCardLabels } from "./card-labels";
 import { AfterLoad } from "./components/after-load";
 import { DirectHandoff } from "./components/direct-handoff";
 import { PhotoViewer, PhotoViewerTrigger } from "./components/photo-viewer";
+import { ProductGrid } from "./components/product-grid";
 import { photoTint } from "./photo-tint";
 import { buildReadyMessage } from "./ready-message";
 
@@ -42,9 +44,18 @@ export type ProductPageProps = {
   giftWrapping: string;
   /** The brand's Instagram handle (site settings), for the Direct handoff. */
   instagramHandle: string;
+  /** «You may also like»: the same model in other colours, then its category; may be empty. */
+  related: LocalizedProduct[];
 };
 
-export async function ProductPage({ product, locale, category, giftWrapping, instagramHandle }: ProductPageProps) {
+export async function ProductPage({
+  product,
+  locale,
+  category,
+  giftWrapping,
+  instagramHandle,
+  related,
+}: ProductPageProps) {
   const t = await getTranslations({ locale, namespace: "ProductPage" });
   const tm = await getTranslations({ locale, namespace: "ProductPage.message" });
   const ts = await getTranslations({ locale, namespace: "Site" });
@@ -160,6 +171,10 @@ export async function ProductPage({ product, locale, category, giftWrapping, ins
               ))}
             </dl>
           )}
+          {/* Other colours (owner, 2026-12-13): every bag can be made in a colour not on the site. */}
+          <p data-testid="other-colors" className="-mt-1 text-sm text-muted-foreground">
+            {t("otherColors")}
+          </p>
 
           {!soldOut && (product.embossing || giftWrapping) && (
             <ul className="flex flex-col gap-1 text-sm">
@@ -175,6 +190,32 @@ export async function ProductPage({ product, locale, category, giftWrapping, ins
           </p>
         </section>
       </PhotoViewer>
+
+      {/* Below the product: the same model in its other colours, then the rest of its category, as
+        catalog cards (owner, 2026-12-13). Like the other photos it comes once the page has loaded
+        (AfterLoad, ADR-0005): its photos started with the main one and pushed it past the LCP budget. */}
+      {related.length > 0 && (
+        <AfterLoad fallback={null}>
+          <section
+            aria-labelledby="related-heading"
+            className="row-start-3 mt-12 flex flex-col gap-6 md:col-span-2 md:row-start-2 md:mt-16 md:gap-10 md:[&>ul]:grid-cols-4"
+          >
+            <h2
+              id="related-heading"
+              className="text-center font-serif text-2xl font-medium tracking-tight text-accent md:text-4xl"
+            >
+              {t("related")}
+            </h2>
+            <ProductGrid
+              products={related}
+              labels={await getCardLabels(locale)}
+              Link={ListingLink}
+              eagerCount={0}
+              priority={false}
+            />
+          </section>
+        </AfterLoad>
+      )}
     </main>
   );
 }

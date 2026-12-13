@@ -11,10 +11,13 @@ import {
   getListing,
   getPublishedCategories,
   getPublishedCategory,
+  getRelated,
   HOME_SELECTION_SIZE,
   orderListing,
   publishedCategories,
+  RELATED_SIZE,
   selectHome,
+  selectRelated,
 } from "./listing";
 
 type Item = { slug: string; availability?: "in_stock" | "made_to_order" | "sold_out"; dateAdded?: string };
@@ -167,6 +170,35 @@ describe("selectHome (AC-02, AC-13)", () => {
   });
 });
 
+describe("selectRelated — «You may also like»", () => {
+  const p = (slug: string, category: string, model?: string) => ({ slug, category, model });
+
+  it("puts the same model in other colours first, case aside, then the rest of the category, in listing order", () => {
+    const listing = [
+      p("a", "small"),
+      p("tote-olive", "large", "Тоут"),
+      p("b", "large"),
+      p("tote-red", "medium", "тоут"),
+      p("c", "large", "Хобо"),
+      p("tote-black", "large", "Тоут"),
+    ];
+    expect(slugs(selectRelated(listing[1], listing))).toEqual(["tote-red", "tote-black", "b", "c"]);
+  });
+
+  it("shows at most one row and never the product itself", () => {
+    const listing = Array.from({ length: 9 }, (_, i) => p(`p${i}`, "large"));
+    const related = selectRelated(listing[0], listing);
+    expect(related).toHaveLength(RELATED_SIZE);
+    expect(slugs(related)).not.toContain("p0");
+  });
+
+  it("without a model or other products of its category, falls back to the category or nothing", () => {
+    const listing = [p("x", "large"), p("y", "large"), p("z", "small")];
+    expect(slugs(selectRelated(listing[0], listing))).toEqual(["y"]);
+    expect(selectRelated(listing[2], listing)).toEqual([]);
+  });
+});
+
 describe("categoryPhoto — tile and preview photo (AC-04, AC-14)", () => {
   const listing = [product("first", "in_stock"), product("second", "in_stock")];
   const title = { uk: "Великі сумки", en: "Large bags" };
@@ -233,6 +265,16 @@ describe("content getters over the edge-case catalog (AC-02, AC-03, AC-04, AC-09
       "demo-sold-out-briefcase",
     ]);
     expect(slugs(getListing("en"))).toEqual(uk);
+  });
+
+  it("relates the same model across categories (trimmed, case aside), never a hidden one", () => {
+    expect(slugs(getRelated("demo-large-tote", "uk"))).toEqual([
+      "demo-medium-satchel",
+      "demo-weekender",
+      "demo-large-shopper",
+      "demo-sold-out-briefcase",
+    ]);
+    expect(getRelated("demo-draft-laptop-bag", "uk")).toEqual([]);
   });
 
   it("lists only one category's products when asked (AC-03)", () => {

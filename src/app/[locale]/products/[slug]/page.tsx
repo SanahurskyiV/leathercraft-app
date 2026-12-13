@@ -5,7 +5,7 @@ import { ProductPage } from "@/features/catalog";
 import { buildProductMetadata } from "@/features/seo";
 import { localeFromSegment, routing } from "@/i18n/routing";
 import { routeLocale } from "@/i18n/route-locale";
-import { getCategories, getProductBySlug, getProducts, getSiteSettings } from "@/lib/content";
+import { getCategories, getProductBySlug, getProducts, getRelated, getSiteSettings } from "@/lib/content";
 
 // One prebuilt page per VISIBLE product × locale (ADR-0005 address: /<locale>/products/<slug>/).
 // A hidden product gets no page, so its address is the site's not-found page (AC-05).
@@ -47,6 +47,7 @@ export default async function ProductRoute({ params }: Params) {
       category={category && { slug: category.slug, title: category.title }}
       giftWrapping={settings.giftWrapping}
       instagramHandle={settings.instagramHandle}
+      related={getRelated(product.slug, locale)}
     />
   );
 }

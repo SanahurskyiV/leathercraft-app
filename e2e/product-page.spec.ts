@@ -3,6 +3,7 @@ import path from "node:path";
 import { expect, test } from "@playwright/test";
 import {
   categories,
+  type ContentProduct,
   HIDDEN,
   hiddenProducts,
   IN_STOCK,
@@ -47,7 +48,9 @@ test("AC-01: in-stock product shows name, photos, price, label, details, gift wr
   await page.goto(productUrl("uk", inStock.slug));
   const main = page.locator("main");
   await expect(main.getByRole("heading", { level: 1 })).toHaveText(text(inStock.title, "uk"));
-  await expect(main.locator("img[alt]")).toHaveCount(inStock.images.length);
+  await expect(main.getByRole("region", { name: uk.ProductPage.photos }).locator("img[alt]")).toHaveCount(
+    inStock.images.length,
+  );
   await expect(main.getByTestId("price")).toHaveText(priceText(inStock.price!, "uk"));
   await expect(main.getByTestId("price")).toContainText("грн");
   await expect(main.getByTestId("availability")).toHaveText(uk.ProductPage.availability.in_stock);
@@ -88,7 +91,9 @@ test("AC-06: sold-out product keeps photos and description, drops price and note
   await page.goto(productUrl("uk", soldOut.slug));
   const main = page.locator("main");
   await expect(main.getByTestId("availability")).toHaveText(uk.ProductPage.availability.sold_out);
-  await expect(main.locator("img[alt]")).toHaveCount(soldOut.images.length);
+  await expect(main.getByRole("region", { name: uk.ProductPage.photos }).locator("img[alt]")).toHaveCount(
+    soldOut.images.length,
+  );
   await expect(main).toContainText(text(soldOut.description, "uk"));
   for (const id of ["price", "lead-time", "embossing", "gift-wrapping"]) {
     await expect(main.getByTestId(id), id).toHaveCount(0);
@@ -197,7 +202,10 @@ test("the other photos of a product are all the same size", async ({ page }) => 
   const product = visibleProducts.find((p) => p.images.length >= 4)!;
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(productUrl("uk", product.slug));
-  const photos = page.locator("main img").filter({ hasNot: page.locator("xpath=self::*[@fetchpriority]") });
+  const photos = page
+    .getByRole("region", { name: uk.ProductPage.photos })
+    .locator("img")
+    .filter({ hasNot: page.locator("xpath=self::*[@fetchpriority]") });
   await expect(photos).toHaveCount(product.images.length - 1);
   const boxes = await photos.evaluateAll((imgs) => imgs.map((i) => i.getBoundingClientRect()));
   for (const b of boxes) {
@@ -206,3 +214,25 @@ test("the other photos of a product are all the same size", async ({ page }) => 
     expect(b.height / b.width).toBeCloseTo(5 / 4, 1);
   }
 });
+
+// Owner, 2026-12-13: every bag can be made in another colour, and «You may also like» shows the
+// same model in its other colours, then the rest of its category (the selection is unit-tested in
+// listing.test.ts): one row of catalog cards, never the product itself.
+for (const locale of ["uk", "en"] as const) {
+  const t = locale === "uk" ? uk : en;
+  test(`(${locale}) the page offers other colours and related bags of its category`, async ({ page }) => {
+    await page.goto(productUrl(locale, inStock.slug));
+    await expect(page.getByTestId("other-colors")).toHaveText(t.ProductPage.otherColors);
+    const related = page.getByRole("region", { name: t.ProductPage.related });
+    const model = (p: ContentProduct) => p.model?.trim().toLowerCase() || undefined;
+    const candidates = visibleProducts.filter(
+      (p) =>
+        p.slug !== inStock.slug &&
+        (p.category === inStock.category || (model(inStock) !== undefined && model(p) === model(inStock))),
+    );
+    // It comes once the page has loaded (AfterLoad), so wait for the cards.
+    await expect(related.locator("li a")).toHaveCount(Math.min(4, candidates.length));
+    const links = await related.locator("li a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+    expect(links).not.toContain(productUrl(locale, inStock.slug));
+  });
+}

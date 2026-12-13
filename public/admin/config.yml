@@ -166,6 +166,12 @@ collections:
           - { name: uk, label: Українська, widget: string, required: false }
           - { name: en, label: English, widget: string, required: false }
       - {
+          name: model,
+          label: "Модель (однакова назва в усіх кольорах однієї сумки; на сайті не показується)",
+          widget: string,
+          required: false,
+        }
+      - {
           name: leadTimeDays,
           label: "Строк виготовлення, днів (для «під замовлення»)",
           widget: number,

@@ -74,6 +74,10 @@ photos once the page has loaded, the hydrated page is painted and the browser is
 each shows its frame in the photo's average colour. Measured locally: LCP 2 690–2 860 ms over six
 runs. Without JavaScript only the main photo shows.
 
+The «You may also like» block below the product (owner, 2026-12-13) comes the same way: rendered
+inline, its four card photos started with the main photo and put the page at 3090–3200 ms; behind
+AfterLoad it measured 2808–2923 ms over six local runs.
+
 ## Links
 
 - Architecture map: [[../architecture-map.md]] §Frontend / UI foundation
