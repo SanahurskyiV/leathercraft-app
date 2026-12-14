@@ -63,6 +63,12 @@ test("AC-01: in-stock product shows name, photos, price, label, details, gift wr
   // Owner, 2026-12-14: the description stands on a linen panel.
   const panel = await main.getByTestId("description").evaluate((p) => getComputedStyle(p).backgroundColor);
   expect(panel).not.toBe("rgba(0, 0, 0, 0)");
+  // Owner, 2026-12-14: name, then label and price, then materials and colours, then the description.
+  const priceBox = await main.getByTestId("price").boundingBox();
+  const detailsBox = await main.getByTestId("detail-materials").locator("dt").boundingBox();
+  const descriptionBox = await main.getByTestId("description").boundingBox();
+  expect(detailsBox!.y).toBeGreaterThan(priceBox!.y);
+  expect(descriptionBox!.y).toBeGreaterThan(detailsBox!.y);
 });
 
 test("AC-01 (en): English interface and English fields", async ({ page }) => {
@@ -110,12 +116,9 @@ test("AC-06: sold-out product keeps photos and description, drops price and note
 test("AC-13: no row, label or placeholder for empty details", async ({ page }) => {
   await page.goto(productUrl("uk", madeToOrder.slug));
   const main = page.locator("main");
-  for (const id of ["detail-materials", "detail-dimensions", "detail-colors"]) {
-    await expect(main.getByTestId(id), id).toHaveCount(0);
-  }
-  await expect(main).not.toContainText("Матеріали");
+  // Every bag has materials and colours now (2026-12-14); its empty dimensions leave no row.
+  await expect(main.getByTestId("detail-dimensions")).toHaveCount(0);
   await expect(main).not.toContainText("Розміри");
-  await expect(main).not.toContainText("Кольори");
 });
 
 test("AC-05: a hidden product's address is the site's not-found page with no trace of it", async ({ page }) => {

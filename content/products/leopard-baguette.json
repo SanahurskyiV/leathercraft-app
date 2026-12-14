@@ -11,6 +11,20 @@
   "category": "medium",
   "price": 3500,
   "availability": "in_stock",
+  "materials": {
+    "uk": "Італійська шкіра з леопардовим принтом",
+    "en": "Italian leather with a leopard print"
+  },
+  "colors": [
+    {
+      "uk": "Леопардовий принт",
+      "en": "Leopard print"
+    },
+    {
+      "uk": "Чорний",
+      "en": "Black"
+    }
+  ],
   "dateAdded": "2026-12-09",
   "images": [
     {

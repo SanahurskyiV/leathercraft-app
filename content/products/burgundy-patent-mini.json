@@ -11,6 +11,16 @@
   "category": "small",
   "price": 3000,
   "availability": "in_stock",
+  "materials": {
+    "uk": "Італійська лакована шкіра",
+    "en": "Italian patent leather"
+  },
+  "colors": [
+    {
+      "uk": "Бордовий",
+      "en": "Burgundy"
+    }
+  ],
   "dateAdded": "2026-11-29",
   "images": [
     {

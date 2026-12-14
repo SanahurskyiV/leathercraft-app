@@ -11,6 +11,16 @@
   "category": "medium",
   "price": 3000,
   "availability": "in_stock",
+  "materials": {
+    "uk": "Італійська шкіра",
+    "en": "Italian leather"
+  },
+  "colors": [
+    {
+      "uk": "Фісташковий",
+      "en": "Pistachio"
+    }
+  ],
   "dateAdded": "2026-11-11",
   "images": [
     {

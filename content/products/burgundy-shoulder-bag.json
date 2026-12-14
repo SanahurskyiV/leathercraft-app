@@ -11,6 +11,16 @@
   "category": "small",
   "price": 3600,
   "availability": "in_stock",
+  "materials": {
+    "uk": "Італійська шкіра",
+    "en": "Italian leather"
+  },
+  "colors": [
+    {
+      "uk": "Бордовий",
+      "en": "Burgundy"
+    }
+  ],
   "dateAdded": "2026-12-02",
   "images": [
     {

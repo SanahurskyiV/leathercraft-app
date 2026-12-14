@@ -156,14 +156,6 @@ export async function ProductPage({
             )}
           </div>
 
-          {/* The description on a linen panel (owner, 2026-12-14). */}
-          <p
-            data-testid="description"
-            className="rounded-sm bg-highlight px-5 py-4 leading-relaxed whitespace-pre-line"
-          >
-            {product.description}
-          </p>
-
           {details.length > 0 && (
             <dl className="grid grid-cols-[auto_1fr] items-baseline gap-x-8 gap-y-3 border-t border-divider pt-5 text-sm">
               {details.map((d) => (
@@ -176,6 +168,14 @@ export async function ProductPage({
               ))}
             </dl>
           )}
+
+          {/* The description on a linen panel (owner, 2026-12-14). */}
+          <p
+            data-testid="description"
+            className="rounded-sm bg-highlight px-5 py-4 leading-relaxed whitespace-pre-line"
+          >
+            {product.description}
+          </p>
           {/* Other colours (owner, 2026-12-13): every bag can be made in a colour not on the site. */}
           <p data-testid="other-colors" className="-mt-1 text-sm text-muted-foreground">
             {t("otherColors")}

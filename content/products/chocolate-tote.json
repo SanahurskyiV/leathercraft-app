@@ -11,6 +11,16 @@
   "category": "large",
   "price": 4600,
   "availability": "in_stock",
+  "materials": {
+    "uk": "Італійська шкіра",
+    "en": "Italian leather"
+  },
+  "colors": [
+    {
+      "uk": "Шоколадний",
+      "en": "Chocolate"
+    }
+  ],
   "dateAdded": "2026-12-06",
   "images": [
     {

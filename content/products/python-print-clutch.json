@@ -11,6 +11,24 @@
   "category": "medium",
   "price": 3800,
   "availability": "made_to_order",
+  "materials": {
+    "uk": "Італійська шкіра з тисненням під пітона",
+    "en": "Italian python-embossed leather"
+  },
+  "colors": [
+    {
+      "uk": "Бежевий",
+      "en": "Beige"
+    },
+    {
+      "uk": "Сірий",
+      "en": "Grey"
+    },
+    {
+      "uk": "Бірюзовий",
+      "en": "Turquoise"
+    }
+  ],
   "dateAdded": "2026-11-23",
   "images": [
     {

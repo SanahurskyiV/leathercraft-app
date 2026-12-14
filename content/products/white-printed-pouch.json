@@ -11,6 +11,20 @@
   "category": "medium",
   "price": 3000,
   "availability": "sold_out",
+  "materials": {
+    "uk": "Італійська шкіра з принтом",
+    "en": "Italian printed leather"
+  },
+  "colors": [
+    {
+      "uk": "Білий",
+      "en": "White"
+    },
+    {
+      "uk": "Чорний",
+      "en": "Black"
+    }
+  ],
   "dateAdded": "2026-11-08",
   "images": [
     {
