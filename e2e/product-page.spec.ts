@@ -283,18 +283,16 @@ test("the details' labels and values stand on one baseline", async ({ page }) =>
   for (const [label, value] of rows) expect(Math.abs(label! - value!)).toBeLessThanOrEqual(0.5);
 });
 
-// Owner, 2026-12-14: on a phone «Опис» and «Характеристики» are accordions, both closed, that open
-// on a tap; on desktop their content is always shown and there is no accordion row.
-test("phone: description and details are closed accordions that open on a tap", async ({ page }) => {
+// Owner, 2026-12-14: on a phone «Опис» and «Характеристики» are accordions, «Опис» open and
+// «Характеристики» closed, that toggle on a tap; on desktop their content is always shown and there is no accordion row.
+test("phone: description open, details closed, both toggle on a tap", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(productUrl("uk", inStock.slug));
   const main = page.locator("main");
   const summaries = main.locator("summary");
   await expect(summaries).toHaveText([uk.ProductPage.sections.description, uk.ProductPage.sections.details]);
-  await expect(main.getByTestId("description")).toBeHidden();
-  await expect(main.getByTestId("detail-materials").locator("dd")).toBeHidden();
-  await summaries.first().click();
   await expect(main.getByTestId("description")).toBeVisible();
+  await expect(main.getByTestId("detail-materials").locator("dd")).toBeHidden();
   await summaries.nth(1).click();
   await expect(main.getByTestId("detail-materials").locator("dd")).toBeVisible();
   await summaries.first().click();

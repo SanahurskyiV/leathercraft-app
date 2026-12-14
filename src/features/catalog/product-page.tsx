@@ -181,11 +181,11 @@ export async function ProductPage({
             )}
           </div>
 
-          {/* Phones (owner, 2026-12-14): «Description» and «Details» are accordions, both closed, a
+          {/* Phones (owner, 2026-12-14): «Description» and «Details» are accordions, the description open and the details closed, a
             chevron that turns on opening; native <details>, no script. From md both stay open with no
             summary row: details first, then the description on its linen panel. */}
           <div className="flex flex-col border-b border-divider md:gap-4 md:border-0">
-            <details className={ACCORDION}>
+            <details open className={ACCORDION}>
               <summary className={SUMMARY}>
                 {t("sections.description")}
                 <Chevron />
