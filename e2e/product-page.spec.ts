@@ -307,3 +307,24 @@ test("desktop: description and details are always shown, with no accordion row",
   await expect(main.getByTestId("detail-materials").locator("dd")).toBeVisible();
   for (const summary of await main.locator("summary").all()) await expect(summary).toBeHidden();
 });
+
+// Owner, 2026-12-14: fewer text styles. The notes around the Direct block share one size and
+// colour; inside the accordions the description, the detail labels and their values share one size.
+test("the notes share one style, the accordion content one size", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(productUrl("uk", inStock.slug));
+  const main = page.locator("main");
+  const style = (id: string) =>
+    main.getByTestId(id).evaluate((el) => {
+      const s = getComputedStyle(el);
+      return `${s.fontSize} ${s.fontWeight} ${s.color}`;
+    });
+  const note = await style("other-colors");
+  expect(await style("gift-wrapping")).toBe(note);
+  expect(await style("delivery")).toBe(note);
+
+  const size = (el: Element) => getComputedStyle(el).fontSize;
+  const description = await main.getByTestId("description").evaluate(size);
+  expect(await main.getByTestId("detail-materials").locator("dt").evaluate(size)).toBe(description);
+  expect(await main.getByTestId("detail-materials").locator("dd").evaluate(size)).toBe(description);
+});

@@ -181,6 +181,8 @@ export async function ProductPage({
             )}
           </div>
 
+          {/* Two text styles here (owner, 2026-12-14): the accordion titles, and their content at one
+            size (labels muted). The notes around the Direct block share one small muted style. */}
           {/* Phones (owner, 2026-12-14): «Description» and «Details» are accordions, the description open and the details closed, a
             chevron that turns on opening; native <details>, no script. From md both stay open with no
             summary row: details first, then the description on its linen panel. */}
@@ -192,7 +194,7 @@ export async function ProductPage({
               </summary>
               <p
                 data-testid="description"
-                className="pb-5 leading-relaxed whitespace-pre-line md:rounded-sm md:bg-highlight md:px-5 md:py-4"
+                className="pb-5 text-sm leading-relaxed whitespace-pre-line md:rounded-sm md:bg-highlight md:px-5 md:py-4"
               >
                 {product.description}
               </p>
@@ -206,9 +208,7 @@ export async function ProductPage({
                 <dl className="grid grid-cols-[auto_1fr] items-baseline gap-x-8 gap-y-3 pb-5 text-sm md:border-t md:border-divider md:pt-5 md:pb-0">
                   {details.map((d) => (
                     <div key={d.id} data-testid={`detail-${d.id}`} className="contents">
-                      <dt className="text-[0.6875rem] font-medium tracking-[0.16em] text-muted-foreground uppercase">
-                        {d.label}
-                      </dt>
+                      <dt className="text-muted-foreground">{d.label}</dt>
                       <dd>{d.value}</dd>
                     </div>
                   ))}
@@ -225,7 +225,7 @@ export async function ProductPage({
 
           {/* Gift wrapping and delivery stand below the Direct block (owner, 2026-12-14). */}
           {!soldOut && giftWrapping && (
-            <p data-testid="gift-wrapping" className="text-sm">
+            <p data-testid="gift-wrapping" className="text-sm text-muted-foreground">
               {giftWrapping}
             </p>
           )}
