@@ -11,6 +11,16 @@
   "category": "small",
   "price": 3200,
   "availability": "in_stock",
+  "materials": {
+    "uk": "Італійська шкіра",
+    "en": "Italian leather"
+  },
+  "colors": [
+    {
+      "uk": "Рожевий",
+      "en": "Pink"
+    }
+  ],
   "dateAdded": "2026-12-09",
   "images": [
     {

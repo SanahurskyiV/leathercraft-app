@@ -15,7 +15,6 @@ const FIELD_NAMES: Record<string, string> = {
   price: "ціна",
   availability: "наявність",
   images: "фото",
-  leadTimeDays: "строк виготовлення",
   category: "категорія",
   slug: "адреса",
   instagramHandle: "профіль Instagram",

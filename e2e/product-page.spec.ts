@@ -54,14 +54,21 @@ test("AC-01: in-stock product shows name, photos, price, label, details, gift wr
   await expect(main.getByTestId("price")).toHaveText(priceText(inStock.price!, "uk"));
   await expect(main.getByTestId("price")).toContainText("грн");
   await expect(main.getByTestId("availability")).toHaveText(uk.ProductPage.availability.in_stock);
-  // Owner, 2026-12-13: the description is not on the page (it stays in the meta description).
-  await expect(main).not.toContainText(text(inStock.description, "uk"));
+  await expect(main).toContainText(text(inStock.description, "uk"));
   await expect(main.getByTestId("detail-materials")).toContainText(text(inStock.materials, "uk"));
   for (const c of inStock.colors ?? []) await expect(main.getByTestId("detail-colors")).toContainText(c.uk);
   await expect(main.getByTestId("gift-wrapping")).toContainText("подарункове пакування");
   const category = categories.find((c) => c.slug === inStock.category)!;
   await expect(main.getByTestId("category")).toContainText(text(category.title, "uk"));
-  await expect(main.getByTestId("lead-time")).toHaveCount(0);
+  // Owner, 2026-12-14: the description stands on a linen panel.
+  const panel = await main.getByTestId("description").evaluate((p) => getComputedStyle(p).backgroundColor);
+  expect(panel).not.toBe("rgba(0, 0, 0, 0)");
+  // Owner, 2026-12-14: name, then label and price, then materials and colours, then the description.
+  const priceBox = await main.getByTestId("price").boundingBox();
+  const detailsBox = await main.getByTestId("detail-materials").locator("dt").boundingBox();
+  const descriptionBox = await main.getByTestId("description").boundingBox();
+  expect(detailsBox!.y).toBeGreaterThan(priceBox!.y);
+  expect(descriptionBox!.y).toBeGreaterThan(detailsBox!.y);
 });
 
 test("AC-01 (en): English interface and English fields", async ({ page }) => {
@@ -72,34 +79,35 @@ test("AC-01 (en): English interface and English fields", async ({ page }) => {
   await expect(main.getByTestId("price")).toContainText(priceText(inStock.price!, "en"));
   for (const c of inStock.colors ?? []) await expect(main.getByTestId("detail-colors")).toContainText(text(c, "en"));
   await expect(main.getByTestId("delivery")).toContainText(/Ukraine/);
-  // Owner, 2026-12-13: the delivery line stands above the Direct block.
-  const deliveryBox = await main.getByTestId("delivery").boundingBox();
+  // Owner, 2026-12-14: gift wrapping, then delivery, stand below the Direct block.
   const directBox = await main.getByTestId("direct-handoff").boundingBox();
-  expect(deliveryBox!.y).toBeLessThan(directBox!.y);
+  const giftBox = await main.getByTestId("gift-wrapping").boundingBox();
+  const deliveryBox = await main.getByTestId("delivery").boundingBox();
+  expect(giftBox!.y).toBeGreaterThan(directBox!.y + directBox!.height - 1);
+  expect(deliveryBox!.y).toBeGreaterThan(giftBox!.y);
 });
 
-test("AC-07: made-to-order product shows the label, the lead time and the embossing note", async ({ page }) => {
+test("AC-07: made-to-order product shows the label, with no lead time and no embossing note", async ({ page }) => {
   await page.goto(productUrl("uk", madeToOrder.slug));
   const main = page.locator("main");
   await expect(main.getByTestId("availability")).toHaveText(uk.ProductPage.availability.made_to_order);
-  await expect(main.getByTestId("lead-time")).toContainText(`${madeToOrder.leadTimeDays} днів`);
-  await expect(main.getByTestId("embossing")).toBeVisible();
+  // Owner, 2026-12-14: no «ready in about N days» any more.
+  await expect(main).not.toContainText("Буде готово");
+  await expect(main).not.toContainText("тиснення імені");
   await expect(main.getByTestId("price")).toBeVisible();
 
   await page.goto(productUrl("en", madeToOrder.slug));
-  await expect(page.locator("main").getByTestId("lead-time")).toHaveText(
-    new RegExp(`ready in about ${madeToOrder.leadTimeDays} days`, "i"),
-  );
+  await expect(page.locator("main")).not.toContainText(/ready in about/i);
 });
 
-test("AC-06: sold-out product keeps photos, drops price and notes", async ({ page }) => {
+test("AC-06: sold-out product keeps photos and description, drops price and notes", async ({ page }) => {
   await page.goto(productUrl("uk", soldOut.slug));
   const main = page.locator("main");
   await expect(main.getByTestId("availability")).toHaveText(uk.ProductPage.availability.sold_out);
   await expect(main.getByRole("region", { name: uk.ProductPage.photos }).locator("img[alt]")).toHaveCount(
     soldOut.images.length,
   );
-  for (const id of ["price", "lead-time", "embossing", "gift-wrapping"]) {
+  for (const id of ["price", "gift-wrapping"]) {
     await expect(main.getByTestId(id), id).toHaveCount(0);
   }
   await expect(main).not.toContainText(priceText(soldOut.price!, "uk"));
@@ -108,12 +116,9 @@ test("AC-06: sold-out product keeps photos, drops price and notes", async ({ pag
 test("AC-13: no row, label or placeholder for empty details", async ({ page }) => {
   await page.goto(productUrl("uk", madeToOrder.slug));
   const main = page.locator("main");
-  for (const id of ["detail-materials", "detail-dimensions", "detail-colors"]) {
-    await expect(main.getByTestId(id), id).toHaveCount(0);
-  }
-  await expect(main).not.toContainText("Матеріали");
+  // Every bag has materials and colours now (2026-12-14); its empty dimensions leave no row.
+  await expect(main.getByTestId("detail-dimensions")).toHaveCount(0);
   await expect(main).not.toContainText("Розміри");
-  await expect(main).not.toContainText("Кольори");
 });
 
 test("AC-05: a hidden product's address is the site's not-found page with no trace of it", async ({ page }) => {
@@ -148,9 +153,8 @@ test("AC-07 (en): English interface on a made-to-order page", async ({ page }) =
   await page.goto(productUrl("en", madeToOrder.slug));
   const main = page.locator("main");
   await expect(main.getByTestId("availability")).toHaveText(en.ProductPage.availability.made_to_order);
-  await expect(main.getByTestId("embossing")).toContainText(/embossing/i);
   await expect(main.getByTestId("ready-message")).toContainText(`order “${text(madeToOrder.title, "en")}”`);
-  await expect(main.getByTestId("ready-message")).toContainText("Initials for embossing");
+  await expect(main.getByTestId("ready-message")).not.toContainText(/embossing/i);
   await expect(main.getByRole("button", { name: "Copy message" })).toBeVisible();
 });
 
@@ -261,6 +265,7 @@ test("the related bags stand in one row that scrolls sideways on a phone", async
 test("the details' labels and values stand on one baseline", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(productUrl("uk", inStock.slug));
+  await page.locator("main summary", { hasText: uk.ProductPage.sections.details }).click();
   const rows = await page.locator("main dl > div").evaluateAll((divs) =>
     divs.map((div) =>
       [...div.children].map((cell) => {
@@ -276,4 +281,29 @@ test("the details' labels and values stand on one baseline", async ({ page }) =>
   );
   expect(rows.length).toBeGreaterThan(0);
   for (const [label, value] of rows) expect(Math.abs(label! - value!)).toBeLessThanOrEqual(0.5);
+});
+
+// Owner, 2026-12-14: on a phone «Опис» and «Характеристики» are accordions, «Опис» open and
+// «Характеристики» closed, that toggle on a tap; on desktop their content is always shown and there is no accordion row.
+test("phone: description open, details closed, both toggle on a tap", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(productUrl("uk", inStock.slug));
+  const main = page.locator("main");
+  const summaries = main.locator("summary");
+  await expect(summaries).toHaveText([uk.ProductPage.sections.description, uk.ProductPage.sections.details]);
+  await expect(main.getByTestId("description")).toBeVisible();
+  await expect(main.getByTestId("detail-materials").locator("dd")).toBeHidden();
+  await summaries.nth(1).click();
+  await expect(main.getByTestId("detail-materials").locator("dd")).toBeVisible();
+  await summaries.first().click();
+  await expect(main.getByTestId("description")).toBeHidden();
+});
+
+test("desktop: description and details are always shown, with no accordion row", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(productUrl("en", inStock.slug));
+  const main = page.locator("main");
+  await expect(main.getByTestId("description")).toBeVisible();
+  await expect(main.getByTestId("detail-materials").locator("dd")).toBeVisible();
+  for (const summary of await main.locator("summary").all()) await expect(summary).toBeHidden();
 });

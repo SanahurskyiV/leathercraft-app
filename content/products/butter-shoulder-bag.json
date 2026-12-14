@@ -11,6 +11,16 @@
   "category": "medium",
   "price": 3400,
   "availability": "in_stock",
+  "materials": {
+    "uk": "Італійська шкіра",
+    "en": "Italian leather"
+  },
+  "colors": [
+    {
+      "uk": "Вершковий",
+      "en": "Butter"
+    }
+  ],
   "dateAdded": "2026-11-17",
   "images": [
     {

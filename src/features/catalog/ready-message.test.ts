@@ -17,35 +17,28 @@ const states = ["in_stock", "made_to_order", "sold_out"] as const;
 describe("ready Direct message", () => {
   for (const locale of ["uk", "en"] as const) {
     for (const availability of states) {
-      for (const embossing of [false, true]) {
-        it(`${locale} · ${availability} · embossing ${embossing ? "on" : "off"}`, () => {
-          const message = buildReadyMessage(
-            { title: titles[locale], slug: "demo-weekender", locale, availability, embossing },
-            t(locale),
-          );
-          expect(message).toContain(titles[locale]);
-          expect(message).toContain(`${SITE_URL}/${LOCALE_SEGMENT[locale]}/products/demo-weekender/`);
+      it(`${locale} · ${availability}`, () => {
+        const message = buildReadyMessage(
+          { title: titles[locale], slug: "demo-weekender", locale, availability },
+          t(locale),
+        );
+        expect(message).toContain(titles[locale]);
+        expect(message).toContain(`${SITE_URL}/${LOCALE_SEGMENT[locale]}/products/demo-weekender/`);
+        // No name embossing any more (owner, 2026-12-14): the message never asks for initials.
+        expect(message).not.toMatch(locale === "uk" ? /ініціал/i : /initials/i);
 
-          const invitesInitials = embossing && availability !== "sold_out";
-          const initials = locale === "uk" ? /ініціал/i : /initials/i;
-          expect(initials.test(message)).toBe(invitesInitials);
-
-          const intent = {
-            uk: { in_stock: /купити/, made_to_order: /замовити/, sold_out: /схож/ },
-            en: { in_stock: /buy/, made_to_order: /order/, sold_out: /similar/ },
-          }[locale][availability];
-          expect(message).toMatch(intent);
-        });
-      }
+        const intent = {
+          uk: { in_stock: /купити/, made_to_order: /замовити/, sold_out: /схож/ },
+          en: { in_stock: /buy/, made_to_order: /order/, sold_out: /similar/ },
+        }[locale][availability];
+        expect(message).toMatch(intent);
+      });
     }
   }
 
   it("keeps a title with quotes and angle brackets as plain text", () => {
     const title = `Гаманець "Класика" <міні>`;
-    const message = buildReadyMessage(
-      { title, slug: "x", locale: "uk", availability: "in_stock", embossing: false },
-      t("uk"),
-    );
+    const message = buildReadyMessage({ title, slug: "x", locale: "uk", availability: "in_stock" }, t("uk"));
     expect(message).toContain(title);
   });
 });

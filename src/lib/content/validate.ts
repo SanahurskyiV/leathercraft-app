@@ -44,7 +44,6 @@ const MESSAGES: Record<string, string> = {
   price: "Ціна має бути цілим додатним числом гривень (наприклад, 1800).",
   availability: "Потрібно вказати наявність: в наявності, під замовлення або продано.",
   images: "Потрібне щонайменше одне фото, перш ніж товар з'явиться на сайті.",
-  leadTimeDays: "Товар під замовлення має вказувати, за скільки днів його буде виготовлено (щонайменше 1 день).",
   category: "Потрібно вибрати категорію.",
   slug: "Адреса має бути латиницею в нижньому регістрі, слова через дефіс.",
   dateAdded: "Дата додавання має бути справжнім днем у форматі РРРР-ММ-ДД (наприклад, 2026-12-05).",
@@ -170,12 +169,9 @@ export function checkCatalog({
     if (!base.success) continue;
 
     // Checked from the base data too, so it is reported even when other rules already fail.
-    const { availability, leadTimeDays, category, dateAdded } = base.data;
+    const { category, dateAdded } = base.data;
     // Plain YYYY-MM-DD string comparison; a hidden product never reaches this point.
     if (dateAdded && dateAdded > today) add("dateAdded", FUTURE_DATE);
-    if (availability === "made_to_order" && !(typeof leadTimeDays === "number" && leadTimeDays >= 1)) {
-      add("leadTimeDays");
-    }
     if (category && !known.has(category)) {
       add("category", `Категорії «${category}» немає в каталозі: виберіть наявну категорію.`);
     }

@@ -14,9 +14,8 @@ import { photoTint } from "./photo-tint";
 import { buildReadyMessage } from "./ready-message";
 
 // SCR-01 Product page (server component). Everything the owner typed renders as text (sad §8
-// Output encoding). Empty details are left out entirely (AC-13). A sold-out page keeps photos
-// and details but drops price, lead time, embossing and gift wrapping (AC-06). The description is
-// not shown on the page (owner, 2026-12-13); it stays in the meta description and share card.
+// Output encoding). Empty details are left out entirely (AC-13). A sold-out page keeps photos,
+// description and details but drops price and gift wrapping (AC-06).
 
 const BADGE: Record<Availability, BadgeVariant> = {
   in_stock: "default",
@@ -38,6 +37,31 @@ const OTHER_PHOTO_SIZES = `(min-width: 768px) 25vw, ${PHONE_PHOTO_SIZES}`;
 // A related card is 42 % of a phone screen wide (two and a bit in view), a quarter of the row from md.
 const RELATED_CARD = "w-[42%] shrink-0 snap-start md:w-[calc((100%-2.25rem)/4)]";
 const RELATED_SIZES = "(min-width: 768px) 25vw, 42vw";
+// The phone accordions: a closed <details> hides its content; from md `::details-content` shows it
+// and the summary row is hidden.
+const ACCORDION =
+  "group border-t border-divider md:border-0 md:[&::details-content]:block md:[&::details-content]:[content-visibility:visible]";
+const SUMMARY =
+  "flex min-h-14 cursor-pointer list-none items-center justify-between font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:hidden [&::-webkit-details-marker]:hidden";
+
+/** The default down-chevron; it turns up while its accordion is open. */
+function Chevron() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className="size-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}
+
 const OTHER_PHOTO_FRAME = "aspect-4/5 h-auto w-full rounded-sm bg-photo-tint object-cover";
 
 export type ProductPageProps = {
@@ -69,7 +93,6 @@ export async function ProductPage({
       slug: product.slug,
       locale,
       availability: product.availability,
-      embossing: product.embossing,
     },
     (key, values) => tm(key, values),
   );
@@ -158,40 +181,57 @@ export async function ProductPage({
             )}
           </div>
 
-          {product.availability === "made_to_order" && product.leadTimeDays !== undefined && (
-            <p data-testid="lead-time">{t("leadTime", { days: product.leadTimeDays })}</p>
-          )}
-
-          {details.length > 0 && (
-            <dl className="grid grid-cols-[auto_1fr] items-baseline gap-x-8 gap-y-3 border-t border-divider pt-5 text-sm">
-              {details.map((d) => (
-                <div key={d.id} data-testid={`detail-${d.id}`} className="contents">
-                  <dt className="text-[0.6875rem] font-medium tracking-[0.16em] text-muted-foreground uppercase">
-                    {d.label}
-                  </dt>
-                  <dd>{d.value}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
+          {/* Phones (owner, 2026-12-14): «Description» and «Details» are accordions, the description open and the details closed, a
+            chevron that turns on opening; native <details>, no script. From md both stay open with no
+            summary row: details first, then the description on its linen panel. */}
+          <div className="flex flex-col border-b border-divider md:gap-4 md:border-0">
+            <details open className={ACCORDION}>
+              <summary className={SUMMARY}>
+                {t("sections.description")}
+                <Chevron />
+              </summary>
+              <p
+                data-testid="description"
+                className="pb-5 leading-relaxed whitespace-pre-line md:rounded-sm md:bg-highlight md:px-5 md:py-4"
+              >
+                {product.description}
+              </p>
+            </details>
+            {details.length > 0 && (
+              <details className={`${ACCORDION} md:order-first`}>
+                <summary className={SUMMARY}>
+                  {t("sections.details")}
+                  <Chevron />
+                </summary>
+                <dl className="grid grid-cols-[auto_1fr] items-baseline gap-x-8 gap-y-3 pb-5 text-sm md:border-t md:border-divider md:pt-5 md:pb-0">
+                  {details.map((d) => (
+                    <div key={d.id} data-testid={`detail-${d.id}`} className="contents">
+                      <dt className="text-[0.6875rem] font-medium tracking-[0.16em] text-muted-foreground uppercase">
+                        {d.label}
+                      </dt>
+                      <dd>{d.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </details>
+            )}
+          </div>
           {/* Other colours (owner, 2026-12-13): every bag can be made in a colour not on the site. */}
-          <p data-testid="other-colors" className="-mt-1 text-sm text-muted-foreground">
+          <p data-testid="other-colors" className="text-sm text-muted-foreground">
             {t("otherColors")}
           </p>
 
-          {!soldOut && (product.embossing || giftWrapping) && (
-            <ul className="flex flex-col gap-1 text-sm">
-              {product.embossing && <li data-testid="embossing">{t("embossing")}</li>}
-              <li data-testid="gift-wrapping">{giftWrapping}</li>
-            </ul>
-          )}
+          <DirectHandoff message={message} handle={instagramHandle} soldOut={soldOut} />
 
-          {/* Delivery stands above the Direct block (owner, 2026-12-13). */}
-          <p data-testid="delivery" className="text-sm text-muted-foreground">
+          {/* Gift wrapping and delivery stand below the Direct block (owner, 2026-12-14). */}
+          {!soldOut && giftWrapping && (
+            <p data-testid="gift-wrapping" className="text-sm">
+              {giftWrapping}
+            </p>
+          )}
+          <p data-testid="delivery" className="-mt-2 text-sm text-muted-foreground">
             {ts("delivery")}
           </p>
-
-          <DirectHandoff message={message} handle={instagramHandle} soldOut={soldOut} />
         </section>
       </PhotoViewer>
 

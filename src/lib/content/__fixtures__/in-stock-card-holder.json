@@ -1,10 +1,9 @@
 {
-  "slug": "in-stock-with-lead-time",
+  "slug": "in-stock-card-holder",
   "title": { "uk": "Картхолдер у наявності" },
   "description": { "uk": "Опис." },
   "category": "large",
   "price": 800,
   "availability": "in_stock",
-  "images": [{ "src": "/images/products/demo-weekender-1.jpg" }],
-  "leadTimeDays": 10
+  "images": [{ "src": "/images/products/demo-weekender-1.jpg" }]
 }

@@ -125,10 +125,6 @@ export const productBaseSchema = z.object({
   /** The model name the owner gives every colour of one bag; never shown. Products with the same
    *  model, case aside, lead «You may also like» on each other's pages (owner, 2026-12-13). */
   model: blankToUndefined(z.string().trim()),
-  /** Days to make a made-to-order item; ignored for other availabilities. */
-  leadTimeDays: blankToUndefined(z.number().int()),
-  /** Name embossing offered. */
-  embossing: blankToUndefined(z.boolean()),
   /** Orders listings only, never shown (feature SAD §4 D). Absent = after the dated products. */
   dateAdded: blankToUndefined(dateSchema),
 });
@@ -138,23 +134,17 @@ export type ProductBase = z.infer<typeof productBaseSchema>;
 export const MAX_PRODUCT_PHOTOS = 5;
 
 /** Visible layer: the publication rules (spec §5) every product that is not hidden must meet. */
-export const productSchema = productBaseSchema
-  .extend({
-    title: localizedSchema,
-    description: localizedSchema,
-    category: slugSchema,
-    price: z.number().int().positive(),
-    availability: availabilitySchema,
-    images: z
-      .array(productImageSchema.extend({ src: webPhotoPath("/images/products/") }))
-      .min(1)
-      .max(MAX_PRODUCT_PHOTOS),
-  })
-  .superRefine((p, ctx) => {
-    if (p.availability === "made_to_order" && !(typeof p.leadTimeDays === "number" && p.leadTimeDays >= 1)) {
-      ctx.addIssue({ code: "custom", path: ["leadTimeDays"], message: "made-to-order product needs leadTimeDays ≥ 1" });
-    }
-  });
+export const productSchema = productBaseSchema.extend({
+  title: localizedSchema,
+  description: localizedSchema,
+  category: slugSchema,
+  price: z.number().int().positive(),
+  availability: availabilitySchema,
+  images: z
+    .array(productImageSchema.extend({ src: webPhotoPath("/images/products/") }))
+    .min(1)
+    .max(MAX_PRODUCT_PHOTOS),
+});
 export type Product = z.infer<typeof productSchema>;
 
 /** content/site.json: brand-wide settings the owner can edit. */

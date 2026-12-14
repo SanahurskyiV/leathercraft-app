@@ -26,7 +26,7 @@ updated_at: "2026-12-05"
 - Lead time — how long a made-to-order product takes to make, stated in days. NOT delivery time, which belongs to the delivery terms.
 - Listing — any public page or block that shows product cards: the home page's selection, the catalog page or a category page. NOT a product page.
 - Logo — the brand's wordmark «PUNDYK» with «leathercraft» beneath, as the business owner designed it, shown on the site as her exported image. NOT the heading typeface, which only resembles it.
-- Name embossing — personalisation by pressing initials or a name into the leather, offered per product. NOT a colour choice.
+- Name embossing — personalisation by pressing initials or a name into the leather. The owner dropped the service on 2026-12-14: the site no longer offers it. NOT a colour choice.
 - Product — one item design the brand sells, with photos, a price in hryvnias, availability and details (materials, dimensions, colours). NOT a variant: colours are listed for information, not selected.
 - Product card — a product's summary in a listing: main photo, name, price (none when sold out) and availability label, opening the product page. NOT the product page.
 - Product page — the public page for one product. NOT a category or catalog listing page.

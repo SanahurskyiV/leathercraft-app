@@ -11,6 +11,16 @@
   "category": "medium",
   "price": 3400,
   "availability": "in_stock",
+  "materials": {
+    "uk": "Італійська лакована шкіра",
+    "en": "Italian patent leather"
+  },
+  "colors": [
+    {
+      "uk": "Жовтий",
+      "en": "Yellow"
+    }
+  ],
   "dateAdded": "2026-11-30",
   "images": [
     {

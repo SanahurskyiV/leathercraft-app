@@ -11,6 +11,16 @@
   "category": "medium",
   "price": 3600,
   "availability": "in_stock",
+  "materials": {
+    "uk": "Італійська лакована шкіра",
+    "en": "Italian patent leather"
+  },
+  "colors": [
+    {
+      "uk": "Бордовий",
+      "en": "Burgundy"
+    }
+  ],
   "dateAdded": "2026-12-05",
   "images": [
     {

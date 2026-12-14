@@ -11,6 +11,16 @@
   "category": "medium",
   "price": 3800,
   "availability": "in_stock",
+  "materials": {
+    "uk": "Італійська зерниста шкіра",
+    "en": "Italian pebbled leather"
+  },
+  "colors": [
+    {
+      "uk": "Чорний",
+      "en": "Black"
+    }
+  ],
   "dateAdded": "2026-12-04",
   "images": [
     {

@@ -30,10 +30,10 @@ describe("publication rules → reasons", () => {
 
   it("AC-03: a fractional or zero price is a reason on «ціна»", () => {
     for (const price of [1800.5, 0]) {
-      const p = fixture("in-stock-with-lead-time.json");
+      const p = fixture("in-stock-card-holder.json");
       p.data = { ...(p.data as object), price };
       const reasons = checkCatalog({ products: [p], categories });
-      expect(fields(reasons)).toEqual(["in-stock-with-lead-time:price"]);
+      expect(fields(reasons)).toEqual(["in-stock-card-holder:price"]);
       expect(reasons[0].message).toMatch(/ціна/i);
     }
   });
@@ -50,10 +50,10 @@ describe("publication rules → reasons", () => {
       "/images/products/Сумка 1.jpg",
       "/images/products/bag 1.jpg",
     ]) {
-      const p = fixture("in-stock-with-lead-time.json");
+      const p = fixture("in-stock-card-holder.json");
       p.data = { ...(p.data as object), images: [{ src }] };
       const reasons = checkCatalog({ products: [p], categories });
-      expect(fields(reasons), src).toEqual(["in-stock-with-lead-time:images"]);
+      expect(fields(reasons), src).toEqual(["in-stock-card-holder:images"]);
       expect(reasons[0].message).toMatch(/JPG, PNG або WebP/);
     }
     for (const src of [
@@ -61,25 +61,25 @@ describe("publication rules → reasons", () => {
       "/images/products/IMG_1234.JPG",
       "/images/products/a.png",
     ]) {
-      const p = fixture("in-stock-with-lead-time.json");
+      const p = fixture("in-stock-card-holder.json");
       p.data = { ...(p.data as object), images: [{ src }] };
       expect(checkCatalog({ products: [p], categories }), src).toEqual([]);
     }
   });
 
   it("a visible product holds at most five photos", () => {
-    const p = fixture("in-stock-with-lead-time.json");
+    const p = fixture("in-stock-card-holder.json");
     const photo = (i: number) => ({ src: `/images/products/bag-${i}.jpg` });
     p.data = { ...(p.data as object), images: [1, 2, 3, 4, 5].map(photo) };
     expect(checkCatalog({ products: [p], categories })).toEqual([]);
     p.data = { ...(p.data as object), images: [1, 2, 3, 4, 5, 6].map(photo) };
     const reasons = checkCatalog({ products: [p], categories });
-    expect(fields(reasons)).toEqual(["in-stock-with-lead-time:images"]);
+    expect(fields(reasons)).toEqual(["in-stock-card-holder:images"]);
     expect(reasons[0].message).toMatch(/не більше 5 фото/);
   });
 
   it("a hidden draft may hold any photo until it is published", () => {
-    const p = fixture("in-stock-with-lead-time.json");
+    const p = fixture("in-stock-card-holder.json");
     p.data = { ...(p.data as object), hidden: true, images: [{ src: "/images/products/IMG_1234.HEIC" }] };
     expect(checkCatalog({ products: [p], categories })).toEqual([]);
   });
@@ -100,23 +100,9 @@ describe("publication rules → reasons", () => {
     expect(good).toEqual([]);
   });
 
-  it("AC-08: a made-to-order product must state how many days it takes", () => {
-    const reasons = checkCatalog({ products: [fixture("made-to-order-no-lead-time.json")], categories });
-    expect(fields(reasons)).toEqual(["made-to-order-no-lead-time:leadTimeDays"]);
-    expect(reasons[0].message).toMatch(/дн/i);
-  });
-
-  it("AC-08: the lead-time reason is reported alongside other reasons", () => {
-    const p = fixture("made-to-order-no-lead-time.json");
-    p.data = { ...(p.data as object), images: [] };
-    expect(fields(checkCatalog({ products: [p], categories }))).toEqual([
-      "made-to-order-no-lead-time:images",
-      "made-to-order-no-lead-time:leadTimeDays",
-    ]);
-  });
-
-  it("an in-stock product with a lead time yields no reason (ignored)", () => {
-    expect(checkCatalog({ products: [fixture("in-stock-with-lead-time.json")], categories })).toEqual([]);
+  // The owner dropped the lead time (2026-12-14): a made-to-order product needs no number of days.
+  it("a made-to-order product without a lead time yields no reason", () => {
+    expect(checkCatalog({ products: [fixture("made-to-order-no-lead-time.json")], categories })).toEqual([]);
   });
 
   it("AC-09: names the product that points to a missing category", () => {
@@ -127,7 +113,7 @@ describe("publication rules → reasons", () => {
 
   it("names a product whose slug field differs from its file name", () => {
     const reasons = checkCatalog({
-      products: [fixture("in-stock-with-lead-time.json", "renamed-file.json")],
+      products: [fixture("in-stock-card-holder.json", "renamed-file.json")],
       categories,
     });
     expect(fields(reasons)).toEqual(["renamed-file:slug"]);

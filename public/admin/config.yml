@@ -171,15 +171,6 @@ collections:
           widget: string,
           required: false,
         }
-      - {
-          name: leadTimeDays,
-          label: "Строк виготовлення, днів (для «під замовлення»)",
-          widget: number,
-          value_type: int,
-          min: 1,
-          required: false,
-        }
-      - { name: embossing, label: "Тиснення імені", widget: boolean, default: false, required: false }
       # Saved as a plain YYYY-MM-DD day: `format` fixes the stored value, `time_format: false` drops
       # the time, so the publication gate never sees a time zone suffix (feature SAD §11).
       - {

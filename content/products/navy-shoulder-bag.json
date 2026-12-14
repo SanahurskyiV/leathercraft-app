@@ -11,6 +11,16 @@
   "category": "medium",
   "price": 3600,
   "availability": "in_stock",
+  "materials": {
+    "uk": "Італійська шкіра",
+    "en": "Italian leather"
+  },
+  "colors": [
+    {
+      "uk": "Темно-синій",
+      "en": "Navy"
+    }
+  ],
   "dateAdded": "2026-11-18",
   "images": [
     {

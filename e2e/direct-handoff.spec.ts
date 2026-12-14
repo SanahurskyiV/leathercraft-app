@@ -35,11 +35,11 @@ test.describe("desktop", () => {
     await expect(link).toHaveAttribute("href", `https://www.instagram.com/${HANDLE}/`);
   });
 
-  test("AC-07: made-to-order message is an order request inviting initials", async ({ page }) => {
+  test("AC-07: made-to-order message is an order request, with no initials (no embossing)", async ({ page }) => {
     await page.goto(productUrl("uk", MADE_TO_ORDER!.slug));
     const message = page.getByTestId("ready-message");
     await expect(message).toContainText(`замовити «${text(MADE_TO_ORDER!.title, "uk")}»`);
-    await expect(message).toContainText("Ініціали для тиснення");
+    await expect(message).not.toContainText("Ініціали");
   });
 
   test("AC-06: sold out — the action asks about a similar item", async ({ page }) => {

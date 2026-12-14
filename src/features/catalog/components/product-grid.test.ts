@@ -26,7 +26,6 @@ const product = (slug: string, availability: LocalizedProduct["availability"], e
       { src: `/images/products/${slug}-2.jpg`, alt: `Друге фото ${slug}` },
     ],
     colors: [],
-    embossing: false,
     ...extra,
   }) as LocalizedProduct;
 
