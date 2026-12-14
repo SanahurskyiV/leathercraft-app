@@ -60,15 +60,12 @@ test("AC-01: in-stock product shows name, photos, price, label, details, gift wr
   await expect(main.getByTestId("gift-wrapping")).toContainText("подарункове пакування");
   const category = categories.find((c) => c.slug === inStock.category)!;
   await expect(main.getByTestId("category")).toContainText(text(category.title, "uk"));
-  // Owner, 2026-12-14: the description stands on a linen panel.
-  const panel = await main.getByTestId("description").evaluate((p) => getComputedStyle(p).backgroundColor);
-  expect(panel).not.toBe("rgba(0, 0, 0, 0)");
-  // Owner, 2026-12-14: name, then label and price, then materials and colours, then the description.
+  // Owner, 2026-12-14: name, then label and price, then the «Опис» accordion, then «Характеристики».
   const priceBox = await main.getByTestId("price").boundingBox();
-  const detailsBox = await main.getByTestId("detail-materials").locator("dt").boundingBox();
   const descriptionBox = await main.getByTestId("description").boundingBox();
-  expect(detailsBox!.y).toBeGreaterThan(priceBox!.y);
-  expect(descriptionBox!.y).toBeGreaterThan(detailsBox!.y);
+  const detailsBox = await main.locator("summary", { hasText: uk.ProductPage.sections.details }).boundingBox();
+  expect(descriptionBox!.y).toBeGreaterThan(priceBox!.y);
+  expect(detailsBox!.y).toBeGreaterThan(descriptionBox!.y);
 });
 
 test("AC-01 (en): English interface and English fields", async ({ page }) => {
@@ -283,7 +280,7 @@ test("the details' labels and values stand on one baseline", async ({ page }) =>
   for (const [label, value] of rows) expect(Math.abs(label! - value!)).toBeLessThanOrEqual(0.5);
 });
 
-// Owner, 2026-12-14: on a phone «Опис» and «Характеристики» are accordions, «Опис» open and
+// Owner, 2026-12-14: «Опис» and «Характеристики» are accordions, «Опис» open and
 // «Характеристики» closed, that toggle on a tap; on desktop their content is always shown and there is no accordion row.
 test("phone: description open, details closed, both toggle on a tap", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -299,13 +296,19 @@ test("phone: description open, details closed, both toggle on a tap", async ({ p
   await expect(main.getByTestId("description")).toBeHidden();
 });
 
-test("desktop: description and details are always shown, with no accordion row", async ({ page }) => {
+test("desktop: the same accordions, description open and details closed", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(productUrl("en", inStock.slug));
   const main = page.locator("main");
+  const summaries = main.locator("summary");
+  await expect(summaries).toHaveText([en.ProductPage.sections.description, en.ProductPage.sections.details]);
   await expect(main.getByTestId("description")).toBeVisible();
+  await expect(main.getByTestId("detail-materials").locator("dd")).toBeHidden();
+  await summaries.nth(1).click();
   await expect(main.getByTestId("detail-materials").locator("dd")).toBeVisible();
-  for (const summary of await main.locator("summary").all()) await expect(summary).toBeHidden();
+  // No linen panel any more: the description sits on the page background.
+  const panel = await main.getByTestId("description").evaluate((p) => getComputedStyle(p).backgroundColor);
+  expect(panel).toBe("rgba(0, 0, 0, 0)");
 });
 
 // Owner, 2026-12-14: fewer text styles. The notes around the Direct block share one size and
