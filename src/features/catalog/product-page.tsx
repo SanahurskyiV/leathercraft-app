@@ -37,12 +37,10 @@ const OTHER_PHOTO_SIZES = `(min-width: 768px) 25vw, ${PHONE_PHOTO_SIZES}`;
 // A related card is 42 % of a phone screen wide (two and a bit in view), a quarter of the row from md.
 const RELATED_CARD = "w-[42%] shrink-0 snap-start md:w-[calc((100%-2.25rem)/4)]";
 const RELATED_SIZES = "(min-width: 768px) 25vw, 42vw";
-// The phone accordions: a closed <details> hides its content; from md `::details-content` shows it
-// and the summary row is hidden.
-const ACCORDION =
-  "group border-t border-divider md:border-0 md:[&::details-content]:block md:[&::details-content]:[content-visibility:visible]";
+// The accordions (phones and desktop alike): a closed <details> hides its content.
+const ACCORDION = "group border-t border-divider";
 const SUMMARY =
-  "flex min-h-14 cursor-pointer list-none items-center justify-between font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:hidden [&::-webkit-details-marker]:hidden";
+  "flex min-h-14 cursor-pointer list-none items-center justify-between font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [&::-webkit-details-marker]:hidden";
 
 /** The default down-chevron; it turns up while its accordion is open. */
 function Chevron() {
@@ -181,34 +179,31 @@ export async function ProductPage({
             )}
           </div>
 
-          {/* Phones (owner, 2026-12-14): «Description» and «Details» are accordions, the description open and the details closed, a
-            chevron that turns on opening; native <details>, no script. From md both stay open with no
-            summary row: details first, then the description on its linen panel. */}
-          <div className="flex flex-col border-b border-divider md:gap-4 md:border-0">
+          {/* Two text styles here (owner, 2026-12-14): the accordion titles, and their content at one
+            size (labels muted). The notes around the Direct block share one small muted style. */}
+          {/* «Description» and «Details» are accordions on phones and desktop (owner, 2026-12-14): the
+            description open, the details closed, a chevron that turns on opening; native <details>, no
+            script. */}
+          <div className="flex flex-col border-b border-divider">
             <details open className={ACCORDION}>
               <summary className={SUMMARY}>
                 {t("sections.description")}
                 <Chevron />
               </summary>
-              <p
-                data-testid="description"
-                className="pb-5 leading-relaxed whitespace-pre-line md:rounded-sm md:bg-highlight md:px-5 md:py-4"
-              >
+              <p data-testid="description" className="pb-5 text-sm leading-relaxed whitespace-pre-line">
                 {product.description}
               </p>
             </details>
             {details.length > 0 && (
-              <details className={`${ACCORDION} md:order-first`}>
+              <details className={ACCORDION}>
                 <summary className={SUMMARY}>
                   {t("sections.details")}
                   <Chevron />
                 </summary>
-                <dl className="grid grid-cols-[auto_1fr] items-baseline gap-x-8 gap-y-3 pb-5 text-sm md:border-t md:border-divider md:pt-5 md:pb-0">
+                <dl className="grid grid-cols-[auto_1fr] items-baseline gap-x-8 gap-y-3 pb-5 text-sm">
                   {details.map((d) => (
                     <div key={d.id} data-testid={`detail-${d.id}`} className="contents">
-                      <dt className="text-[0.6875rem] font-medium tracking-[0.16em] text-muted-foreground uppercase">
-                        {d.label}
-                      </dt>
+                      <dt className="text-muted-foreground">{d.label}</dt>
                       <dd>{d.value}</dd>
                     </div>
                   ))}
@@ -225,7 +220,7 @@ export async function ProductPage({
 
           {/* Gift wrapping and delivery stand below the Direct block (owner, 2026-12-14). */}
           {!soldOut && giftWrapping && (
-            <p data-testid="gift-wrapping" className="text-sm">
+            <p data-testid="gift-wrapping" className="text-sm text-muted-foreground">
               {giftWrapping}
             </p>
           )}
