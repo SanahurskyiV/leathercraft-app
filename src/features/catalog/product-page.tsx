@@ -15,7 +15,7 @@ import { buildReadyMessage } from "./ready-message";
 
 // SCR-01 Product page (server component). Everything the owner typed renders as text (sad §8
 // Output encoding). Empty details are left out entirely (AC-13). A sold-out page keeps photos,
-// description and details but drops price, lead time and gift wrapping (AC-06).
+// description and details but drops price and gift wrapping (AC-06).
 
 const BADGE: Record<Availability, BadgeVariant> = {
   in_stock: "default",
@@ -156,11 +156,13 @@ export async function ProductPage({
             )}
           </div>
 
-          {product.availability === "made_to_order" && product.leadTimeDays !== undefined && (
-            <p data-testid="lead-time">{t("leadTime", { days: product.leadTimeDays })}</p>
-          )}
-
-          <p className="leading-relaxed whitespace-pre-line">{product.description}</p>
+          {/* The description on a linen panel (owner, 2026-12-14). */}
+          <p
+            data-testid="description"
+            className="rounded-sm bg-highlight px-5 py-4 leading-relaxed whitespace-pre-line"
+          >
+            {product.description}
+          </p>
 
           {details.length > 0 && (
             <dl className="grid grid-cols-[auto_1fr] items-baseline gap-x-8 gap-y-3 border-t border-divider pt-5 text-sm">

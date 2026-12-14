@@ -17,7 +17,6 @@ export type ContentProduct = {
   category?: string;
   price?: number;
   availability?: "in_stock" | "made_to_order" | "sold_out";
-  leadTimeDays?: number;
   materials?: Text;
   dimensions?: Text;
   colors?: Text[];
@@ -70,9 +69,9 @@ const first = (pred: (p: ContentProduct) => boolean) => visibleProducts.find(pre
 export const IN_STOCK = first(
   (p) => p.availability === "in_stock" && !!p.materials && (p.colors?.length ?? 0) > 0 && p.images.length > 1,
 );
-/** A made-to-order product with a lead time and no details. */
+/** A made-to-order product with no details. */
 export const MADE_TO_ORDER = first(
-  (p) => p.availability === "made_to_order" && !!p.leadTimeDays && !p.materials && !p.dimensions && !p.colors?.length,
+  (p) => p.availability === "made_to_order" && !p.materials && !p.dimensions && !p.colors?.length,
 );
 export const SOLD_OUT = first((p) => p.availability === "sold_out" && p.price !== undefined);
 /** The product with the longest Ukrainian name, for the wrapping checks. */

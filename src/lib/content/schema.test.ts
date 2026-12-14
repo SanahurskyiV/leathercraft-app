@@ -132,17 +132,9 @@ describe("blank optional fields and photo alt (AC-13)", () => {
     expect(localizeProduct(product, "en").images.map((i) => i.alt)).toEqual(["Key fob", "Key fob"]);
   });
 
-  it("ignores a lead time on an in-stock product", () => {
-    const product = productSchema.parse({ ...(fixture("in-stock-no-details.json") as object), leadTimeDays: 10 });
-    expect(localizeProduct(product, "uk").leadTimeDays).toBeUndefined();
-  });
-
-  it("requires a lead time of at least one day on a made-to-order product", () => {
+  it("publishes a made-to-order product without a lead time (dropped by the owner, 2026-12-14)", () => {
     const base = { ...(fixture("in-stock-no-details.json") as object), availability: "made_to_order" };
-    expect(productSchema.safeParse(base).success).toBe(false);
-    expect(productSchema.safeParse({ ...base, leadTimeDays: 0 }).success).toBe(false);
-    const ok = productSchema.parse({ ...base, leadTimeDays: 14 });
-    expect(localizeProduct(ok, "uk").leadTimeDays).toBe(14);
+    expect(productSchema.safeParse(base).success).toBe(true);
   });
 });
 

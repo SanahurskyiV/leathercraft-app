@@ -25,7 +25,7 @@ plan is to build a prototype on demo data and show it to the **business owner**,
 site yet, before any real launch (idea brief §4, §7).
 
 Committed approach: each product gets its own page with a complete set of details: photos, a price in
-hryvnias, honest availability, materials, dimensions, colours, lead time for made-to-order items,
+hryvnias, honest availability, materials, dimensions, colours,
 and (until 2026-12-14) whether name embossing is offered. The page ends in a **Direct handoff**, a ready message that
 names the exact item. It is grounded in three findings. First, competitive research found no
 comparable Ukrainian leather shop that carries the chosen item into a messenger conversation; they
@@ -94,7 +94,7 @@ The developer role from the glossary has no story here on purpose: the developer
 ### US-06: Describe made-to-order and personalisation
 
 **As a** business owner
-**I want** to state a lead time for made-to-order items (name embossing was dropped by the owner, 2026-12-14)
+**I want** to mark items as made to order (the lead time and name embossing were dropped by the owner, 2026-12-14)
 **So that** buyers know what to expect before they write
 
 ### US-07: Find the product in search
@@ -113,18 +113,18 @@ The developer role from the glossary has no story here on purpose: the developer
 
 ### Product rules (apply to every AC below)
 
-- **Publication rules** (must hold for every product that is not hidden): a Ukrainian name, a Ukrainian description, a price that is a positive whole number of hryvnias, an availability, at least one photo, a category that exists, and, for made-to-order products, a lead time. Materials, dimensions, colours and all English fields are optional.
+- **Publication rules** (must hold for every product that is not hidden): a Ukrainian name, a Ukrainian description, a price that is a positive whole number of hryvnias, an availability, at least one photo, and a category that exists. Materials, dimensions, colours and all English fields are optional.
 - **Hidden products are exempt:** a hidden product may be incomplete and never stops a publication. It must meet every publication rule at the moment it stops being hidden.
 - **Publication:** every change the business owner saves is published automatically, with no further step by the owner. If any visible product breaks a publication rule, the whole publication stops and the live site stays on its last complete version. A product that was never published and breaks a rule simply stays off the site.
 - **Empty optional details** are left out of the page: no empty row, no placeholder.
 - **Dimensions** are a short free-text line written by the owner (for example «20 × 10 × 2 см»). **Colours** are a list of colour names, shown for information only.
-- **Lead time** is a whole number of days, at least 1, shown as «ready in about N days», and only on made-to-order products. A lead time on any other product is ignored.
+- **Lead time:** none. The owner dropped it on 2026-12-14; the made-to-order label is enough and the terms are settled in Direct.
 - **Photos:** the owner sets the order, and the first photo is the main one (used on the page first and in the share preview). When the owner leaves a photo description empty, the product name is used as its description.
 - **Category:** the product page shows its category's name as plain text. It becomes a link once category pages exist (roadmap step 3).
 - **Page address:** the owner sets it when creating the product and may correct it until the product is first published; from then on it never changes, it comes back unchanged if the product is hidden and shown again, and it is never given to another product.
 - **Language:** the product page exists in Ukrainian and English. On the English page the interface is English, and any empty English field shows the Ukrainian text instead.
 - **Ready Direct message:** written in the page's language and always names the product and links to its page. In stock: a request to buy. Made to order: an order request. Sold out: a question about a similar item. It never asks for initials: the owner dropped name embossing (2026-12-14).
-- **Sold-out page:** keeps the photos, description, materials, dimensions and colours, and leaves out the price, lead time and gift-wrapping note.
+- **Sold-out page:** keeps the photos, description, materials, dimensions and colours, and leaves out the price and gift-wrapping note.
 - **Below the Direct handoff** (owner, 2026-12-14): the gift-wrapping note, then the delivery note.
 
 ### AC-01 (US-01) — happy path
@@ -165,11 +165,11 @@ The developer role from the glossary has no story here on purpose: the developer
 
 ### AC-07 (US-06) — happy path
 
-**Given** a published made-to-order product with a lead time of 14 days
+**Given** a published made-to-order product
 **When** a visitor opens its product page
-**Then** the visitor sees «made to order», «ready in about 14 days», and the ready Direct message names the product as an order request; nothing on the page or in the message offers name embossing (dropped by the owner, 2026-12-14)
+**Then** the visitor sees «made to order» (no lead time), and the ready Direct message names the product as an order request; nothing on the page or in the message offers name embossing (dropped by the owner, 2026-12-14)
 
-### AC-08 (US-06) — domain invariant
+### AC-08 (US-06) — domain invariant (retired 2026-12-14: the owner dropped the lead time)
 
 **Given** the catalog contains a visible product marked made to order without a lead time
 **When** the catalog is published

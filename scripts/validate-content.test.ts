@@ -25,7 +25,6 @@ describe("publication gate", () => {
       catalog: {
         products: [
           fixture("visible-no-photos.json"),
-          fixture("made-to-order-no-lead-time.json"),
           fixture("unknown-category.json"),
           fixture("hidden-incomplete.json"),
         ],
@@ -38,7 +37,6 @@ describe("publication gate", () => {
     const text = fs.readFileSync(summary, "utf8");
     expect(text).toContain("Публікацію зупинено");
     expect(text).toMatch(/- \*\*visible-no-photos\*\* — фото — .*фото/);
-    expect(text).toMatch(/- \*\*made-to-order-no-lead-time\*\* — строк виготовлення — /);
     expect(text).toMatch(/- \*\*unknown-category\*\* — категорія — .*belts/);
     expect(text).not.toContain("hidden-incomplete");
     expect(out.join("\n")).toContain("visible-no-photos");

@@ -104,7 +104,6 @@ export function generateListingFixture({
       category: category.slug,
       price: 500 + ((i * 53) % 40) * 50,
       availability,
-      ...(availability === "made_to_order" ? { leadTimeDays: 7 + (i % 14) } : {}),
       ...(dateAdded ? { dateAdded } : {}),
       images: [
         { src: `/images/products/${photo}`, alt: { uk: `Фото виробу ${pad(i)}`, en: `Photo of item ${pad(i)}` } },

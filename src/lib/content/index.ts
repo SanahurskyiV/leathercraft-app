@@ -148,7 +148,6 @@ export function localizeProduct(p: Product, locale: Locale): LocalizedProduct {
     materials: p.materials ? resolveLocalized(p.materials, locale) : undefined,
     dimensions: p.dimensions ? resolveLocalized(p.dimensions, locale) : undefined,
     colors: p.colors.map((c) => resolveLocalized(c, locale)),
-    leadTimeDays: p.availability === "made_to_order" ? p.leadTimeDays : undefined,
   };
 }
 

@@ -59,7 +59,6 @@
       "sold_out": "Sold out"
     },
     "price": "UAH {price, number}",
-    "leadTime": "Ready in about {days, plural, one {# day} other {# days}}",
     "otherColors": "This bag can be made in another colour, even one not shown on the site. Ask about the leather palette in Direct.",
     "related": "You may also like",
     "details": {

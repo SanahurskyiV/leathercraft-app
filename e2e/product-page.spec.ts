@@ -60,7 +60,9 @@ test("AC-01: in-stock product shows name, photos, price, label, details, gift wr
   await expect(main.getByTestId("gift-wrapping")).toContainText("подарункове пакування");
   const category = categories.find((c) => c.slug === inStock.category)!;
   await expect(main.getByTestId("category")).toContainText(text(category.title, "uk"));
-  await expect(main.getByTestId("lead-time")).toHaveCount(0);
+  // Owner, 2026-12-14: the description stands on a linen panel.
+  const panel = await main.getByTestId("description").evaluate((p) => getComputedStyle(p).backgroundColor);
+  expect(panel).not.toBe("rgba(0, 0, 0, 0)");
 });
 
 test("AC-01 (en): English interface and English fields", async ({ page }) => {
@@ -79,18 +81,17 @@ test("AC-01 (en): English interface and English fields", async ({ page }) => {
   expect(deliveryBox!.y).toBeGreaterThan(giftBox!.y);
 });
 
-test("AC-07: made-to-order product shows the label and the lead time, and no embossing note", async ({ page }) => {
+test("AC-07: made-to-order product shows the label, with no lead time and no embossing note", async ({ page }) => {
   await page.goto(productUrl("uk", madeToOrder.slug));
   const main = page.locator("main");
   await expect(main.getByTestId("availability")).toHaveText(uk.ProductPage.availability.made_to_order);
-  await expect(main.getByTestId("lead-time")).toContainText(`${madeToOrder.leadTimeDays} днів`);
+  // Owner, 2026-12-14: no «ready in about N days» any more.
+  await expect(main).not.toContainText("Буде готово");
   await expect(main).not.toContainText("тиснення імені");
   await expect(main.getByTestId("price")).toBeVisible();
 
   await page.goto(productUrl("en", madeToOrder.slug));
-  await expect(page.locator("main").getByTestId("lead-time")).toHaveText(
-    new RegExp(`ready in about ${madeToOrder.leadTimeDays} days`, "i"),
-  );
+  await expect(page.locator("main")).not.toContainText(/ready in about/i);
 });
 
 test("AC-06: sold-out product keeps photos and description, drops price and notes", async ({ page }) => {
@@ -100,7 +101,7 @@ test("AC-06: sold-out product keeps photos and description, drops price and note
   await expect(main.getByRole("region", { name: uk.ProductPage.photos }).locator("img[alt]")).toHaveCount(
     soldOut.images.length,
   );
-  for (const id of ["price", "lead-time", "gift-wrapping"]) {
+  for (const id of ["price", "gift-wrapping"]) {
     await expect(main.getByTestId(id), id).toHaveCount(0);
   }
   await expect(main).not.toContainText(priceText(soldOut.price!, "uk"));
