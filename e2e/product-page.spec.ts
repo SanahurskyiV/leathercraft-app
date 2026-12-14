@@ -54,8 +54,7 @@ test("AC-01: in-stock product shows name, photos, price, label, details, gift wr
   await expect(main.getByTestId("price")).toHaveText(priceText(inStock.price!, "uk"));
   await expect(main.getByTestId("price")).toContainText("грн");
   await expect(main.getByTestId("availability")).toHaveText(uk.ProductPage.availability.in_stock);
-  // Owner, 2026-12-13: the description is not on the page (it stays in the meta description).
-  await expect(main).not.toContainText(text(inStock.description, "uk"));
+  await expect(main).toContainText(text(inStock.description, "uk"));
   await expect(main.getByTestId("detail-materials")).toContainText(text(inStock.materials, "uk"));
   for (const c of inStock.colors ?? []) await expect(main.getByTestId("detail-colors")).toContainText(c.uk);
   await expect(main.getByTestId("gift-wrapping")).toContainText("подарункове пакування");
@@ -72,18 +71,20 @@ test("AC-01 (en): English interface and English fields", async ({ page }) => {
   await expect(main.getByTestId("price")).toContainText(priceText(inStock.price!, "en"));
   for (const c of inStock.colors ?? []) await expect(main.getByTestId("detail-colors")).toContainText(text(c, "en"));
   await expect(main.getByTestId("delivery")).toContainText(/Ukraine/);
-  // Owner, 2026-12-13: the delivery line stands above the Direct block.
-  const deliveryBox = await main.getByTestId("delivery").boundingBox();
+  // Owner, 2026-12-14: gift wrapping, then delivery, stand below the Direct block.
   const directBox = await main.getByTestId("direct-handoff").boundingBox();
-  expect(deliveryBox!.y).toBeLessThan(directBox!.y);
+  const giftBox = await main.getByTestId("gift-wrapping").boundingBox();
+  const deliveryBox = await main.getByTestId("delivery").boundingBox();
+  expect(giftBox!.y).toBeGreaterThan(directBox!.y + directBox!.height - 1);
+  expect(deliveryBox!.y).toBeGreaterThan(giftBox!.y);
 });
 
-test("AC-07: made-to-order product shows the label, the lead time and the embossing note", async ({ page }) => {
+test("AC-07: made-to-order product shows the label and the lead time, and no embossing note", async ({ page }) => {
   await page.goto(productUrl("uk", madeToOrder.slug));
   const main = page.locator("main");
   await expect(main.getByTestId("availability")).toHaveText(uk.ProductPage.availability.made_to_order);
   await expect(main.getByTestId("lead-time")).toContainText(`${madeToOrder.leadTimeDays} днів`);
-  await expect(main.getByTestId("embossing")).toBeVisible();
+  await expect(main).not.toContainText("тиснення імені");
   await expect(main.getByTestId("price")).toBeVisible();
 
   await page.goto(productUrl("en", madeToOrder.slug));
@@ -92,14 +93,14 @@ test("AC-07: made-to-order product shows the label, the lead time and the emboss
   );
 });
 
-test("AC-06: sold-out product keeps photos, drops price and notes", async ({ page }) => {
+test("AC-06: sold-out product keeps photos and description, drops price and notes", async ({ page }) => {
   await page.goto(productUrl("uk", soldOut.slug));
   const main = page.locator("main");
   await expect(main.getByTestId("availability")).toHaveText(uk.ProductPage.availability.sold_out);
   await expect(main.getByRole("region", { name: uk.ProductPage.photos }).locator("img[alt]")).toHaveCount(
     soldOut.images.length,
   );
-  for (const id of ["price", "lead-time", "embossing", "gift-wrapping"]) {
+  for (const id of ["price", "lead-time", "gift-wrapping"]) {
     await expect(main.getByTestId(id), id).toHaveCount(0);
   }
   await expect(main).not.toContainText(priceText(soldOut.price!, "uk"));
@@ -148,9 +149,8 @@ test("AC-07 (en): English interface on a made-to-order page", async ({ page }) =
   await page.goto(productUrl("en", madeToOrder.slug));
   const main = page.locator("main");
   await expect(main.getByTestId("availability")).toHaveText(en.ProductPage.availability.made_to_order);
-  await expect(main.getByTestId("embossing")).toContainText(/embossing/i);
   await expect(main.getByTestId("ready-message")).toContainText(`order “${text(madeToOrder.title, "en")}”`);
-  await expect(main.getByTestId("ready-message")).toContainText("Initials for embossing");
+  await expect(main.getByTestId("ready-message")).not.toContainText(/embossing/i);
   await expect(main.getByRole("button", { name: "Copy message" })).toBeVisible();
 });
 

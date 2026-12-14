@@ -14,9 +14,8 @@ import { photoTint } from "./photo-tint";
 import { buildReadyMessage } from "./ready-message";
 
 // SCR-01 Product page (server component). Everything the owner typed renders as text (sad §8
-// Output encoding). Empty details are left out entirely (AC-13). A sold-out page keeps photos
-// and details but drops price, lead time, embossing and gift wrapping (AC-06). The description is
-// not shown on the page (owner, 2026-12-13); it stays in the meta description and share card.
+// Output encoding). Empty details are left out entirely (AC-13). A sold-out page keeps photos,
+// description and details but drops price, lead time and gift wrapping (AC-06).
 
 const BADGE: Record<Availability, BadgeVariant> = {
   in_stock: "default",
@@ -69,7 +68,6 @@ export async function ProductPage({
       slug: product.slug,
       locale,
       availability: product.availability,
-      embossing: product.embossing,
     },
     (key, values) => tm(key, values),
   );
@@ -162,6 +160,8 @@ export async function ProductPage({
             <p data-testid="lead-time">{t("leadTime", { days: product.leadTimeDays })}</p>
           )}
 
+          <p className="leading-relaxed whitespace-pre-line">{product.description}</p>
+
           {details.length > 0 && (
             <dl className="grid grid-cols-[auto_1fr] items-baseline gap-x-8 gap-y-3 border-t border-divider pt-5 text-sm">
               {details.map((d) => (
@@ -179,19 +179,17 @@ export async function ProductPage({
             {t("otherColors")}
           </p>
 
-          {!soldOut && (product.embossing || giftWrapping) && (
-            <ul className="flex flex-col gap-1 text-sm">
-              {product.embossing && <li data-testid="embossing">{t("embossing")}</li>}
-              <li data-testid="gift-wrapping">{giftWrapping}</li>
-            </ul>
-          )}
+          <DirectHandoff message={message} handle={instagramHandle} soldOut={soldOut} />
 
-          {/* Delivery stands above the Direct block (owner, 2026-12-13). */}
-          <p data-testid="delivery" className="text-sm text-muted-foreground">
+          {/* Gift wrapping and delivery stand below the Direct block (owner, 2026-12-14). */}
+          {!soldOut && giftWrapping && (
+            <p data-testid="gift-wrapping" className="text-sm">
+              {giftWrapping}
+            </p>
+          )}
+          <p data-testid="delivery" className="-mt-2 text-sm text-muted-foreground">
             {ts("delivery")}
           </p>
-
-          <DirectHandoff message={message} handle={instagramHandle} soldOut={soldOut} />
         </section>
       </PhotoViewer>
 

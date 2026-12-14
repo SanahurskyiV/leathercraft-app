@@ -21,6 +21,5 @@
       }
     }
   ],
-  "leadTimeDays": 14,
-  "embossing": true
+  "leadTimeDays": 14
 }

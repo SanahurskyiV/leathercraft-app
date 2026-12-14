@@ -26,7 +26,7 @@ site yet, before any real launch (idea brief §4, §7).
 
 Committed approach: each product gets its own page with a complete set of details: photos, a price in
 hryvnias, honest availability, materials, dimensions, colours, lead time for made-to-order items,
-and whether name embossing is offered. The page ends in a **Direct handoff**, a ready message that
+and (until 2026-12-14) whether name embossing is offered. The page ends in a **Direct handoff**, a ready message that
 names the exact item. It is grounded in three findings. First, competitive research found no
 comparable Ukrainian leather shop that carries the chosen item into a messenger conversation; they
 all end in a cart or a phone call, and the fullest detail sets (lead time, dimensions, per-item
@@ -94,7 +94,7 @@ The developer role from the glossary has no story here on purpose: the developer
 ### US-06: Describe made-to-order and personalisation
 
 **As a** business owner
-**I want** to state a lead time for made-to-order items and mark whether name embossing is offered
+**I want** to state a lead time for made-to-order items (name embossing was dropped by the owner, 2026-12-14)
 **So that** buyers know what to expect before they write
 
 ### US-07: Find the product in search
@@ -119,19 +119,19 @@ The developer role from the glossary has no story here on purpose: the developer
 - **Empty optional details** are left out of the page: no empty row, no placeholder.
 - **Dimensions** are a short free-text line written by the owner (for example «20 × 10 × 2 см»). **Colours** are a list of colour names, shown for information only.
 - **Lead time** is a whole number of days, at least 1, shown as «ready in about N days», and only on made-to-order products. A lead time on any other product is ignored.
-- **Description:** not shown on the page (owner, 2026-12-13); it feeds the page's search description and share preview.
 - **Photos:** the owner sets the order, and the first photo is the main one (used on the page first and in the share preview). When the owner leaves a photo description empty, the product name is used as its description.
 - **Category:** the product page shows its category's name as plain text. It becomes a link once category pages exist (roadmap step 3).
 - **Page address:** the owner sets it when creating the product and may correct it until the product is first published; from then on it never changes, it comes back unchanged if the product is hidden and shown again, and it is never given to another product.
 - **Language:** the product page exists in Ukrainian and English. On the English page the interface is English, and any empty English field shows the Ukrainian text instead.
-- **Ready Direct message:** written in the page's language and always names the product and links to its page. In stock: a request to buy. Made to order: an order request. Sold out: a question about a similar item. Whenever name embossing is offered and the product is not sold out, the message invites the visitor to add the initials they want.
-- **Sold-out page:** keeps the photos, materials, dimensions and colours, and leaves out the price, lead time, name-embossing note and gift-wrapping note.
+- **Ready Direct message:** written in the page's language and always names the product and links to its page. In stock: a request to buy. Made to order: an order request. Sold out: a question about a similar item. It never asks for initials: the owner dropped name embossing (2026-12-14).
+- **Sold-out page:** keeps the photos, description, materials, dimensions and colours, and leaves out the price, lead time and gift-wrapping note.
+- **Below the Direct handoff** (owner, 2026-12-14): the gift-wrapping note, then the delivery note.
 
 ### AC-01 (US-01) — happy path
 
 **Given** a published product in stock with three photos, a price, materials, dimensions and two colours
 **When** a search visitor opens its product page
-**Then** the visitor sees the product name, all three photos, the price in hryvnias, the label «in stock», materials, dimensions, the two colours, the free gift wrapping note and the Direct handoff
+**Then** the visitor sees the product name, all three photos, the price in hryvnias, the label «in stock», the description, materials, dimensions, the two colours, the free gift wrapping note and the Direct handoff
 
 ### AC-02 (US-02) — happy path
 
@@ -161,13 +161,13 @@ The developer role from the glossary has no story here on purpose: the developer
 
 **Given** a published product whose availability is sold out
 **When** a visitor opens its product page
-**Then** the page still shows the product's photos and details with the label «sold out» and without a price, the buy action is replaced by «ask about a similar item», and that action opens Direct with a ready message naming the sold-out product
+**Then** the page still shows the product's photos, description and details with the label «sold out» and without a price, the buy action is replaced by «ask about a similar item», and that action opens Direct with a ready message naming the sold-out product
 
 ### AC-07 (US-06) — happy path
 
-**Given** a published made-to-order product with a lead time of 14 days and name embossing offered
+**Given** a published made-to-order product with a lead time of 14 days
 **When** a visitor opens its product page
-**Then** the visitor sees «made to order», «ready in about 14 days» and a note that name embossing is available, and the ready Direct message names the product as an order request and invites the visitor to add the initials they want
+**Then** the visitor sees «made to order», «ready in about 14 days», and the ready Direct message names the product as an order request; nothing on the page or in the message offers name embossing (dropped by the owner, 2026-12-14)
 
 ### AC-08 (US-06) — domain invariant
 

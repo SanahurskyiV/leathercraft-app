@@ -62,7 +62,6 @@
     "leadTime": "Ready in about {days, plural, one {# day} other {# days}}",
     "otherColors": "This bag can be made in another colour, even one not shown on the site. Ask about the leather palette in Direct.",
     "related": "You may also like",
-    "embossing": "Name or initials embossing is available — tell us which.",
     "details": {
       "materials": "Materials",
       "dimensions": "Dimensions",
@@ -71,8 +70,7 @@
     "message": {
       "buy": "Hello! I would like to buy “{title}”.",
       "order": "Hello! I would like to order “{title}”.",
-      "similar": "Hello! “{title}” is sold out. Could you make something similar?",
-      "initials": "Initials for embossing: "
+      "similar": "Hello! “{title}” is sold out. Could you make something similar?"
     },
     "handoff": {
       "heading": "Buy via Instagram Direct",
@@ -106,7 +104,7 @@
       "homeName": "Handmade leather goods",
       "catalogName": "Catalog",
       "catalogDescription": "Every handmade leather bag by Pundyk Leathercraft: large, medium and small. Purchase via Instagram.",
-      "homeDescription": "Handmade leather bags with name embossing and free gift wrapping. Purchase via Instagram.",
+      "homeDescription": "Handmade leather bags with free gift wrapping. Purchase via Instagram.",
       "categoryDescription": "{name}, handmade by Pundyk Leathercraft. Purchase via Instagram.",
       "brandPhotoAlt": "Handmade leather goods by Pundyk Leathercraft"
     }

@@ -127,8 +127,6 @@ export const productBaseSchema = z.object({
   model: blankToUndefined(z.string().trim()),
   /** Days to make a made-to-order item; ignored for other availabilities. */
   leadTimeDays: blankToUndefined(z.number().int()),
-  /** Name embossing offered. */
-  embossing: blankToUndefined(z.boolean()),
   /** Orders listings only, never shown (feature SAD §4 D). Absent = after the dated products. */
   dateAdded: blankToUndefined(dateSchema),
 });

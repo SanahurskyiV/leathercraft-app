@@ -116,7 +116,7 @@ export function loadProducts(): Product[] {
 export type LocalizedCategory = { slug: string; title: string; description?: string };
 export type LocalizedProduct = Omit<
   Product,
-  "title" | "description" | "images" | "materials" | "dimensions" | "colors" | "embossing"
+  "title" | "description" | "images" | "materials" | "dimensions" | "colors"
 > & {
   title: string;
   description: string;
@@ -125,7 +125,6 @@ export type LocalizedProduct = Omit<
   materials?: string;
   dimensions?: string;
   colors: string[];
-  embossing: boolean;
 };
 
 function localizeCategory(c: Category, locale: Locale): LocalizedCategory {
@@ -150,7 +149,6 @@ export function localizeProduct(p: Product, locale: Locale): LocalizedProduct {
     dimensions: p.dimensions ? resolveLocalized(p.dimensions, locale) : undefined,
     colors: p.colors.map((c) => resolveLocalized(c, locale)),
     leadTimeDays: p.availability === "made_to_order" ? p.leadTimeDays : undefined,
-    embossing: p.embossing === true,
   };
 }
 
