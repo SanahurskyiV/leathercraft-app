@@ -265,6 +265,7 @@ test("the related bags stand in one row that scrolls sideways on a phone", async
 test("the details' labels and values stand on one baseline", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(productUrl("uk", inStock.slug));
+  await page.locator("main summary", { hasText: uk.ProductPage.sections.details }).click();
   const rows = await page.locator("main dl > div").evaluateAll((divs) =>
     divs.map((div) =>
       [...div.children].map((cell) => {
@@ -280,4 +281,31 @@ test("the details' labels and values stand on one baseline", async ({ page }) =>
   );
   expect(rows.length).toBeGreaterThan(0);
   for (const [label, value] of rows) expect(Math.abs(label! - value!)).toBeLessThanOrEqual(0.5);
+});
+
+// Owner, 2026-12-14: on a phone «Опис» and «Характеристики» are accordions, both closed, that open
+// on a tap; on desktop their content is always shown and there is no accordion row.
+test("phone: description and details are closed accordions that open on a tap", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(productUrl("uk", inStock.slug));
+  const main = page.locator("main");
+  const summaries = main.locator("summary");
+  await expect(summaries).toHaveText([uk.ProductPage.sections.description, uk.ProductPage.sections.details]);
+  await expect(main.getByTestId("description")).toBeHidden();
+  await expect(main.getByTestId("detail-materials").locator("dd")).toBeHidden();
+  await summaries.first().click();
+  await expect(main.getByTestId("description")).toBeVisible();
+  await summaries.nth(1).click();
+  await expect(main.getByTestId("detail-materials").locator("dd")).toBeVisible();
+  await summaries.first().click();
+  await expect(main.getByTestId("description")).toBeHidden();
+});
+
+test("desktop: description and details are always shown, with no accordion row", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(productUrl("en", inStock.slug));
+  const main = page.locator("main");
+  await expect(main.getByTestId("description")).toBeVisible();
+  await expect(main.getByTestId("detail-materials").locator("dd")).toBeVisible();
+  for (const summary of await main.locator("summary").all()) await expect(summary).toBeHidden();
 });

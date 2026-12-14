@@ -61,6 +61,10 @@
     "price": "UAH {price, number}",
     "otherColors": "This bag can be made in another colour, even one not shown on the site. Ask about the leather palette in Direct.",
     "related": "You may also like",
+    "sections": {
+      "description": "Description",
+      "details": "Details"
+    },
     "details": {
       "materials": "Materials",
       "dimensions": "Dimensions",

@@ -37,6 +37,31 @@ const OTHER_PHOTO_SIZES = `(min-width: 768px) 25vw, ${PHONE_PHOTO_SIZES}`;
 // A related card is 42 % of a phone screen wide (two and a bit in view), a quarter of the row from md.
 const RELATED_CARD = "w-[42%] shrink-0 snap-start md:w-[calc((100%-2.25rem)/4)]";
 const RELATED_SIZES = "(min-width: 768px) 25vw, 42vw";
+// The phone accordions: a closed <details> hides its content; from md `::details-content` shows it
+// and the summary row is hidden.
+const ACCORDION =
+  "group border-t border-divider md:border-0 md:[&::details-content]:block md:[&::details-content]:[content-visibility:visible]";
+const SUMMARY =
+  "flex min-h-14 cursor-pointer list-none items-center justify-between font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:hidden [&::-webkit-details-marker]:hidden";
+
+/** The default down-chevron; it turns up while its accordion is open. */
+function Chevron() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className="size-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}
+
 const OTHER_PHOTO_FRAME = "aspect-4/5 h-auto w-full rounded-sm bg-photo-tint object-cover";
 
 export type ProductPageProps = {
@@ -156,28 +181,43 @@ export async function ProductPage({
             )}
           </div>
 
-          {details.length > 0 && (
-            <dl className="grid grid-cols-[auto_1fr] items-baseline gap-x-8 gap-y-3 border-t border-divider pt-5 text-sm">
-              {details.map((d) => (
-                <div key={d.id} data-testid={`detail-${d.id}`} className="contents">
-                  <dt className="text-[0.6875rem] font-medium tracking-[0.16em] text-muted-foreground uppercase">
-                    {d.label}
-                  </dt>
-                  <dd>{d.value}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-
-          {/* The description on a linen panel (owner, 2026-12-14). */}
-          <p
-            data-testid="description"
-            className="rounded-sm bg-highlight px-5 py-4 leading-relaxed whitespace-pre-line"
-          >
-            {product.description}
-          </p>
+          {/* Phones (owner, 2026-12-14): «Description» and «Details» are accordions, both closed, a
+            chevron that turns on opening; native <details>, no script. From md both stay open with no
+            summary row: details first, then the description on its linen panel. */}
+          <div className="flex flex-col border-b border-divider md:gap-4 md:border-0">
+            <details className={ACCORDION}>
+              <summary className={SUMMARY}>
+                {t("sections.description")}
+                <Chevron />
+              </summary>
+              <p
+                data-testid="description"
+                className="pb-5 leading-relaxed whitespace-pre-line md:rounded-sm md:bg-highlight md:px-5 md:py-4"
+              >
+                {product.description}
+              </p>
+            </details>
+            {details.length > 0 && (
+              <details className={`${ACCORDION} md:order-first`}>
+                <summary className={SUMMARY}>
+                  {t("sections.details")}
+                  <Chevron />
+                </summary>
+                <dl className="grid grid-cols-[auto_1fr] items-baseline gap-x-8 gap-y-3 pb-5 text-sm md:border-t md:border-divider md:pt-5 md:pb-0">
+                  {details.map((d) => (
+                    <div key={d.id} data-testid={`detail-${d.id}`} className="contents">
+                      <dt className="text-[0.6875rem] font-medium tracking-[0.16em] text-muted-foreground uppercase">
+                        {d.label}
+                      </dt>
+                      <dd>{d.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </details>
+            )}
+          </div>
           {/* Other colours (owner, 2026-12-13): every bag can be made in a colour not on the site. */}
-          <p data-testid="other-colors" className="-mt-1 text-sm text-muted-foreground">
+          <p data-testid="other-colors" className="text-sm text-muted-foreground">
             {t("otherColors")}
           </p>
 

@@ -126,6 +126,7 @@ The developer role from the glossary has no story here on purpose: the developer
 - **Ready Direct message:** written in the page's language and always names the product and links to its page. In stock: a request to buy. Made to order: an order request. Sold out: a question about a similar item. It never asks for initials: the owner dropped name embossing (2026-12-14).
 - **Sold-out page:** keeps the photos, description, materials, dimensions and colours, and leaves out the price and gift-wrapping note.
 - **Below the Direct handoff** (owner, 2026-12-14): the gift-wrapping note, then the delivery note.
+- **Order and phone accordions** (owner, 2026-12-14): name, then availability and price, then the details («Матеріали / Кольори»), then the description on a linen panel. On phones the description and the details are two closed accordions, «Опис» and «Характеристики», each with a chevron; on desktop both stay open.
 
 ### AC-01 (US-01) — happy path
 
